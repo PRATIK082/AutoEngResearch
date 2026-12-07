@@ -32,6 +32,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 
 ## 2. Problem Catalogue
 
+<a id="g4-001" name="g4-001"></a>
 ### G4-001 — SoC estimation uncertainty and drift
 
 - **Domain:** BMS software
@@ -56,6 +57,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** High.
 - **Unanswered questions:** Achievable SoC accuracy bound by chemistry and sensor cost? In-field drift rate per climate? Cost of cloud recalibration vs. onboard?
 
+<a id="g4-002" name="g4-002"></a>
 ### G4-002 — SoH estimation and battery aging model inaccuracy
 
 - **Domain:** BMS software
@@ -70,12 +72,13 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Existing solutions:** Incremental capacity/differential voltage analysis, electrochemical impedance spectroscopy (EIS), cloud fleet analytics.
 - **Why insufficient:** Requires controlled conditions; EIS hardware costly; fleet analytics needs data sharing (IP/privacy).
 - **Automation feasibility:** Medium.
-- **AI applicability:** Medium–High (fleet data-driven) but data/confidentiality barriers (W5-016).
+- **AI applicability:** Medium–High (fleet data-driven) but data/confidentiality barriers ([W5-016](W5_skills_ai.md#w5-016)).
 - **Human approval:** Required.
 - **Evidence/sources:** Pradhan & Chakraborty 2022; Wikipedia BMS (SoH); NREL battery research (general).
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Standard SoH test protocol? Achievable prediction horizon? Cost of warranty mis-estimation?
 
+<a id="g4-003" name="g4-003"></a>
 ### G4-003 — Cell balancing limitations
 
 - **Domain:** BMS software/hardware
@@ -96,6 +99,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** High.
 - **Unanswered questions:** Active balancing ROI at scale? Impact of balancing on cycle life quantified?
 
+<a id="g4-004" name="g4-004"></a>
 ### G4-004 — Thermal runaway detection latency and false positives/negatives
 
 - **Domain:** BMS software / safety
@@ -114,6 +118,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Achievable detection lead time? Cost of cell-level sensing? AI anomaly detection acceptance by regulators?
 
+<a id="g4-005" name="g4-005"></a>
 ### G4-005 — Battery thermal model fidelity and sensor placement
 
 - **Domain:** Thermal management software
@@ -133,6 +138,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Optimal sensor count/placement cost-benefit? Thermal observer accuracy bound?
 
+<a id="g4-006" name="g4-006"></a>
 ### G4-006 — Fast-charging thermal derating and preconditioning control
 
 - **Domain:** Charging + thermal software
@@ -152,6 +158,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium.
 - **Unanswered questions:** Optimal preconditioning trigger lead time? Energy cost of preconditioning vs. charge time saved?
 
+<a id="g4-007" name="g4-007"></a>
 ### G4-007 — Cold-weather range loss and heating energy management
 
 - **Domain:** Thermal + energy management
@@ -171,6 +178,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium.
 - **Unanswered questions:** Quantified range loss by climate/vehicle? Optimal energy allocation algorithm?
 
+<a id="g4-008" name="g4-008"></a>
 ### G4-008 — Heat pump software control complexity and efficiency
 
 - **Domain:** Thermal management
@@ -190,6 +198,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium.
 - **Unanswered questions:** MPC feasibility on automotive MCUs? Fault detection accuracy?
 
+<a id="g4-009" name="g4-009"></a>
 ### G4-009 — Cabin HVAC energy consumption vs. comfort trade-off
 
 - **Domain:** Thermal / energy management
@@ -209,6 +218,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium.
 - **Unanswered questions:** Energy savings from localized heating quantified? Personalization acceptance?
 
+<a id="g4-010" name="g4-010"></a>
 ### G4-010 — Regenerative braking blending with friction brake
 
 - **Domain:** Vehicle motion control / energy management
@@ -223,10 +233,11 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Automation feasibility:** Low–Medium (safety-critical).
 - **AI applicability:** Low (safety-critical).
 - **Human approval:** Mandatory.
-- **Evidence/sources:** General chassis/braking literature; W1-010 timing; W1-016 VMC.
+- **Evidence/sources:** General chassis/braking literature; [W1-010](W1_requirements_system.md#w1-010) timing; [W1-016](W1_requirements_system.md#w1-016) VMC.
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Energy recovery % lost to blending inefficiencies? Calibration effort per variant?
 
+<a id="g4-011" name="g4-011"></a>
 ### G4-011 — Vehicle energy management optimization across conflicting objectives
 
 - **Domain:** Vehicle energy management (VEM)
@@ -242,10 +253,11 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium–High (predictive VEM) but certification/data barriers.
 - **Human approval:** For safety limits.
-- **Evidence/sources:** W1-016 (zonal/centralised, thermal/power); domain map (VEM).
+- **Evidence/sources:** [W1-016](W1_requirements_system.md#w1-016) (zonal/centralised, thermal/power); domain map (VEM).
 - **Confidence:** Medium.
 - **Unanswered questions:** Quantified range gain from predictive VEM? Standard VEM interface?
 
+<a id="g4-012" name="g4-012"></a>
 ### G4-012 — DC fast charging curve control and charger-vehicle communication timing
 
 - **Domain:** Charging software
@@ -265,6 +277,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Field charge-failure rate by charger model? Timing budget requirements?
 
+<a id="g4-013" name="g4-013"></a>
 ### G4-013 — ISO 15118 Plug & Charge PKI and certificate management complexity
 
 - **Domain:** Charging software / cybersecurity
@@ -284,6 +297,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** High.
 - **Unanswered questions:** Certificate failure rate in field? Standardized PKI governance?
 
+<a id="g4-014" name="g4-014"></a>
 ### G4-014 — OCPP version fragmentation and interoperability
 
 - **Domain:** Charging software (EVSE/CPO)
@@ -303,6 +317,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** High.
 - **Unanswered questions:** Interoperability failure rate by version pair? Cost of fleet upgrade?
 
+<a id="g4-015" name="g4-015"></a>
 ### G4-015 — Charging protocol heterogeneity (CCS/CHAdeMO/GB-T/NACS)
 
 - **Domain:** Charging software
@@ -322,6 +337,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** High.
 - **Unanswered questions:** Cost of multi-protocol support per vehicle? NACS migration timeline?
 
+<a id="g4-016" name="g4-016"></a>
 ### G4-016 — Charging session reliability (timeouts, retries, drops)
 
 - **Domain:** Charging software
@@ -341,6 +357,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium (no public failure-rate data).
 - **Unanswered questions:** Standardized session failure taxonomy? Field failure rate by cause?
 
+<a id="g4-017" name="g4-017"></a>
 ### G4-017 — V2G bidirectional charging complexity and grid safety
 
 - **Domain:** Charging + energy management
@@ -359,6 +376,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium.
 - **Unanswered questions:** Battery degradation cost of V2G? Grid-code compliance cost?
 
+<a id="g4-018" name="g4-018"></a>
 ### G4-018 — High-voltage safety monitoring (isolation, contactor welding, precharge)
 
 - **Domain:** HV safety software
@@ -377,6 +395,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** High.
 - **Unanswered questions:** IMD response-time requirements? Contactor welding detection accuracy?
 
+<a id="g4-019" name="g4-019"></a>
 ### G4-019 — 12V/48V auxiliary power net and load shedding
 
 - **Domain:** Vehicle energy management
@@ -396,6 +415,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium.
 - **Unanswered questions:** Load-shedding policy validation? Transient failure rate?
 
+<a id="g4-020" name="g4-020"></a>
 ### G4-020 — Range estimation (GOM) uncertainty and driver trust
 
 - **Domain:** Energy management / UX
@@ -411,10 +431,11 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium–High (personalized prediction).
 - **Human approval:** For safety margins.
-- **Evidence/sources:** General EV literature; W1-011 variants.
+- **Evidence/sources:** General EV literature; [W1-011](W1_requirements_system.md#w1-011) variants.
 - **Confidence:** Medium.
 - **Unanswered questions:** Achievable prediction error? Personalization benefit?
 
+<a id="g4-021" name="g4-021"></a>
 ### G4-021 — Battery cell voltage measurement accuracy and scaling (modular BMS)
 
 - **Domain:** BMS hardware/software
@@ -434,6 +455,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Wireless BMS readiness? Measurement error impact on SoC?
 
+<a id="g4-022" name="g4-022"></a>
 ### G4-022 — Thermal management of power electronics and e-motor
 
 - **Domain:** Thermal management
@@ -453,6 +475,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium.
 - **Unanswered questions:** Junction temperature estimation accuracy? Predictive derating benefit?
 
+<a id="g4-023" name="g4-023"></a>
 ### G4-023 — Charging software OTA and version management (EVSE + vehicle)
 
 - **Domain:** Charging software / OTA
@@ -468,10 +491,11 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** Mandatory.
-- **Evidence/sources:** W2-010, W4-016; UNECE R156; ISO 24089.
+- **Evidence/sources:** [W2-010](W2_autosar_middleware.md#w2-010), [W4-016](W4_toolchain_standards.md#w4-016); UNECE R156; ISO 24089.
 - **Confidence:** Medium–High.
 - **Unanswered questions:** OTA success rate for charging ECUs? Version-mismatch failure rate?
 
+<a id="g4-024" name="g4-024"></a>
 ### G4-024 — Functional safety (ASIL) of charging and BMS software
 
 - **Domain:** Charging/BMS safety
@@ -487,10 +511,11 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Automation feasibility:** Low–Medium (evidence collection).
 - **AI applicability:** Low (assistive only).
 - **Human approval:** Mandatory.
-- **Evidence/sources:** W2-004, W2-018, W4-011, W4-012; ISO 26262.
+- **Evidence/sources:** [W2-004](W2_autosar_middleware.md#w2-004), [W2-018](W2_autosar_middleware.md#w2-018), [W4-011](W4_toolchain_standards.md#w4-011), [W4-012](W4_toolchain_standards.md#w4-012); ISO 26262.
 - **Confidence:** High.
 - **Unanswered questions:** Safety-case maintenance cost for BMS? FFI evidence sufficiency?
 
+<a id="g4-025" name="g4-025"></a>
 ### G4-025 — Cybersecurity of charging interfaces
 
 - **Domain:** Charging / cybersecurity
@@ -506,17 +531,18 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Automation feasibility:** Medium (security testing).
 - **AI applicability:** Medium (anomaly detection).
 - **Human approval:** Mandatory.
-- **Evidence/sources:** W4-014, W4-015; ISO/SAE 21434; UNECE R155/R156; Wikipedia ISO 15118 (security concerns).
+- **Evidence/sources:** [W4-014](W4_toolchain_standards.md#w4-014), [W4-015](W4_toolchain_standards.md#w4-015); ISO/SAE 21434; UNECE R155/R156; Wikipedia ISO 15118 (security concerns).
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Charging-specific threat model maturity? EVSE patching rate?
 
+<a id="g4-026" name="g4-026"></a>
 ### G4-026 — Fleet energy management and predictive analytics (cloud)
 
 - **Domain:** Energy management / cloud
 - **Lifecycle stage:** Field operation, analytics
 - **Problem:** Fleet operators need predictive energy/charging optimization (route, charging schedule, battery health); cloud analytics require data sharing, IP protection, connectivity; value is unproven at scale.
 - **Root cause:** Data silos; privacy/IP barriers; connectivity gaps; lack of standardized data models; OEM data ownership.
-- **Contributing factors:** W5-016 (data confidentiality); W5-018 (datasets scarce).
+- **Contributing factors:** [W5-016](W5_skills_ai.md#w5-016) (data confidentiality); [W5-018](W5_skills_ai.md#w5-018) (datasets scarce).
 - **Technical limitations:** Data quality; model transferability; latency.
 - **Process limitations:** Data governance agreements.
 - **Frequency/severity:** Growing with fleet electrification.
@@ -525,10 +551,11 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Automation feasibility:** Medium–High.
 - **AI applicability:** High (prediction) but data barriers.
 - **Human approval:** For safety/privacy.
-- **Evidence/sources:** W5-016, W5-018; industry fleet reports.
+- **Evidence/sources:** [W5-016](W5_skills_ai.md#w5-016), [W5-018](W5_skills_ai.md#w5-018); industry fleet reports.
 - **Confidence:** Medium.
 - **Unanswered questions:** Measurable fleet energy savings? Data-sharing frameworks?
 
+<a id="g4-027" name="g4-027"></a>
 ### G4-027 — Battery preconditioning and thermal scheduling for fast charge
 
 - **Domain:** Thermal + charging
@@ -548,6 +575,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium.
 - **Unanswered questions:** Optimal trigger lead time? Cooling resource arbitration policy?
 
+<a id="g4-028" name="g4-028"></a>
 ### G4-028 — Energy recuperation and one-pedal driving calibration
 
 - **Domain:** Energy management / drivability
@@ -567,6 +595,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium.
 - **Unanswered questions:** Optimal regen levels by market? Energy recovery gain quantified?
 
+<a id="g4-029" name="g4-029"></a>
 ### G4-029 — High-voltage battery diagnostics and DTC complexity
 
 - **Domain:** Diagnostics
@@ -582,10 +611,11 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Automation feasibility:** Medium (AI diagnostics).
 - **AI applicability:** Medium.
 - **Human approval:** For safety.
-- **Evidence/sources:** W1-007 interfaces; ISO 14229; UNECE R100.
+- **Evidence/sources:** [W1-007](W1_requirements_system.md#w1-007) interfaces; ISO 14229; UNECE R100.
 - **Confidence:** Medium.
 - **Unanswered questions:** Misdiagnosis rate? Cost of unnecessary pack replacement?
 
+<a id="g4-030" name="g4-030"></a>
 ### G4-030 — Thermal runaway propagation containment and software response
 
 - **Domain:** Thermal safety
@@ -604,13 +634,14 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Achievable containment success rate? Detection-to-action latency budget?
 
+<a id="g4-031" name="g4-031"></a>
 ### G4-031 — Energy/thermal HIL and vECU validation gaps
 
 - **Domain:** Testing/validation
 - **Lifecycle stage:** Validation
 - **Problem:** HIL/vECU validation of energy and thermal control is limited by plant model fidelity (battery electro-thermal, charger, HVAC); thermal transients are slow (minutes-hours) making HIL tests long; scenario coverage for charging/thermal edge cases is poor.
 - **Root cause:** Plant model simplification; long thermal time constants; test time/cost; charger hardware-in-the-loop complexity.
-- **Contributing factors:** W3-010/012 (HIL cost/fidelity); W4-019 (vECU fidelity).
+- **Contributing factors:** [W3-010](W3_testing_validation.md#w3-010)/012 (HIL cost/fidelity); [W4-019](W4_toolchain_standards.md#w4-019) (vECU fidelity).
 - **Technical limitations:** Battery thermal model accuracy; HVAC model; charger emulation.
 - **Process limitations:** Test duration; bench availability.
 - **Frequency/severity:** Affects validation confidence.
@@ -619,17 +650,18 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium (test optimization).
 - **Human approval:** For safety.
-- **Evidence/sources:** W3-001, W3-010, W3-012, W4-019; ASAM XIL.
+- **Evidence/sources:** [W3-001](W3_testing_validation.md#w3-001), [W3-010](W3_testing_validation.md#w3-010), [W3-012](W3_testing_validation.md#w3-012), [W4-019](W4_toolchain_standards.md#w4-019); ASAM XIL.
 - **Confidence:** Medium.
 - **Unanswered questions:** Thermal HIL test duration reduction? vECU acceptance for BMS?
 
+<a id="g4-032" name="g4-032"></a>
 ### G4-032 — Charging interoperability testing coverage
 
 - **Domain:** Testing/validation
 - **Lifecycle stage:** Validation
 - **Problem:** Interoperability testing across vehicle-charger combinations is combinatorially large; conformance tests (ISO 15118-4/5) don't cover timing/edge cases; field failures persist; no shared test data.
 - **Root cause:** Protocol complexity; charger heterogeneity; test cost; no shared interoperability database.
-- **Contributing factors:** W3-036 (test tool interoperability); W4-001 (toolchain fragmentation).
+- **Contributing factors:** [W3-036](W3_testing_validation.md#w3-036) (test tool interoperability); [W4-001](W4_toolchain_standards.md#w4-001) (toolchain fragmentation).
 - **Technical limitations:** Test automation; charger emulation; field data collection.
 - **Process limitations:** Cost of testing all combinations.
 - **Frequency/severity:** High user impact.
@@ -638,7 +670,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Automation feasibility:** Medium–High.
 - **AI applicability:** Medium (failure prediction).
 - **Human approval:** For safety.
-- **Evidence/sources:** ISO 15118-4/5; CharIN; W3-036; W4-001.
+- **Evidence/sources:** ISO 15118-4/5; CharIN; [W3-036](W3_testing_validation.md#w3-036); [W4-001](W4_toolchain_standards.md#w4-001).
 - **Confidence:** Medium.
 - **Unanswered questions:** Interoperability failure rate? Cost of comprehensive testing?
 

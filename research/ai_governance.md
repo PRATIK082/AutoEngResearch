@@ -35,10 +35,10 @@ Emerging AI governance, regional regulations, EU AI Act, functional safety/cyber
 
 ## Problem interlinks
 
-- W5-012..W5-025 (AI adoption barriers)
-- W3-033 (ML testing), W3-034 (scenario coverage)
-- W4-029 (AI tool trust/certification)
-- G3-016 (privacy/consent), G3-020 (cybersecurity backend)
+- [W5-012](W5_skills_ai.md#w5-012)..[W5-025](W5_skills_ai.md#w5-025) (AI adoption barriers)
+- [W3-033](W3_testing_validation.md#w3-033) (ML testing), [W3-034](W3_testing_validation.md#w3-034) (scenario coverage)
+- [W4-029](W4_toolchain_standards.md#w4-029) (AI tool trust/certification)
+- [G3-016](G3_cloud_fleet.md#g3-016) (privacy/consent), [G3-020](G3_cloud_fleet.md#g3-020) (cybersecurity backend)
 
 ## Regional regulations (summary)
 

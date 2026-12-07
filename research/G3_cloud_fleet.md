@@ -11,7 +11,7 @@
 
 ## 0. Scope and method
 
-This report isolates workstream G3. It covers cloud/backend and fleet-management problems that sit *above* the vehicle and *across* the fleet: OTA campaign orchestration at cloud scale, connected-vehicle data volume/velocity/variety, real-time processing and latency, data silos and pipelines, cost and vendor lock-in, data privacy/consent and regulation (GDPR, CCPA, EU Data Act, UNECE R155/R156, ISO 24089), cloud/backend cybersecurity, fleet-management platform fragmentation (mixed-OEM fleets), remote diagnostics and predictive maintenance, digital twins, cloud HIL, data governance/quality, multi-region data residency, and the OEM business-model shift to platform operator. Vehicle-side OTA mechanism problems are covered by W2-010 and W4-016 and are cross-referenced rather than duplicated; this report focuses on the cloud/backend/fleet layer and its interaction with them.
+This report isolates workstream G3. It covers cloud/backend and fleet-management problems that sit *above* the vehicle and *across* the fleet: OTA campaign orchestration at cloud scale, connected-vehicle data volume/velocity/variety, real-time processing and latency, data silos and pipelines, cost and vendor lock-in, data privacy/consent and regulation (GDPR, CCPA, EU Data Act, UNECE R155/R156, ISO 24089), cloud/backend cybersecurity, fleet-management platform fragmentation (mixed-OEM fleets), remote diagnostics and predictive maintenance, digital twins, cloud HIL, data governance/quality, multi-region data residency, and the OEM business-model shift to platform operator. Vehicle-side OTA mechanism problems are covered by [W2-010](W2_autosar_middleware.md#w2-010) and [W4-016](W4_toolchain_standards.md#w4-016) and are cross-referenced rather than duplicated; this report focuses on the cloud/backend/fleet layer and its interaction with them.
 
 Evidence tiers: published statistics are cited with source; practitioner/market observations marked as such; hypotheses explicitly labelled. No numerical value has been invented. Numerical claims inherited from sources are treated as estimates/forecasts, not facts.
 
@@ -43,14 +43,15 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 | S20 | mikeentnergomez.substack.com, "OTA Data Management: The Silent Struggle Behind SDVs" | Practitioner blog | 2025 |
 | S21 | just-auto (cited in Mender S1), "Auto makers lose $900m in recalls due to inadequate OTA capability" | Trade press | 2023 |
 | S22 | Moderna Requirements / Umbrex, ISO 24089 guide | Standards explainer | 2025 |
-| S23 | W2-010, W4-016 (existing problem records: OTA/FOTA, UNECE R156/ISO 24089) | Internal research | 2026-11-05 |
-| S24 | W3-015, W3-022 (existing: cloud HIL, test fleet management) | Internal research | 2026-11-05 |
+| S23 | [W2-010](W2_autosar_middleware.md#w2-010), [W4-016](W4_toolchain_standards.md#w4-016) (existing problem records: OTA/FOTA, UNECE R156/ISO 24089) | Internal research | 2026-11-05 |
+| S24 | [W3-015](W3_testing_validation.md#w3-015), [W3-022](W3_testing_validation.md#w3-022) (existing: cloud HIL, test fleet management) | Internal research | 2026-11-05 |
 | S25 | Persistence Market Research / connected vehicle cloud market | Market report | 2025 |
 
 ---
 
 ## 2. Problem catalogue
 
+<a id="g3-001" name="g3-001"></a>
 ### G3-001 — OTA campaign orchestration at fleet scale (millions of heterogeneous vehicles)
 
 - **Domain:** Cloud / OTA orchestration
@@ -73,12 +74,13 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 - **Automation feasibility:** High for orchestration; safety activation remains gated.
 - **AI applicability:** Medium — risk prediction, anomaly detection in campaign telemetry.
 - **Human approval:** Mandatory for safety-critical campaigns and rollback decisions.
-- **Evidence:** S1, S4, S21, S23 (W2-010, W4-016).
+- **Evidence:** S1, S4, S21, S23 ([W2-010](W2_autosar_middleware.md#w2-010), [W4-016](W4_toolchain_standards.md#w4-016)).
 - **Confidence:** Medium-High (cost figure is trade-group estimate, not audited).
 - **Unanswered questions:** Verified global cost of inadequate OTA; adoption rate of safety-critical OTA beyond infotainment.
 
 ---
 
+<a id="g3-002" name="g3-002"></a>
 ### G3-002 — Bandwidth and connectivity heterogeneity for OTA delivery
 
 - **Domain:** Cloud / OTA delivery / connectivity
@@ -107,6 +109,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-003" name="g3-003"></a>
 ### G3-003 — Connected-vehicle data volume overwhelms cloud pipelines
 
 - **Domain:** Cloud data engineering
@@ -135,6 +138,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-004" name="g3-004"></a>
 ### G3-004 — Real-time processing latency: centralized cloud too slow for vehicle-relevant decisions
 
 - **Domain:** Cloud / edge compute / latency
@@ -163,6 +167,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-005" name="g3-005"></a>
 ### G3-005 — Siloed data systems prevent a comprehensive vehicle/customer view
 
 - **Domain:** Cloud data architecture
@@ -191,6 +196,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-006" name="g3-006"></a>
 ### G3-006 — Legacy batch ETL and monolithic databases cannot adapt to new sensors/formats
 
 - **Domain:** Cloud data pipelines
@@ -219,6 +225,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-007" name="g3-007"></a>
 ### G3-007 — Cloud cost, egress fees and vendor lock-in
 
 - **Domain:** Cloud economics / vendor lock-in
@@ -247,6 +254,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-008" name="g3-008"></a>
 ### G3-008 — Data privacy, consent and regulatory compliance (GDPR, CCPA, EU Data Act)
 
 - **Domain:** Cloud / data governance / privacy
@@ -275,6 +283,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-009" name="g3-009"></a>
 ### G3-009 — Cloud/backend cybersecurity attack surface (APIs, vSOC, fleet-scale attacks)
 
 - **Domain:** Cloud / cybersecurity
@@ -285,7 +294,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 - **Root cause:** Rapid connectivity growth outpacing security engineering; API security gaps; third-party integration.
 - **Contributing factors:** Large attack surface (V2X, cloud, APIs); supply chain; skills shortage.
 - **Technical limitations:** vSOC different from IT SOC (mobile endpoints); real-time detection at scale.
-- **Human skill limitations:** Automotive cybersecurity expertise scarce (W5-004).
+- **Human skill limitations:** Automotive cybersecurity expertise scarce ([W5-004](W5_skills_ai.md#w5-004)).
 - **Tool limitations:** Generic security tools not vehicle-aware; API security immature in automotive.
 - **Process limitations:** Security testing late; penetration testing cadence.
 - **Frequency/severity:** Growing; severity critical.
@@ -297,12 +306,13 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 - **Automation feasibility:** Medium (detection automation high, response needs humans).
 - **AI applicability:** Medium — anomaly detection, threat triage; risk of false positives.
 - **Human approval:** Mandatory for incident response and patching critical systems.
-- **Evidence:** S4, S1 (Jeep/CAN IoT), W4-014, W4-015.
+- **Evidence:** S4, S1 (Jeep/CAN IoT), [W4-014](W4_toolchain_standards.md#w4-014), [W4-015](W4_toolchain_standards.md#w4-015).
 - **Confidence:** Medium-High.
 - **Unanswered questions:** Verified incident cost distribution; vSOC adoption rate.
 
 ---
 
+<a id="g3-010" name="g3-010"></a>
 ### G3-010 — Fleet-management platform fragmentation across mixed-OEM fleets
 
 - **Domain:** Fleet management / telematics
@@ -331,6 +341,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-011" name="g3-011"></a>
 ### G3-011 — Lack of common vehicle-data standards and interoperability (OEM–supplier–cloud)
 
 - **Domain:** Cloud / data standards
@@ -359,6 +370,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-012" name="g3-012"></a>
 ### G3-012 — Remote diagnostics and predictive maintenance data pipeline gaps
 
 - **Domain:** Cloud / diagnostics / predictive maintenance
@@ -387,6 +399,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-013" name="g3-013"></a>
 ### G3-013 — Digital twin synchronization and fidelity between vehicle and cloud
 
 - **Domain:** Cloud / digital twin
@@ -415,11 +428,12 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-014" name="g3-014"></a>
 ### G3-014 — Cloud HIL latency, security and compliance (remote test benches)
 
 - **Domain:** Cloud / HIL / testing
 - **Lifecycle stage:** Testing / validation
-- **Problem description:** Moving HIL to cloud introduces network latency, cybersecurity exposure and compliance (safety/traceability) challenges; remote access to safety-critical benches raises certification questions; on-prem HIL remains dominant. (S24 (W3-015), S3)
+- **Problem description:** Moving HIL to cloud introduces network latency, cybersecurity exposure and compliance (safety/traceability) challenges; remote access to safety-critical benches raises certification questions; on-prem HIL remains dominant. (S24 ([W3-015](W3_testing_validation.md#w3-015)), S3)
 - **Actual scenario:** A distributed team wants to run HIL tests remotely; latency makes real-time control unstable; security review blocks cloud bench access; tests must run on-prem, limiting parallelism.
 - **Who experiences:** Test engineers, HIL operators, security/compliance.
 - **Root cause:** HIL requires deterministic low-latency I/O; cloud introduces non-determinism and trust boundaries.
@@ -443,11 +457,12 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-015" name="g3-015"></a>
 ### G3-015 — Test fleet management and real-world data collection inefficiency
 
 - **Domain:** Fleet / validation
 - **Lifecycle stage:** Vehicle validation
-- **Problem description:** Managing test fleets, health monitoring, campaign planning and data collection is complex; disruptions detected late; data silos; no standardized pipeline; wasted test miles; remote diagnostics/OTA needed. (S24 (W3-022))
+- **Problem description:** Managing test fleets, health monitoring, campaign planning and data collection is complex; disruptions detected late; data silos; no standardized pipeline; wasted test miles; remote diagnostics/OTA needed. (S24 ([W3-022](W3_testing_validation.md#w3-022)))
 - **Actual scenario:** A test vehicle develops a fault mid-campaign; discovered post-hoc; weeks of data unusable; campaign repeats.
 - **Who experiences:** Test fleet managers, developers.
 - **Root cause:** Fragmented data management; lack of real-time health monitoring; manual planning.
@@ -471,6 +486,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-016" name="g3-016"></a>
 ### G3-016 — Vehicle-to-cloud connectivity reliability (dead zones, intermittent links)
 
 - **Domain:** Connectivity / cloud
@@ -499,6 +515,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-017" name="g3-017"></a>
 ### G3-017 — SUMS evidence, traceability and software identity at fleet scale (ISO 24089 / UNECE R156)
 
 - **Domain:** Cloud / compliance / software update management
@@ -521,17 +538,18 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 - **Automation feasibility:** Medium-High for evidence collection; policy needs humans.
 - **AI applicability:** Medium — traceability assistance, gap detection.
 - **Human approval:** Mandatory for compliance sign-off.
-- **Evidence:** S11, S12, S13, S14, S15, S16, S23 (W4-016).
+- **Evidence:** S11, S12, S13, S14, S15, S16, S23 ([W4-016](W4_toolchain_standards.md#w4-016)).
 - **Confidence:** Medium-High.
 - **Unanswered questions:** Cost of SUMS implementation/maintenance; audit failure rates.
 
 ---
 
+<a id="g3-018" name="g3-018"></a>
 ### G3-018 — OTA rollback orchestration and safe-state activation at fleet scale
 
 - **Domain:** Cloud / OTA safety
 - **Lifecycle stage:** Release / field
-- **Problem description:** Cloud must coordinate rollback across all affected ECUs when an update fails, ensure activation only in vehicle safe-state (parked, sufficient battery), and resume interrupted installs; cross-ECU campaign consistency is hard; most OEMs only OTA infotainment, not safety-critical ECUs. (S23 (W2-010), S1, S4)
+- **Problem description:** Cloud must coordinate rollback across all affected ECUs when an update fails, ensure activation only in vehicle safe-state (parked, sufficient battery), and resume interrupted installs; cross-ECU campaign consistency is hard; most OEMs only OTA infotainment, not safety-critical ECUs. (S23 ([W2-010](W2_autosar_middleware.md#w2-010)), S1, S4)
 - **Actual scenario:** An OTA campaign updates 5 ECUs; one fails mid-install; cloud must roll back all; activation requires parked vehicle; users drive before activation; campaign stalls; some vehicles in inconsistent states.
 - **Who experiences:** OTA platform engineers, safety, cybersecurity.
 - **Root cause:** Bootloader outside AUTOSAR scope; safe-state definition OEM-specific; no standardized rollback protocol; vehicle state uncertainty in cloud.
@@ -555,6 +573,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-019" name="g3-019"></a>
 ### G3-019 — OTA campaign targeting and dependency management (which vehicles get which update)
 
 - **Domain:** Cloud / OTA orchestration
@@ -583,6 +602,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-020" name="g3-020"></a>
 ### G3-020 — Cloud data governance, lineage and quality (veracity) at fleet scale
 
 - **Domain:** Cloud data governance
@@ -611,6 +631,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-021" name="g3-021"></a>
 ### G3-021 — Real-time fleet health monitoring and anomaly detection
 
 - **Domain:** Cloud / fleet operations
@@ -639,6 +660,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-022" name="g3-022"></a>
 ### G3-022 — Data monetization and customer consent economics
 
 - **Domain:** Cloud / business model
@@ -667,6 +689,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-023" name="g3-023"></a>
 ### G3-023 — Multi-region data residency, sovereignty and hybrid cloud complexity
 
 - **Domain:** Cloud architecture / compliance
@@ -695,6 +718,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-024" name="g3-024"></a>
 ### G3-024 — Third-party telematics and API integration fragmentation
 
 - **Domain:** Cloud / integration
@@ -723,6 +747,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-025" name="g3-025"></a>
 ### G3-025 — Cloud observability, logging and audit at fleet scale
 
 - **Domain:** Cloud operations
@@ -751,11 +776,12 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-026" name="g3-026"></a>
 ### G3-026 — Cloud/edge skill gaps (data engineering, cloud architecture, FinOps)
 
 - **Domain:** Human skills / cloud
 - **Lifecycle stage:** All
-- **Problem description:** Automotive organizations lack engineers combining cloud data engineering, distributed systems, automotive domain knowledge, security and FinOps; training pipelines immature; vendor-specific knowledge; knowledge silos and single-person expertise. (S3, S5, W5-001..W5-011)
+- **Problem description:** Automotive organizations lack engineers combining cloud data engineering, distributed systems, automotive domain knowledge, security and FinOps; training pipelines immature; vendor-specific knowledge; knowledge silos and single-person expertise. (S3, S5, [W5-001](W5_skills_ai.md#w5-001)..[W5-011](W5_skills_ai.md#w5-011))
 - **Actual scenario:** A cloud data platform is built by a small team; key engineer leaves; documentation poor; platform becomes unmaintainable; vendor consultants expensive.
 - **Who experiences:** OEM IT, cloud teams, suppliers.
 - **Root cause:** Talent market favors tech giants; automotive compensation; niche skill combinations.
@@ -779,6 +805,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-027" name="g3-027"></a>
 ### G3-027 — OEM business-model shift: from hardware maker to platform operator
 
 - **Domain:** Business model / cloud
@@ -807,6 +834,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ---
 
+<a id="g3-028" name="g3-028"></a>
 ### G3-028 — Cost and complexity of connected-vehicle cloud infrastructure at scale (storage, compute, retention)
 
 - **Domain:** Cloud economics
@@ -837,7 +865,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 ## 3. Cross-cutting themes
 
-1. **OTA is a cloud problem, not just a vehicle problem** — campaign orchestration, targeting, rollback and safe-state at fleet scale are unsolved; vehicle-side mechanisms exist (W2-010) but cloud layer lags.
+1. **OTA is a cloud problem, not just a vehicle problem** — campaign orchestration, targeting, rollback and safe-state at fleet scale are unsolved; vehicle-side mechanisms exist ([W2-010](W2_autosar_middleware.md#w2-010)) but cloud layer lags.
 2. **Data volume/velocity is the dominant constraint** — 25 GB/hour/vehicle and 100 PB–10 EB/month exceed legacy pipelines; edge filtering and streaming-first are necessary.
 3. **Centralized cloud is too slow for real-time** — latency forces edge/cloud split, complicating consistency.
 4. **Silos are organizational, not just technical** — engineering/customer/geographic/vendor/temporal silos require data mesh and domain ownership.
@@ -856,7 +884,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 - Web search became intermittent during research; evidence relies on first-batch searches and fetched pages; some topics (e.g., detailed cloud HIL benchmarks, digital-twin ROI) lack primary sources.
 - No OEM-internal data available; all figures are public/secondary.
 - Cloud HIL, digital twin and data-mesh adoption in automotive lack published adoption statistics.
-- Cross-reference with W2/W3/W4 records maintained; vehicle-side OTA mechanisms (W2-010) and standards (W4-016) not duplicated.
+- Cross-reference with W2/W3/W4 records maintained; vehicle-side OTA mechanisms ([W2-010](W2_autosar_middleware.md#w2-010)) and standards ([W4-016](W4_toolchain_standards.md#w4-016)) not duplicated.
 
 ---
 
@@ -864,34 +892,34 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 | ID | Title | Domain |
 |---|---|---|
-| G3-001 | OTA campaign orchestration at fleet scale | Cloud / OTA orchestration |
-| G3-002 | Bandwidth and connectivity heterogeneity for OTA delivery | Cloud / OTA delivery |
-| G3-003 | Connected-vehicle data volume overwhelms cloud pipelines | Cloud data engineering |
-| G3-004 | Real-time processing latency: centralized cloud too slow | Cloud / edge / latency |
-| G3-005 | Siloed data systems prevent comprehensive vehicle/customer view | Cloud data architecture |
-| G3-006 | Legacy batch ETL and monolithic databases cannot adapt | Cloud data pipelines |
-| G3-007 | Cloud cost, egress fees and vendor lock-in | Cloud economics |
-| G3-008 | Data privacy, consent and regulatory compliance | Cloud / privacy |
-| G3-009 | Cloud/backend cybersecurity attack surface | Cloud / cybersecurity |
-| G3-010 | Fleet-management platform fragmentation across mixed-OEM fleets | Fleet management |
-| G3-011 | Lack of common vehicle-data standards and interoperability | Cloud / data standards |
-| G3-012 | Remote diagnostics and predictive maintenance pipeline gaps | Cloud / diagnostics |
-| G3-013 | Digital twin synchronization and fidelity | Cloud / digital twin |
-| G3-014 | Cloud HIL latency, security and compliance | Cloud / HIL / testing |
-| G3-015 | Test fleet management and real-world data collection inefficiency | Fleet / validation |
-| G3-016 | Vehicle-to-cloud connectivity reliability | Connectivity / cloud |
-| G3-017 | SUMS evidence, traceability and software identity at fleet scale | Cloud / compliance |
-| G3-018 | OTA rollback orchestration and safe-state activation at fleet scale | Cloud / OTA safety |
-| G3-019 | OTA campaign targeting and dependency management | Cloud / OTA orchestration |
-| G3-020 | Cloud data governance, lineage and quality (veracity) | Cloud data governance |
-| G3-021 | Real-time fleet health monitoring and anomaly detection | Cloud / fleet operations |
-| G3-022 | Data monetization and customer consent economics | Cloud / business model |
-| G3-023 | Multi-region data residency, sovereignty and hybrid cloud complexity | Cloud architecture |
-| G3-024 | Third-party telematics and API integration fragmentation | Cloud / integration |
-| G3-025 | Cloud observability, logging and audit at fleet scale | Cloud operations |
-| G3-026 | Cloud/edge skill gaps | Human skills / cloud |
-| G3-027 | OEM business-model shift to platform operator | Business model / cloud |
-| G3-028 | Cost and complexity of connected-vehicle cloud infrastructure at scale | Cloud economics |
+| [G3-001](G3_cloud_fleet.md#g3-001) | OTA campaign orchestration at fleet scale | Cloud / OTA orchestration |
+| [G3-002](G3_cloud_fleet.md#g3-002) | Bandwidth and connectivity heterogeneity for OTA delivery | Cloud / OTA delivery |
+| [G3-003](G3_cloud_fleet.md#g3-003) | Connected-vehicle data volume overwhelms cloud pipelines | Cloud data engineering |
+| [G3-004](G3_cloud_fleet.md#g3-004) | Real-time processing latency: centralized cloud too slow | Cloud / edge / latency |
+| [G3-005](G3_cloud_fleet.md#g3-005) | Siloed data systems prevent comprehensive vehicle/customer view | Cloud data architecture |
+| [G3-006](G3_cloud_fleet.md#g3-006) | Legacy batch ETL and monolithic databases cannot adapt | Cloud data pipelines |
+| [G3-007](G3_cloud_fleet.md#g3-007) | Cloud cost, egress fees and vendor lock-in | Cloud economics |
+| [G3-008](G3_cloud_fleet.md#g3-008) | Data privacy, consent and regulatory compliance | Cloud / privacy |
+| [G3-009](G3_cloud_fleet.md#g3-009) | Cloud/backend cybersecurity attack surface | Cloud / cybersecurity |
+| [G3-010](G3_cloud_fleet.md#g3-010) | Fleet-management platform fragmentation across mixed-OEM fleets | Fleet management |
+| [G3-011](G3_cloud_fleet.md#g3-011) | Lack of common vehicle-data standards and interoperability | Cloud / data standards |
+| [G3-012](G3_cloud_fleet.md#g3-012) | Remote diagnostics and predictive maintenance pipeline gaps | Cloud / diagnostics |
+| [G3-013](G3_cloud_fleet.md#g3-013) | Digital twin synchronization and fidelity | Cloud / digital twin |
+| [G3-014](G3_cloud_fleet.md#g3-014) | Cloud HIL latency, security and compliance | Cloud / HIL / testing |
+| [G3-015](G3_cloud_fleet.md#g3-015) | Test fleet management and real-world data collection inefficiency | Fleet / validation |
+| [G3-016](G3_cloud_fleet.md#g3-016) | Vehicle-to-cloud connectivity reliability | Connectivity / cloud |
+| [G3-017](G3_cloud_fleet.md#g3-017) | SUMS evidence, traceability and software identity at fleet scale | Cloud / compliance |
+| [G3-018](G3_cloud_fleet.md#g3-018) | OTA rollback orchestration and safe-state activation at fleet scale | Cloud / OTA safety |
+| [G3-019](G3_cloud_fleet.md#g3-019) | OTA campaign targeting and dependency management | Cloud / OTA orchestration |
+| [G3-020](G3_cloud_fleet.md#g3-020) | Cloud data governance, lineage and quality (veracity) | Cloud data governance |
+| [G3-021](G3_cloud_fleet.md#g3-021) | Real-time fleet health monitoring and anomaly detection | Cloud / fleet operations |
+| [G3-022](G3_cloud_fleet.md#g3-022) | Data monetization and customer consent economics | Cloud / business model |
+| [G3-023](G3_cloud_fleet.md#g3-023) | Multi-region data residency, sovereignty and hybrid cloud complexity | Cloud architecture |
+| [G3-024](G3_cloud_fleet.md#g3-024) | Third-party telematics and API integration fragmentation | Cloud / integration |
+| [G3-025](G3_cloud_fleet.md#g3-025) | Cloud observability, logging and audit at fleet scale | Cloud operations |
+| [G3-026](G3_cloud_fleet.md#g3-026) | Cloud/edge skill gaps | Human skills / cloud |
+| [G3-027](G3_cloud_fleet.md#g3-027) | OEM business-model shift to platform operator | Business model / cloud |
+| [G3-028](G3_cloud_fleet.md#g3-028) | Cost and complexity of connected-vehicle cloud infrastructure at scale | Cloud economics |
 
 
 ---

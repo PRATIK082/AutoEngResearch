@@ -1,3 +1,18 @@
+---
+id: W6_bootloader_flash
+title: "W6 — Bootloader & Flash Programming (Development, Integration, Test)"
+type: reference
+summary: Problem catalogue for bootloader, flash programming, security, integration and validation across the ECU lifecycle.
+layer: bootloader-flash
+tags: [autosar/classic/bootloader, flash, ota, safety/iso26262, testing/hil]
+platform: []
+status: draft
+confidence: needs-verification
+related:
+  - {id: W2_autosar_middleware, rel: prerequisite}
+  - {id: G1_semiconductor_hardware, rel: see-also}
+last_reviewed: "2026-12-06"
+---
 # W6 — Bootloader & Flash Programming (Development, Integration, Test)
 
 **Workstream:** W6 (Bootloader / Flash programming)  
@@ -27,12 +42,13 @@ Key cross-cutting tensions:
 - **Safety vs. cost**: bootloader is ASIL-relevant (often ASIL-D) but treated as "infrastructure"; validation evidence is under-resourced.
 - **Skills scarcity**: bootloader/security/flash expertise is concentrated; knowledge silos and single-person ownership are common.
 
-This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (testing/validation), W4 (toolchain/standards), G1 (semiconductor/hardware, flash memory and power), G4 (power management during flash). Bootloader/flash problems are under-represented in those workstreams; W6 closes the gap.
+This workstream complements W2 (AUTOSAR/middleware, [W2-010](W2_autosar_middleware.md#w2-010) OTA/bootloader), W3 (testing/validation), W4 (toolchain/standards), G1 (semiconductor/hardware, flash memory and power), G4 (power management during flash). Bootloader/flash problems are under-represented in those workstreams; W6 closes the gap.
 
 ---
 
 ## 2. Problem Catalogue
 
+<a id="w6-001" name="w6-001"></a>
 ### W6-001 — No standardized automotive bootloader (AUTOSAR out of scope)
 
 - **Domain:** Bootloader architecture
@@ -52,10 +68,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Low–Medium.
 - **AI applicability:** Low.
 - **Human approval:** Mandatory for architecture.
-- **Evidence/sources:** AUTOSAR FOTA EXP (bootloader out of scope); W2-010; OEM service documentation; ISO 14229 (diagnostic services only).
+- **Evidence/sources:** AUTOSAR FOTA EXP (bootloader out of scope); [W2-010](W2_autosar_middleware.md#w2-010); OEM service documentation; ISO 14229 (diagnostic services only).
 - **Confidence:** High.
 - **Unanswered questions:** Would an industry bootloader standard be adopted? Cost of unification vs. status quo?
 
+<a id="w6-002" name="w6-002"></a>
 ### W6-002 — Bootloader memory layout and partitioning complexity
 
 - **Domain:** Bootloader / memory architecture
@@ -75,10 +92,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium–High.
 - **AI applicability:** Low–Medium (anomaly detection on maps).
 - **Human approval:** Required for memory map.
-- **Evidence/sources:** MCU reference manuals; AUTOSAR memory stack; W4-001 (toolchain fragmentation).
+- **Evidence/sources:** MCU reference manuals; AUTOSAR memory stack; [W4-001](W4_toolchain_standards.md#w4-001) (toolchain fragmentation).
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Automated memory-map verification coverage? Cost of mis-partitioning in field?
 
+<a id="w6-003" name="w6-003"></a>
 ### W6-003 — Secure boot chain-of-trust implementation gaps
 
 - **Domain:** Bootloader security
@@ -98,10 +116,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Low–Medium.
 - **AI applicability:** Low.
 - **Human approval:** Mandatory.
-- **Evidence/sources:** ISO/SAE 21434; UNECE R155; W4-014/015; MCU security manuals.
+- **Evidence/sources:** ISO/SAE 21434; UNECE R155; [W4-014](W4_toolchain_standards.md#w4-014)/015; MCU security manuals.
 - **Confidence:** High.
 - **Unanswered questions:** Minimum viable secure boot for cost-constrained ECUs? Key rotation in field?
 
+<a id="w6-004" name="w6-004"></a>
 ### W6-004 — Bootloader startup time and fast-boot constraints
 
 - **Domain:** Bootloader / timing
@@ -121,10 +140,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** For safety-relevant boot paths.
-- **Evidence/sources:** W1-010 (timing analysis unsolved); MCU boot docs; OEM requirements.
+- **Evidence/sources:** [W1-010](W1_requirements_system.md#w1-010) (timing analysis unsolved); MCU boot docs; OEM requirements.
 - **Confidence:** Medium.
 - **Unanswered questions:** Acceptable boot-time budget per ECU type? Deferred verification safety acceptance?
 
+<a id="w6-005" name="w6-005"></a>
 ### W6-005 — Anti-rollback and version monotonicity enforcement gaps
 
 - **Domain:** Bootloader security / update
@@ -144,10 +164,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Low–Medium.
 - **AI applicability:** Low.
 - **Human approval:** Mandatory.
-- **Evidence/sources:** UNECE R156; ISO/SAE 21434; W2-010; W4-016.
+- **Evidence/sources:** UNECE R156; ISO/SAE 21434; [W2-010](W2_autosar_middleware.md#w2-010); [W4-016](W4_toolchain_standards.md#w4-016).
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Rollback policy for manufacturing rework? Counter exhaustion handling?
 
+<a id="w6-006" name="w6-006"></a>
 ### W6-006 — Dual-bank / A-B update scheme complexity and flash cost
 
 - **Domain:** Bootloader / update strategy
@@ -167,10 +188,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Low.
 - **AI applicability:** Low.
 - **Human approval:** For architecture.
-- **Evidence/sources:** W2-010; MCU docs; industry practice.
+- **Evidence/sources:** [W2-010](W2_autosar_middleware.md#w2-010); MCU docs; industry practice.
 - **Confidence:** Medium.
 - **Unanswered questions:** Cost-benefit of A/B by ECU class? Compressed single-bank safety?
 
+<a id="w6-007" name="w6-007"></a>
 ### W6-007 — UDS flash programming protocol complexity
 
 - **Domain:** Diagnostics / flash programming
@@ -190,10 +212,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium–High.
 - **AI applicability:** Low–Medium.
 - **Human approval:** For safety-relevant changes.
-- **Evidence/sources:** ISO 14229; ISO 15765; W4-001; W3-036.
+- **Evidence/sources:** ISO 14229; ISO 15765; [W4-001](W4_toolchain_standards.md#w4-001); [W3-036](W3_testing_validation.md#w3-036).
 - **Confidence:** High.
 - **Unanswered questions:** Field failure rate by UDS flash cause? Standardized timing profiles?
 
+<a id="w6-008" name="w6-008"></a>
 ### W6-008 — Flash programming reliability under power transients
 
 - **Domain:** Flash programming / power management
@@ -213,10 +236,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** For safety limits.
-- **Evidence/sources:** G1-025/026 (power management); G4 (energy); ISO 26262.
+- **Evidence/sources:** [G1-025](G1_semiconductor_hardware.md#g1-025)/026 (power management); G4 (energy); ISO 26262.
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Minimum voltage margin for safe flash write? Recovery success rate?
 
+<a id="w6-009" name="w6-009"></a>
 ### W6-009 — Bootloader recovery and brick prevention
 
 - **Domain:** Bootloader reliability
@@ -236,10 +260,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** Mandatory for safety.
-- **Evidence/sources:** W2-010; OEM service docs; W3-033 (fault injection).
+- **Evidence/sources:** [W2-010](W2_autosar_middleware.md#w2-010); OEM service docs; [W3-033](W3_testing_validation.md#w3-033) (fault injection).
 - **Confidence:** Medium.
 - **Unanswered questions:** Recovery success rate in field? Cost of bricked ECU?
 
+<a id="w6-010" name="w6-010"></a>
 ### W6-010 — Application/bootloader interface contract gaps
 
 - **Domain:** Integration
@@ -259,10 +284,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** High.
 - **AI applicability:** Low–Medium.
 - **Human approval:** For interface changes.
-- **Evidence/sources:** W1-007 (interface governance); W3-023 (traceability).
+- **Evidence/sources:** [W1-007](W1_requirements_system.md#w1-007) (interface governance); [W3-023](W3_testing_validation.md#w3-023) (traceability).
 - **Confidence:** High.
 - **Unanswered questions:** Automated contract verification feasibility?
 
+<a id="w6-011" name="w6-011"></a>
 ### W6-011 — Calibration data and flash interaction
 
 - **Domain:** Calibration / flash
@@ -282,10 +308,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** For safety-relevant calibration.
-- **Evidence/sources:** W4-001; W1-011 (variants); calibration practice.
+- **Evidence/sources:** [W4-001](W4_toolchain_standards.md#w4-001); [W1-011](W1_requirements_system.md#w1-011) (variants); calibration practice.
 - **Confidence:** Medium.
 - **Unanswered questions:** Calibration flash wear rates? Automated version binding?
 
+<a id="w6-012" name="w6-012"></a>
 ### W6-012 — Bootloader testing coverage gaps
 
 - **Domain:** Testing / bootloader
@@ -305,10 +332,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium–High.
 - **AI applicability:** Medium (test generation).
 - **Human approval:** For safety evidence.
-- **Evidence/sources:** W3-032/033/034; W3-010/012; W6-009.
+- **Evidence/sources:** [W3-032](W3_testing_validation.md#w3-032)/033/034; [W3-010](W3_testing_validation.md#w3-010)/012; [W6-009](W6_bootloader_flash.md#w6-009).
 - **Confidence:** High.
 - **Unanswered questions:** Minimum bootloader test coverage? vECU fidelity for boot?
 
+<a id="w6-013" name="w6-013"></a>
 ### W6-013 — Flash endurance and wear-leveling validation
 
 - **Domain:** Flash memory / reliability
@@ -328,10 +356,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** For reliability targets.
-- **Evidence/sources:** G1-018/019 (flash scalability); MCU docs; reliability standards.
+- **Evidence/sources:** [G1-018](G1_semiconductor_hardware.md#g1-018)/019 (flash scalability); MCU docs; reliability standards.
 - **Confidence:** Medium.
 - **Unanswered questions:** Write-budget per ECU over lifetime? Accelerated test correlation?
 
+<a id="w6-014" name="w6-014"></a>
 ### W6-014 — Power-loss and interrupted programming recovery testing
 
 - **Domain:** Testing / robustness
@@ -346,15 +375,16 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Frequency/severity:** Rare but high consequence.
 - **Time/cost impact:** Late defect discovery; field recovery.
 - **Downstream effects:** Bricking; service cost.
-- **Existing solutions:** Fault injection (W3-033), HIL power emulation.
+- **Existing solutions:** Fault injection ([W3-033](W3_testing_validation.md#w3-033)), HIL power emulation.
 - **Why insufficient:** Coverage gaps; manual.
 - **Automation feasibility:** Medium–High.
 - **AI applicability:** Medium (test optimization).
 - **Human approval:** For safety.
-- **Evidence/sources:** W3-033; W6-008/009.
+- **Evidence/sources:** [W3-033](W3_testing_validation.md#w3-033); [W6-008](W6_bootloader_flash.md#w6-008)/009.
 - **Confidence:** Medium.
 - **Unanswered questions:** Minimum power-fault coverage? Automated injection feasibility?
 
+<a id="w6-015" name="w6-015"></a>
 ### W6-015 — Manufacturing/EOL flashing and production programming traceability
 
 - **Domain:** Manufacturing / EOL
@@ -374,10 +404,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** High.
 - **AI applicability:** Low–Medium.
 - **Human approval:** For process changes.
-- **Evidence/sources:** W4-024 (PLM integration); W4-028 (glue work); lifecycle_map.
+- **Evidence/sources:** [W4-024](W4_toolchain_standards.md#w4-024) (PLM integration); [W4-028](W4_toolchain_standards.md#w4-028) (glue work); lifecycle_map.
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Optimal programming throughput? End-to-end traceability cost?
 
+<a id="w6-016" name="w6-016"></a>
 ### W6-016 — Diagnostic session transitions to bootloader
 
 - **Domain:** Diagnostics / bootloader
@@ -397,10 +428,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** For safety.
-- **Evidence/sources:** XSD docs (NRC 0x78 bootloader transition); ISO 14229; W4-001.
+- **Evidence/sources:** XSD docs (NRC 0x78 bootloader transition); ISO 14229; [W4-001](W4_toolchain_standards.md#w4-001).
 - **Confidence:** Medium.
 - **Unanswered questions:** Standardized transition timing? Failure rate in service?
 
+<a id="w6-017" name="w6-017"></a>
 ### W6-017 — Flash driver (MCAL) portability and abstraction gaps
 
 - **Domain:** Flash driver / MCAL
@@ -420,10 +452,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** For hardware changes.
-- **Evidence/sources:** W2-005 (vendor lock-in); AUTOSAR MCAL; G1.
+- **Evidence/sources:** [W2-005](W2_autosar_middleware.md#w2-005) (vendor lock-in); AUTOSAR MCAL; G1.
 - **Confidence:** Medium.
 - **Unanswered questions:** Reusable flash driver ROI?
 
+<a id="w6-018" name="w6-018"></a>
 ### W6-018 — Bootloader security vs. upgradability conflict
 
 - **Domain:** Bootloader security
@@ -443,10 +476,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Low.
 - **AI applicability:** Low.
 - **Human approval:** Mandatory.
-- **Evidence/sources:** W2-010; W4-016; security practice.
+- **Evidence/sources:** [W2-010](W2_autosar_middleware.md#w2-010); [W4-016](W4_toolchain_standards.md#w4-016); security practice.
 - **Confidence:** Medium.
 - **Unanswered questions:** Safe bootloader self-update design? Policy for patching?
 
+<a id="w6-019" name="w6-019"></a>
 ### W6-019 — Key and certificate management lifecycle
 
 - **Domain:** Security / provisioning
@@ -466,10 +500,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** Mandatory.
-- **Evidence/sources:** ISO/SAE 21434; UNECE R155; W4-014/015.
+- **Evidence/sources:** ISO/SAE 21434; UNECE R155; [W4-014](W4_toolchain_standards.md#w4-014)/015.
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Key rotation in field? Revocation strategy?
 
+<a id="w6-020" name="w6-020"></a>
 ### W6-020 — Bootloader size constraints and feature creep
 
 - **Domain:** Bootloader / resources
@@ -493,6 +528,7 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Confidence:** Medium.
 - **Unanswered questions:** Typical bootloader size budget? Feature prioritization?
 
+<a id="w6-021" name="w6-021"></a>
 ### W6-021 — Bootloader integration with AUTOSAR BSW
 
 - **Domain:** Integration / AUTOSAR
@@ -512,10 +548,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** For interface changes.
-- **Evidence/sources:** W2 (AUTOSAR); W6-010.
+- **Evidence/sources:** W2 (AUTOSAR); [W6-010](W6_bootloader_flash.md#w6-010).
 - **Confidence:** Medium.
 - **Unanswered questions:** Standardized bootloader/BSW interface?
 
+<a id="w6-022" name="w6-022"></a>
 ### W6-022 — Reprogramming throughput (CAN vs. DoIP/Ethernet)
 
 - **Domain:** Flash programming / performance
@@ -535,10 +572,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** For network changes.
-- **Evidence/sources:** ISO 13400 (DoIP); W4-001; W2-010.
+- **Evidence/sources:** ISO 13400 (DoIP); [W4-001](W4_toolchain_standards.md#w4-001); [W2-010](W2_autosar_middleware.md#w2-010).
 - **Confidence:** Medium.
 - **Unanswered questions:** Optimal transport by ECU type? Compression safety?
 
+<a id="w6-023" name="w6-023"></a>
 ### W6-023 — Flash toolchain fragmentation
 
 - **Domain:** Toolchain
@@ -558,10 +596,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** For toolchain changes.
-- **Evidence/sources:** W4-001/004/023; W4-028 (glue work).
+- **Evidence/sources:** [W4-001](W4_toolchain_standards.md#w4-001)/004/023; [W4-028](W4_toolchain_standards.md#w4-028) (glue work).
 - **Confidence:** High.
 - **Unanswered questions:** Universal flash tool feasibility?
 
+<a id="w6-024" name="w6-024"></a>
 ### W6-024 — Bootloader V&V evidence and ISO 26262 compliance
 
 - **Domain:** Functional safety / bootloader
@@ -581,10 +620,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low–Medium (doc automation).
 - **Human approval:** Mandatory.
-- **Evidence/sources:** W4-011/012/013; W3-025; W5-003.
+- **Evidence/sources:** [W4-011](W4_toolchain_standards.md#w4-011)/012/013; [W3-025](W3_testing_validation.md#w3-025); [W5-003](W5_skills_ai.md#w5-003).
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Bootloader-specific safety patterns? Evidence automation?
 
+<a id="w6-025" name="w6-025"></a>
 ### W6-025 — OTA and bootloader orchestration
 
 - **Domain:** OTA / bootloader
@@ -604,10 +644,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low–Medium (risk prediction).
 - **Human approval:** Mandatory.
-- **Evidence/sources:** W2-010; W4-016; G3 (cloud/fleet).
+- **Evidence/sources:** [W2-010](W2_autosar_middleware.md#w2-010); [W4-016](W4_toolchain_standards.md#w4-016); G3 (cloud/fleet).
 - **Confidence:** High.
 - **Unanswered questions:** OTA success rate for bootloader updates? Standardized safe-state?
 
+<a id="w6-026" name="w6-026"></a>
 ### W6-026 — Multi-ECU campaign consistency and partial-failure recovery
 
 - **Domain:** OTA / integration
@@ -627,10 +668,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low–Medium.
 - **Human approval:** Mandatory.
-- **Evidence/sources:** W2-010; G3; W4-016.
+- **Evidence/sources:** [W2-010](W2_autosar_middleware.md#w2-010); G3; [W4-016](W4_toolchain_standards.md#w4-016).
 - **Confidence:** Medium.
 - **Unanswered questions:** Campaign-level transaction feasibility? Recovery orchestration?
 
+<a id="w6-027" name="w6-027"></a>
 ### W6-027 — Bootloader self-update complexity
 
 - **Domain:** Bootloader / update
@@ -650,10 +692,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Low.
 - **AI applicability:** Low.
 - **Human approval:** Mandatory.
-- **Evidence/sources:** W6-018; W2-010.
+- **Evidence/sources:** [W6-018](W6_bootloader_flash.md#w6-018); [W2-010](W2_autosar_middleware.md#w2-010).
 - **Confidence:** Medium.
 - **Unanswered questions:** Safe self-update patterns? Policy?
 
+<a id="w6-028" name="w6-028"></a>
 ### W6-028 — Flash image integrity verification
 
 - **Domain:** Security / reliability
@@ -673,10 +716,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** High.
 - **AI applicability:** Low.
 - **Human approval:** For safety.
-- **Evidence/sources:** ISO/SAE 21434; W6-003; W6-007.
+- **Evidence/sources:** ISO/SAE 21434; [W6-003](W6_bootloader_flash.md#w6-003); [W6-007](W6_bootloader_flash.md#w6-007).
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Verification depth vs. performance trade-off?
 
+<a id="w6-029" name="w6-029"></a>
 ### W6-029 — Human skill gaps in bootloader/flash/security expertise
 
 - **Domain:** Human skills
@@ -696,10 +740,11 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Low–Medium.
 - **AI applicability:** Low–Medium (assistive).
 - **Human approval:** For training plans.
-- **Evidence/sources:** W5-001/002/008/011/012; W5-023.
+- **Evidence/sources:** [W5-001](W5_skills_ai.md#w5-001)/002/008/011/012; [W5-023](W5_skills_ai.md#w5-023).
 - **Confidence:** High.
 - **Unanswered questions:** Training curriculum standardization? AI-assisted onboarding?
 
+<a id="w6-030" name="w6-030"></a>
 ### W6-030 — Late bootloader rework cost
 
 - **Domain:** Process / lifecycle
@@ -710,7 +755,7 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Contributing factors:** Time pressure; skills; tooling.
 - **Technical limitations:** Hardware dependence; vECU fidelity.
 - **Tool limitations:** vECU; HIL.
-- **Process limitations:** Shift-left incomplete (W3-031).
+- **Process limitations:** Shift-left incomplete ([W3-031](W3_testing_validation.md#w3-031)).
 - **Frequency/severity:** High cost.
 - **Time/cost impact:** Major rework; schedule slip.
 - **Downstream effects:** Delays; quality.
@@ -719,7 +764,7 @@ This workstream complements W2 (AUTOSAR/middleware, W2-010 OTA/bootloader), W3 (
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low–Medium.
 - **Human approval:** For process.
-- **Evidence/sources:** W3-031; W6-012; W4-019.
+- **Evidence/sources:** [W3-031](W3_testing_validation.md#w3-031); [W6-012](W6_bootloader_flash.md#w6-012); [W4-019](W4_toolchain_standards.md#w4-019).
 - **Confidence:** Medium.
 - **Unanswered questions:** Cost of late bootloader rework? vECU acceptance?
 

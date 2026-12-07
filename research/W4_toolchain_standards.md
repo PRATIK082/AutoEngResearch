@@ -34,6 +34,7 @@ The problems below are recorded in the structured problem-record format requeste
 
 ## 3. Problem catalogue
 
+<a id="w4-001" name="w4-001"></a>
 ### W4-001 — Fragmented heterogeneous toolchain with poor end-to-end interoperability
 
 - **Domain:** Engineering tools / cross-lifecycle
@@ -63,6 +64,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** High
 - **Unanswered:** Quantified share of effort lost to transformation; degree of standardisation actually achieved in practice.
 
+<a id="w4-002" name="w4-002"></a>
 ### W4-002 — Proprietary data formats and ARXML version/dialect fragmentation
 
 - **Domain:** Configuration & engineering data
@@ -93,6 +95,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** High
 - **Unanswered:** Prevalence of invalid ARXML in the field; cost of manual repair.
 
+<a id="w4-003" name="w4-003"></a>
 ### W4-003 — Manual ARXML authoring/editing is error-prone and unscalable
 
 - **Domain:** Configuration & engineering data
@@ -121,6 +124,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Share of edits done manually vs tool-mediated.
 
+<a id="w4-004" name="w4-004"></a>
 ### W4-004 — AUTOSAR configuration tool lock-in and licensing cost
 
 - **Domain:** Toolchain / commercial tools
@@ -150,6 +154,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Actual licence cost ranges; open-source adoption rates.
 
+<a id="w4-005" name="w4-005"></a>
 ### W4-005 — Configuration diff/merge and variant management in ARXML are immature
 
 - **Domain:** Configuration & engineering data
@@ -179,6 +184,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Typical number of variants per programme; merge failure rates.
 
+<a id="w4-006" name="w4-006"></a>
 ### W4-006 — Requirements management tools are legacy-heavy, hard to onboard
 
 - **Domain:** Requirements engineering tools
@@ -208,6 +214,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Quantified onboarding time; migration success rates.
 
+<a id="w4-007" name="w4-007"></a>
 ### W4-007 — End-to-end traceability gaps between requirements, design, code, tests, safety
 
 - **Domain:** Traceability / compliance
@@ -237,6 +244,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** High
 - **Unanswered:** Typical trace link maintenance effort; defect escape due to trace gaps.
 
+<a id="w4-008" name="w4-008"></a>
 ### W4-008 — Static analysis false positives and manual deviation effort (MISRA/CERT)
 
 - **Domain:** Code quality / standards compliance
@@ -267,6 +275,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** High
 - **Unanswered:** False-positive rates per tool/rule; cost of deviation process.
 
+<a id="w4-009" name="w4-009"></a>
 ### W4-009 — MISRA/CERT standard version churn and migration burden
 
 - **Domain:** Standards / code quality
@@ -297,6 +306,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Adoption rates of new MISRA versions; tool support timelines.
 
+<a id="w4-010" name="w4-010"></a>
 ### W4-010 — Undecidable MISRA rules require manual review and create inconsistency
 
 - **Domain:** Code quality / standards
@@ -325,6 +335,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Share of effort on undecidable rules.
 
+<a id="w4-011" name="w4-011"></a>
 ### W4-011 — ISO 26262 compliance creates heavy documentation and process overhead
 
 - **Domain:** Functional safety
@@ -354,6 +365,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Quantified compliance cost as % of programme; variation by ASIL.
 
+<a id="w4-012" name="w4-012"></a>
 ### W4-012 — Safety case maintenance and change-impact re-assessment cost
 
 - **Domain:** Functional safety
@@ -380,6 +392,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Low-Medium
 - **Unanswered:** Frequency of over/under-assessment; cost data.
 
+<a id="w4-013" name="w4-013"></a>
 ### W4-013 — Automotive SPICE assessment overhead and tailoring burden
 
 - **Domain:** Process quality
@@ -409,6 +422,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Quantified prep effort; assessment pass/fail trends.
 
+<a id="w4-014" name="w4-014"></a>
 ### W4-014 — ISO/SAE 21434 cybersecurity engineering integration cost
 
 - **Domain:** Cybersecurity
@@ -437,6 +451,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Cost of ISO 21434 programmes; TARA tool adoption.
 
+<a id="w4-015" name="w4-015"></a>
 ### W4-015 — UNECE R155 type-approval and CSMS supply-chain burden
 
 - **Domain:** Cybersecurity regulation
@@ -466,6 +481,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Approval delay statistics; supplier compliance rates.
 
+<a id="w4-016" name="w4-016"></a>
 ### W4-016 — UNECE R156 / ISO 24089 software update engineering complexity
 
 - **Domain:** Software update / OTA
@@ -496,6 +512,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** OTA failure rates; compliance cost.
 
+<a id="w4-017" name="w4-017"></a>
 ### W4-017 — SOTIF validation of unknown unsafe scenarios does not scale
 
 - **Domain:** Safety / ADAS validation
@@ -526,6 +543,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** High
 - **Unanswered:** How sufficiency is demonstrated in practice; regulator expectations.
 
+<a id="w4-018" name="w4-018"></a>
 ### W4-018 — HIL test bench scarcity and scheduling bottlenecks
 
 - **Domain:** Testing infrastructure
@@ -555,6 +573,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** High
 - **Unanswered:** Utilisation rates; cost per bench; queue lengths.
 
+<a id="w4-019" name="w4-019"></a>
 ### W4-019 — vECU fidelity gaps and integration friction with simulation
 
 - **Domain:** Simulation / virtual validation
@@ -585,6 +604,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Fidelity acceptance criteria; cost/benefit data.
 
+<a id="w4-020" name="w4-020"></a>
 ### W4-020 — Generic CI/CD pipelines are unsuitable for safety-critical embedded software
 
 - **Domain:** DevOps / CI/CD
@@ -615,6 +635,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** High
 - **Unanswered:** Adoption rates of safety-qualified CI; cost.
 
+<a id="w4-021" name="w4-021"></a>
 ### W4-021 — Long build/compilation times for large AUTOSAR codebases
 
 - **Domain:** Build / tooling
@@ -643,6 +664,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium (partly anecdotal)
 - **Unanswered:** Typical build times; effectiveness of caching in practice.
 
+<a id="w4-022" name="w4-022"></a>
 ### W4-022 — Tool onboarding, training time and single-person expertise
 
 - **Domain:** Human factors / tooling
@@ -671,6 +693,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Training durations; turnover impact.
 
+<a id="w4-023" name="w4-023"></a>
 ### W4-023 — Supplier/OEM toolchain mismatch and data exchange friction
 
 - **Domain:** Supply chain / tooling
@@ -699,6 +722,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Frequency/cost of exchange failures.
 
+<a id="w4-024" name="w4-024"></a>
 ### W4-024 — PLM/PDM vs engineering-data (ARXML) integration gaps
 
 - **Domain:** Data management
@@ -727,6 +751,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Adoption of software-aware PLM.
 
+<a id="w4-025" name="w4-025"></a>
 ### W4-025 — Open-source AUTOSAR tooling is immature and unsupported
 
 - **Domain:** Open-source tooling
@@ -756,6 +781,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Open-source adoption in production; maintenance sustainability.
 
+<a id="w4-026" name="w4-026"></a>
 ### W4-026 — Standards evolution and regional regulatory fragmentation
 
 - **Domain:** Standards/regulation
@@ -784,6 +810,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Cost of regional variants; regulatory change frequency.
 
+<a id="w4-027" name="w4-027"></a>
 ### W4-027 — Tool licensing, infrastructure and cost constraints
 
 - **Domain:** Toolchain economics
@@ -810,6 +837,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Low-Medium
 - **Unanswered:** Actual licence cost ranges; budget share.
 
+<a id="w4-028" name="w4-028"></a>
 ### W4-028 — Manual data transformation via spreadsheets/scripts ("glue work")
 
 - **Domain:** Process / tooling
@@ -838,6 +866,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Share of effort on glue work.
 
+<a id="w4-029" name="w4-029"></a>
 ### W4-029 — Test tool interoperability and coverage evidence management
 
 - **Domain:** Testing tools
@@ -866,6 +895,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Confidence:** Medium
 - **Unanswered:** Evidence assembly effort; tool qualification costs.
 
+<a id="w4-030" name="w4-030"></a>
 ### W4-030 — AI-assisted engineering tooling: trust, certification, IP and data constraints
 
 - **Domain:** AI in engineering tools
@@ -899,21 +929,21 @@ The problems below are recorded in the structured problem-record format requeste
 ## 4. Cross-cutting analysis
 
 ### 4.1 Where toolchain problems concentrate
-- **Configuration/ARXML layer** (W4-002, W4-003, W4-005) is the densest friction point because AUTOSAR's standardised but verbose XML is the lingua franca that every tool must handle, yet tool support is uneven.
-- **Traceability layer** (W4-007, W4-029) is where compliance cost compounds; it spans every other domain.
-- **Validation infrastructure** (W4-018, W4-019) is capital-gated and becomes the bottleneck as software volume grows.
+- **Configuration/ARXML layer** ([W4-002](W4_toolchain_standards.md#w4-002), [W4-003](W4_toolchain_standards.md#w4-003), [W4-005](W4_toolchain_standards.md#w4-005)) is the densest friction point because AUTOSAR's standardised but verbose XML is the lingua franca that every tool must handle, yet tool support is uneven.
+- **Traceability layer** ([W4-007](W4_toolchain_standards.md#w4-007), [W4-029](W4_toolchain_standards.md#w4-029)) is where compliance cost compounds; it spans every other domain.
+- **Validation infrastructure** ([W4-018](W4_toolchain_standards.md#w4-018), [W4-019](W4_toolchain_standards.md#w4-019)) is capital-gated and becomes the bottleneck as software volume grows.
 
 ### 4.2 Standards/compliance: genuine safety value vs administrative overhead
 - **Genuine safety value:** hazard analysis, ASIL-appropriate verification, cybersecurity threat analysis, SOTIF scenario work, MISRA decidable rules, tool qualification.
 - **Administrative overhead / candidate for automation:** evidence assembly, traceability link maintenance, deviation record management, assessment artefact preparation, manual data transformation, report formatting.
-- Distinction matters: problems W4-008, W4-011, W4-013, W4-029 include both; automation should target evidence/administration, not safety judgement.
+- Distinction matters: problems [W4-008](W4_toolchain_standards.md#w4-008), [W4-011](W4_toolchain_standards.md#w4-011), [W4-013](W4_toolchain_standards.md#w4-013), [W4-029](W4_toolchain_standards.md#w4-029) include both; automation should target evidence/administration, not safety judgement.
 
 ### 4.3 Root-cause themes
-1. **Vendor lock-in and proprietary formats** (W4-001, W4-004, W4-023, W4-027).
-2. **Standards/process weight without automation** (W4-011, W4-013, W4-015, W4-016).
-3. **Semantic gap between tools** (W4-002, W4-005, W4-024, W4-028).
-4. **Scarcity of specialised expertise and infrastructure** (W4-018, W4-022).
-5. **AI/certification trust gap** (W4-030).
+1. **Vendor lock-in and proprietary formats** ([W4-001](W4_toolchain_standards.md#w4-001), [W4-004](W4_toolchain_standards.md#w4-004), [W4-023](W4_toolchain_standards.md#w4-023), [W4-027](W4_toolchain_standards.md#w4-027)).
+2. **Standards/process weight without automation** ([W4-011](W4_toolchain_standards.md#w4-011), [W4-013](W4_toolchain_standards.md#w4-013), [W4-015](W4_toolchain_standards.md#w4-015), [W4-016](W4_toolchain_standards.md#w4-016)).
+3. **Semantic gap between tools** ([W4-002](W4_toolchain_standards.md#w4-002), [W4-005](W4_toolchain_standards.md#w4-005), [W4-024](W4_toolchain_standards.md#w4-024), [W4-028](W4_toolchain_standards.md#w4-028)).
+4. **Scarcity of specialised expertise and infrastructure** ([W4-018](W4_toolchain_standards.md#w4-018), [W4-022](W4_toolchain_standards.md#w4-022)).
+5. **AI/certification trust gap** ([W4-030](W4_toolchain_standards.md#w4-030)).
 
 ### 4.4 Automation feasibility summary
 - High: mechanical data transformation, evidence aggregation, coverage reporting, CI build caching.
@@ -926,36 +956,36 @@ The problems below are recorded in the structured problem-record format requeste
 
 | Problem | Key sources |
 |---|---|
-| W4-001 | Autodesk whitepaper; Porsche Consulting; MDPI integration compatibility |
-| W4-002 | AUTOSAR serialization rules; dSPACE Compare; arXiv AUTOSAR Adaptive; Reddit ARForge |
-| W4-003 | MDPI AUTOSAR BSW automation; selfdata README |
-| W4-004 | Reddit/Dev.to ARForge; GitHub autosar-classic; Quora |
-| W4-005 | dSPACE Compare; IAV Kedu; arXiv variant-rich CI/CD |
-| W4-006 | Reddit DOORS; mgtechsoft; raiqon |
-| W4-007 | Parasoft video; mgtechsoft; Jama |
-| W4-008 | Parasoft false positives; Perforce MISRA; MISRA Compliance:2020; arXiv |
-| W4-009 | Qt/Parasoft/Perforce migration guides; StackOverflow |
-| W4-010 | Qt blog; MISRA Compliance:2020 |
-| W4-011 | PTC/Jama/Synopsys ISO 26262 |
-| W4-012 | Inferred (low evidence) |
-| W4-013 | Tuxera; DNV; GrammaTech |
-| W4-014 | mgtechsoft; TÜV SÜD (context) |
-| W4-015 | Automotive IQ; UNECE R155 PDF; Secura |
-| W4-016 | Redstone; ModernRequirements; itemis; UNECE R156 |
-| W4-017 | dSPACE; SRM Tech; ScienceDirect; TÜV SÜD |
-| W4-018 | Nature; Automotive IQ; OPAL-RT |
-| W4-019 | dSPACE; RemotiveLabs; MathWorks |
-| W4-020 | LDRA; Parasoft; IAR; arXiv |
-| W4-021 | selfdata README; mgtechsoft |
-| W4-022 | Reddit; Arorian/Codebeamer |
-| W4-023 | Porsche Consulting; Autodesk |
-| W4-024 | Automotive Manufacturing Solutions; mgtechsoft |
-| W4-025 | Reddit ARForge; GitHub; VDA MoU |
-| W4-026 | VDA MoU; Automotive IQ |
-| W4-027 | Inferred (low evidence) |
-| W4-028 | Autodesk; arXiv |
-| W4-029 | Parasoft; LDRA |
-| W4-030 | raiqon; Task.md |
+| [W4-001](W4_toolchain_standards.md#w4-001) | Autodesk whitepaper; Porsche Consulting; MDPI integration compatibility |
+| [W4-002](W4_toolchain_standards.md#w4-002) | AUTOSAR serialization rules; dSPACE Compare; arXiv AUTOSAR Adaptive; Reddit ARForge |
+| [W4-003](W4_toolchain_standards.md#w4-003) | MDPI AUTOSAR BSW automation; selfdata README |
+| [W4-004](W4_toolchain_standards.md#w4-004) | Reddit/Dev.to ARForge; GitHub autosar-classic; Quora |
+| [W4-005](W4_toolchain_standards.md#w4-005) | dSPACE Compare; IAV Kedu; arXiv variant-rich CI/CD |
+| [W4-006](W4_toolchain_standards.md#w4-006) | Reddit DOORS; mgtechsoft; raiqon |
+| [W4-007](W4_toolchain_standards.md#w4-007) | Parasoft video; mgtechsoft; Jama |
+| [W4-008](W4_toolchain_standards.md#w4-008) | Parasoft false positives; Perforce MISRA; MISRA Compliance:2020; arXiv |
+| [W4-009](W4_toolchain_standards.md#w4-009) | Qt/Parasoft/Perforce migration guides; StackOverflow |
+| [W4-010](W4_toolchain_standards.md#w4-010) | Qt blog; MISRA Compliance:2020 |
+| [W4-011](W4_toolchain_standards.md#w4-011) | PTC/Jama/Synopsys ISO 26262 |
+| [W4-012](W4_toolchain_standards.md#w4-012) | Inferred (low evidence) |
+| [W4-013](W4_toolchain_standards.md#w4-013) | Tuxera; DNV; GrammaTech |
+| [W4-014](W4_toolchain_standards.md#w4-014) | mgtechsoft; TÜV SÜD (context) |
+| [W4-015](W4_toolchain_standards.md#w4-015) | Automotive IQ; UNECE R155 PDF; Secura |
+| [W4-016](W4_toolchain_standards.md#w4-016) | Redstone; ModernRequirements; itemis; UNECE R156 |
+| [W4-017](W4_toolchain_standards.md#w4-017) | dSPACE; SRM Tech; ScienceDirect; TÜV SÜD |
+| [W4-018](W4_toolchain_standards.md#w4-018) | Nature; Automotive IQ; OPAL-RT |
+| [W4-019](W4_toolchain_standards.md#w4-019) | dSPACE; RemotiveLabs; MathWorks |
+| [W4-020](W4_toolchain_standards.md#w4-020) | LDRA; Parasoft; IAR; arXiv |
+| [W4-021](W4_toolchain_standards.md#w4-021) | selfdata README; mgtechsoft |
+| [W4-022](W4_toolchain_standards.md#w4-022) | Reddit; Arorian/Codebeamer |
+| [W4-023](W4_toolchain_standards.md#w4-023) | Porsche Consulting; Autodesk |
+| [W4-024](W4_toolchain_standards.md#w4-024) | Automotive Manufacturing Solutions; mgtechsoft |
+| [W4-025](W4_toolchain_standards.md#w4-025) | Reddit ARForge; GitHub; VDA MoU |
+| [W4-026](W4_toolchain_standards.md#w4-026) | VDA MoU; Automotive IQ |
+| [W4-027](W4_toolchain_standards.md#w4-027) | Inferred (low evidence) |
+| [W4-028](W4_toolchain_standards.md#w4-028) | Autodesk; arXiv |
+| [W4-029](W4_toolchain_standards.md#w4-029) | Parasoft; LDRA |
+| [W4-030](W4_toolchain_standards.md#w4-030) | raiqon; Task.md |
 
 ---
 
@@ -976,7 +1006,7 @@ The problems below are recorded in the structured problem-record format requeste
 
 ## 7. Notes on confidence and limitations
 
-- Several problems (W4-012, W4-027) are inferred from industry structure with low direct evidence; marked accordingly.
+- Several problems ([W4-012](W4_toolchain_standards.md#w4-012), [W4-027](W4_toolchain_standards.md#w4-027)) are inferred from industry structure with low direct evidence; marked accordingly.
 - Quantitative impact figures are deliberately omitted where no reliable source exists (per master prompt rule: never invent statistics).
 - Vendor marketing claims (e.g., "zero false positives") are treated as aspirational and cross-checked against MISRA Compliance:2020's statement that no tool is perfect.
 - This report focuses on problem discovery only; no solutions or product recommendations are proposed.

@@ -10,10 +10,10 @@
 ## 1. Architect's analysis (why this shape)
 
 1. **Current corpus state:** 161 records (W1:18, W2:20, W3:38, W4:30, W5:25, W6:30) + G1–G4 + 45-chapter book + 14 artefacts, all integrated on `research/bootloader-flash` (`research/QUALITY_REVIEW.md:44` verdict PASS, 0 broken links, 8/8 artefacts W6-aware). New work must not regress this.
-2. **What's missing:** (a) systematic ASIL A/B/C/D + QM treatment — today ASIL appears scattered (W2-004 FFI, W2-018 ASIL-B gap `research/book/part2_ch8_autosar_middleware.md:70`, W6-024 bootloader V&V, G2 safety gradient `research/G2_vehicle_domains.md:16`); no per-ASIL implication/testing matrix, no cross-ASIL/QM interference catalogue, no SWC/multicore/partition design rules; (b) BSW/MCAL integration is fragmented across W2-005/W2-012/G1-020/G1-021/W6-017/W6-021 — needs one canonical integration topic; (c) domain deep-dive (Middleware, Body, Powertrain, AD/ADAS, IVI/Infotainment, Cockpit, Zonal, HPC) exists only as G2 survey + DOMAIN_MAP taxonomy — needs per-domain software problem records with lesson-learnt.
+2. **What's missing:** (a) systematic ASIL A/B/C/D + QM treatment — today ASIL appears scattered ([W2-004](W2_autosar_middleware.md#w2-004) FFI, [W2-018](W2_autosar_middleware.md#w2-018) ASIL-B gap `research/book/part2_ch8_autosar_middleware.md:70`, [W6-024](W6_bootloader_flash.md#w6-024) bootloader V&V, G2 safety gradient `research/G2_vehicle_domains.md:16`); no per-ASIL implication/testing matrix, no cross-ASIL/QM interference catalogue, no SWC/multicore/partition design rules; (b) BSW/MCAL integration is fragmented across [W2-005](W2_autosar_middleware.md#w2-005)/[W2-012](W2_autosar_middleware.md#w2-012)/[G1-020](G1_semiconductor_hardware.md#g1-020)/[G1-021](G1_semiconductor_hardware.md#g1-021)/[W6-017](W6_bootloader_flash.md#w6-017)/[W6-021](W6_bootloader_flash.md#w6-021) — needs one canonical integration topic; (c) domain deep-dive (Middleware, Body, Powertrain, AD/ADAS, IVI/Infotainment, Cockpit, Zonal, HPC) exists only as G2 survey + DOMAIN_MAP taxonomy — needs per-domain software problem records with lesson-learnt.
 3. **Design decision — two files, one wave:**
-   - **W7 `research/W7_asil_mixed_criticality_multicore.md`** — Topic 1 (one topic): ASIL A/B/C/D implications + testing + cross-ASIL/QM + SWC design + multicore + multi-partition + application/BSW/MCAL integration. Planned 30 records (W7-001..W7-030). Owner of ASIL/multicore truth; other workstreams cross-ref it.
-   - **G5 `research/G5_domain_deep_dive.md`** — Topic 2: per-domain deep dive (Middleware, Body, Powertrain, AD/ADAS, IVI/Infotainment, Cockpit, Zonal/HPC). Planned 32 records (G5-001..G5-032, 4 per domain). Owner of domain truth; cross-refs W7 for safety/multicore, W2 for AUTOSAR, W3 for testing, G1 for silicon, G3 for cloud, G4 for energy.
+   - **W7 `research/W7_asil_mixed_criticality_multicore.md`** — Topic 1 (one topic): ASIL A/B/C/D implications + testing + cross-ASIL/QM + SWC design + multicore + multi-partition + application/BSW/MCAL integration. Planned 30 records ([W7-001](W7_asil_mixed_criticality_multicore.md#w7-001)..[W7-030](W7_asil_mixed_criticality_multicore.md#w7-030)). Owner of ASIL/multicore truth; other workstreams cross-ref it.
+   - **G5 `research/G5_domain_deep_dive.md`** — Topic 2: per-domain deep dive (Middleware, Body, Powertrain, AD/ADAS, IVI/Infotainment, Cockpit, Zonal/HPC). Planned 32 records ([G5-001](G5_domain_deep_dive.md#g5-001)..[G5-032](G5_domain_deep_dive.md#g5-032), 4 per domain). Owner of domain truth; cross-refs W7 for safety/multicore, W2 for AUTOSAR, W3 for testing, G1 for silicon, G3 for cloud, G4 for energy.
 4. **Format discipline:** Both files follow the exact W/G schema (header block, §1 summary, §2 problem catalogue, §3 cross-cutting, §4 evidence index, §5 unanswered questions, §6 limitations) **plus two additive fields per record**: `Lesson learnt` and `AI-ready guideline`. No existing field renamed/removed — backward compatible with matrices, indices, and checks. New fields are appended at the end of each record.
 5. **AI-ready meaning:** each `AI-ready guideline` is written as a tool-consumable rule: condition → required action → evidence artefact → human-approval gate. Lesson-learnt is a 15-year field note (what actually fails, what actually works).
 
@@ -25,14 +25,14 @@
 
 | Block | IDs | Coverage |
 |---|---|---|
-| ASIL implications A→D | W7-001..W7-004 | Per-ASIL design/test/evidence implication delta (QM as W7-005) |
-| Cross-ASIL + QM interference | W7-006..W7-009 | FFI memory/timing/execution, QM↔ASIL coupling, cascade failure, dependent-failure analysis |
-| SWC design | W7-010..W7-013 | Partitioning by ASIL, runnable mapping, data consistency, end-to-end protection |
-| Multicore | W7-014..W7-018 | Core allocation, scheduling, spinlocks, inter-core comm, timing analysis on multicore |
-| Multi-partition / separation | W7-019..W7-022 | OS-Application/partitions, hypervisor guests, gateway between partitions, mode management |
-| Application integration | W7-023..W7-025 | SWC→RTE→OS integration, COM/signal-service mapping, variant/calibration binding |
-| BSW stack integration | W7-026..W7-028 | BSW module integration, configuration consistency, BSW scheduler/RTE contract |
-| MCAL challenges | W7-029..W7-030 | MCAL portability/verification, MCU driver safety (canonical, cross-refs G1-020/021, W6-017) |
+| ASIL implications A→D | [W7-001](W7_asil_mixed_criticality_multicore.md#w7-001)..[W7-004](W7_asil_mixed_criticality_multicore.md#w7-004) | Per-ASIL design/test/evidence implication delta (QM as [W7-005](W7_asil_mixed_criticality_multicore.md#w7-005)) |
+| Cross-ASIL + QM interference | [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006)..[W7-009](W7_asil_mixed_criticality_multicore.md#w7-009) | FFI memory/timing/execution, QM↔ASIL coupling, cascade failure, dependent-failure analysis |
+| SWC design | [W7-010](W7_asil_mixed_criticality_multicore.md#w7-010)..[W7-013](W7_asil_mixed_criticality_multicore.md#w7-013) | Partitioning by ASIL, runnable mapping, data consistency, end-to-end protection |
+| Multicore | [W7-014](W7_asil_mixed_criticality_multicore.md#w7-014)..[W7-018](W7_asil_mixed_criticality_multicore.md#w7-018) | Core allocation, scheduling, spinlocks, inter-core comm, timing analysis on multicore |
+| Multi-partition / separation | [W7-019](W7_asil_mixed_criticality_multicore.md#w7-019)..[W7-022](W7_asil_mixed_criticality_multicore.md#w7-022) | OS-Application/partitions, hypervisor guests, gateway between partitions, mode management |
+| Application integration | [W7-023](W7_asil_mixed_criticality_multicore.md#w7-023)..[W7-025](W7_asil_mixed_criticality_multicore.md#w7-025) | SWC→RTE→OS integration, COM/signal-service mapping, variant/calibration binding |
+| BSW stack integration | [W7-026](W7_asil_mixed_criticality_multicore.md#w7-026)..[W7-028](W7_asil_mixed_criticality_multicore.md#w7-028) | BSW module integration, configuration consistency, BSW scheduler/RTE contract |
+| MCAL challenges | [W7-029](W7_asil_mixed_criticality_multicore.md#w7-029)..[W7-030](W7_asil_mixed_criticality_multicore.md#w7-030) | MCAL portability/verification, MCU driver safety (canonical, cross-refs [G1-020](G1_semiconductor_hardware.md#g1-020)/021, [W6-017](W6_bootloader_flash.md#w6-017)) |
 
 ### 2.2 G5 — Domain deep-dive (32 records, 4 per domain)
 
@@ -72,9 +72,9 @@ Later (integration wave, separate commits): KNOWLEDGE_INDEX (W7+G5 counts), CROS
 
 ## 6. Phased execution
 
-- **Phase A (this turn):** freeze prompt + seed W7 §1 + W7-001..W7-010 + G5 §1 + skeleton; commit + push.
-- **Phase B:** W7-011..W7-030.
-- **Phase C:** G5-001..G5-032 (4/domain).
+- **Phase A (this turn):** freeze prompt + seed W7 §1 + [W7-001](W7_asil_mixed_criticality_multicore.md#w7-001)..[W7-010](W7_asil_mixed_criticality_multicore.md#w7-010) + G5 §1 + skeleton; commit + push.
+- **Phase B:** [W7-011](W7_asil_mixed_criticality_multicore.md#w7-011)..[W7-030](W7_asil_mixed_criticality_multicore.md#w7-030).
+- **Phase C:** [G5-001](G5_domain_deep_dive.md#g5-001)..[G5-032](G5_domain_deep_dive.md#g5-032) (4/domain).
 - **Phase D:** index/artefact/book integration + overlap analysis + issue tracker + quality review + PR.
 
 ---

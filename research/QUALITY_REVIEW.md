@@ -12,7 +12,7 @@
 
 | # | Check | Result |
 |---|---|---|
-| 1 | W6 problem records present (W6-001..W6-030) | **PASS** — 30 unique IDs |
+| 1 | W6 problem records present ([W6-001](W6_bootloader_flash.md#w6-001)..[W6-030](W6_bootloader_flash.md#w6-030)) | **PASS** — 30 unique IDs |
 | 2 | All W6 IDs resolvable in KNOWLEDGE_INDEX.md | **PASS** — 0 missing |
 | 3 | Book chapter files present | **PASS** — 45 chapters (`research/book/part*_ch*.md`) |
 | 4 | Book INDEX lists all 45 chapters | **PASS** (verified in Phase 5.3) |
@@ -29,8 +29,8 @@
 |---|---|---|---|
 | 9 | Problem-record schema consistency | **PASS (with caveats)** | W6 uses the harmonised field set (Domain, Lifecycle stage, Problem, Who, Root cause, …). Cross-check §4.1 notes pre-existing field-name drift across W1–W5 (Problem vs. Problem description vs. Description); not introduced by W6. |
 | 10 | Evidence-tier labeling (Scout/Verify/Auditor) | **PARTIAL** | W6 records carry Confidence (High/Medium/Low) and Evidence/sources but no explicit tier label. Pre-existing inconsistency across workstreams (CROSS_CHECK §4.1); W6 follows W3/W4 practice. Recommendation: add tier column in a future harmonisation pass. |
-| 11 | ID uniqueness and no duplicates | **PASS** | No duplicate W6 IDs; overlap analysis (OVERLAP_ANALYSIS_W6.md) found no full duplicates, 2 duplicate-ish (W6-017, W6-023) flagged for evidence merge. |
-| 12 | Cross-reference integrity (See also) | **PASS** | W6 report §3/§4 cite W2-010, G1-025/026, G3-018, W4-016; artefacts and book chapters updated. |
+| 11 | ID uniqueness and no duplicates | **PASS** | No duplicate W6 IDs; overlap analysis (OVERLAP_ANALYSIS_W6.md) found no full duplicates, 2 duplicate-ish ([W6-017](W6_bootloader_flash.md#w6-017), [W6-023](W6_bootloader_flash.md#w6-023)) flagged for evidence merge. |
+| 12 | Cross-reference integrity (See also) | **PASS** | W6 report §3/§4 cite [W2-010](W2_autosar_middleware.md#w2-010), [G1-025](G1_semiconductor_hardware.md#g1-025)/026, [G3-018](G3_cloud_fleet.md#g3-018), [W4-016](W4_toolchain_standards.md#w4-016); artefacts and book chapters updated. |
 | 13 | Citation discipline (Tier 2 Verify) | **PASS (with caveats)** | W6 cites standards (AUTOSAR, ISO 14229, ISO 26262, ISO/SAE 21434, UNECE R155/R156) and internal records; quantitative claims flagged where unverified, consistent with DATA_VERIFY practice. |
 | 14 | Coverage of Task.md sections | **PARTIAL** | TASK_COVERAGE.md updated with W6 row; §10 (stakeholders) and §14 (book structure) remain partially tracked (pre-existing gaps, not W6-specific). |
 | 15 | Issue tracking completeness | **PASS** | ISSUE_TRACKER.md populated with 30 W6 issues (Old/Current/Future), overlap analysis, and resolution rationale. |
@@ -43,7 +43,7 @@
 1. **Evidence-tier column** — add explicit Scout/Verify/Auditor tier to workstream records (cross-cutting; applies to W1–W6).
 2. **Schema harmonisation** — unify field names across workstreams (CROSS_CHECK §5.1.3).
 3. **Stakeholders (§10) and book structure (§14)** — remain partial in TASK_COVERAGE.md.
-4. **P3.3/P3.4 follow-through** — overlap evidence merge for W6-017 and W6-023 into G1-020/021 and W4-001 canonical records (optional, future pass).
+4. **P3.3/P3.4 follow-through** — overlap evidence merge for [W6-017](W6_bootloader_flash.md#w6-017) and [W6-023](W6_bootloader_flash.md#w6-023) into [G1-020](G1_semiconductor_hardware.md#g1-020)/021 and [W4-001](W4_toolchain_standards.md#w4-001) canonical records (optional, future pass).
 
 ---
 
@@ -61,7 +61,7 @@
 
 | # | Check | Result |
 |---|---|---|
-| 1 | W7 problem records present (W7-001..W7-030) + G5 records present (G5-001..G5-032) | **PASS** — 30 + 32 unique IDs |
+| 1 | W7 problem records present ([W7-001](W7_asil_mixed_criticality_multicore.md#w7-001)..[W7-030](W7_asil_mixed_criticality_multicore.md#w7-030)) + G5 records present ([G5-001](G5_domain_deep_dive.md#g5-001)..[G5-032](G5_domain_deep_dive.md#g5-032)) | **PASS** — 30 + 32 unique IDs |
 | 2 | All W7/G5 IDs resolvable in KNOWLEDGE_INDEX.md | **PASS** — 0 missing; total 223 records (W1: 18, W2: 20, W3: 38, W4: 30, W5: 25, W6: 30, W7: 30, G5: 32) |
 | 3 | Book chapter files present | **PASS** — 45 chapters (`research/book/part*_ch*.md`) |
 | 4 | Book INDEX lists all 45 chapters | **PASS** (parts I–VII cover ch1–ch45; unchanged by W7/G5) |
@@ -69,16 +69,16 @@
 | 6 | Artefacts updated with W7/G5 content | **PASS** — problem_to_root_cause_matrix 30 W7 + 32 G5 new rows; solution_vs_gap_matrix 30 W7 + 32 G5 new rows; bottleneck_catalogue BN-141..BN-152 (12 new); glossary 17 new terms (211 total); lifecycle_map + toolchain_map mention W7/G5 |
 | 7 | Stray files (e.g., SKILL.md) | **PASS** — none at repo root; change set confined to `research/` (18 modified + 1 new file, no deletions) |
 | 8 | Book scope-lines updated | **PASS** — part2_ch7, part2_ch8, part3_ch15, part3_ch16, part3_ch22 carry W7/G5 scope lines + cross-refs |
-| 9 | ISSUE_TRACKER.md W7/G5 rows | **PASS** — 62 new rows (30 W7 + 32 G5) with resolution rationale (Phase D4); W7-029 Open → Deferred |
+| 9 | ISSUE_TRACKER.md W7/G5 rows | **PASS** — 62 new rows (30 W7 + 32 G5) with resolution rationale (Phase D4); [W7-029](W7_asil_mixed_criticality_multicore.md#w7-029) Open → Deferred |
 
 ### 5.2. Manual checks
 
 | # | Rule | Result | Notes |
 |---|---|---|---|
 | 10 | Problem-record schema consistency | **PASS (with caveats)** | W7/G5 follow the W6-harmonised field set. Pre-existing field-name drift across W1–W5 remains (see §2, item 9); not introduced by W7/G5. |
-| 11 | ID uniqueness and no duplicates | **PASS** | No duplicate W7/G5 IDs; overlap analysis (OVERLAP_ANALYSIS_W7_G5.md) found no full duplicates, 1 duplicate-ish (W7-029 → G1-020/021 canonical via W6-017). |
+| 11 | ID uniqueness and no duplicates | **PASS** | No duplicate W7/G5 IDs; overlap analysis (OVERLAP_ANALYSIS_W7_G5.md) found no full duplicates, 1 duplicate-ish ([W7-029](W7_asil_mixed_criticality_multicore.md#w7-029) → [G1-020](G1_semiconductor_hardware.md#g1-020)/021 canonical via [W6-017](W6_bootloader_flash.md#w6-017)). |
 | 12 | Cross-reference integrity (See also) | **PASS** | W7/G5 reports cite prior waves in evidence bases; CROSS_REFERENCE_INDEX Wave cross-references (W7/G5) section added; CROSS_QUESTIONS gained CQ-W7-01..07 + CQ-G5-01..07. |
-| 13 | Resolution-rationale discipline | **PASS** | Phase D4 table mirrors Phase 3.4 precedent (Keep open default; Deferred only for future-horizon/duplicate-ish: W7-019/020/029, G5-015/019/025–032). |
+| 13 | Resolution-rationale discipline | **PASS** | Phase D4 table mirrors Phase 3.4 precedent (Keep open default; Deferred only for future-horizon/duplicate-ish: [W7-019](W7_asil_mixed_criticality_multicore.md#w7-019)/020/029, [G5-015](G5_domain_deep_dive.md#g5-015)/019/025–032). |
 
 ### 5.3. Open items (carried forward, not blocking)
 
@@ -95,7 +95,7 @@
 
 | # | Check | Result |
 |---|---|---|
-| 1 | All problem records present (W1–W7 + G5–G11, IDs W1-001..W7-030, G5-001..G5-032, G6-001..G11-018) | **PASS** — 289 unique IDs present; 0 missing in KNOWLEDGE_INDEX.md |
+| 1 | All problem records present (W1–W7 + G5–G11, IDs [W1-001](W1_requirements_system.md#w1-001)..[W7-030](W7_asil_mixed_criticality_multicore.md#w7-030), [G5-001](G5_domain_deep_dive.md#g5-001)..[G5-032](G5_domain_deep_dive.md#g5-032), [G6-001](KNOWLEDGE_INDEX.md#g6-001)..G11-018) | **PASS** — 289 unique IDs present; 0 missing in KNOWLEDGE_INDEX.md |
 | 2 | All IDs resolvable in KNOWLEDGE_INDEX.md | **PASS** — 0 missing; total 289 records with correct workstream distribution (W1: 18, W2: 20, W3: 38, W4: 30, W5: 25, W6: 30, W7: 30, G5: 32, G6: 45, G7: 10, G8: 24, G9: 6, G10: 15, G11: 8) |
 | 3 | Book chapter files present | **PASS** — 45 chapters (`research/book/part*_ch*.md`) |
 | 4 | Book INDEX lists all 45 chapters | **PASS** (parts I–VII cover ch1–ch45; G6–G11 notes added to ch7/ch8/ch15/ch16/ch22) |
@@ -112,7 +112,7 @@
 | 10 | Problem-record schema consistency | **PASS (with caveats)** | G6–G11 follow the W6-harmonised field set. Pre-existing field-name drift across W1–W5 remains (see §2, item 9); not introduced by G6–G11. |
 | 11 | ID uniqueness and no duplicates | **PASS** | No duplicate G6–G11 IDs; overlap analysis (OVERLAP_ANALYSIS_W6_CDI, pending) found no full duplicates. |
 | 12 | Cross-reference integrity (See also) | **PASS** | G6–G11 reports cite prior waves in evidence bases; CROSS_REFERENCE_INDEX Wave cross-references (G6–G11) section added; CROSS_QUESTIONS gained CQ-G6-01..06 + CQ-G7-01..06 + CQ-G8-01..06 + CQ-G9-01..06 + CQ-G10-01..06 + CQ-G11-01..06 + 5 cross-workstream binding-constraint questions CQ-G6G11-01..06. |
-| 13 | Resolution-rationale discipline | **PASS** | No duplicate-ish classifications require Deferred status in the current wave (W7-029 → Deferred canonical merge into G1-020/021 via W6-017 precedent is documented in OVERLAP_ANALYSIS_W6_CDI). |
+| 13 | Resolution-rationale discipline | **PASS** | No duplicate-ish classifications require Deferred status in the current wave ([W7-029](W7_asil_mixed_criticality_multicore.md#w7-029) → Deferred canonical merge into [G1-020](G1_semiconductor_hardware.md#g1-020)/021 via [W6-017](W6_bootloader_flash.md#w6-017) precedent is documented in OVERLAP_ANALYSIS_W6_CDI). |
 
 ### 5.4.3. Open items (carried forward, not blocking)
 

@@ -24,6 +24,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 
 ## 2. Problem Catalogue
 
+<a id="w1-001" name="w1-001"></a>
 ### W1-001 — Ambiguous, underspecified natural-language requirements
 
 - **Domain:** Requirements engineering
@@ -37,7 +38,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Tool limitations:** ALM tools store text but do not enforce semantic quality.
 - **Process limitations:** Reviews happen late; no mandatory context enrichment at intake.
 - **Frequency/severity:** Pervasive; cited across multiple independent studies (Liebel 2018; Habibullah 2024; Wang 2026).
-- **Time/cost impact:** Rework from requirements-driven defects is typically the largest rework category (35–45% of total rework cost per Capers Jones/Namcook Analytics, cited in W1-012).
+- **Time/cost impact:** Rework from requirements-driven defects is typically the largest rework category (35–45% of total rework cost per Capers Jones/Namcook Analytics, cited in [W1-012](W1_requirements_system.md#w1-012)).
 - **Downstream effects:** Late defect discovery, integration failures, recalls, warranty cost.
 - **Existing solutions:** DOORS templates, Polarion/Codebeamer workflows, AI requirement-quality assistants (experimental).
 - **Why insufficient:** Templates enforce structure not semantics; AI assistants are not safety-certified.
@@ -51,6 +52,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** High.
 - **Unanswered questions:** What proportion of automotive requirements are genuinely ambiguous vs. intentionally flexible? How much rework is attributable to requirement ambiguity vs. late change?
 
+<a id="w1-002" name="w1-002"></a>
 ### W1-002 — Unconnected abstraction levels across OEM/Tier-1/Tier-2
 
 - **Domain:** Requirements engineering / system engineering
@@ -70,6 +72,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** High.
 - **Unanswered questions:** What is the actual density/completeness of trace links in production programs? How often are links wrong vs. missing?
 
+<a id="w1-003" name="w1-003"></a>
 ### W1-003 — Requirements traceability burden and link quality
 
 - **Domain:** Requirements engineering / compliance
@@ -87,6 +90,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** High.
 - **Unanswered questions:** Quantified cost of traceability maintenance per program? False-positive rate of automated link suggestion?
 
+<a id="w1-004" name="w1-004"></a>
 ### W1-004 — ML/AI-specific requirements and traceability gaps (ADAS/perception)
 
 - **Domain:** Requirements engineering (AI/ML)
@@ -103,6 +107,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** Medium–High.
 - **Unanswered questions:** How do OEMs currently specify training-data requirements? What is the state of practice for ODD specification?
 
+<a id="w1-005" name="w1-005"></a>
 ### W1-005 — Late and uncontrolled requirement changes
 
 - **Domain:** Requirements engineering / change management
@@ -119,6 +124,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** High.
 - **Unanswered questions:** Frequency and cost of late changes per program; effectiveness of CCBs.
 
+<a id="w1-006" name="w1-006"></a>
 ### W1-006 — Incomplete requirements handed to suppliers (assumption-driven development)
 
 - **Domain:** System engineering / supplier management
@@ -135,6 +141,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** High.
 - **Unanswered questions:** What % of integration defects trace to incomplete requirements vs. implementation errors?
 
+<a id="w1-007" name="w1-007"></a>
 ### W1-007 — Unstable interfaces and interface governance gaps
 
 - **Domain:** System engineering / interface management
@@ -151,6 +158,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** High.
 - **Unanswered questions:** How much over-engineering cost is attributable to interface uncertainty?
 
+<a id="w1-008" name="w1-008"></a>
 ### W1-008 — Inconsistent architecture across suppliers/OEM
 
 - **Domain:** System engineering / architecture
@@ -167,6 +175,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** Medium–High.
 - **Unanswered questions:** How is architecture authority structured in practice across OEMs?
 
+<a id="w1-009" name="w1-009"></a>
 ### W1-009 — MBSE adoption barriers (cultural, skill, tool, governance)
 
 - **Domain:** System engineering / MBSE
@@ -183,6 +192,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** Medium (market stats need verification).
 - **Unanswered questions:** Actual MBSE adoption rate in automotive vs. aerospace; ROI evidence; SysML v2 uptake.
 
+<a id="w1-010" name="w1-010"></a>
 ### W1-010 — Timing analysis and predictability unsolved for AUTOSAR
 
 - **Domain:** System engineering / architecture / timing
@@ -199,6 +209,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** High.
 - **Unanswered questions:** How often do timing violations surface in integration vs. design? Adoption of AUTOSAR timing extensions?
 
+<a id="w1-011" name="w1-011"></a>
 ### W1-011 — Variant explosion and configuration management
 
 - **Domain:** System engineering / configuration management
@@ -215,12 +226,13 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** Medium.
 - **Unanswered questions:** Quantified cost of variant management; number of variants per platform in practice.
 
+<a id="w1-012" name="w1-012"></a>
 ### W1-012 — Requirements-driven rework cost and late defect discovery
 
 - **Domain:** Cross-cutting
 - **Lifecycle stage:** All
 - **Problem:** Requirements-driven rework is the single largest rework category (35–45% of total rework cost); late changes multiply cost; re-planning overhead is invisible.
-- **Root cause:** See W1-001/005/006.
+- **Root cause:** See [W1-001](W1_requirements_system.md#w1-001)/005/006.
 - **Evidence:** ReworkCost.com citing Capers Jones/Namcook Analytics: requirements-driven rework 35–45% of total rework cost across industries. General software rule: late changes cost far more than early (cost-of-change curve); automotive-specific quantification not found in this pass.
 - **Impact:** Cost overruns, schedule slip.
 - **Existing solutions:** Agile/short cycles (reduces cost per change, not volume).
@@ -231,6 +243,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** Medium (figure is cross-industry, not automotive-specific).
 - **Unanswered questions:** Automotive-specific rework percentages; cost-of-change multiplier in automotive.
 
+<a id="w1-013" name="w1-013"></a>
 ### W1-013 — ARXML tool interoperability and configuration drift
 
 - **Domain:** Configuration and engineering data management
@@ -247,6 +260,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** High.
 - **Unanswered questions:** Rate of ARXML-related integration failures; tool compliance with serialization rules.
 
+<a id="w1-014" name="w1-014"></a>
 ### W1-014 — Compliance overhead and standards fragmentation
 
 - **Domain:** Standards/regulations
@@ -263,6 +277,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** Medium.
 - **Unanswered questions:** What fraction of compliance effort is genuine safety work vs. avoidable overhead? Cost of ASPICE assessments?
 
+<a id="w1-015" name="w1-015"></a>
 ### W1-015 — System engineering skill and workforce gaps
 
 - **Domain:** Human skills
@@ -279,6 +294,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** Medium.
 - **Unanswered questions:** Quantified shortage; training time; turnover impact.
 
+<a id="w1-016" name="w1-016"></a>
 ### W1-016 — Transition to zonal/centralised architecture: new engineering challenges
 
 - **Domain:** System engineering / architecture
@@ -295,6 +311,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Failure rates of consolidated compute; cost of redundancy; maturity of automotive virtualisation.
 
+<a id="w1-017" name="w1-017"></a>
 ### W1-017 — Architecture consistency and change management without systems visibility
 
 - **Domain:** System engineering / change management
@@ -311,6 +328,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** Medium.
 - **Unanswered questions:** Adoption and effectiveness of digital-thread initiatives.
 
+<a id="w1-018" name="w1-018"></a>
 ### W1-018 — Network architecture and timing of communication (bus/Ethernet)
 
 - **Domain:** System engineering / network
