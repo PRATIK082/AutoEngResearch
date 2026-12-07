@@ -44,6 +44,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 
 ## 2. Problem catalogue
 
+<a id="w5-001" name="w5-001"></a>
 ### W5-001 — Embedded software engineer shortage (capacity bottleneck)
 
 - **Domain:** Human skills / Embedded software
@@ -70,6 +71,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** High.
 - **Unanswered:** Quantified productivity loss per missing engineer; bootcamp efficacy data.
 
+<a id="w5-002" name="w5-002"></a>
 ### W5-002 — AUTOSAR expertise gap (Classic & Adaptive)
 
 - **Domain:** Human skills / AUTOSAR middleware
@@ -96,6 +98,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** High.
 - **Unanswered:** Time-to-competence for AUTOSAR specialist; cost of vendor training.
 
+<a id="w5-003" name="w5-003"></a>
 ### W5-003 — Functional safety (ISO 26262) competency scarcity
 
 - **Domain:** Human skills / Functional safety
@@ -122,6 +125,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** High.
 - **Unanswered:** Quantified safety-engineer deficit; training efficacy.
 
+<a id="w5-004" name="w5-004"></a>
 ### W5-004 — Cybersecurity expertise shortage
 
 - **Domain:** Human skills / Cybersecurity
@@ -148,6 +152,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium-High (vacancy rate from commercial report).
 - **Unanswered:** Independent corroboration of 25% vacancy.
 
+<a id="w5-005" name="w5-005"></a>
 ### W5-005 — AI/ML engineering capabilities gap in automotive
 
 - **Domain:** Human skills / AI-ML
@@ -174,6 +179,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium-High.
 - **Unanswered:** Quantified ML talent deficit separate from general software.
 
+<a id="w5-006" name="w5-006"></a>
 ### W5-006 — Requirements engineering skills gaps
 
 - **Domain:** Human skills / Requirements engineering
@@ -200,6 +206,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium.
 - **Unanswered:** Quantified rework from bad requirements.
 
+<a id="w5-007" name="w5-007"></a>
 ### W5-007 — System/architecture engineering skills gaps
 
 - **Domain:** Human skills / Systems engineering
@@ -226,6 +233,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium.
 - **Unanswered:** Quantified architecture rework.
 
+<a id="w5-008" name="w5-008"></a>
 ### W5-008 — Software integration expertise gaps
 
 - **Domain:** Human skills / Integration
@@ -252,6 +260,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium.
 - **Unanswered:** Defect reproduction time data.
 
+<a id="w5-009" name="w5-009"></a>
 ### W5-009 — Testing and validation expertise gaps
 
 - **Domain:** Human skills / Testing & validation
@@ -278,6 +287,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium.
 - **Unanswered:** Test coverage metrics; HIL utilization data.
 
+<a id="w5-010" name="w5-010"></a>
 ### W5-010 — Hardware/software co-design knowledge gaps
 
 - **Domain:** Human skills / HW-SW co-design
@@ -304,6 +314,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium.
 - **Unanswered:** Quantified co-design rework.
 
+<a id="w5-011" name="w5-011"></a>
 ### W5-011 — Toolchain knowledge gaps (vendor-specific)
 
 - **Domain:** Human skills / Toolchain
@@ -330,6 +341,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium.
 - **Unanswered:** Onboarding duration data.
 
+<a id="w5-012" name="w5-012"></a>
 ### W5-012 — Knowledge silos, single-person expertise, turnover-driven knowledge loss
 
 - **Domain:** Human skills / Knowledge management
@@ -356,6 +368,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium.
 - **Unanswered:** Automotive-specific knowledge-loss quantification.
 
+<a id="w5-013" name="w5-013"></a>
 ### W5-013 — Training and onboarding time/cost
 
 - **Domain:** Human skills / Training
@@ -382,6 +395,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium.
 - **Unanswered:** Automotive onboarding duration/cost data.
 
+<a id="w5-014" name="w5-014"></a>
 ### W5-014 — Communication gaps across disciplines and organizations
 
 - **Domain:** Human skills / Collaboration
@@ -408,6 +422,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium.
 - **Unanswered:** Quantified communication-failure cost.
 
+<a id="w5-015" name="w5-015"></a>
 ### W5-015 — Compensation disadvantage vs tech-native rivals (structural talent drain)
 
 - **Domain:** Human skills / Compensation & retention
@@ -434,6 +449,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** High (well-sourced).
 - **Unanswered:** Attrition rates by role; cost of replacement.
 
+<a id="w5-016" name="w5-016"></a>
 ### W5-016 — AI adoption barriers: data confidentiality, IP protection, NDA constraints
 
 - **Domain:** AI/automation / Data governance
@@ -444,7 +460,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Root cause:** Cloud LLMs require data egress; automotive IP/confidentiality policies forbid it; local models need fine-tuning data and compute (S9).
 - **Contributing factors:** Lack of publicly available automotive datasets for fine-tuning (S9).
 - **Technical limitations:** Context windows, model size, on-prem inference cost.
-- **Human skill limitations:** ML engineering for fine-tuning scarce (W5-005).
+- **Human skill limitations:** ML engineering for fine-tuning scarce ([W5-005](W5_skills_ai.md#w5-005)).
 - **Tool limitations:** Local LLM tooling immature for automotive.
 - **Process limitations:** Data-sharing agreements; legal review.
 - **Frequency/severity:** Pervasive; explains low GenAI adoption in requirements handling (S9 survey: only 1 of 9 used GenAI for requirements).
@@ -460,6 +476,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** High.
 - **Unanswered:** Cost of on-prem LLM deployment; data availability.
 
+<a id="w5-017" name="w5-017"></a>
 ### W5-017 — LLM hallucination in safety-critical engineering
 
 - **Domain:** AI/automation / Reliability
@@ -486,6 +503,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** High.
 - **Unanswered:** Hallucination rates on automotive tasks; certification of AI-assisted artifacts.
 
+<a id="w5-018" name="w5-018"></a>
 ### W5-018 — Lack of automotive-specific datasets for fine-tuning local LLMs
 
 - **Domain:** AI/automation / Data
@@ -512,6 +530,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** High.
 - **Unanswered:** Feasible data-sharing models.
 
+<a id="w5-019" name="w5-019"></a>
 ### W5-019 — AI-generated code safety and certification gap (probabilistic vs deterministic)
 
 - **Domain:** AI/automation / Functional safety & certification
@@ -538,6 +557,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium-High.
 - **Unanswered:** When full ASIL D ML certification feasible.
 
+<a id="w5-020" name="w5-020"></a>
 ### W5-020 — Explainability and accountability of AI outputs in engineering
 
 - **Domain:** AI/automation / Governance
@@ -564,6 +584,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium.
 - **Unanswered:** Governance frameworks for AI in safety-critical engineering.
 
+<a id="w5-021" name="w5-021"></a>
 ### W5-021 — Legacy skills obsolescence vs new digital competencies (hybrid skill sets)
 
 - **Domain:** Human skills / Workforce transformation
@@ -590,6 +611,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium (commercial report).
 - **Unanswered:** Upskilling success rates.
 
+<a id="w5-022" name="w5-022"></a>
 ### W5-022 — Education pipeline mismatch
 
 - **Domain:** Human skills / Education
@@ -616,12 +638,13 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium-High.
 - **Unanswered:** Effectiveness of collaborations.
 
+<a id="w5-023" name="w5-023"></a>
 ### W5-023 — Aging workforce / retirement cliff
 
 - **Domain:** Human skills / Demographics
 - **Lifecycle stage:** All
 - **Description:** Sizable part of existing embedded workforce nearing retirement with few qualified replacements (S1); aging workforce compounds talent gap (S2).
-- **Actual scenario:** A veteran systems engineer retires; undocumented integration knowledge lost; program risk (S1, W5-012).
+- **Actual scenario:** A veteran systems engineer retires; undocumented integration knowledge lost; program risk (S1, [W5-012](W5_skills_ai.md#w5-012)).
 - **Who experiences:** OEMs, Tier-1s.
 - **Root cause:** Demographic shift; insufficient pipeline (S1, S2).
 - **Contributing factors:** Compensation disadvantage accelerates exits (S7).
@@ -642,6 +665,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** Medium.
 - **Unanswered:** Retirement timelines by role.
 
+<a id="w5-024" name="w5-024"></a>
 ### W5-024 — SDV / centralized computing skill gap
 
 - **Domain:** Human skills / SDV
@@ -668,6 +692,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Confidence:** High.
 - **Unanswered:** SDV skill taxonomy.
 
+<a id="w5-025" name="w5-025"></a>
 ### W5-025 — Absence of AI governance in engineering workflows
 
 - **Domain:** AI/automation / Governance
@@ -727,31 +752,31 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 
 | ID | Problem | Primary root cause | Evidence |
 |---|---|---|---|
-| W5-001 | Embedded engineer shortage | Niche skill mix not taught; aging workforce | S1, S3 |
-| W5-002 | AUTOSAR expertise gap | Complex vendor-specific config; limited training | S1, S8 |
-| W5-003 | Functional safety competency scarcity | Quantitative HW safety analysis scarce; experience > titles | S8 |
-| W5-004 | Cybersecurity expertise shortage | Cross-disciplinary; standards recent | S1, S2 |
-| W5-005 | AI/ML capabilities gap | ML vs automotive safety/certification mismatch | S2, S7 |
-| W5-006 | Requirements engineering skills gap | Undervalued; domain knowledge scattered | S9, Task |
-| W5-007 | Systems/architecture skills gap | Cross-disciplinary; education component-focused | Task, S7 |
-| W5-008 | Integration expertise gap | Tacit system-specific knowledge | Task |
-| W5-009 | Testing/validation expertise gap | Specialized tools and scenario space | Task, S8 |
-| W5-010 | HW/SW co-design knowledge gap | Siloed disciplines | Task, S1 |
-| W5-011 | Toolchain knowledge gap | Fragmented proprietary tools | Task |
-| W5-012 | Knowledge silos/turnover loss | No capture process; high attrition | S11, S14 |
-| W5-013 | Training/onboarding cost | Steep multi-domain learning curve | S1, S8, S11 |
-| W5-014 | Cross-discipline/org communication gaps | Silos; proprietary formats | Task |
-| W5-015 | Compensation disadvantage | Legacy pay vs tech market | S7, S10 |
-| W5-016 | AI adoption barriers (confidentiality/IP) | NDA-protected requirements; cloud LLM egress | S9 |
-| W5-017 | LLM hallucination | Statistical predictors; overconfidence | S9 |
-| W5-018 | Lack of automotive datasets | IP/confidentiality; no data commons | S9 |
-| W5-019 | AI code safety/certification gap | Probabilistic vs deterministic safety | S12, S13 |
-| W5-020 | AI explainability/accountability | Black-box; no provenance | S9 |
-| W5-021 | Legacy skills obsolescence/hybrid sets | Rapid transformation; HR lag | S2 |
-| W5-022 | Education pipeline mismatch | Curricula misaligned | S1, S2 |
-| W5-023 | Aging workforce/retirement cliff | Demographics; weak pipeline | S1, S2 |
-| W5-024 | SDV/centralized computing skill gap | Tech shift faster than skills | S2, S7 |
-| W5-025 | Absence of AI governance | Adoption outpaces process/standards | S9 |
+| [W5-001](W5_skills_ai.md#w5-001) | Embedded engineer shortage | Niche skill mix not taught; aging workforce | S1, S3 |
+| [W5-002](W5_skills_ai.md#w5-002) | AUTOSAR expertise gap | Complex vendor-specific config; limited training | S1, S8 |
+| [W5-003](W5_skills_ai.md#w5-003) | Functional safety competency scarcity | Quantitative HW safety analysis scarce; experience > titles | S8 |
+| [W5-004](W5_skills_ai.md#w5-004) | Cybersecurity expertise shortage | Cross-disciplinary; standards recent | S1, S2 |
+| [W5-005](W5_skills_ai.md#w5-005) | AI/ML capabilities gap | ML vs automotive safety/certification mismatch | S2, S7 |
+| [W5-006](W5_skills_ai.md#w5-006) | Requirements engineering skills gap | Undervalued; domain knowledge scattered | S9, Task |
+| [W5-007](W5_skills_ai.md#w5-007) | Systems/architecture skills gap | Cross-disciplinary; education component-focused | Task, S7 |
+| [W5-008](W5_skills_ai.md#w5-008) | Integration expertise gap | Tacit system-specific knowledge | Task |
+| [W5-009](W5_skills_ai.md#w5-009) | Testing/validation expertise gap | Specialized tools and scenario space | Task, S8 |
+| [W5-010](W5_skills_ai.md#w5-010) | HW/SW co-design knowledge gap | Siloed disciplines | Task, S1 |
+| [W5-011](W5_skills_ai.md#w5-011) | Toolchain knowledge gap | Fragmented proprietary tools | Task |
+| [W5-012](W5_skills_ai.md#w5-012) | Knowledge silos/turnover loss | No capture process; high attrition | S11, S14 |
+| [W5-013](W5_skills_ai.md#w5-013) | Training/onboarding cost | Steep multi-domain learning curve | S1, S8, S11 |
+| [W5-014](W5_skills_ai.md#w5-014) | Cross-discipline/org communication gaps | Silos; proprietary formats | Task |
+| [W5-015](W5_skills_ai.md#w5-015) | Compensation disadvantage | Legacy pay vs tech market | S7, S10 |
+| [W5-016](W5_skills_ai.md#w5-016) | AI adoption barriers (confidentiality/IP) | NDA-protected requirements; cloud LLM egress | S9 |
+| [W5-017](W5_skills_ai.md#w5-017) | LLM hallucination | Statistical predictors; overconfidence | S9 |
+| [W5-018](W5_skills_ai.md#w5-018) | Lack of automotive datasets | IP/confidentiality; no data commons | S9 |
+| [W5-019](W5_skills_ai.md#w5-019) | AI code safety/certification gap | Probabilistic vs deterministic safety | S12, S13 |
+| [W5-020](W5_skills_ai.md#w5-020) | AI explainability/accountability | Black-box; no provenance | S9 |
+| [W5-021](W5_skills_ai.md#w5-021) | Legacy skills obsolescence/hybrid sets | Rapid transformation; HR lag | S2 |
+| [W5-022](W5_skills_ai.md#w5-022) | Education pipeline mismatch | Curricula misaligned | S1, S2 |
+| [W5-023](W5_skills_ai.md#w5-023) | Aging workforce/retirement cliff | Demographics; weak pipeline | S1, S2 |
+| [W5-024](W5_skills_ai.md#w5-024) | SDV/centralized computing skill gap | Tech shift faster than skills | S2, S7 |
+| [W5-025](W5_skills_ai.md#w5-025) | Absence of AI governance | Adoption outpaces process/standards | S9 |
 
 ---
 

@@ -24,6 +24,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 
 ## 2. Problem Catalogue
 
+<a id="g1-001" name="g1-001"></a>
 ### G1-001 — Automotive semiconductor content growth outpaces design and manufacturing capacity
 
 - **Domain:** Semiconductor architecture / chip design
@@ -52,6 +53,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** High.
 - **Unanswered questions:** Quantified per-vehicle semiconductor cost trend; actual OEM in-house silicon adoption rate.
 
+<a id="g1-002" name="g1-002"></a>
 ### G1-002 — Automotive SoCs compete with AI/datacenter for advanced nodes and memory
 
 - **Domain:** Semiconductor supply chain / advanced nodes
@@ -78,6 +80,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** High.
 - **Unanswered questions:** Magnitude of automotive memory demand by 2030; whether OEM-foundry LTAs will hold under AI demand spikes.
 
+<a id="g1-003" name="g1-003"></a>
 ### G1-003 — Mature-node fab underinvestment and capacity reallocation
 
 - **Domain:** Semiconductor manufacturing
@@ -104,6 +107,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** High.
 - **Unanswered questions:** Whether CHIPS Act funds will measurably improve automotive mature-node capacity.
 
+<a id="g1-004" name="g1-004"></a>
 ### G1-004 — Multi-tier supply chain opacity beyond Tier-1
 
 - **Domain:** Semiconductor supply chain
@@ -113,7 +117,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Contributing factors:** Proprietary data; lack of standardised component identifiers; contractual barriers.
 - **Technical limitations:** No end-to-end semiconductor BOM standard; PLM/ERP gaps.
 - **Human skill limitations:** Procurement and engineering coordination gaps.
-- **Tool limitations:** PLM/PDM vs. engineering data integration gaps (W4-024).
+- **Tool limitations:** PLM/PDM vs. engineering data integration gaps ([W4-024](W4_toolchain_standards.md#w4-024)).
 - **Process limitations:** No multi-tier risk mapping; reactive crisis management.
 - **Frequency/severity:** High during disruptions; structural.
 - **Time/cost impact:** 2021: 2.3M vehicles lost in North America (AutoForecast Solutions); $210B loss in 2021 (feature-removal study).
@@ -130,6 +134,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** High.
 - **Unanswered questions:** Actual adoption of multi-tier semiconductor BOM visibility; cost-effectiveness of buffers.
 
+<a id="g1-005" name="g1-005"></a>
 ### G1-005 — Chip shortages caused massive production loss and feature deletion
 
 - **Domain:** Semiconductor supply chain
@@ -156,6 +161,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** High.
 - **Unanswered questions:** Long-term quality impact of deleted features; effectiveness of feature-removal strategy.
 
+<a id="g1-006" name="g1-006"></a>
 ### G1-006 — Geopolitical concentration of semiconductor manufacturing
 
 - **Domain:** Semiconductor supply chain / geopolitics
@@ -181,6 +187,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** High.
 - **Unanswered questions:** Effectiveness of friend-shoring for automotive; cost premium.
 
+<a id="g1-007" name="g1-007"></a>
 ### G1-007 — Vehicle service life (15+ years) vs. semiconductor EOL (<7 years) mismatch
 
 - **Domain:** Semiconductor obsolescence
@@ -208,6 +215,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** High.
 - **Unanswered questions:** Cost of obsolescence per vehicle program; effectiveness of LTSAs; optimal LTB sizing.
 
+<a id="g1-008" name="g1-008"></a>
 ### G1-008 — Obsolescence-driven ECU redesign and requalification cost
 
 - **Domain:** ECU hardware / obsolescence
@@ -233,6 +241,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Typical cost of ECU redesign due to obsolescence; frequency of obsolescence-driven redesigns.
 
+<a id="g1-009" name="g1-009"></a>
 ### G1-009 — Last-time buy inventory risk and capital tie-up
 
 - **Domain:** Semiconductor supply / finance
@@ -257,6 +266,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Optimal LTB sizing methods; cost of excess/shortage.
 
+<a id="g1-010" name="g1-010"></a>
 ### G1-010 — AEC-Q100 qualification burden and temperature-grade availability gaps
 
 - **Domain:** Automotive-grade semiconductor qualification
@@ -284,6 +294,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** High.
 - **Unanswered questions:** Actual cost of qualification per device; rate of grade-availability-driven redesigns.
 
+<a id="g1-011" name="g1-011"></a>
 ### G1-011 — AEC-Q100 temperature-grade mismatch with real mission profiles
 
 - **Domain:** Automotive-grade qualification
@@ -308,6 +319,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Whether mission-profile assessment will be adopted into AEC or OEM specs.
 
+<a id="g1-012" name="g1-012"></a>
 ### G1-012 — Zero-defect (ppm) pressure and screening cost
 
 - **Domain:** Automotive semiconductor quality
@@ -334,6 +346,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Actual ppm defect rates by node; cost of screening per device.
 
+<a id="g1-013" name="g1-013"></a>
 ### G1-013 — Advanced node (<7nm) reliability and automotive qualification challenges
 
 - **Domain:** Semiconductor technology / advanced nodes
@@ -359,6 +372,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** When will sub-5nm be mainstream in automotive safety ECUs?
 
+<a id="g1-014" name="g1-014"></a>
 ### G1-014 — Chiplet standardization and automotive qualification gaps
 
 - **Domain:** Semiconductor architecture / chiplets
@@ -385,6 +399,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Timeline for automotive-grade chiplet standards; cost parity with monolithic.
 
+<a id="g1-015" name="g1-015"></a>
 ### G1-015 — Hardware/software co-design silos and late integration
 
 - **Domain:** Hardware/software co-design
@@ -392,8 +407,8 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Problem:** OEMs historically separate hardware and software into silos; hardware-centric, siloed approach leads to software tightly coupled to discrete hardware, long cycles (2–5 years), little iteration; requirements defined upfront; integration becomes discovery.
 - **Root cause:** Organisational structure; waterfall processes; lack of shared models.
 - **Contributing factors:** Domain silos; supplier boundaries; tool fragmentation.
-- **Technical limitations:** No unified HW/SW modelling; timing analysis unsolved (W1-010); virtual platforms needed.
-- **Human skill limitations:** HW/SW co-design knowledge gaps (W5-010); communication gaps.
+- **Technical limitations:** No unified HW/SW modelling; timing analysis unsolved ([W1-010](W1_requirements_system.md#w1-010)); virtual platforms needed.
+- **Human skill limitations:** HW/SW co-design knowledge gaps ([W5-010](W5_skills_ai.md#w5-010)); communication gaps.
 - **Tool limitations:** EDA not integrated with software toolchains; VCS not suited to chip design.
 - **Process limitations:** Waterfall; late software validation.
 - **Frequency/severity:** Pervasive; improving slowly.
@@ -412,6 +427,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** High.
 - **Unanswered questions:** Adoption rate of HW/SW co-design in OEMs; measured cycle-time improvement.
 
+<a id="g1-016" name="g1-016"></a>
 ### G1-016 — SoC vs. companion MCU split and safety-island complexity
 
 - **Domain:** Automotive SoC/MCU architecture
@@ -433,10 +449,11 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Human approval:** Required.
 - **Evidence/sources:**
   - Infineon 2025 (companion MCU blog). https://community.infineon.com/t5/Blogs/Accelerating-the-Shift-to-Software-Defined-Vehicles-The-Evolution-of-Automotive/ba-p/987091
-  - W2-009 (hypervisor/mixed-criticality), W1-016 (zonal challenges).
+  - [W2-009](W2_autosar_middleware.md#w2-009) (hypervisor/mixed-criticality), [W1-016](W1_requirements_system.md#w1-016) (zonal challenges).
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Cost/complexity comparison of companion MCU vs. safety-island approaches at scale.
 
+<a id="g1-017" name="g1-017"></a>
 ### G1-017 — Memory wall: compute growth vs. memory bandwidth/capacity/safety
 
 - **Domain:** Memory architecture
@@ -463,6 +480,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium–High.
 - **Unanswered questions:** DRAM soft-error rates in vehicles; optimal memory hierarchy for zonal compute.
 
+<a id="g1-018" name="g1-018"></a>
 ### G1-018 — Embedded flash (eNVM) scalability and cost at advanced nodes
 
 - **Domain:** Non-volatile memory
@@ -490,6 +508,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Adoption timeline of RRAM/MRAM in automotive MCUs; cost parity.
 
+<a id="g1-019" name="g1-019"></a>
 ### G1-019 — External flash bandwidth limitations for execute-in-place (XiP)
 
 - **Domain:** Memory / storage
@@ -516,6 +535,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Adoption of LPDDR flash; qualification status; cost vs. shadow-code approach.
 
+<a id="g1-020" name="g1-020"></a>
 ### G1-020 — MCAL development complexity and verification burden
 
 - **Domain:** MCAL / device drivers
@@ -524,7 +544,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Root cause:** Standardised AUTOSAR MCAL specification vs. diverse hardware; resource sharing; configuration explosion.
 - **Contributing factors:** Multicore; safety requirements; tool configuration (EB tresos).
 - **Technical limitations:** MCAL safety strategy (ASIL D/B); CSP evidence; hardware safety manual alignment.
-- **Human skill limitations:** AUTOSAR MCAL expertise (W2-019); driver development.
+- **Human skill limitations:** AUTOSAR MCAL expertise ([W2-019](W2_autosar_middleware.md#w2-019)); driver development.
 - **Tool limitations:** Configuration tools; verification.
 - **Process limitations:** Verification late; config drift.
 - **Frequency/severity:** Pervasive.
@@ -538,10 +558,11 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Evidence/sources:**
   - SAE 2006-01-1554 (MCAL on 32-bit challenges). https://legacy.sae.org/publications/technical-papers/content/2006-01-1554/
   - TI MCAL docs (safety strategy, CSP, CDD). https://software-dl.ti.com/C2000/docs/mcal/F29H85x/01.04.00/src/Overview_of_MCAL.html
-  - W2-001, W2-012, W4-003.
+  - [W2-001](W2_autosar_middleware.md#w2-001), [W2-012](W2_autosar_middleware.md#w2-012), [W4-003](W4_toolchain_standards.md#w4-003).
 - **Confidence:** High.
 - **Unanswered questions:** MCAL verification effort per project; defect rates in MCAL config.
 
+<a id="g1-021" name="g1-021"></a>
 ### G1-021 — MCAL vendor lock-in and toolchain coupling
 
 - **Domain:** MCAL / toolchain
@@ -550,23 +571,24 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Root cause:** MCAL is hardware-specific; vendor owns both silicon and MCAL; AUTOSAR standardises interfaces not implementations.
 - **Contributing factors:** Tool licensing; safety certification tied to specific MCAL release.
 - **Technical limitations:** No cross-vendor MCAL portability.
-- **Human skill limitations:** Vendor-specific tool knowledge (W5-011).
-- **Tool limitations:** Tool lock-in (W4-004).
+- **Human skill limitations:** Vendor-specific tool knowledge ([W5-011](W5_skills_ai.md#w5-011)).
+- **Tool limitations:** Tool lock-in ([W4-004](W4_toolchain_standards.md#w4-004)).
 - **Process limitations:** Vendor selection lock-in.
 - **Frequency/severity:** Pervasive.
 - **Time/cost impact:** Not quantified (flagged).
 - **Downstream effects:** Migration cost; obsolescence risk; supplier dependency.
 - **Existing solutions:** AUTOSAR standardised MCAL interfaces; open-source MCAL (limited).
-- **Why insufficient:** Open-source MCAL immature (W4-025); certification burden.
+- **Why insufficient:** Open-source MCAL immature ([W4-025](W4_toolchain_standards.md#w4-025)); certification burden.
 - **Automation feasibility:** Low–Medium.
 - **AI applicability:** Low.
 - **Human approval:** Required.
 - **Evidence/sources:**
-  - W2-005, W4-004, W4-025.
+  - [W2-005](W2_autosar_middleware.md#w2-005), [W4-004](W4_toolchain_standards.md#w4-004), [W4-025](W4_toolchain_standards.md#w4-025).
   - TI MCAL docs (tool-specific).
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Cost of MCU migration including MCAL rework.
 
+<a id="g1-022" name="g1-022"></a>
 ### G1-022 — BSP fragility across hardware revisions
 
 - **Domain:** Board Support Package
@@ -589,10 +611,11 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Evidence/sources:**
   - Promwad 2025 (BSP fragility after bring-up). https://promwad.com/news/top-tools-embedded-software-development-2025
   - Embitel (BSP dev challenges). https://www.embitel.com/board-support-package-bsp-development-services
-  - W4-020 (CI/CD for safety-critical).
+  - [W4-020](W4_toolchain_standards.md#w4-020) (CI/CD for safety-critical).
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Rate of BSP-related integration failures; cost of hardware-revision BSP rework.
 
+<a id="g1-023" name="g1-023"></a>
 ### G1-023 — Hardware bring-up late discovery and integration surprises
 
 - **Domain:** Hardware bring-up
@@ -600,7 +623,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Problem:** Hardware/software integration often happens late; bring-up reveals pinout, timing, power-sequence, memory-map issues; early software validation limited by hardware availability; virtual platforms help but fidelity gaps.
 - **Root cause:** Sequential HW-then-SW development; limited early access to silicon; no virtual prototypes.
 - **Contributing factors:** Silicon availability delays; toolchain setup; debug access.
-- **Technical limitations:** Virtual platform fidelity (W3-004, W4-019); RTL-to-software co-simulation.
+- **Technical limitations:** Virtual platform fidelity ([W3-004](W3_testing_validation.md#w3-004), [W4-019](W4_toolchain_standards.md#w4-019)); RTL-to-software co-simulation.
 - **Human skill limitations:** Bring-up expertise; debug skills.
 - **Tool limitations:** Debug hardware availability; trace.
 - **Process limitations:** Late integration; no shift-left validation.
@@ -615,10 +638,11 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Evidence/sources:**
   - AVIN case study (40% acceleration). https://www.avinsystems.com/case-studies/bsp-board-support-package-development/
   - S2C (FPGA prototyping for automotive ASIC). https://jp.s2cinc.com/solution-application-auto
-  - W3-004, W4-019.
+  - [W3-004](W3_testing_validation.md#w3-004), [W4-019](W4_toolchain_standards.md#w4-019).
 - **Confidence:** Medium.
 - **Unanswered questions:** Actual bring-up duration and cost; effectiveness of virtual platforms.
 
+<a id="g1-024" name="g1-024"></a>
 ### G1-024 — ECU hardware architecture: mixed-criticality consolidation, thermal, power, redundancy
 
 - **Domain:** ECU hardware architecture
@@ -639,12 +663,13 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **AI applicability:** Medium.
 - **Human approval:** Required.
 - **Evidence/sources:**
-  - Promwad 2025; Accelerat 2025; Frontiers 2025; ArXiv 2412.01840 (W1-016).
+  - Promwad 2025; Accelerat 2025; Frontiers 2025; ArXiv 2412.01840 ([W1-016](W1_requirements_system.md#w1-016)).
   - Intel 2023 (power management standard proposal; ISO 26262 discourages low-power states). https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2023-12/vehicle-platform-power-management-standard-whitepaper.pdf
-  - W1-016.
+  - [W1-016](W1_requirements_system.md#w1-016).
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Failure rates of consolidated compute; cost of redundancy.
 
+<a id="g1-025" name="g1-025"></a>
 ### G1-025 — Power management complexity (PMIC, cold crank, EMI, thermal)
 
 - **Domain:** Power management / power electronics
@@ -672,6 +697,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Adoption of vehicle-level power management standard; cost of PMIC integration.
 
+<a id="g1-026" name="g1-026"></a>
 ### G1-026 — Power management standardization gap at vehicle level
 
 - **Domain:** Power management
@@ -696,6 +722,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Whether a vehicle-level power management standard will emerge.
 
+<a id="g1-027" name="g1-027"></a>
 ### G1-027 — Sensor and actuator interface fragmentation and proprietary SerDes
 
 - **Domain:** Sensor/actuator interfaces
@@ -722,6 +749,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Timeline for Ethernet-based sensor dominance; cost of SerDes transition.
 
+<a id="g1-028" name="g1-028"></a>
 ### G1-028 — Sensor integration pain and lack of standardised hardware interfaces
 
 - **Domain:** Sensor/actuator integration
@@ -748,6 +776,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Cost of sensor integration; standardisation progress.
 
+<a id="g1-029" name="g1-029"></a>
 ### G1-029 — ASIC/FPGA development: long cycles, tape-out risk, mixed-signal verification
 
 - **Domain:** ASIC/FPGA development
@@ -775,6 +804,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Cost of automotive ASIC tape-out; FPGA-to-ASIC conversion success rates.
 
+<a id="g1-030" name="g1-030"></a>
 ### G1-030 — FPGA-to-ASIC conversion portability pitfalls
 
 - **Domain:** ASIC/FPGA
@@ -800,6 +830,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Rate of successful FPGA-to-ASIC conversions in automotive.
 
+<a id="g1-031" name="g1-031"></a>
 ### G1-031 — Hardware revisions and compatibility / BSP patch breakage
 
 - **Domain:** Hardware revisions / compatibility
@@ -821,10 +852,11 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Human approval:** Required.
 - **Evidence/sources:**
   - Promwad 2025 (above).
-  - W4-005 (config diff/merge).
+  - [W4-005](W4_toolchain_standards.md#w4-005) (config diff/merge).
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Cost of hardware-revision software rework.
 
+<a id="g1-032" name="g1-032"></a>
 ### G1-032 — HIL hardware dependencies: availability, fidelity, sensor/actuator interfaces
 
 - **Domain:** HIL / hardware dependencies
@@ -833,23 +865,24 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Root cause:** Physical hardware dependency; HIL cost/scalability; sensor/actuator fidelity.
 - **Contributing factors:** Chip shortages; HIL scheduling; model fidelity.
 - **Technical limitations:** Sensor/actuator latency; physical constraints; model simplification.
-- **Human skill limitations:** HIL engineering expertise (W3-038).
-- **Tool limitations:** HIL rig cost/scheduling (W3-010/016); W4-018.
+- **Human skill limitations:** HIL engineering expertise ([W3-038](W3_testing_validation.md#w3-038)).
+- **Tool limitations:** HIL rig cost/scheduling ([W3-010](W3_testing_validation.md#w3-010)/016); [W4-018](W4_toolchain_standards.md#w4-018).
 - **Process limitations:** Late HIL availability; no shift-left.
 - **Frequency/severity:** Pervasive.
-- **Time/cost impact:** W3-010/011/013/014; W4-018.
+- **Time/cost impact:** [W3-010](W3_testing_validation.md#w3-010)/011/013/014; [W4-018](W4_toolchain_standards.md#w4-018).
 - **Downstream effects:** Validation delays; coverage gaps; late defect discovery.
 - **Existing solutions:** vECU/SIL; cloud HIL; model fidelity improvements.
-- **Why insufficient:** vECU fidelity gaps (W3-004, W4-019); cloud HIL latency/cyber/compliance (W3-015).
+- **Why insufficient:** vECU fidelity gaps ([W3-004](W3_testing_validation.md#w3-004), [W4-019](W4_toolchain_standards.md#w4-019)); cloud HIL latency/cyber/compliance ([W3-015](W3_testing_validation.md#w3-015)).
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium (intelligent HIL automation).
 - **Human approval:** Required.
 - **Evidence/sources:**
-  - W3-010–W3-016, W4-018, W4-019.
+  - W3-010–[W3-016](W3_testing_validation.md#w3-016), W4-018, [W4-019](W4_toolchain_standards.md#w4-019).
   - NI Automotive Journal (HIL world challenges).
 - **Confidence:** High.
 - **Unanswered questions:** HIL utilisation rates; cost per HIL hour.
 
+<a id="g1-033" name="g1-033"></a>
 ### G1-033 — Hardware/software co-configuration complexity (variant binding)
 
 - **Domain:** Hardware/software co-configuration
@@ -859,7 +892,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Contributing factors:** Variant explosion; OTA/subscription features; retrofit.
 - **Technical limitations:** No unified HW/SW config ontology; binding-time confusion.
 - **Human skill limitations:** Configuration engineering.
-- **Tool limitations:** Config tools (W4-003/005).
+- **Tool limitations:** Config tools ([W4-003](W4_toolchain_standards.md#w4-003)/005).
 - **Process limitations:** No end-to-end config validation.
 - **Frequency/severity:** Growing.
 - **Time/cost impact:** Jost & Sinz 2024 (hardware/software co-configuration challenges; Mercedes-Benz).
@@ -871,10 +904,11 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Human approval:** Required.
 - **Evidence/sources:**
   - Jost & Sinz 2024 (CEUR Vol-3812). https://ceur-ws.org/Vol-3812/paper2.pdf
-  - W1-011, W2-011.
+  - [W1-011](W1_requirements_system.md#w1-011), [W2-011](W2_autosar_middleware.md#w2-011).
 - **Confidence:** Medium.
 - **Unanswered questions:** Rate of co-configuration errors in production.
 
+<a id="g1-034" name="g1-034"></a>
 ### G1-034 — Semiconductor talent shortage (design, process, test)
 
 - **Domain:** Semiconductor workforce
@@ -900,6 +934,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Automotive-specific semiconductor talent gap quantification.
 
+<a id="g1-035" name="g1-035"></a>
 ### G1-035 — Hardware-in-the-loop dependency on ECU/hardware availability
 
 - **Domain:** HIL / hardware dependencies
@@ -909,10 +944,10 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Contributing factors:** Chip shortages; ECU prototype availability; HIL scheduling.
 - **Technical limitations:** vECU fidelity gaps; model accuracy.
 - **Human skill limitations:** HIL operations.
-- **Tool limitations:** HIL rig management (W3-016).
+- **Tool limitations:** HIL rig management ([W3-016](W3_testing_validation.md#w3-016)).
 - **Process limitations:** Late hardware integration; no shift-left.
 - **Frequency/severity:** Pervasive.
-- **Time/cost impact:** W3-010/011/016; W4-018.
+- **Time/cost impact:** [W3-010](W3_testing_validation.md#w3-010)/011/016; [W4-018](W4_toolchain_standards.md#w4-018).
 - **Downstream effects:** Validation delays; coverage gaps; late defect discovery.
 - **Existing solutions:** vECU/SIL; cloud HIL; early silicon.
 - **Why insufficient:** Fidelity; compliance; latency.
@@ -920,7 +955,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **AI applicability:** Medium.
 - **Human approval:** Required.
 - **Evidence/sources:**
-  - W3-010, W3-011, W3-016, W4-018, W4-019.
+  - [W3-010](W3_testing_validation.md#w3-010), [W3-011](W3_testing_validation.md#w3-011), [W3-016](W3_testing_validation.md#w3-016), [W4-018](W4_toolchain_standards.md#w4-018), [W4-019](W4_toolchain_standards.md#w4-019).
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Quantified delay due to hardware availability.
 

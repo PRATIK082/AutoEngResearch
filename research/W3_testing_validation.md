@@ -50,6 +50,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 
 ### 3.1 MIL (Model-in-the-Loop) Problems
 
+<a id="w3-001" name="w3-001"></a>
 #### W3-001 — MIL plant/control models are simplified and validated late, masking real-world behavior
 - **Domain:** MIL / model-based development
 - **Lifecycle stage:** Software design & development / unit verification (SWE.4)
@@ -75,6 +76,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Confidence:** High.
 - **Unanswered:** How much model error is acceptable per ASIL? No unified KPIs for model fidelity.
 
+<a id="w3-002" name="w3-002"></a>
 #### W3-002 — MIL test cases are not reused for code verification; disconnect between model and code tests
 - **Domain:** MIL/SIL
 - **Lifecycle stage:** Software unit verification
@@ -99,6 +101,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** MathWorks MIL/SIL/PIL paradigm doc (reuse problem); arXiv test case spec review; BMW MBTCC survey.
 - **Confidence:** High.
 
+<a id="w3-003" name="w3-003"></a>
 #### W3-003 — MIL/SIL model instability prevents deterministic CI execution
 - **Domain:** MIL/SIL/HIL
 - **Lifecycle stage:** CI/CT
@@ -127,6 +130,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 
 ### 3.2 SIL (Software-in-the-Loop) Problems
 
+<a id="w3-004" name="w3-004"></a>
 #### W3-004 — SiL cannot test all functionalities that HiL can; hardware coupling limits vECU fidelity
 - **Domain:** SIL/vECU
 - **Lifecycle stage:** Software integration verification (SWE.5)
@@ -151,6 +155,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** MDPI vECU evaluation; Synopsys vECU WP; ProSTEP SmartSE; MDPI Level-4 vECU paper (false positives at 40+ jobs).
 - **Confidence:** High.
 
+<a id="w3-005" name="w3-005"></a>
 #### W3-005 — Temporal synchronization in hybrid SiL/HiL environments
 - **Domain:** SiL/HiL co-simulation
 - **Lifecycle stage:** Integration testing
@@ -174,6 +179,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** SIMEA 2026 (temporal sync); SAST rapid review.
 - **Confidence:** High.
 
+<a id="w3-006" name="w3-006"></a>
 #### W3-006 — SiL simulation inputs limited; realistic stimuli hard to generate
 - **Domain:** SIL
 - **Lifecycle stage:** Software unit/integration verification
@@ -198,6 +204,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** SAST rapid review (SiL input limitation, GAN exploration); ASAM scenario standardization.
 - **Confidence:** Medium-High.
 
+<a id="w3-007" name="w3-007"></a>
 #### W3-007 — vECU standardization gap (FMI vs AUTOSAR; bus communication representation)
 - **Domain:** vECU / toolchain
 - **Lifecycle stage:** Integration testing
@@ -226,6 +233,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 
 ### 3.3 PIL (Processor-in-the-Loop) Problems
 
+<a id="w3-008" name="w3-008"></a>
 #### W3-008 — PIL limitations: unsupported modeling features and tool-specific restrictions
 - **Domain:** PIL
 - **Lifecycle stage:** Software unit verification
@@ -250,6 +258,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** MathWorks SIL/PIL limitations doc; AUTOSAR SIL/PIL verification doc.
 - **Confidence:** High.
 
+<a id="w3-009" name="w3-009"></a>
 #### W3-009 — PIL reveals compiler/processor faults but is slow and hardware-dependent
 - **Domain:** PIL
 - **Lifecycle stage:** Software unit verification
@@ -278,6 +287,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 
 ### 3.4 HIL (Hardware-in-the-Loop) Problems
 
+<a id="w3-010" name="w3-010"></a>
 #### W3-010 — HIL cost and scalability: expensive, slow, not parallelizable
 - **Domain:** HIL
 - **Lifecycle stage:** System/integration verification
@@ -302,6 +312,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** NTQ Europe cost analysis; IPG Rapid HIL; HIL challenges article; AVL Nexus; Aliaro HIL farm; Renault/dSPACE.
 - **Confidence:** High.
 
+<a id="w3-011" name="w3-011"></a>
 #### W3-011 — HIL setup latency, reconfiguration, and variant explosion
 - **Domain:** HIL
 - **Lifecycle stage:** Test environment preparation
@@ -326,6 +337,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** Ford/dSPACE case; Renault/dSPACE; dSPACE variant automation; HIL challenges article.
 - **Confidence:** High.
 
+<a id="w3-012" name="w3-012"></a>
 #### W3-012 — HIL model fidelity: simplified plant models and missing second/third-order effects
 - **Domain:** HIL
 - **Lifecycle stage:** System verification
@@ -350,6 +362,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** HIL challenges article; IPG whitepaper; IPG virtual endurance.
 - **Confidence:** High.
 
+<a id="w3-013" name="w3-013"></a>
 #### W3-013 — HIL sensor/actuator physical constraints and latency/desynchronization
 - **Domain:** HIL
 - **Lifecycle stage:** System verification
@@ -374,6 +387,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** HIL challenges article.
 - **Confidence:** High.
 
+<a id="w3-014" name="w3-014"></a>
 #### W3-014 — HIL fixture/test-bench verification is itself difficult; "quality of test fixture" unquantified
 - **Domain:** HIL
 - **Lifecycle stage:** Test infrastructure qualification
@@ -398,6 +412,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** HIL challenges article ("veracity and limits of the HIL").
 - **Confidence:** Medium-High.
 
+<a id="w3-015" name="w3-015"></a>
 #### W3-015 — Cloud-based HIL: latency, cybersecurity, compliance, legacy integration
 - **Domain:** Cloud HIL
 - **Lifecycle stage:** System verification
@@ -422,6 +437,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** SIMEA 2026 (cloud HIL challenges); HCLTech (regulatory concerns).
 - **Confidence:** Medium.
 
+<a id="w3-016" name="w3-016"></a>
 #### W3-016 — HIL test environment management: idle benches, scheduling, utilization
 - **Domain:** HIL operations
 - **Lifecycle stage:** Test execution management
@@ -450,6 +466,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 
 ### 3.5 Vehicle-Level Validation Problems
 
+<a id="w3-017" name="w3-017"></a>
 #### W3-017 — Physical proving-ground testing scope explosion and cost
 - **Domain:** Vehicle testing
 - **Lifecycle stage:** System/vehicle validation
@@ -474,6 +491,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** Future Transportation 2025 (GSR, >60 variations); Euro NCAP feature; SAE 2025-01-8052.
 - **Confidence:** High.
 
+<a id="w3-018" name="w3-018"></a>
 #### W3-018 — ADAS/ADS scenario coverage and completeness unknown; ODD coverage metrics immature
 - **Domain:** ADAS/ADS validation
 - **Lifecycle stage:** System/vehicle validation
@@ -498,6 +516,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** Euro NCAP (Bernal); ACM TOSEM 2024; arXiv coverage metrics; IEEE STV2 whitepaper; SAE 2025-01-8052.
 - **Confidence:** High.
 
+<a id="w3-019" name="w3-019"></a>
 #### W3-019 — Simulation nondeterminism/flakiness in ADS testing
 - **Domain:** ADAS/ADS simulation
 - **Lifecycle stage:** System verification
@@ -522,6 +541,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** Osikowicz 2026 (43.6% flaky); DeFT ICSE 2026.
 - **Confidence:** High.
 
+<a id="w3-020" name="w3-020"></a>
 #### W3-020 — Test scenario reuse is unsafe for ADAS/ADS (system-dependent quality)
 - **Domain:** ADAS/ADS testing
 - **Lifecycle stage:** Regression testing
@@ -546,6 +566,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** TUM paper (reusing concrete scenarios generally bad idea).
 - **Confidence:** High.
 
+<a id="w3-021" name="w3-021"></a>
 #### W3-021 — Environmental/EMC/durability validation remains largely physical and slow
 - **Domain:** Environmental validation
 - **Lifecycle stage:** Vehicle/system validation
@@ -570,6 +591,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** Audi virtual robust design; IPG virtual endurance; ZVEI robustness handbook; Siemens bulletproof validation.
 - **Confidence:** High.
 
+<a id="w3-022" name="w3-022"></a>
 #### W3-022 — Test fleet management and real-world data collection inefficiency
 - **Domain:** Vehicle/fleet validation
 - **Lifecycle stage:** Vehicle validation
@@ -598,6 +620,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 
 ### 3.6 Cross-Cutting Testing Problems
 
+<a id="w3-023" name="w3-023"></a>
 #### W3-023 — Lack of traceability across MIL–SIL–HIL (horizontal) levels
 - **Domain:** Test traceability
 - **Lifecycle stage:** V&V across lifecycle
@@ -622,6 +645,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** SIMEA 2026 (lack of traceability MIL-SIL-HIL); ASAM recommendations (test spec standard); Magna SiL article (traceability).
 - **Confidence:** High.
 
+<a id="w3-024" name="w3-024"></a>
 #### W3-024 — Test case specification quality problems
 - **Domain:** Test documentation
 - **Lifecycle stage:** Test design
@@ -646,6 +670,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** Juhnke et al. 2020 (9 challenge categories, 36 assessors); Springer 2024 (machine-readable spec); arXiv test case spec review 2025.
 - **Confidence:** High.
 
+<a id="w3-025" name="w3-025"></a>
 #### W3-025 — Compliance documentation burden (ISO 26262/ASPICE) for testing
 - **Domain:** Compliance
 - **Lifecycle stage:** V&V documentation
@@ -670,6 +695,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** Perforce 2024 (20% doc concern; 47% V&V most time-consuming; 41% documentation); TASKING hidden cost WP; SCADE handbook.
 - **Confidence:** High.
 
+<a id="w3-026" name="w3-026"></a>
 #### W3-026 — Incomplete test coverage and time pressure ("not enough time to test more")
 - **Domain:** Test coverage
 - **Lifecycle stage:** All test levels
@@ -694,6 +720,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** Perforce 2024 (24%); IPG whitepaper (corner cases); IEEE scenario coverage.
 - **Confidence:** High.
 
+<a id="w3-027" name="w3-027"></a>
 #### W3-027 — Invalid test failures and unreliable test infrastructure
 - **Domain:** Test execution quality
 - **Lifecycle stage:** System testing
@@ -718,6 +745,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** ACM ICSE-SEIP 2022 (91% invalid; 27–53% infra).
 - **Confidence:** High.
 
+<a id="w3-028" name="w3-028"></a>
 #### W3-028 — Regression testing scalability and repeated regression overhead
 - **Domain:** Regression testing
 - **Lifecycle stage:** All levels
@@ -742,6 +770,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** SRM Tech case study; Perforce (QA cycles long decreasing); industry.
 - **Confidence:** High.
 
+<a id="w3-029" name="w3-029"></a>
 #### W3-029 — Non-determinism and flaky tests in ML-based automotive systems
 - **Domain:** ML testing
 - **Lifecycle stage:** Software testing
@@ -766,6 +795,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** Chalmers ML test maintenance study.
 - **Confidence:** Medium-High.
 
+<a id="w3-030" name="w3-030"></a>
 #### W3-030 — Test data management and artifact versioning across XiL
 - **Domain:** Test data management
 - **Lifecycle stage:** All test levels
@@ -790,6 +820,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** ASAM recommendations; IEEE 2025 customized data/workflow; Ford/SYNECT.
 - **Confidence:** High.
 
+<a id="w3-031" name="w3-031"></a>
 #### W3-031 — Shift-left adoption incomplete; testing still late
 - **Domain:** Process
 - **Lifecycle stage:** Development lifecycle
@@ -814,6 +845,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** Perforce 2024 (shift-left stats); HCLTech 2025; KPIT 2025 (4–6 weeks; >2 years).
 - **Confidence:** High.
 
+<a id="w3-032" name="w3-032"></a>
 #### W3-032 — Unit testing informal, weak strategies, poor evidence (ASPICE SWE.4 weakness)
 - **Domain:** Unit testing
 - **Lifecycle stage:** Software unit verification
@@ -838,6 +870,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** arXiv review 2025; SAST rapid review; SRM Tech case.
 - **Confidence:** High.
 
+<a id="w3-033" name="w3-033"></a>
 #### W3-033 — Fault injection: manual, expertise-dependent, incomplete fault models
 - **Domain:** Fault injection / robustness
 - **Lifecycle stage:** Safety validation
@@ -862,6 +895,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** Lancs AUTOSAR FI paper; DVCon formal fault campaign; beefed.ai; PMC NLP+HIL FI; ASFIT MDPI; Koopman 2018.
 - **Confidence:** High.
 
+<a id="w3-034" name="w3-034"></a>
 #### W3-034 — Safety validation: statistical evidence and testing effort manageability
 - **Domain:** Functional safety validation
 - **Lifecycle stage:** Safety validation
@@ -886,6 +920,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** Scitepress 2013 (50% cost); ISO 26262 context.
 - **Confidence:** Medium-High.
 
+<a id="w3-035" name="w3-035"></a>
 #### W3-035 — Mixed discrete-continuous (hybrid) system testing intractability
 - **Domain:** Model-based testing
 - **Lifecycle stage:** System verification
@@ -910,6 +945,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** TUM hybrid testing paper; MBT review.
 - **Confidence:** Medium-High.
 
+<a id="w3-036" name="w3-036"></a>
 #### W3-036 — Test tool interoperability and fragmented toolchain
 - **Domain:** Toolchain
 - **Lifecycle stage:** All
@@ -934,6 +970,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** Task.md cross-industry; arXiv review; tool docs.
 - **Confidence:** High.
 
+<a id="w3-037" name="w3-037"></a>
 #### W3-037 — Test prioritization and risk-based testing underdeveloped
 - **Domain:** Test strategy
 - **Lifecycle stage:** Test planning
@@ -958,6 +995,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Evidence:** SIMEA 2026 (lack of unified KPIs); PulseMo metrics.
 - **Confidence:** Medium-High.
 
+<a id="w3-038" name="w3-038"></a>
 #### W3-038 — Knowledge and skill gaps in testing/validation
 - **Domain:** Human skills
 - **Lifecycle stage:** All

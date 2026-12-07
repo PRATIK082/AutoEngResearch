@@ -74,10 +74,10 @@ Python 3 has no YAML parser in the standard library, so the checker will use a s
 
 GitHub renders YAML front matter as a metadata table at the top of the file (it is not hidden and not part of GFM). This is accepted for portability to a future static-site build; if the owner wants a clean GitHub reading view, the alternative is a visible metadata table instead of YAML.
 
-## Open decisions (owner approval required)
+## Decisions (approved 2026-12-06, binding)
 
-1. **Content model** - (a) one front matter per file, records stay in the body; (b) split multi-record docs into one file per record; (c) hybrid: file-level front matter plus a generated record index. Recommendation: (c).
-2. **ID families** - keep existing `W*`, `G*`, `BN-*` IDs as canonical and add new prefixes only for new notes, or renumber everything to `PRB/CON/HOW/...`. Recommendation: keep existing.
-3. **Layer** - single primary layer (current spec) or allow a list. Recommendation: single, tags carry the rest.
-4. **Rollout** - pilot on 3 files for review before touching all 107. Recommendation: pilot.
-5. **Glossary** - merge the damaged `artefacts/glossary.md` into `_meta/glossary.md` as the single canonical glossary, or keep both. Recommendation: merge, with owner review of lost terms.
+1. **Content model - hybrid.** File-level front matter plus a generated record index between `<!-- RECORDS:START -->` and `<!-- RECORDS:END -->`. Every record gets a stable lowercase anchor so links survive title edits. Files are not split.
+2. **IDs - existing IDs are canonical.** `W*`, `G*`, `BN-*` IDs are never renumbered. New prefixes (`PRB/CON/HOW/REF/CASE/CHK`) only for new notes. File-level `id` = existing filename slug. The checker lists duplicate or missing record IDs; it never auto-fixes them.
+3. **Layer - one primary layer per file.** Tags carry the remaining topics.
+4. **Rollout - pilot on 3 files.** One multi-record problem doc, one concept/reference doc, one messy doc. Step 1 is front matter only with a byte-identical body; step 2 adds anchors and the record index to the same 3 files. Approval is required before touching any other file.
+5. **Glossary - `_meta/glossary.md` is canonical.** `artefacts/glossary.md` stays untouched. Unreadable entries become `TODO(author)`; nothing is guessed.

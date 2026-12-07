@@ -21,7 +21,7 @@ This document maps the **complete automotive software lifecycle** from stakehold
 7. **Principal problems** â€” cross-referenced problem IDs (W1â€“W4).
 8. **Typical duration / effort** â€” where evidenced (estimates flagged).
 
-Stages are not strictly sequential: iteration, rework loops, and late changes are the norm (W1-005, W1-012). The "V-model" is the nominal shape; the reality is an iterative, multi-organisation network.
+Stages are not strictly sequential: iteration, rework loops, and late changes are the norm ([W1-005](../W1_requirements_system.md#w1-005), [W1-012](../W1_requirements_system.md#w1-012)). The "V-model" is the nominal shape; the reality is an iterative, multi-organisation network.
 
 ---
 
@@ -83,7 +83,7 @@ Stages are not strictly sequential: iteration, rework loops, and late changes ar
 â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
-Feedback loops run from every later stage back to Stage 1 (requirements) and Stage 2 (architecture): late defects are the dominant cost (W1-012: requirements-driven rework 35â€“45% of total rework, cross-industry).
+Feedback loops run from every later stage back to Stage 1 (requirements) and Stage 2 (architecture): late defects are the dominant cost ([W1-012](../W1_requirements_system.md#w1-012): requirements-driven rework 35â€“45% of total rework, cross-industry).
 
 ---
 
@@ -100,7 +100,7 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Stakeholders | OEM product planning, marketing, regulatory affairs, R&D leadership. |
 | Tool categories | PLM (Windchill/Teamcenter), portfolio tools, market research. |
 | Standards | Regional regulations, UNECE, Euro NCAP, EPA/Euro. |
-| Problems | W1-011 (variant explosion seeds here), W5-022 (education pipeline). |
+| Problems | [W1-011](../W1_requirements_system.md#w1-011) (variant explosion seeds here), [W5-022](../W5_skills_ai.md#w5-022) (education pipeline). |
 | Duration | Monthsâ€“years (platform cycles 4â€“7 years). |
 
 ---
@@ -116,7 +116,7 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Stakeholders | OEM requirements engineers, Tier-1/Tier-2 systems engineers, safety/cybersecurity leads, suppliers. |
 | Tool categories | ALM/requirements tools (IBM DOORS, Siemens Polarion, PTC Codebeamer, Jama Connect, Visure, reqSuite). |
 | Standards | ISO 26262 (Part 8 requirements), ASPICE (SWE.1/SWE.2), ISO/SAE 21434, SOTIF, UNECE R155/R156. |
-| Problems | W1-001 (ambiguity), W1-002 (abstraction disconnect), W1-003 (traceability burden), W1-004 (ML/AI requirements), W1-005 (late changes), W1-006 (incomplete specs to suppliers), W1-012 (rework cost), W1-014 (compliance overhead), W1-015 (skills), W4-006 (legacy tooling), W4-007 (traceability gaps), W5-006 (RE skills). |
+| Problems | [W1-001](../W1_requirements_system.md#w1-001) (ambiguity), [W1-002](../W1_requirements_system.md#w1-002) (abstraction disconnect), [W1-003](../W1_requirements_system.md#w1-003) (traceability burden), [W1-004](../W1_requirements_system.md#w1-004) (ML/AI requirements), [W1-005](../W1_requirements_system.md#w1-005) (late changes), [W1-006](../W1_requirements_system.md#w1-006) (incomplete specs to suppliers), [W1-012](../W1_requirements_system.md#w1-012) (rework cost), [W1-014](../W1_requirements_system.md#w1-014) (compliance overhead), [W1-015](../W1_requirements_system.md#w1-015) (skills), [W4-006](../W4_toolchain_standards.md#w4-006) (legacy tooling), [W4-007](../W4_toolchain_standards.md#w4-007) (traceability gaps), [W5-006](../W5_skills_ai.md#w5-006) (RE skills). |
 | Duration | Weeksâ€“months per release; continuous throughout program. |
 
 **Key structural fact:** Wang et al. (ASE 2026, Infineon data) report up to **67 product requirements per stakeholder requirement** in extreme decomposition cases across 8,082 SHRQ / 5,870 PRQ. The abstraction gap is structural, not cosmetic.
@@ -134,7 +134,7 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Stakeholders | OEM system architects, Tier-1 systems engineers, safety/cybersecurity engineers. |
 | Tool categories | MBSE (Cameo/SysML, Rhapsody, Enterprise Architect, PREEvision, SystemWeaver), network tools (CANoe, CANalyzer), architecture tools. |
 | Standards | ISO 26262 (Part 3/4 concept & system), ASPICE (SYS.1â€“SYS.4), ISO/SAE 21434, AUTOSAR methodology. |
-| Problems | W1-007 (unstable interfaces), W1-008 (inconsistent architecture), W1-009 (MBSE barriers), W1-010 (timing unsolved), W1-011 (variant explosion), W1-016 (zonal/central transition), W1-017 (change visibility), W1-018 (network timing), W2-009 (hypervisors), W2-016 (Classicâ†’Adaptive migration), W2-018 (ASIL gap), W4-012 (safety case maintenance), W5-007 (system skills)., W7-001..W7-005, W7-010, W7-014, W7-018, W7-019, G5-001, G5-002, G5-026, G5-029, G5-030, G5-032 |
+| Problems | [W1-007](../W1_requirements_system.md#w1-007) (unstable interfaces), [W1-008](../W1_requirements_system.md#w1-008) (inconsistent architecture), [W1-009](../W1_requirements_system.md#w1-009) (MBSE barriers), [W1-010](../W1_requirements_system.md#w1-010) (timing unsolved), [W1-011](../W1_requirements_system.md#w1-011) (variant explosion), [W1-016](../W1_requirements_system.md#w1-016) (zonal/central transition), [W1-017](../W1_requirements_system.md#w1-017) (change visibility), [W1-018](../W1_requirements_system.md#w1-018) (network timing), [W2-009](../W2_autosar_middleware.md#w2-009) (hypervisors), [W2-016](../W2_autosar_middleware.md#w2-016) (Classicâ†’Adaptive migration), [W2-018](../W2_autosar_middleware.md#w2-018) (ASIL gap), [W4-012](../W4_toolchain_standards.md#w4-012) (safety case maintenance), [W5-007](../W5_skills_ai.md#w5-007) (system skills)., [W7-001](../W7_asil_mixed_criticality_multicore.md#w7-001)..[W7-005](../W7_asil_mixed_criticality_multicore.md#w7-005), [W7-010](../W7_asil_mixed_criticality_multicore.md#w7-010), [W7-014](../W7_asil_mixed_criticality_multicore.md#w7-014), [W7-018](../W7_asil_mixed_criticality_multicore.md#w7-018), [W7-019](../W7_asil_mixed_criticality_multicore.md#w7-019), [G5-001](../G5_domain_deep_dive.md#g5-001), [G5-002](../G5_domain_deep_dive.md#g5-002), [G5-026](../G5_domain_deep_dive.md#g5-026), [G5-029](../G5_domain_deep_dive.md#g5-029), [G5-030](../G5_domain_deep_dive.md#g5-030), [G5-032](../G5_domain_deep_dive.md#g5-032) |
 | Duration | Months; architecture frozen relatively early but evolves. |
 
 **Critical unsolved problem:** Timing analysis for AUTOSAR software remains "important and still largely unsolved" (TU Munich); AUTOSAR standard lacks timing aspects (TU Braunschweig). Timing violations surface at integration, not design.
@@ -152,7 +152,7 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Stakeholders | Embedded developers, model-based developers, BSW engineers, driver engineers (OEM/Tier-1/Tier-2/ESPs). |
 | Tool categories | IDEs (Eclipse, Visual Studio), compilers (IAR, Green Hills, GCC), model tools (MATLAB/Simulink), static analysis (QAC/PRQA, Parasoft, LDRA, Polyspace), version control (Git). |
 | Standards | MISRA C/C++, CERT C/C++, AUTOSAR C++14, ISO 26262 Part 6 (software), ASPICE SWE.3/SWE.4. |
-| Problems | W2-001 (ARXML config complexity), W2-005 (vendor lock-in), W2-006 (multicore distribution), W2-012 (RTE contract), W2-013 (Classic OS limits), W2-014 (Adaptive dynamic memory), W4-003 (manual ARXML editing), W4-008 (static-analysis false positives), W4-009 (MISRA version churn), W4-010 (undecidable rules), W5-001 (embedded shortage), W5-002 (AUTOSAR skills), W5-010 (HW/SW co-design)., W7-010..W7-013, W7-022, W7-026, W7-028..W7-030, G5-005, G5-009, G5-013, G5-017, G5-021, G5-025 |
+| Problems | [W2-001](../W2_autosar_middleware.md#w2-001) (ARXML config complexity), [W2-005](../W2_autosar_middleware.md#w2-005) (vendor lock-in), [W2-006](../W2_autosar_middleware.md#w2-006) (multicore distribution), [W2-012](../W2_autosar_middleware.md#w2-012) (RTE contract), [W2-013](../W2_autosar_middleware.md#w2-013) (Classic OS limits), [W2-014](../W2_autosar_middleware.md#w2-014) (Adaptive dynamic memory), [W4-003](../W4_toolchain_standards.md#w4-003) (manual ARXML editing), [W4-008](../W4_toolchain_standards.md#w4-008) (static-analysis false positives), [W4-009](../W4_toolchain_standards.md#w4-009) (MISRA version churn), [W4-010](../W4_toolchain_standards.md#w4-010) (undecidable rules), [W5-001](../W5_skills_ai.md#w5-001) (embedded shortage), [W5-002](../W5_skills_ai.md#w5-002) (AUTOSAR skills), [W5-010](../W5_skills_ai.md#w5-010) (HW/SW co-design)., [W7-010](../W7_asil_mixed_criticality_multicore.md#w7-010)..[W7-013](../W7_asil_mixed_criticality_multicore.md#w7-013), [W7-022](../W7_asil_mixed_criticality_multicore.md#w7-022), [W7-026](../W7_asil_mixed_criticality_multicore.md#w7-026), [W7-028](../W7_asil_mixed_criticality_multicore.md#w7-028)..[W7-030](../W7_asil_mixed_criticality_multicore.md#w7-030), [G5-005](../G5_domain_deep_dive.md#g5-005), [G5-009](../G5_domain_deep_dive.md#g5-009), [G5-013](../G5_domain_deep_dive.md#g5-013), [G5-017](../G5_domain_deep_dive.md#g5-017), [G5-021](../G5_domain_deep_dive.md#g5-021), [G5-025](../G5_domain_deep_dive.md#g5-025) |
 | Duration | Monthsâ€“years (dominant development effort). |
 
 ---
@@ -168,7 +168,7 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Stakeholders | Configuration engineers, system integrators, toolchain managers. |
 | Tool categories | AUTOSAR configurators (DaVinci Developer/Configurator, EB tresos Studio, SystemDesk), ARXML editors (AutoSAR.io, arxml-cli), MATLAB AUTOSAR Blockset. |
 | Standards | AUTOSAR ARXML Serialization Rules, AUTOSAR Methodology & Templates. |
-| Problems | W1-011 (variant explosion), W1-013 (ARXML interoperability/drift), W2-001 (ARXML complexity), W2-011 (variant binding), W2-012 (RTE contract), W2-015 (ARXML VCS friction), W4-002 (ARXML version/dialect), W4-003 (manual editing), W4-004 (tool lock-in), W4-005 (diff/merge)., W7-023, W7-024, W7-027, G5-003, G5-007, G5-023, G5-027, G5-031 |
+| Problems | [W1-011](../W1_requirements_system.md#w1-011) (variant explosion), [W1-013](../W1_requirements_system.md#w1-013) (ARXML interoperability/drift), [W2-001](../W2_autosar_middleware.md#w2-001) (ARXML complexity), [W2-011](../W2_autosar_middleware.md#w2-011) (variant binding), [W2-012](../W2_autosar_middleware.md#w2-012) (RTE contract), [W2-015](../W2_autosar_middleware.md#w2-015) (ARXML VCS friction), [W4-002](../W4_toolchain_standards.md#w4-002) (ARXML version/dialect), [W4-003](../W4_toolchain_standards.md#w4-003) (manual editing), [W4-004](../W4_toolchain_standards.md#w4-004) (tool lock-in), [W4-005](../W4_toolchain_standards.md#w4-005) (diff/merge)., [W7-023](../W7_asil_mixed_criticality_multicore.md#w7-023), [W7-024](../W7_asil_mixed_criticality_multicore.md#w7-024), [W7-027](../W7_asil_mixed_criticality_multicore.md#w7-027), [G5-003](../G5_domain_deep_dive.md#g5-003), [G5-007](../G5_domain_deep_dive.md#g5-007), [G5-023](../G5_domain_deep_dive.md#g5-023), [G5-027](../G5_domain_deep_dive.md#g5-027), [G5-031](../G5_domain_deep_dive.md#g5-031) |
 | Duration | Continuous; peaks at integration. |
 
 **Key fact:** ARXML is the central engineering data format; a single ECU's configuration can reach hundreds of MB; tag reordering by different tools makes diffs meaningless (W2-015, W4-003).
@@ -186,7 +186,7 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Stakeholders | Integration engineers (OEM/Tier-1), supplier integration teams, system engineers. |
 | Tool categories | Integration frameworks, network analysers (CANoe, CANalyzer), debuggers, HIL (early). |
 | Standards | ISO 26262 Part 4 (system integration), ASPICE SYS.5/SWE.5. |
-| Problems | W1-006 (incomplete specs â†’ integration as discovery), W1-007 (interface governance), W1-017 (change visibility), W2-002 (Classic/Adaptive interop & gateways), W2-007 (SOME/IP discovery/jitter), W2-008 (DDS determinism), W2-009 (hypervisors), W2-012 (RTE consistency), W5-008 (integration skills)., W7-020..W7-022, W7-025, W7-026, G5-001, G5-004, G5-008, G5-012, G5-016, G5-020, G5-024, G5-028, G5-032 |
+| Problems | [W1-006](../W1_requirements_system.md#w1-006) (incomplete specs â†’ integration as discovery), [W1-007](../W1_requirements_system.md#w1-007) (interface governance), [W1-017](../W1_requirements_system.md#w1-017) (change visibility), [W2-002](../W2_autosar_middleware.md#w2-002) (Classic/Adaptive interop & gateways), [W2-007](../W2_autosar_middleware.md#w2-007) (SOME/IP discovery/jitter), [W2-008](../W2_autosar_middleware.md#w2-008) (DDS determinism), [W2-009](../W2_autosar_middleware.md#w2-009) (hypervisors), [W2-012](../W2_autosar_middleware.md#w2-012) (RTE consistency), [W5-008](../W5_skills_ai.md#w5-008) (integration skills)., [W7-020](../W7_asil_mixed_criticality_multicore.md#w7-020)..[W7-022](../W7_asil_mixed_criticality_multicore.md#w7-022), [W7-025](../W7_asil_mixed_criticality_multicore.md#w7-025), [W7-026](../W7_asil_mixed_criticality_multicore.md#w7-026), [G5-001](../G5_domain_deep_dive.md#g5-001), [G5-004](../G5_domain_deep_dive.md#g5-004), [G5-008](../G5_domain_deep_dive.md#g5-008), [G5-012](../G5_domain_deep_dive.md#g5-012), [G5-016](../G5_domain_deep_dive.md#g5-016), [G5-020](../G5_domain_deep_dive.md#g5-020), [G5-024](../G5_domain_deep_dive.md#g5-024), [G5-028](../G5_domain_deep_dive.md#g5-028), [G5-032](../G5_domain_deep_dive.md#g5-032) |
 | Duration | Weeksâ€“months; often the critical path. |
 
 **Pattern:** "Incomplete requirements + no system-level architecture + no interface governance = integration as discovery" (W1 cross-cutting). This is the single most cited root cause of late integration surprises.
@@ -204,7 +204,7 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Stakeholders | Test engineers, developers, quality/safety managers, testing service providers. |
 | Tool categories | Unit/component (VectorCAST, Tessy, GoogleTest/GoogleMock, Parasoft), MIL/SIL (MATLAB/Simulink, dSPACE), HIL (dSPACE, NI, OPAL-RT, AVL), test management (Polarion, Codebeamer). |
 | Standards | ISO 26262 Part 4/5/6, ASPICE SWE.4â€“SWE.6, ASAM XIL, ISO 29119. |
-| Problems | W3-001..W3-038 (38 records), W4-018 (HIL scarcity), W4-019 (vECU fidelity), W4-020 (CI/CD suitability), W4-021 (build times), W4-029 (test tool interop)., W7-015, W7-017, W7-025, G5-006, G5-010, G5-014, G5-018, G5-022 |
+| Problems | [W3-001](../W3_testing_validation.md#w3-001)..[W3-038](../W3_testing_validation.md#w3-038) (38 records), [W4-018](../W4_toolchain_standards.md#w4-018) (HIL scarcity), [W4-019](../W4_toolchain_standards.md#w4-019) (vECU fidelity), [W4-020](../W4_toolchain_standards.md#w4-020) (CI/CD suitability), [W4-021](../W4_toolchain_standards.md#w4-021) (build times), [W4-029](../W4_toolchain_standards.md#w4-029) (test tool interop)., [W7-015](../W7_asil_mixed_criticality_multicore.md#w7-015), [W7-017](../W7_asil_mixed_criticality_multicore.md#w7-017), [W7-025](../W7_asil_mixed_criticality_multicore.md#w7-025), [G5-006](../G5_domain_deep_dive.md#g5-006), [G5-010](../G5_domain_deep_dive.md#g5-010), [G5-014](../G5_domain_deep_dive.md#g5-014), [G5-018](../G5_domain_deep_dive.md#g5-018), [G5-022](../G5_domain_deep_dive.md#g5-022) |
 | Duration | **Dominant cost:** up to ~50% of total software development cost (Boehm/Basili 2001, cited in ISO 26262 context); V&V is the most time-consuming activity (47% of ~600 professionals, Perforce 2024). |
 
 **Key metrics (sourced):**
@@ -228,7 +228,7 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Stakeholders | Validation engineers, test drivers, homologation teams, safety engineers, OEMs. |
 | Tool categories | Test fleet management (CONiX.tfs), data loggers, scenario databases, track instrumentation. |
 | Standards | Euro NCAP, UNECE R10/R155/R156, ISO 26262, SOTIF (ISO 21448), regional type approval. |
-| Problems | W3-017 (proving-ground scope explosion), W3-018 (ADAS scenario coverage/completeness), W3-019 (simulation flakiness), W3-020 (scenario reuse unsafe), W3-021 (environmental/EMC/durability physical), W3-022 (test fleet/data inefficiency), W4-017 (SOTIF doesn't scale), W4-015 (UNECE R155)., G5-010, G5-014, G5-015 |
+| Problems | [W3-017](../W3_testing_validation.md#w3-017) (proving-ground scope explosion), [W3-018](../W3_testing_validation.md#w3-018) (ADAS scenario coverage/completeness), [W3-019](../W3_testing_validation.md#w3-019) (simulation flakiness), [W3-020](../W3_testing_validation.md#w3-020) (scenario reuse unsafe), [W3-021](../W3_testing_validation.md#w3-021) (environmental/EMC/durability physical), [W3-022](../W3_testing_validation.md#w3-022) (test fleet/data inefficiency), [W4-017](../W4_toolchain_standards.md#w4-017) (SOTIF doesn't scale), [W4-015](../W4_toolchain_standards.md#w4-015) (UNECE R155)., [G5-010](../G5_domain_deep_dive.md#g5-010), [G5-014](../G5_domain_deep_dive.md#g5-014), [G5-015](../G5_domain_deep_dive.md#g5-015) |
 | Duration | Monthsâ€“years; track availability and weather dependent. |
 
 ---
@@ -244,7 +244,7 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Stakeholders | Safety engineers, cybersecurity engineers, quality managers, auditors, regulators. |
 | Tool categories | Safety tools (medini analyze, PREEvision, SCADE), TARA tools (ThreatGet), ALM traceability, compliance reporting. |
 | Standards | ISO 26262, ISO/SAE 21434, ISO 21448 (SOTIF), ISO 24089, ASPICE, UNECE R155/R156/R10, MISRA Compliance:2020, tool qualification (ISO 26262 Part 8). |
-| Problems | W1-014 (standards fragmentation), W3-025 (compliance doc burden for testing), W3-034 (safety validation statistical evidence), W4-011 (ISO 26262 overhead), W4-012 (safety case maintenance), W4-013 (ASPICE overhead), W4-014 (ISO/SAE 21434 integration), W4-015 (UNECE R155), W4-026 (standards/regional fragmentation)., W7-001..W7-009, W7-013, W7-024, G5-011, G5-015, G5-026, G5-030 |
+| Problems | [W1-014](../W1_requirements_system.md#w1-014) (standards fragmentation), [W3-025](../W3_testing_validation.md#w3-025) (compliance doc burden for testing), [W3-034](../W3_testing_validation.md#w3-034) (safety validation statistical evidence), [W4-011](../W4_toolchain_standards.md#w4-011) (ISO 26262 overhead), [W4-012](../W4_toolchain_standards.md#w4-012) (safety case maintenance), [W4-013](../W4_toolchain_standards.md#w4-013) (ASPICE overhead), [W4-014](../W4_toolchain_standards.md#w4-014) (ISO/SAE 21434 integration), [W4-015](../W4_toolchain_standards.md#w4-015) (UNECE R155), [W4-026](../W4_toolchain_standards.md#w4-026) (standards/regional fragmentation)., [W7-001](../W7_asil_mixed_criticality_multicore.md#w7-001)..[W7-009](../W7_asil_mixed_criticality_multicore.md#w7-009), [W7-013](../W7_asil_mixed_criticality_multicore.md#w7-013), [W7-024](../W7_asil_mixed_criticality_multicore.md#w7-024), [G5-011](../G5_domain_deep_dive.md#g5-011), [G5-015](../G5_domain_deep_dive.md#g5-015), [G5-026](../G5_domain_deep_dive.md#g5-026), [G5-030](../G5_domain_deep_dive.md#g5-030) |
 | Duration | Continuous; peaks before release. |
 
 ---
@@ -260,7 +260,7 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Stakeholders | Release managers, manufacturing engineers, quality, suppliers. |
 | Tool categories | Build systems (Jenkins/GitLab/GitHub Actions, safety-qualified variants), flashing tools, EOL test rigs, PLM. |
 | Standards | ISO 26262 Part 7 (production), IATF 16949, UNECE R156 (SUMS), ISO 24089. |
-| Problems | W2-010 (OTA/FOTA complexity seeds here), W4-016 (UNECE R156/ISO 24089 update engineering), W4-020 (CI/CD unsuitable for safety-critical), W4-021 (long build times), W6-001..W6-030 (bootloader & flash programming: standardisation, secure boot, memory layout, UDS flash, power transients, recovery, testing, manufacturing/EOL, toolchain, OTA orchestration)., W7-024, W7-027, G5-003, G5-007, G5-011, G5-027, G5-031 |
+| Problems | [W2-010](../W2_autosar_middleware.md#w2-010) (OTA/FOTA complexity seeds here), [W4-016](../W4_toolchain_standards.md#w4-016) (UNECE R156/ISO 24089 update engineering), [W4-020](../W4_toolchain_standards.md#w4-020) (CI/CD unsuitable for safety-critical), [W4-021](../W4_toolchain_standards.md#w4-021) (long build times), [W6-001](../W6_bootloader_flash.md#w6-001)..[W6-030](../W6_bootloader_flash.md#w6-030) (bootloader & flash programming: standardisation, secure boot, memory layout, UDS flash, power transients, recovery, testing, manufacturing/EOL, toolchain, OTA orchestration)., [W7-024](../W7_asil_mixed_criticality_multicore.md#w7-024), [W7-027](../W7_asil_mixed_criticality_multicore.md#w7-027), [G5-003](../G5_domain_deep_dive.md#g5-003), [G5-007](../G5_domain_deep_dive.md#g5-007), [G5-011](../G5_domain_deep_dive.md#g5-011), [G5-027](../G5_domain_deep_dive.md#g5-027), [G5-031](../G5_domain_deep_dive.md#g5-031) |
 | Duration | Weeksâ€“months per release; multiple releases per program. |
 
 ---
@@ -276,7 +276,7 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Stakeholders | Field service, OTA engineers, quality, cybersecurity, OEMs. |
 | Tool categories | OTA platforms, telematics, field data analytics, diagnostics (UDS/DoIP). |
 | Standards | UNECE R156, ISO 24089, ISO/SAE 21434, UNECE R155. |
-| Problems | G1-007 (lifecycle mismatch / obsolescence), G1-035 (chip shortages delay validation), W2-010 (OTA/FOTA complexity), W4-016 (update engineering complexity)., G5-003, G5-011, G5-015, G5-019, G5-031 |
+| Problems | [G1-007](../G1_semiconductor_hardware.md#g1-007) (lifecycle mismatch / obsolescence), [G1-035](../G1_semiconductor_hardware.md#g1-035) (chip shortages delay validation), [W2-010](../W2_autosar_middleware.md#w2-010) (OTA/FOTA complexity), [W4-016](../W4_toolchain_standards.md#w4-016) (update engineering complexity)., [G5-003](../G5_domain_deep_dive.md#g5-003), [G5-011](../G5_domain_deep_dive.md#g5-011), [G5-015](../G5_domain_deep_dive.md#g5-015), [G5-019](../G5_domain_deep_dive.md#g5-019), [G5-031](../G5_domain_deep_dive.md#g5-031) |
 | Duration | Vehicle lifetime (15+ years) â€” the longest stage. |
 
 **Structural mismatch:** Vehicle service life is 15+ years while semiconductors reach EOL in <7 years (G1-007). Obsolescence, last-time buys, and ECU redesigns dominate this stage.
@@ -287,13 +287,13 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 
 | Concern | Affected stages | Key problems |
 |---|---|---|
-| Traceability (req â†’ code â†’ tests â†’ safety) | 1â€“9 | W1-003, W3-023, W4-007 |
-| Variant management | 1, 2, 4, 6, 7, 9, 10 | W1-011, W2-011, W3-011, W4-005, W7-024, G5-003, G5-007, G5-027, G5-031 |
-| Change management / late changes | 1â€“10 | W1-005, W1-017, W4-012 |
-| Compliance / standards | 1â€“10 | W1-014, W3-025, W4-011, W4-013, W4-014, W4-026 |
-| Toolchain fragmentation | 1â€“10 | W4-001, W4-023, W4-028 |
-| Human skills | 1â€“10 | W1-015, W2-019, W3-038, W4-022, W5-001..W5-025 |
-| Semiconductor/hardware dependency | 0, 2, 3, 5, 6, 10 | G1-001..G1-035 |
+| Traceability (req â†’ code â†’ tests â†’ safety) | 1â€“9 | [W1-003](../W1_requirements_system.md#w1-003), [W3-023](../W3_testing_validation.md#w3-023), [W4-007](../W4_toolchain_standards.md#w4-007) |
+| Variant management | 1, 2, 4, 6, 7, 9, 10 | [W1-011](../W1_requirements_system.md#w1-011), [W2-011](../W2_autosar_middleware.md#w2-011), [W3-011](../W3_testing_validation.md#w3-011), [W4-005](../W4_toolchain_standards.md#w4-005), [W7-024](../W7_asil_mixed_criticality_multicore.md#w7-024), [G5-003](../G5_domain_deep_dive.md#g5-003), [G5-007](../G5_domain_deep_dive.md#g5-007), [G5-027](../G5_domain_deep_dive.md#g5-027), [G5-031](../G5_domain_deep_dive.md#g5-031) |
+| Change management / late changes | 1â€“10 | [W1-005](../W1_requirements_system.md#w1-005), [W1-017](../W1_requirements_system.md#w1-017), [W4-012](../W4_toolchain_standards.md#w4-012) |
+| Compliance / standards | 1â€“10 | [W1-014](../W1_requirements_system.md#w1-014), [W3-025](../W3_testing_validation.md#w3-025), [W4-011](../W4_toolchain_standards.md#w4-011), [W4-013](../W4_toolchain_standards.md#w4-013), [W4-014](../W4_toolchain_standards.md#w4-014), [W4-026](../W4_toolchain_standards.md#w4-026) |
+| Toolchain fragmentation | 1â€“10 | [W4-001](../W4_toolchain_standards.md#w4-001), [W4-023](../W4_toolchain_standards.md#w4-023), [W4-028](../W4_toolchain_standards.md#w4-028) |
+| Human skills | 1â€“10 | [W1-015](../W1_requirements_system.md#w1-015), [W2-019](../W2_autosar_middleware.md#w2-019), [W3-038](../W3_testing_validation.md#w3-038), [W4-022](../W4_toolchain_standards.md#w4-022), [W5-001](../W5_skills_ai.md#w5-001)..[W5-025](../W5_skills_ai.md#w5-025) |
+| Semiconductor/hardware dependency | 0, 2, 3, 5, 6, 10 | [G1-001](../G1_semiconductor_hardware.md#g1-001)..[G1-035](../G1_semiconductor_hardware.md#g1-035) |
 
 ---
 
@@ -304,8 +304,8 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Verification & validation | ~47% (most time-consuming) | Perforce 2024 (~600 professionals) |
 | Software testing (cost share) | Up to ~50% of total dev cost | Boehm/Basili 2001, cited ISO 26262 context |
 | Documentation (compliance) | ~41% (2nd most time-consuming) | Perforce 2024 |
-| Data transformation / reconciliation ("glue work") | 10â€“30% (estimate) | W4-001 (hypothesis, not independently quantified) |
-| Requirements-driven rework | 35â€“45% of total rework (cross-industry) | Capers Jones / Namcook (W1-012) |
+| Data transformation / reconciliation ("glue work") | 10â€“30% (estimate) | [W4-001](../W4_toolchain_standards.md#w4-001) (hypothesis, not independently quantified) |
+| Requirements-driven rework | 35â€“45% of total rework (cross-industry) | Capers Jones / Namcook ([W1-012](../W1_requirements_system.md#w1-012)) |
 
 ---
 
@@ -314,13 +314,13 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 Nominal (V-model): requirements â†’ design â†’ code â†’ unit test â†’ integration test â†’ system test â†’ acceptance, with each left-side artefact mirrored on the right.
 
 Reality (research findings):
-- Requirements are ambiguous and incomplete at intake (W1-001, W1-006); suppliers fill gaps with assumptions.
-- Architecture is defined late and inconsistently (W1-008); no single source of truth (W1-017).
-- Integration becomes discovery (W1-006, W1-007).
-- Testing is the dominant cost and is incomplete under time pressure (W3-026).
-- Compliance evidence is assembled late and manually (W3-025, W4-011).
-- Late changes propagate poorly (W1-005, W4-012).
-- Shift-left ambition (33% implemented) lags reality (W3-031).
+- Requirements are ambiguous and incomplete at intake ([W1-001](../W1_requirements_system.md#w1-001), [W1-006](../W1_requirements_system.md#w1-006)); suppliers fill gaps with assumptions.
+- Architecture is defined late and inconsistently ([W1-008](../W1_requirements_system.md#w1-008)); no single source of truth ([W1-017](../W1_requirements_system.md#w1-017)).
+- Integration becomes discovery (W1-006, [W1-007](../W1_requirements_system.md#w1-007)).
+- Testing is the dominant cost and is incomplete under time pressure ([W3-026](../W3_testing_validation.md#w3-026)).
+- Compliance evidence is assembled late and manually ([W3-025](../W3_testing_validation.md#w3-025), [W4-011](../W4_toolchain_standards.md#w4-011)).
+- Late changes propagate poorly ([W1-005](../W1_requirements_system.md#w1-005), [W4-012](../W4_toolchain_standards.md#w4-012)).
+- Shift-left ambition (33% implemented) lags reality ([W3-031](../W3_testing_validation.md#w3-031)).
 
 ---
 
@@ -330,7 +330,7 @@ Reality (research findings):
 - W1 (Requirements & System Engineering), W2 (AUTOSAR & Middleware), W3 (Testing & Validation), W4 (Toolchain & Standards).
 - DOMAIN_MAP.md (domains, ECUs, networks, standards, stakeholders).
 - Part II book chapters 5â€“13 (Requirements, System Engineering, Software Design, AUTOSAR, Configuration, Integration, Testing, HIL/Vehicle, Release).
-- Perforce 2024 State of Automotive Software Development Report; ACM ICSE-SEIP 2022; KPIT 2025; HCLTech 2025; Boehm/Basili 2001 (cited in ISO 26262 context); Capers Jones/Namcook (W1-012).
+- Perforce 2024 State of Automotive Software Development Report; ACM ICSE-SEIP 2022; KPIT 2025; HCLTech 2025; Boehm/Basili 2001 (cited in ISO 26262 context); Capers Jones/Namcook ([W1-012](../W1_requirements_system.md#w1-012)).
 
 ---
 
@@ -410,7 +410,7 @@ See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_I
 | G11-017 | Stage 6 (Testing & Validation) | Test infrastructure for cross-domain validation |
 | G11-018 | Stage 7–10 (Vehicle Validation → Field) | Last-time-buy, obsolescence, and EOL coordination |
 
-| G6-001 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
+| [G6-001](../KNOWLEDGE_INDEX.md#g6-001) | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
 | G6-002 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
 | G6-003 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
 | G6-004 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
@@ -437,13 +437,13 @@ See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_I
 | G6-025 | Stage 7–10 (Vehicle Validation → Field) | Semiconductor obsolescence impact assessment |
 | G6-026 | Stage 7–10 (Vehicle Validation → Field) | Semiconductor obsolescence impact assessment |
 | G6-027 | Stage 7–10 (Vehicle Validation → Field) | Semiconductor obsolescence impact assessment |
-| G7-001 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality partitioning without FFI evidence |
+| [G7-001](../KNOWLEDGE_INDEX.md#g7-001) | Stage 5–6 (Software Integration → Testing) | Mixed-criticality partitioning without FFI evidence |
 | G7-002 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality partitioning without FFI evidence |
 | G7-003 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality partitioning without FFI evidence |
 | G7-004 | Stage 7–10 (Vehicle Validation → Field) | Zonal mixed-criticality FFI evidence gaps |
 | G7-005 | Stage 7–10 (Vehicle Validation → Field) | Zonal mixed-criticality FFI evidence gaps |
 | G7-006 | Stage 7–10 (Vehicle Validation → Field) | Zonal mixed-criticality FFI evidence gaps |
-| G8-001 | Stage 4–5 (Software Integration) | Chip packaging variation impact on ECU configuration |
+| [G8-001](../KNOWLEDGE_INDEX.md#g8-001) | Stage 4–5 (Software Integration) | Chip packaging variation impact on ECU configuration |
 | G8-002 | Stage 4–5 (Software Integration) | Chip packaging variation impact on ECU configuration |
 | G8-003 | Stage 4–5 (Software Integration) | Chip packaging variation impact on ECU configuration |
 | G8-004 | Stage 4–5 (Software Integration) | Chip packaging variation impact on ECU configuration |
@@ -458,11 +458,11 @@ See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_I
 | G8-013 | Stage 5–6 (Software Integration → Testing) | Semiconductor lot-to-lot electrical variation verification |
 | G8-014 | Stage 5–6 (Software Integration → Testing) | Semiconductor lot-to-lot electrical variation verification |
 | G8-015 | Stage 5–6 (Software Integration → Testing) | Semiconductor lot-to-lot electrical variation verification |
-| G9-001 | Stage 5–6 (Software Integration → Testing) | Body domain electrification with mixed ASIL levels validation |
+| [G9-001](../KNOWLEDGE_INDEX.md#g9-001) | Stage 5–6 (Software Integration → Testing) | Body domain electrification with mixed ASIL levels validation |
 | G9-002 | Stage 5–6 (Software Integration → Testing) | Body domain electrification with mixed ASIL levels validation |
 | G9-003 | Stage 5–6 (Software Integration → Testing) | Body domain electrification with mixed ASIL levels validation |
 | G9-004 | Stage 5–6 (Software Integration → Testing) | Body domain electrification with mixed ASIL levels validation |
-| G10-001 | Stage 4–5 (Software Integration) | PMIC regulatory compliance gap analysis |
+| [G10-001](../KNOWLEDGE_INDEX.md#g10-001) | Stage 4–5 (Software Integration) | PMIC regulatory compliance gap analysis |
 | G10-002 | Stage 4–5 (Software Integration) | PMIC regulatory compliance gap analysis |
 | G10-003 | Stage 4–5 (Software Integration) | PMIC regulatory compliance gap analysis |
 | G10-004 | Stage 4–5 (Software Integration) | PMIC regulatory compliance gap analysis |

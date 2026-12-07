@@ -3,7 +3,7 @@
 **Workstream:** W7 (ASIL / mixed-criticality / multicore / multi-partition / SWC-BSW-MCAL integration)
 **Scope:** Problem discovery, root-cause analysis, evidence and unanswered questions for ASIL A/B/C/D implications, testing and cross-ASIL/QM issues in SW component design, multicore and multi-partition systems, application integration, BSW stack integration and MCAL challenges — across the lifecycle (architecture, design, integration, V&V, production, service, OTA).
 **Date:** 2026-11-16
-**Status:** Verify (Tier 2) — records complete (W7-001..W7-030). Integration into indices/artefacts/book (Phase D) pending.
+**Status:** Verify (Tier 2) — records complete ([W7-001](W7_asil_mixed_criticality_multicore.md#w7-001)..[W7-030](W7_asil_mixed_criticality_multicore.md#w7-030)). Integration into indices/artefacts/book (Phase D) pending.
 **Method:** ISO 26262 series, AUTOSAR Classic/Adaptive SWS, MCU safety manuals, and repo-internal cross-reference (W1/W2/W3/W4/W5/W6, G1–G4). No numbers invented; quantitative claims only where sourced.
 
 ---
@@ -20,12 +20,13 @@ Key tensions:
 - **Configuration vs. code:** BSW/MCAL safety lives mostly in configuration; review focuses on code and misses it.
 - **Testing vs. analysis:** testing alone cannot prove FFI; analysis alone cannot prove timing — both are required, neither is sufficient.
 
-This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (testing), G1 (silicon), G2 (domains), W6 (bootloader). Canonical cross-refs: W2-004 (FFI), W2-006/W2-013 (multicore/scheduling), W2-009 (hypervisor), W2-012 (RTE contract), W2-018 (ASIL-B gap), W1-010 (timing), G1-020/021 (MCAL), W6-017/W6-021 (MCAL/BSW-bootloader).
+This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (testing), G1 (silicon), G2 (domains), W6 (bootloader). Canonical cross-refs: [W2-004](W2_autosar_middleware.md#w2-004) (FFI), [W2-006](W2_autosar_middleware.md#w2-006)/[W2-013](W2_autosar_middleware.md#w2-013) (multicore/scheduling), [W2-009](W2_autosar_middleware.md#w2-009) (hypervisor), [W2-012](W2_autosar_middleware.md#w2-012) (RTE contract), [W2-018](W2_autosar_middleware.md#w2-018) (ASIL-B gap), [W1-010](W1_requirements_system.md#w1-010) (timing), [G1-020](G1_semiconductor_hardware.md#g1-020)/021 (MCAL), [W6-017](W6_bootloader_flash.md#w6-017)/[W6-021](W6_bootloader_flash.md#w6-021) (MCAL/BSW-bootloader).
 
 ---
 
 ## 2. Problem Catalogue
 
+<a id="w7-001" name="w7-001"></a>
 ### W7-001 — ASIL-A implication set (design, process, testing, evidence)
 
 - **Domain:** Functional safety / ASIL-A
@@ -45,17 +46,18 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** High (ASIL-profile checklists, work-product completeness checks).
 - **AI applicability:** Medium (tailoring assistant, evidence-gap finder; human signs off).
 - **Human approval:** Mandatory (safety manager confirms ASIL-A tailoring).
-- **Evidence/sources:** ISO 26262 (ASIL-dependent requirements); W1-014 (compliance overhead); W2-018 (ASIL gap context).
+- **Evidence/sources:** ISO 26262 (ASIL-dependent requirements); [W1-014](W1_requirements_system.md#w1-014) (compliance overhead); [W2-018](W2_autosar_middleware.md#w2-018) (ASIL gap context).
 - **Confidence:** High.
 - **Unanswered questions:** What is the measured cost delta ASIL-A vs QM in series programs?
 - **Lesson learnt:** ASIL-A fails at audits, not on the road — missing tailoring rationale and thin integration-test evidence are the two repeat findings.
 - **AI-ready guideline:** IF component is ASIL-A THEN enforce ASIL-A work-product checklist (tailoring rationale + systematic-fault measures + integration test evidence) WITH checklist artefact in ALM GATE safety-manager approval.
 
+<a id="w7-002" name="w7-002"></a>
 ### W7-002 — ASIL-B implication set (design, process, testing, evidence)
 
 - **Domain:** Functional safety / ASIL-B
 - **Lifecycle stage:** Architecture, design, integration, V&V
-- **Problem:** ASIL-B is the most common target for consolidated/zonal software (and Adaptive's historical ceiling — W2-018), yet teams lack a crisp B-vs-A and B-vs-C boundary: which analyses (FMEA/FTA depth, dependent-failure analysis scope), which test methods (fault injection, robustness), and which architectural mechanisms (redundancy vs. monitoring) are mandatory at B.
+- **Problem:** ASIL-B is the most common target for consolidated/zonal software (and Adaptive's historical ceiling — [W2-018](W2_autosar_middleware.md#w2-018)), yet teams lack a crisp B-vs-A and B-vs-C boundary: which analyses (FMEA/FTA depth, dependent-failure analysis scope), which test methods (fault injection, robustness), and which architectural mechanisms (redundancy vs. monitoring) are mandatory at B.
 - **Who:** Safety architects, system engineers, V&V leads.
 - **Root cause:** ASIL-B sits at the inflection where single-point-fault metrics and FFI obligations bite, but guidance is interpreted per-project.
 - **Contributing factors:** Adaptive-targets-B legacy; mixed B/D consolidation without re-analysis; supplier B-claims without evidence packages.
@@ -70,12 +72,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** Medium (metric calculators tied to architecture model; AoU tracker).
 - **AI applicability:** Medium (assumption-coverage checks, evidence-package completeness).
 - **Human approval:** Mandatory (safety case sign-off).
-- **Evidence/sources:** ISO 26262-4/-5/-9; W2-018; W1-016 (zonal challenges).
+- **Evidence/sources:** ISO 26262-4/-5/-9; [W2-018](W2_autosar_middleware.md#w2-018); [W1-016](W1_requirements_system.md#w1-016) (zonal challenges).
 - **Confidence:** High.
 - **Unanswered questions:** What fraction of ASIL-B claims on consolidated SoCs survive independent assessment first pass?
 - **Lesson learnt:** ASIL-B programs die in the assumption log — untracked AoUs from SEooC components invalidate the safety case at assessment time.
 - **AI-ready guideline:** IF ASIL-B on shared compute THEN require SPFM/LFM computation + dependent-failure analysis + AoU register WITH safety-case artefact GATE independent safety assessor.
 
+<a id="w7-003" name="w7-003"></a>
 ### W7-003 — ASIL-C implication set (design, process, testing, evidence)
 
 - **Domain:** Functional safety / ASIL-C
@@ -101,6 +104,7 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Lesson learnt:** ASIL-C assessments fail on independence and HSI — the code is usually fine, the verification organisation and interface evidence are not.
 - **AI-ready guideline:** IF ASIL-C THEN enforce verification-independence matrix (author≠reviewer≠tester) + HSI test coverage WITH independence/HSI evidence GATE independent assessor.
 
+<a id="w7-004" name="w7-004"></a>
 ### W7-004 — ASIL-D implication set (design, process, testing, evidence)
 
 - **Domain:** Functional safety / ASIL-D
@@ -120,12 +124,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** Medium (D-completeness dashboard across methods, tools, evidence).
 - **AI applicability:** Low-Medium (completeness checks only; no AI safety judgement).
 - **Human approval:** Mandatory at every D gate (assessor).
-- **Evidence/sources:** ISO 26262 (all parts); W2-004/W2-018; W3 testing depth; G2-ASIL-D domains.
+- **Evidence/sources:** ISO 26262 (all parts); [W2-004](W2_autosar_middleware.md#w2-004)/[W2-018](W2_autosar_middleware.md#w2-018); W3 testing depth; G2-ASIL-D domains.
 - **Confidence:** High.
 - **Unanswered questions:** What is the true cost multiplier QM→D for equivalent software functionality in series production?
 - **Lesson learnt:** ASIL-D is a process and evidence discipline first, a technical challenge second — programs that plan the D upgrade path explicitly pass; those that "test into D" fail.
 - **AI-ready guideline:** IF ASIL-D THEN require D-completeness dashboard (methods + independence + tool qualification + FFI + change discipline) green before assessment WITH dashboard export GATE external assessor.
 
+<a id="w7-005" name="w7-005"></a>
 ### W7-005 — QM components: obligations, limits, and misuse
 
 - **Domain:** Functional safety / QM
@@ -145,12 +150,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** High (shared-resource vs ASIL matrix → FFI obligation flag).
 - **AI applicability:** Medium (interference-path enumeration assistant).
 - **Human approval:** Required (safety manager confirms QM/ASIL boundary rationale).
-- **Evidence/sources:** ISO 26262-6 Ann. D (coexistence); W2-004; W2-009.
+- **Evidence/sources:** ISO 26262-6 Ann. D (coexistence); [W2-004](W2_autosar_middleware.md#w2-004); [W2-009](W2_autosar_middleware.md#w2-009).
 - **Confidence:** High.
 - **Unanswered questions:** How many QM→ASIL reuses in current platform programs have documented gap analyses?
 - **Lesson learnt:** Every painful FFI finding I have seen started as "it's only QM" — the label was right, the shared-resource analysis was missing.
 - **AI-ready guideline:** IF QM software shares any resource with ASIL software THEN raise FFI obligation on the ASIL side WITH shared-resource matrix GATE safety-manager approval.
 
+<a id="w7-006" name="w7-006"></a>
 ### W7-006 — Freedom from interference: memory interference
 
 - **Domain:** Mixed-criticality / FFI
@@ -159,7 +165,7 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Who:** Safety architects, MCAL/integration engineers, SoC engineers.
 - **Root cause:** Interference channels enumerated late or never; MPU/MMU/DMA treated as bring-up detail, not safety mechanism.
 - **Contributing factors:** Complex SoC interconnects; vendor safety-manual assumptions unimplemented; multi-vendor BSW touching MPU setup.
-- **Technical limitations:** Requires memory partitioning + verified configuration + DMA control + stack/heap isolation; cache effects complicate worst-case reasoning (W1-010).
+- **Technical limitations:** Requires memory partitioning + verified configuration + DMA control + stack/heap isolation; cache effects complicate worst-case reasoning ([W1-010](W1_requirements_system.md#w1-010)).
 - **Tool limitations:** Static configuration checks exist but cross-tool MPU consistency (BSW vs. app vs. bootloader) rarely verified end-to-end.
 - **Process limitations:** No memory-interference test/analysis owner.
 - **Frequency/severity:** High on consolidated SoCs; severity up to ASIL-D.
@@ -170,20 +176,21 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** High (MPU-map consistency checks, DMA-master inventory, forbidden-access tests).
 - **AI applicability:** Medium (configuration cross-checks, interference-path enumeration).
 - **Human approval:** Mandatory (safety architect signs memory-partitioning argument).
-- **Evidence/sources:** ISO 26262-6 Ann. D; MCU safety manuals; W2-004; G1 (memory wall/interconnect).
+- **Evidence/sources:** ISO 26262-6 Ann. D; MCU safety manuals; [W2-004](W2_autosar_middleware.md#w2-004); G1 (memory wall/interconnect).
 - **Confidence:** High.
 - **Unanswered questions:** What is the field escape rate attributable to memory-partitioning misconfiguration?
 - **Lesson learnt:** Memory FFI is a configuration problem wearing an architecture costume — the diagram is always correct, the MPU table is where it breaks.
 - **AI-ready guideline:** IF mixed-criticality on shared memory THEN require machine-checked MPU/MMU map + DMA-master allow-list + forbidden-access negative tests WITH map + test report GATE safety architect.
 
+<a id="w7-007" name="w7-007"></a>
 ### W7-007 — Freedom from interference: timing interference
 
 - **Domain:** Mixed-criticality / FFI
 - **Lifecycle stage:** Architecture, design, integration, V&V
 - **Problem:** Shared CPUs, buses, and interconnects let QM/lower-ASIL load delay higher-ASIL execution beyond deadlines. WCET estimates invalidated by cache, contention, and interrupt storms; no timing budget enforcement at runtime.
 - **Who:** Timing analysts, OS/integration engineers, safety architects.
-- **Root cause:** Timing analysis unsolved for modern SoCs (W1-010); budgets assigned but not measured or enforced.
-- **Contributing factors:** Multicore contention; Ethernet/CAN congestion; badly-bounded interrupt loads; middleware jitter (W2-007/W2-008).
+- **Root cause:** Timing analysis unsolved for modern SoCs ([W1-010](W1_requirements_system.md#w1-010)); budgets assigned but not measured or enforced.
+- **Contributing factors:** Multicore contention; Ethernet/CAN congestion; badly-bounded interrupt loads; middleware jitter ([W2-007](W2_autosar_middleware.md#w2-007)/[W2-008](W2_autosar_middleware.md#w2-008)).
 - **Technical limitations:** Requires bounded interference (time partitioning, budget enforcement, priority design) + measurement + analysis; full proof generally infeasible — argument is assurance-case based.
 - **Tool limitations:** Timing tools model single-core well, multicore/shared-interconnect poorly.
 - **Process limitations:** Timing validation left to HIL/vehicle testing; no timing owner per cause chain.
@@ -195,12 +202,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** Medium (budget tracking, schedule simulation, runtime deadline-miss logging).
 - **AI applicability:** Medium (timing-anomaly detection from traces; no timing proof).
 - **Human approval:** Mandatory (timing safety case).
-- **Evidence/sources:** ISO 26262-6; W1-010; W1-018; W2-006/W2-013; SAE timing literature.
+- **Evidence/sources:** ISO 26262-6; [W1-010](W1_requirements_system.md#w1-010); [W1-018](W1_requirements_system.md#w1-018); [W2-006](W2_autosar_middleware.md#w2-006)/[W2-013](W2_autosar_middleware.md#w2-013); SAE timing literature.
 - **Confidence:** High.
 - **Unanswered questions:** What deadline-miss rates are observed in-field for consolidated mixed-criticality ECUs?
 - **Lesson learnt:** Timing FFI is won by budgets with teeth — runtime enforcement (budget monitors, watchdogs) catches what analysis misses, and measurement on target beats simulation every time.
 - **AI-ready guideline:** IF mixed-criticality shares execution resources THEN require per-partition timing budgets + runtime enforcement + target measurement WITH timing annex GATE safety architect.
 
+<a id="w7-008" name="w7-008"></a>
 ### W7-008 — Freedom from interference: execution / control-flow interference
 
 - **Domain:** Mixed-criticality / FFI
@@ -220,12 +228,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** High (privilege/access-matrix checks, watchdog-independence checks).
 - **AI applicability:** Medium (over-permissive access detection).
 - **Human approval:** Mandatory (safety architect signs execution-FFI argument).
-- **Evidence/sources:** AUTOSAR SWS OS; ISO 26262-6 Ann. D; W2-004/W2-006; W7-006/W7-007.
+- **Evidence/sources:** AUTOSAR SWS OS; ISO 26262-6 Ann. D; [W2-004](W2_autosar_middleware.md#w2-004)/[W2-006](W2_autosar_middleware.md#w2-006); [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006)/[W7-007](W7_asil_mixed_criticality_multicore.md#w7-007).
 - **Confidence:** High.
 - **Unanswered questions:** How many production OS configurations grant QM code supervisor-mode access?
 - **Lesson learnt:** The watchdog must never trust the watched — every watchdog-defeat incident traces to QM-context servicing or shared-window configuration.
 - **AI-ready guideline:** IF mixed-criticality shares an OS THEN require least-privilege access matrix + ASIL-owned watchdog supervision WITH OS-access audit + watchdog-independence test GATE safety architect.
 
+<a id="w7-009" name="w7-009"></a>
 ### W7-009 — QM–ASIL coupling through shared libraries and common-cause paths
 
 - **Domain:** Mixed-criticality / dependent failure
@@ -245,12 +254,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** Medium (shared-element inventory vs. ASIL claims → coupling flags).
 - **AI applicability:** Medium (coupling-path enumeration from BOM/dependency data).
 - **Human approval:** Mandatory (DFA sign-off).
-- **Evidence/sources:** ISO 26262-9 §7; W5 (reuse/systematic faults); W7-002/W7-004.
+- **Evidence/sources:** ISO 26262-9 §7; W5 (reuse/systematic faults); [W7-002](W7_asil_mixed_criticality_multicore.md#w7-002)/[W7-004](W7_asil_mixed_criticality_multicore.md#w7-004).
 - **Confidence:** High.
 - **Unanswered questions:** What share of assessed programs evidence software common-cause paths vs. asserting independence?
 - **Lesson learnt:** Independence is guilty until proven innocent — every shared compiler, library, and author is a coupling path until the DFA says otherwise with evidence.
 - **AI-ready guideline:** IF ASIL claim coexists with QM/shared elements THEN require coupling register (shared libs, tools, people, requirements) + DFA annex WITH coupling evidence GATE safety assessor.
 
+<a id="w7-010" name="w7-010"></a>
 ### W7-010 — SWC partitioning by ASIL (granularity, allocation, interface discipline)
 
 - **Domain:** SW component design / mixed-criticality
@@ -270,12 +280,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** High (ASIL-homogeneity metric per SWC; mixed-ASIL interface flags).
 - **AI applicability:** Medium (re-partitioning proposals; human decides).
 - **Human approval:** Required (architect + safety manager approve decomposition).
-- **Evidence/sources:** ISO 26262-6 (software architectural design); W2-011 (SWC design); W2-012 (RTE); W7-005.
+- **Evidence/sources:** ISO 26262-6 (software architectural design); [W2-011](W2_autosar_middleware.md#w2-011) (SWC design); [W2-012](W2_autosar_middleware.md#w2-012) (RTE); [W7-005](W7_asil_mixed_criticality_multicore.md#w7-005).
 - **Confidence:** High.
 - **Unanswered questions:** What ASIL-homogeneity threshold (e.g. % QM code in ASIL SWC) is economically optimal?
 - **Lesson learnt:** Mixed-ASIL SWCs tax every change — splitting by ASIL at architecture time is an order of magnitude cheaper than uplifting a mixed SWC under audit pressure.
 - **AI-ready guideline:** IF SWC contains mixed ASILs THEN flag for decomposition review and require per-port safety contract WITH homogeneity report GATE architect + safety manager.
 
+<a id="w7-011" name="w7-011"></a>
 ### W7-011 — Runnable-to-task mapping under ASIL constraints
 
 - **Domain:** SW component design / AUTOSAR OS
@@ -289,18 +300,19 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Process limitations:** No reviewer owns the runnable-to-task allocation argument; mapping changes post-integration without re-analysis.
 - **Frequency/severity:** Common on consolidated ECUs; severity up to ASIL-D where braking/steering runnables share tasks.
 - **Time/cost impact:** Late re-mapping forces RTE regeneration, re-test, and timing re-validation; extent unquantified.
-- **Downstream effects:** Priority inversion; FFI timing argument fails; W7-007 timing interference worsens.
-- **Existing solutions:** ASIL-aware task allocation, AUTOSAR OS priorities/preemption, blocking analysis, W7-010 SWC partitioning.
+- **Downstream effects:** Priority inversion; FFI timing argument fails; [W7-007](W7_asil_mixed_criticality_multicore.md#w7-007) timing interference worsens.
+- **Existing solutions:** ASIL-aware task allocation, AUTOSAR OS priorities/preemption, blocking analysis, [W7-010](W7_asil_mixed_criticality_multicore.md#w7-010) SWC partitioning.
 - **Why insufficient:** Allocation rules exist as guidance but are not machine-checked against the actual mapping.
 - **Automation feasibility:** High (mixed-ASIL task flags, priority/blocking consistency checks).
 - **AI applicability:** Medium (re-mapping proposals; human decides).
 - **Human approval:** Required (architect + safety manager approve task map).
-- **Evidence/sources:** ISO 26262-6 (software architectural design); AUTOSAR SWS OS; W2-011; W2-012; W7-007; W7-010.
+- **Evidence/sources:** ISO 26262-6 (software architectural design); AUTOSAR SWS OS; [W2-011](W2_autosar_middleware.md#w2-011); [W2-012](W2_autosar_middleware.md#w2-012); [W7-007](W7_asil_mixed_criticality_multicore.md#w7-007); [W7-010](W7_asil_mixed_criticality_multicore.md#w7-010).
 - **Confidence:** High.
 - **Unanswered questions:** What re-mapping cost is typical once integration testing has started?
 - **Lesson learnt:** Tasks are criticality boundaries, not just rate groups — a QM runnable in an ASIL-D task buys the whole task's failure modes.
 - **AI-ready guideline:** IF runnable set maps to shared OS tasks THEN require per-task ASIL ceiling + priority/preemption rationale WITH mapping report GATE architect + safety manager.
 
+<a id="w7-012" name="w7-012"></a>
 ### W7-012 — Data consistency across ASIL boundaries
 
 - **Domain:** Mixed-criticality / RTE communication
@@ -315,17 +327,18 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Frequency/severity:** Frequent on consolidated stacks; severity up to ASIL-D on actuation paths.
 - **Time/cost impact:** Race fixes late require interface redesign and regression; extent unquantified.
 - **Downstream effects:** Corrupted actuation commands; nondeterministic test results; safety-case data argument fails.
-- **Existing solutions:** AUTOSAR implicit/explicit communication, IOC, exclusive areas, E2E on top for transmission faults (W7-013).
+- **Existing solutions:** AUTOSAR implicit/explicit communication, IOC, exclusive areas, E2E on top for transmission faults ([W7-013](W7_asil_mixed_criticality_multicore.md#w7-013)).
 - **Why insufficient:** Mechanisms configured per signal, but safety-driven selection criteria and cross-core verification are routinely skipped.
 - **Automation feasibility:** High (unprotected shared-data detection, coherency-class consistency checks).
 - **AI applicability:** Medium (race-path enumeration from access graphs; human confirms).
 - **Human approval:** Required (safety engineer signs data-consistency classification).
-- **Evidence/sources:** ISO 26262-6 Ann. D; AUTOSAR SWS RTE; W2-012; W7-006; W7-011.
+- **Evidence/sources:** ISO 26262-6 Ann. D; AUTOSAR SWS RTE; [W2-012](W2_autosar_middleware.md#w2-012); [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006); [W7-011](W7_asil_mixed_criticality_multicore.md#w7-011).
 - **Confidence:** High.
 - **Unanswered questions:** What share of field data-corruption escapes trace to implicit/explicit misconfiguration?
 - **Lesson learnt:** Every cross-ASIL datum needs a named consistency mechanism, or the integration test will name it for you.
 - **AI-ready guideline:** IF data crosses ASIL boundaries THEN require declared coherency class + protection mechanism WITH consistency report GATE safety engineer.
 
+<a id="w7-013" name="w7-013"></a>
 ### W7-013 — End-to-end protection (E2E profiles, CRC/sequence)
 
 - **Domain:** Safety communication / E2E
@@ -345,12 +358,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** High (protect/check placement checks, profile-consistency verification, coverage-gap flags).
 - **AI applicability:** Medium (E2E gap detection; no residual-fault proof).
 - **Human approval:** Mandatory (safety manager signs E2E argument).
-- **Evidence/sources:** ISO 26262-4/6; AUTOSAR SWS E2E; W2-012; W2-013; W7-012.
+- **Evidence/sources:** ISO 26262-4/6; AUTOSAR SWS E2E; [W2-012](W2_autosar_middleware.md#w2-012); [W2-013](W2_autosar_middleware.md#w2-013); [W7-012](W7_asil_mixed_criticality_multicore.md#w7-012).
 - **Confidence:** High.
 - **Unanswered questions:** What residual systematic-fault rate remains for gatewayed E2E paths in production?
 - **Lesson learnt:** E2E protects a path, not a function call — every gateway, repack, or variant fork redraws the path and must redraw the protection.
 - **AI-ready guideline:** IF signal is safety-relevant THEN require E2E profile + protect/check placement covering full path WITH E2E coverage report GATE safety manager.
 
+<a id="w7-014" name="w7-014"></a>
 ### W7-014 — Multicore core allocation for mixed-criticality
 
 - **Domain:** Multicore architecture / mixed-criticality
@@ -364,18 +378,19 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Process limitations:** Core allocation frozen by performance testing before safety review; re-allocation treated as retune, not re-argument.
 - **Frequency/severity:** Pervasive on multicore consolidation; severity up to ASIL-D.
 - **Time/cost impact:** Late re-allocation invalidates timing, FFI, and V&V evidence; extent unquantified.
-- **Downstream effects:** W7-006/W7-007 interference arguments collapse; lockstep benefit unrealised; W7-015 timing analysis invalid.
+- **Downstream effects:** [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006)/[W7-007](W7_asil_mixed_criticality_multicore.md#w7-007) interference arguments collapse; lockstep benefit unrealised; [W7-015](W7_asil_mixed_criticality_multicore.md#w7-015) timing analysis invalid.
 - **Existing solutions:** Lockstep cores, ASIL-capability allocation, hypervisor pinning, MCU safety manuals.
 - **Why insufficient:** Hardware capability exists; allocation rationale and interference accounting per core pair are missing.
 - **Automation feasibility:** Medium (capability-rule checks, forbidden co-location flags, allocation-trace generation).
 - **AI applicability:** Medium (allocation optimisation under isolation constraints; human approves).
 - **Human approval:** Mandatory (safety architect signs core-allocation argument).
-- **Evidence/sources:** ISO 26262-6 Ann. D; MCU safety manuals; AUTOSAR SWS OS multicore; G1 silicon; W7-006; W7-007.
+- **Evidence/sources:** ISO 26262-6 Ann. D; MCU safety manuals; AUTOSAR SWS OS multicore; G1 silicon; [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006); [W7-007](W7_asil_mixed_criticality_multicore.md#w7-007).
 - **Confidence:** Medium.
 - **Unanswered questions:** What performance penalty do production projects accept for ASIL-driven core isolation?
 - **Lesson learnt:** Cores are safety devices first and compute pools second — placing by load and bolting on isolation afterwards never survives the audit.
 - **AI-ready guideline:** IF mixed-criticality uses multicore THEN require ASIL-to-core capability allocation + co-location exclusions WITH allocation rationale GATE safety architect.
 
+<a id="w7-015" name="w7-015"></a>
 ### W7-015 — Multicore scheduling and timing analysis gaps
 
 - **Domain:** Multicore timing / AUTOSAR OS
@@ -384,23 +399,24 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Who:** Timing analysts, OS engineers, integrators.
 - **Root cause:** Multicore timing treated as scaled single-core timing; scheduling policy, migration, cross-core blocking, and contention absent from analysis.
 - **Contributing factors:** Spinlocks held across preemption; ScheduleTable expiry jitter; inter-core communication latency unbudgeted; measurement on unloaded benches.
-- **Technical limitations:** Requires partitioned-vs-global rationale, per-core WCET with contention bounds, spinlock/blocking analysis, and ScheduleTable verification; full multicore timing proof generally infeasible (W1-010).
+- **Technical limitations:** Requires partitioned-vs-global rationale, per-core WCET with contention bounds, spinlock/blocking analysis, and ScheduleTable verification; full multicore timing proof generally infeasible ([W1-010](W1_requirements_system.md#w1-010)).
 - **Tool limitations:** Single-core WCET and schedule simulation mature; multicore contention and cross-core blocking modelled poorly or not at all.
 - **Process limitations:** Timing owned by no one across cores; ScheduleTable changes without timing re-signoff.
 - **Frequency/severity:** High on multicore AD/ADAS and zonal controllers; severity up to ASIL-D.
 - **Time/cost impact:** Late schedule rework cascades through tasks, cores, and communication; extent unquantified.
 - **Downstream effects:** Deadline misses under load; degraded modes trigger spuriously; timing safety case rejected.
-- **Existing solutions:** Partitioned scheduling, ScheduleTables, spinlock protocols, execution-budget monitoring, W7-007 timing budgets.
+- **Existing solutions:** Partitioned scheduling, ScheduleTables, spinlock protocols, execution-budget monitoring, [W7-007](W7_asil_mixed_criticality_multicore.md#w7-007) timing budgets.
 - **Why insufficient:** Mechanisms configured without multicore-aware analysis; measurement rarely covers worst-case contention.
 - **Automation feasibility:** Medium (ScheduleTable consistency checks, spinlock-hold audits, deadline-miss logging).
 - **AI applicability:** Medium (timing-anomaly detection from traces; no WCET proof).
 - **Human approval:** Mandatory (timing safety case).
-- **Evidence/sources:** ISO 26262-6; AUTOSAR SWS OS; W1-010; W1-018; W2-006; W7-007; W7-014.
+- **Evidence/sources:** ISO 26262-6; AUTOSAR SWS OS; [W1-010](W1_requirements_system.md#w1-010); [W1-018](W1_requirements_system.md#w1-018); [W2-006](W2_autosar_middleware.md#w2-006); [W7-007](W7_asil_mixed_criticality_multicore.md#w7-007); [W7-014](W7_asil_mixed_criticality_multicore.md#w7-014).
 - **Confidence:** High.
 - **Unanswered questions:** What contention margins do production multicore timing cases actually apply?
 - **Lesson learnt:** Multicore timing is an integration measurement discipline, not a calculation — budgets, ScheduleTables, and spinlock rules only hold if re-verified under full contention.
 - **AI-ready guideline:** IF multicore scheduling carries ASIL deadlines THEN require scheduling-policy rationale + contention-aware budgets + ScheduleTable verification WITH timing report GATE safety architect.
 
+<a id="w7-016" name="w7-016"></a>
 ### W7-016 — Inter-core communication and spinlocks (shared-memory hazards, lock ordering, deadlock)
 
 - **Domain:** Multicore / mixed-criticality
@@ -408,24 +424,25 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Problem:** Cores exchange data through shared memory guarded by AUTOSAR OS spinlocks or lock-free IOC; lock ordering violations, unbounded spin-waits, missing deadlock analysis, and unprotected cross-core paths let a low-ASIL core corrupt or stall a high-ASIL core.
 - **Who:** Multicore architects, OS/RTE integrators, safety engineers.
 - **Root cause:** Inter-core data flows designed as functional signals, not as concurrency hazards — lock scope, ordering, and blocking budgets never specified per ASIL.
-- **Contributing factors:** Fine-grained sharing for performance; nested spinlock acquisition across modules; vendor BSW acquiring locks opaquely; cross-core FFI argument missing (W7-006, W7-008).
-- **Technical limitations:** Spinlock hold times must be bounded and analyzable; lock-free IOC buffers need single-writer discipline plus overflow policy; cross-core blocking feeds response-time analysis (W1-010).
+- **Contributing factors:** Fine-grained sharing for performance; nested spinlock acquisition across modules; vendor BSW acquiring locks opaquely; cross-core FFI argument missing ([W7-006](W7_asil_mixed_criticality_multicore.md#w7-006), [W7-008](W7_asil_mixed_criticality_multicore.md#w7-008)).
+- **Technical limitations:** Spinlock hold times must be bounded and analyzable; lock-free IOC buffers need single-writer discipline plus overflow policy; cross-core blocking feeds response-time analysis ([W1-010](W1_requirements_system.md#w1-010)).
 - **Tool limitations:** Spinlock call-graph and lock-order extraction is manual; RTE/IOC generators emit code without blocking-time budgets or ordering reports.
 - **Process limitations:** No owner for the global lock-ordering and inter-core data-flow inventory across suppliers.
 - **Frequency/severity:** Common on multicore consolidation; severity up to ASIL-D (deadlock or data corruption).
 - **Time/cost impact:** Late deadlock discovery forces redesign of task allocation and re-verification of timing; extent unquantified.
-- **Downstream effects:** Timing safety case fails; ordering fixes ripple into scheduling and core allocation (W2-006, W2-013).
+- **Downstream effects:** Timing safety case fails; ordering fixes ripple into scheduling and core allocation ([W2-006](W2_autosar_middleware.md#w2-006), [W2-013](W2_autosar_middleware.md#w2-013)).
 - **Existing solutions:** AUTOSAR OS spinlocks with defined ordering, IOC cross-core communication, lock-free single-writer patterns, ISO 26262-6 Ann. D interference guidance.
 - **Why insufficient:** Mechanisms exist but system-wide ordering, hold-time budgets, and negative tests are routinely omitted.
 - **Automation feasibility:** High (lock-order graph checks, shared-variable inventory, missing-guard flags).
 - **AI applicability:** Medium (interference-path enumeration, ordering proposals; human decides).
 - **Human approval:** Required (safety architect approves lock-ordering and blocking-time argument).
-- **Evidence/sources:** AUTOSAR SWS OS (spinlocks, IOC); ISO 26262-6 Ann. D; W2-006; W2-013; W7-006; W7-008; W1-010.
+- **Evidence/sources:** AUTOSAR SWS OS (spinlocks, IOC); ISO 26262-6 Ann. D; [W2-006](W2_autosar_middleware.md#w2-006); [W2-013](W2_autosar_middleware.md#w2-013); [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006); [W7-008](W7_asil_mixed_criticality_multicore.md#w7-008); [W1-010](W1_requirements_system.md#w1-010).
 - **Confidence:** High.
 - **Unanswered questions:** What fraction of field-relevant multicore faults trace to spinlock ordering versus unguarded sharing?
 - **Lesson learnt:** Multicore fails at the lock table, not the core map — every shared word needs one named guard and one ordering rule, or the integration test will find the missing one at the worst moment.
 - **AI-ready guideline:** IF cores share memory across ASILs THEN require enumerated guards plus machine-checked lock ordering plus blocking budgets WITH lock-order graph and guard inventory GATE safety architect.
 
+<a id="w7-017" name="w7-017"></a>
 ### W7-017 — Multicore timing verification (contention, cache effects, measurement vs analysis)
 
 - **Domain:** Multicore timing / V&V
@@ -433,7 +450,7 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Problem:** Shared interconnect, memory, and cache contention make single-core WCET estimates invalid on multicore; teams rely on measurement-only timing that misses rare contention alignments, or on analysis that ignores multicore interference, leaving cross-ASIL timing FFI unproven.
 - **Who:** Timing engineers, integrators, safety assessors.
 - **Root cause:** Timing verification planned per task, not per interference channel — contention sources treated as noise rather than bounded analysis inputs.
-- **Contributing factors:** Cache partitioning absent; DMA and accelerator masters unmodeled; core allocation changing late; trace coverage insufficient for rare alignments (W7-007).
+- **Contributing factors:** Cache partitioning absent; DMA and accelerator masters unmodeled; core allocation changing late; trace coverage insufficient for rare alignments ([W7-007](W7_asil_mixed_criticality_multicore.md#w7-007)).
 - **Technical limitations:** Requires bounded interference model (arbitration, DRAM refresh, cache behaviour) plus combined measurement-and-analysis argument; full multicore WCET analysis remains impractical for complex SoCs.
 - **Tool limitations:** Timing tools model single-core well but multicore contention analysis and worst-case alignment generation are immature; trace tools lack interference attribution.
 - **Process limitations:** No timing-interference budget owner; timing sign-off decoupled from core-allocation decisions.
@@ -445,12 +462,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** Medium (interference-channel checklist, trace-coverage gaps, budget-vs-measurement comparison).
 - **AI applicability:** Medium (contention-scenario generation, anomaly triage; human signs argument).
 - **Human approval:** Mandatory (safety assessor approves multicore timing argument).
-- **Evidence/sources:** ISO 26262-6 (timing analysis); AUTOSAR timing extensions; W1-010; W2-013; W7-007; G1 (interconnect, memory wall).
+- **Evidence/sources:** ISO 26262-6 (timing analysis); AUTOSAR timing extensions; [W1-010](W1_requirements_system.md#w1-010); [W2-013](W2_autosar_middleware.md#w2-013); [W7-007](W7_asil_mixed_criticality_multicore.md#w7-007); G1 (interconnect, memory wall).
 - **Confidence:** High.
 - **Unanswered questions:** Which combined measurement-plus-analysis pattern gives assessor-acceptable multicore evidence at lowest cost?
 - **Lesson learnt:** Measurement shows the timing you got, not the timing you could get — on multicore, unstressed contention channels always reappear as rare deadline misses in the field.
 - **AI-ready guideline:** IF ASIL tasks share interconnect or memory THEN require bounded interference model plus stressed measurement evidence WITH timing-interference report GATE safety assessor.
 
+<a id="w7-018" name="w7-018"></a>
 ### W7-018 — OS-Applications and memory partitions (trusted vs untrusted, restart, containment)
 
 - **Domain:** Multi-partition / OS separation
@@ -458,7 +476,7 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Problem:** AUTOSAR OS-Applications isolate memory and execution by trust level, but trusted/untrusted classification drifts, partition restart and termination policies are unspecified, and a faulted QM partition escapes containment or takes down an ASIL partition with it.
 - **Who:** OS integrators, safety architects, BSW engineers.
 - **Root cause:** Partitions drawn around suppliers or features rather than ASIL and fault-containment needs; restart behaviour treated as integration detail, not safety requirement.
-- **Contributing factors:** Overuse of trusted partitions for convenience; cross-partition service calls bypassing isolation; MPU region sprawl shared with W7-006; supplier binaries demanding trusted status.
+- **Contributing factors:** Overuse of trusted partitions for convenience; cross-partition service calls bypassing isolation; MPU region sprawl shared with [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006); supplier binaries demanding trusted status.
 - **Technical limitations:** Requires least-privilege partition design, verified MPU/MMU regions per OS-Application, specified restart/terminate semantics, and proven non-interference of restart on surviving partitions.
 - **Tool limitations:** OS configuration tools generate regions but lack cross-checks against the ASIL allocation and least-privilege violations.
 - **Process limitations:** No gate reviews trusted-status grants; partition-restart testing owned by nobody.
@@ -470,12 +488,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** High (trusted-surface inventory, region-vs-allocation cross-check, restart-path coverage).
 - **AI applicability:** Medium (privilege-escalation path enumeration, restart-test generation).
 - **Human approval:** Required (safety architect approves partition and restart argument).
-- **Evidence/sources:** AUTOSAR SWS OS; ISO 26262-6 Ann. D; W2-004; W7-006; W7-009; W6-024 (partition-aware V&V).
+- **Evidence/sources:** AUTOSAR SWS OS; ISO 26262-6 Ann. D; [W2-004](W2_autosar_middleware.md#w2-004); [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006); [W7-009](W7_asil_mixed_criticality_multicore.md#w7-009); [W6-024](W6_bootloader_flash.md#w6-024) (partition-aware V&V).
 - **Confidence:** Medium.
 - **Unanswered questions:** What restart-latency and surviving-partition interference bounds do assessors accept for ASIL-D containment claims?
 - **Lesson learnt:** Trusted is a debt instrument — every trusted partition granted for schedule convenience is repaid with interest in fault-injection testing and assessor scrutiny.
 - **AI-ready guideline:** IF partition hosts mixed trust or ASIL THEN require least-privilege region proof plus specified restart semantics plus fault-injection evidence WITH partition argument GATE safety architect.
 
+<a id="w7-019" name="w7-019"></a>
 ### W7-019 — Hypervisor guests for mixed-criticality (ASIL guest beside QM Linux/Android)
 
 - **Domain:** Virtualization / mixed-criticality
@@ -483,7 +502,7 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Problem:** An ASIL guest (e.g. AUTOSAR Classic or ASIL MCU firmware) shares a SoC with a QM Linux or Android guest; virtio devices, shared memory, virtual interrupts, and scheduler configuration create interference and corruption paths, while the hypervisor itself is claimed as safety element without proven isolation evidence.
 - **Who:** Hypervisor integrators, SoC architects, safety managers.
 - **Root cause:** Hypervisor adopted as consolidation mechanism first and safety mechanism second — guest interference channels and hypervisor safety case scoped after guest bring-up.
-- **Contributing factors:** Virtio queue and backend sharing; paravirtualised I/O through QM guests; vCPU overcommit and scheduling jitter; hypervisor configuration sprawling across vendors (W2-009).
+- **Contributing factors:** Virtio queue and backend sharing; paravirtualised I/O through QM guests; vCPU overcommit and scheduling jitter; hypervisor configuration sprawling across vendors ([W2-009](W2_autosar_middleware.md#w2-009)).
 - **Technical limitations:** Requires spatial isolation per guest, bounded virtual-interrupt latency, virtio backend hardening or mediation, and hypervisor developed or qualified to the needed ASIL with independent assessment.
 - **Tool limitations:** Guest-interference analysis tooling is immature; virtio data-flow and shared-page tracking across guest images lacks standard checks.
 - **Process limitations:** No single owner for the cross-guest FFI argument spanning hypervisor vendor, guest OS vendors, and application suppliers.
@@ -495,12 +514,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** Medium (shared-page inventory, virtio-path enumeration, vCPU-config consistency checks).
 - **AI applicability:** Medium (cross-guest interference enumeration; human assesses safety case).
 - **Human approval:** Mandatory (safety assessor approves hypervisor-as-safety-element claim).
-- **Evidence/sources:** ISO 26262-8 (qualification, SEooC); hypervisor safety manuals; W2-009; W7-006; W7-007; W7-009; G1 (HPC silicon).
+- **Evidence/sources:** ISO 26262-8 (qualification, SEooC); hypervisor safety manuals; [W2-009](W2_autosar_middleware.md#w2-009); [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006); [W7-007](W7_asil_mixed_criticality_multicore.md#w7-007); [W7-009](W7_asil_mixed_criticality_multicore.md#w7-009); G1 (HPC silicon).
 - **Confidence:** Medium.
 - **Unanswered questions:** Which virtio device classes have assessor-accepted hardening patterns for ASIL guests beside QM Linux?
 - **Lesson learnt:** The hypervisor diagram always shows isolation and the virtio backend always shares something — safety guests survive only when every shared queue has a named mediator and a corruption test.
 - **AI-ready guideline:** IF ASIL guest shares SoC with QM guest THEN require static partition config plus enumerated virtio and shared-memory paths plus hypervisor safety case WITH isolation evidence GATE safety assessor.
 
+<a id="w7-020" name="w7-020"></a>
 ### W7-020 — Inter-partition communication gateways (I/O routing, FFI boundary, covert channels)
 
 - **Domain:** Multi-partition communication / mixed-criticality
@@ -508,7 +528,7 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Problem:** Gateways route signals, PDUs, and service calls between partitions and guests of different ASILs; the gateway becomes an unverified FFI boundary — unvalidated routing lets faulty QM data poison ASIL functions, gateway overload propagates timing faults, and shared gateway state opens covert or side channels.
 - **Who:** System architects, COM/gateway engineers, safety engineers.
 - **Root cause:** Gateway specified as connectivity feature (route this frame here) rather than as safety boundary with validation, quota, and failure semantics per flow.
-- **Contributing factors:** Shared buffers and routing tables across ASILs; end-to-end protection terminated and re-originated at the gateway without analysis (W7-013); gateway hosted in a QM partition for convenience.
+- **Contributing factors:** Shared buffers and routing tables across ASILs; end-to-end protection terminated and re-originated at the gateway without analysis ([W7-013](W7_asil_mixed_criticality_multicore.md#w7-013)); gateway hosted in a QM partition for convenience.
 - **Technical limitations:** Requires per-flow validation (range, freshness, plausibility), temporal quotas and overload policy, E2E protection continuity decisions, and information-flow analysis for covert channels.
 - **Tool limitations:** Gateway configuration tools check routability, not per-flow ASIL contracts, quota sufficiency, or information-flow leakage.
 - **Process limitations:** Gateway treated as BSW configuration owned by integration, with no safety sign-off per routed flow.
@@ -520,12 +540,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** High (flow-vs-contract matrix, unvalidated-flow flags, quota-vs-load checks).
 - **AI applicability:** High (routing-table contract cross-checks, leakage-path enumeration; human approves boundary).
 - **Human approval:** Required (safety architect approves gateway FFI argument per flow).
-- **Evidence/sources:** AUTOSAR COM, E2E protection, OS/IoHwAb routing; ISO 26262-6 Ann. D; ISO/SAE 21434 (channels); W7-006; W7-013; W2-012.
+- **Evidence/sources:** AUTOSAR COM, E2E protection, OS/IoHwAb routing; ISO 26262-6 Ann. D; ISO/SAE 21434 (channels); [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006); [W7-013](W7_asil_mixed_criticality_multicore.md#w7-013); [W2-012](W2_autosar_middleware.md#w2-012).
 - **Confidence:** Medium.
 - **Unanswered questions:** What covert-channel bandwidth analysis, if any, do assessors require for gateway-shared state between QM and ASIL-D?
 - **Lesson learnt:** Gateways are firewalls that nobody configured as firewalls — every unvalidated routed flow is a remote procedure call from your least-trusted partition into your most-trusted one.
 - **AI-ready guideline:** IF gateway routes across ASILs THEN require per-flow validation plus quota and E2E continuity decision plus flow-matrix review WITH gateway FFI report GATE safety architect.
 
+<a id="w7-021" name="w7-021"></a>
 ### W7-021 — Mode management across partitions (ECU modes, partition requests, inconsistent assumptions)
 
 - **Domain:** Multi-partition / mode management
@@ -545,12 +566,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** High (cross-partition mode-matrix consistency checks, unhandled-combination enumeration, conflicting-request simulation).
 - **AI applicability:** Medium (mode-combination gap analysis; human defines safe fallback).
 - **Human approval:** Required (system architect + safety manager sign mode matrix and arbitration rules).
-- **Evidence/sources:** ISO 26262-4/6 (system/software architectural design, safe states); AUTOSAR SWS EcuM/BswM/RTE mode management; W7-018 (OS-Applications/partitions).
+- **Evidence/sources:** ISO 26262-4/6 (system/software architectural design, safe states); AUTOSAR SWS EcuM/BswM/RTE mode management; [W7-018](W7_asil_mixed_criticality_multicore.md#w7-018) (OS-Applications/partitions).
 - **Confidence:** High.
 - **Unanswered questions:** What fraction of field mode-related incidents traces to cross-partition disagreement versus single-partition logic errors?
 - **Lesson learnt:** Every partition behaves correctly in its own assumed mode and the vehicle still fails — the bug lives in the mode combination nobody tabulated.
 - **AI-ready guideline:** IF more than one partition can request ECU or functional modes THEN require a single cross-partition mode matrix with arbitration and safe fallback WITH matrix + conflict-simulation report GATE architect + safety manager.
 
+<a id="w7-022" name="w7-022"></a>
 ### W7-022 — SWC to RTE to OS integration chain (contract vs execution phase, generation mismatch)
 
 - **Domain:** Application/BSW integration / RTE contract
@@ -560,12 +582,12 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Root cause:** SWC contract, RTE generation input, and OS task configuration versioned and generated as separate steps with no atomic binding between them.
 - **Contributing factors:** Multi-supplier ARXML exchange with divergent toolchains; manual post-generation tweaks; contract-phase testing against a simulated RTE that differs from the target build.
 - **Technical limitations:** Requires byte-identical traceability from SWC description to generated RTE to OS schedule, including trigger periods, data-consistency semantics, and exclusive-area behaviour.
-- **Tool limitations:** RTE generators diff poorly across versions; contract-vs-generated consistency checkers exist but are rarely run in CI across supplier drops (W2-012).
+- **Tool limitations:** RTE generators diff poorly across versions; contract-vs-generated consistency checkers exist but are rarely run in CI across supplier drops ([W2-012](W2_autosar_middleware.md#w2-012)).
 - **Process limitations:** No generation-fingerprint gate; integration testing proceeds against whatever RTE was last generated.
 - **Frequency/severity:** Pervasive in multi-supplier Classic projects; severity up to ASIL-D (missed trigger, torn data, dead runnable).
 - **Time/cost impact:** Integration-phase debug of faults injected at contract time; regeneration cascades that invalidate prior test evidence.
 - **Downstream effects:** Test results voided by unrecorded regeneration; safety work products reference the wrong generated artefact.
-- **Existing solutions:** AUTOSAR RTE contract/execution phases, generation-time consistency checks, W2-012 RTE contract discipline.
+- **Existing solutions:** AUTOSAR RTE contract/execution phases, generation-time consistency checks, [W2-012](W2_autosar_middleware.md#w2-012) RTE contract discipline.
 - **Why insufficient:** Checks are advisory and local; version skew across suppliers is a process gap, not a generator bug.
 - **Automation feasibility:** High (ARXML-to-generated-RTE hash binding, contract-vs-execution diff in CI, trigger-map verification).
 - **AI applicability:** Medium (skew diagnosis, stale-interface flagging across supplier drops).
@@ -576,6 +598,7 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Lesson learnt:** Testing against the wrong RTE proves nothing except that the wrong RTE works — bind the contract, the generator, and the OS schedule or the integration evidence is fiction.
 - **AI-ready guideline:** IF RTE generation inputs change THEN block integration testing until contract-vs-generated consistency check passes WITH generation fingerprint + diff report GATE integrator.
 
+<a id="w7-023" name="w7-023"></a>
 ### W7-023 — COM and signal-service mapping under ASIL (grouping, atomicity, gateway timing)
 
 - **Domain:** Communication / mixed-criticality integration
@@ -583,24 +606,25 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Problem:** ASIL-relevant signals cross COM/SOME-IP/service boundaries with broken grouping, torn updates, or unbounded gateway latency: signal groups split across PDUs, end-to-end protection applied inconsistently, and SOME/IP service timing assumed rather than budgeted against Classic COM deadlines.
 - **Who:** Communication designers, gateway engineers, safety engineers.
 - **Root cause:** Signal-to-PDU and signal-to-service mapping done for bus-load efficiency, not for ASIL data-consistency and freshness requirements.
-- **Contributing factors:** Mixed Classic/Adaptive stacks on one ECU; gateway routing between CAN/CAN-FD/Ethernet with unbudgeted queuing; E2E protection configured per-link instead of end-to-end (W2-002, G5-001).
+- **Contributing factors:** Mixed Classic/Adaptive stacks on one ECU; gateway routing between CAN/CAN-FD/Ethernet with unbudgeted queuing; E2E protection configured per-link instead of end-to-end ([W2-002](W2_autosar_middleware.md#w2-002), [G5-001](G5_domain_deep_dive.md#g5-001)).
 - **Technical limitations:** Requires atomic signal-group transfer, configured E2E profiles with residual-error reasoning, and freshness/timeout budgets decomposed across COM, gateway, and service layers.
 - **Tool limitations:** Bus-configuration tools optimise load and pack signals; cross-layer freshness-budget and atomicity verification is manual.
 - **Process limitations:** No owner of the end-to-end signal path spanning COM, gateway, and SOME/IP services.
 - **Frequency/severity:** Common on zonal/gateway ECUs; severity up to ASIL-D (stale or torn safety signal acted upon).
 - **Time/cost impact:** Late PDU repacking; gateway retiming; re-validation of timeout and E2E fault handling.
 - **Downstream effects:** Dependent-failure and cascading-failure arguments collapse; ADAS/chassis functions see phantom or frozen inputs.
-- **Existing solutions:** AUTOSAR COM signal groups, E2E protection profiles, SOME/IP-SD with timeouts, gateway PDU routing with timing budgets, W2-002 middleware guidance.
+- **Existing solutions:** AUTOSAR COM signal groups, E2E protection profiles, SOME/IP-SD with timeouts, gateway PDU routing with timing budgets, [W2-002](W2_autosar_middleware.md#w2-002) middleware guidance.
 - **Why insufficient:** Each layer protects itself; nobody verifies atomicity plus freshness plus E2E across the full mapped path.
 - **Automation feasibility:** High (signal-path atomicity checks, freshness-budget summation, E2E coverage verification per ASIL signal).
 - **AI applicability:** Medium (stale-signal path detection, repacking proposals preserving groups).
 - **Human approval:** Required (communication architect + safety engineer sign signal-path budgets).
-- **Evidence/sources:** AUTOSAR SWS COM/E2E/SOME-IP; ISO 26262-4/6 (communication, dependent failures); W2-002; G5-001; W7-013 (E2E protection).
+- **Evidence/sources:** AUTOSAR SWS COM/E2E/SOME-IP; ISO 26262-4/6 (communication, dependent failures); W2-002; [G5-001](G5_domain_deep_dive.md#g5-001); [W7-013](W7_asil_mixed_criticality_multicore.md#w7-013) (E2E protection).
 - **Confidence:** High.
 - **Unanswered questions:** What gateway queuing contribution dominates freshness violations on mixed CAN/Ethernet paths?
 - **Lesson learnt:** The signal is correct on every bus trace and wrong at the application — grouping and freshness are end-to-end properties, and the gateway in the middle owns neither.
 - **AI-ready guideline:** IF a signal carries an ASIL requirement THEN require mapped end-to-end path with atomic group, E2E profile, and freshness budget WITH signal-path dossier GATE communication architect + safety engineer.
 
+<a id="w7-024" name="w7-024"></a>
 ### W7-024 — Variant and calibration binding in mixed-criticality builds (post-build variants, sprawl, wrong-variant flashing)
 
 - **Domain:** Variants / calibration / production
@@ -626,6 +650,7 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Lesson learnt:** The code was qualified and the data was qualified but the combination never was — variant safety lives in the pairing, and the pairing is what nobody signs.
 - **AI-ready guideline:** IF a build supports post-build variants or separate calibration THEN require an allowed code-plus-data combination matrix enforced at flash and startup WITH matrix + fingerprint-match log GATE variant manager + safety manager.
 
+<a id="w7-025" name="w7-025"></a>
 ### W7-025 — Application integration testing across ASILs (SiL/HiL coverage, fault injection, robustness)
 
 - **Domain:** Integration testing / mixed-criticality V&V
@@ -640,17 +665,18 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Frequency/severity:** Pervasive; severity up to ASIL-D (interference-induced failure escapes to road).
 - **Time/cost impact:** Rig-time contention; late-discovered interference forces architecture rework under SOP pressure.
 - **Downstream effects:** Safety case claims integration testing that never exercised the claimed interference freedom; field robustness failures.
-- **Existing solutions:** ISO 26262-4/6 integration and fault-injection testing, HiL-based robustness testing, W3 test methods, W7-006..W7-009 interference analysis as test input.
+- **Existing solutions:** ISO 26262-4/6 integration and fault-injection testing, HiL-based robustness testing, W3 test methods, [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006)..[W7-009](W7_asil_mixed_criticality_multicore.md#w7-009) interference analysis as test input.
 - **Why insufficient:** Interference analyses exist as documents and tests exist as rigs, but the trace from interference path to injected test case is routinely missing.
 - **Automation feasibility:** High (interference-path-to-test-case trace matrix, automated fault-injection sequences, robustness regression suites).
 - **AI applicability:** Medium (gap analysis between interference catalogue and executed cases; failure-clustering across runs).
 - **Human approval:** Required (safety assessor confirms interference coverage before integration sign-off).
-- **Evidence/sources:** ISO 26262-4/6 (integration, fault injection, robustness); W3 testing records; W7-006..W7-009; W2-004.
+- **Evidence/sources:** ISO 26262-4/6 (integration, fault injection, robustness); W3 testing records; [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006)..[W7-009](W7_asil_mixed_criticality_multicore.md#w7-009); [W2-004](W2_autosar_middleware.md#w2-004).
 - **Confidence:** High.
 - **Unanswered questions:** What minimum injected-fault coverage per interference channel is sufficient for ASIL-D integration sign-off?
 - **Lesson learnt:** Green per-function tests plus an untested integration is how interference ships — the rig must be hostile, with QM tenants misbehaving on purpose, or the test proves only the sunny day.
 - **AI-ready guideline:** IF mixed-criticality software reaches integration THEN require fault-injection and robustness cases traced to every identified interference path WITH trace matrix + injection results GATE safety assessor.
 
+<a id="w7-026" name="w7-026"></a>
 ### W7-026 — BSW module integration under ASIL (mixed-ASIL stacking, scheduler, ownership)
 
 - **Domain:** BSW stack integration / mixed-criticality
@@ -670,12 +696,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** High (SchM conflict inventory, BSW ASIL-mixing matrix, over-long critical-section flags).
 - **AI applicability:** Medium (stacking-risk review, exclusive-area misuse detection; human decides).
 - **Human approval:** Required (BSW integrator + safety manager approve stacked ASIL argument).
-- **Evidence/sources:** ISO 26262-4, ISO 26262-8 Cl. 12; AUTOSAR SchM/OS SWS; W2-005; W2-012; W6-017.
+- **Evidence/sources:** ISO 26262-4, ISO 26262-8 Cl. 12; AUTOSAR SchM/OS SWS; [W2-005](W2_autosar_middleware.md#w2-005); [W2-012](W2_autosar_middleware.md#w2-012); [W6-017](W6_bootloader_flash.md#w6-017).
 - **Confidence:** High.
 - **Unanswered questions:** Which SchM misuse patterns dominate stacked-BSW integration escapes across vendors?
 - **Lesson learnt:** BSW stacks fail at the seams, not inside modules — the certificate folder is thick and the integration argument is one page of hand-waving.
 - **AI-ready guideline:** IF BSW image mixes ASILs THEN require stacked-combination FFI check + SchM exclusive-area audit WITH stacking matrix + audit report GATE BSW integrator + safety manager.
 
+<a id="w7-027" name="w7-027"></a>
 ### W7-027 — BSW configuration consistency (ECUC parameters, multi-tool, post-build loadables)
 
 - **Domain:** BSW configuration / integration
@@ -689,18 +716,19 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Process limitations:** Configuration review is diff-by-eyeball; post-build datasets released under calibration process with weaker safety gates.
 - **Frequency/severity:** Pervasive in multi-variant programmes; severity up to ASIL-D for safety-related parameters.
 - **Time/cost impact:** Late config-debug cycles on HIL/vehicle; variant-matrix explosion multiplies re-validation cost.
-- **Downstream effects:** Wrong thresholds, timeouts, or Dem/DTC settings ship to field; update path (cf. W6-021) inherits inconsistent baseline.
+- **Downstream effects:** Wrong thresholds, timeouts, or Dem/DTC settings ship to field; update path (cf. [W6-021](W6_bootloader_flash.md#w6-021)) inherits inconsistent baseline.
 - **Existing solutions:** AUTOSAR ECUC/STMD validation, generator consistency checks, post-build loadable checksum/version checks.
 - **Why insufficient:** Checks are per-tool and per-generation; cross-tool, cross-version, and post-build-loadable consistency is rarely closed-loop verified.
 - **Automation feasibility:** High (ECUC cross-tool diff, constraint-rule engine, loadable-compatibility gate).
 - **AI applicability:** High (consistency-rule checking, anomaly flagging on parameter drift; human approves).
 - **Human approval:** Required (integrator + safety engineer sign config-set release).
-- **Evidence/sources:** AUTOSAR ECUC/BSW SWS; ISO 26262-6, ISO 26262-8 Cl. 10 (documentation); W2-005; W6-021.
+- **Evidence/sources:** AUTOSAR ECUC/BSW SWS; ISO 26262-6, ISO 26262-8 Cl. 10 (documentation); [W2-005](W2_autosar_middleware.md#w2-005); [W6-021](W6_bootloader_flash.md#w6-021).
 - **Confidence:** High.
 - **Unanswered questions:** What fraction of field configuration escapes originate in post-build loadables versus pre-compile configuration?
 - **Lesson learnt:** Configuration is code that nobody reviews — the projects that survive treat every ECUC set like a source release, with diffs, rules, and a signature.
 - **AI-ready guideline:** IF ECUC set or post-build loadable is released THEN require machine-checked consistency + compatibility-triplet verification WITH check report + version manifest GATE integrator + safety engineer.
 
+<a id="w7-028" name="w7-028"></a>
 ### W7-028 — RTE/BSW contract gaps (BswM/EcuM states, NvM job results, Dem discipline)
 
 - **Domain:** RTE/BSW contracts / state and fault handling
@@ -720,12 +748,13 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** High (state-contract checks, unchecked-NvM-result flags, Dem-mapping completeness checks, fault-path coverage).
 - **AI applicability:** Medium (contract extraction from SWS plus gap flagging; human confirms safety relevance).
 - **Human approval:** Required (safety engineer + integrator approve mode/error contracts and fault-path evidence).
-- **Evidence/sources:** AUTOSAR EcuM/BswM/NvM/Dem/RTE SWS; ISO 26262-4, ISO 26262-6; W2-005; W2-012; W6-017.
+- **Evidence/sources:** AUTOSAR EcuM/BswM/NvM/Dem/RTE SWS; ISO 26262-4, ISO 26262-6; [W2-005](W2_autosar_middleware.md#w2-005); [W2-012](W2_autosar_middleware.md#w2-012); [W6-017](W6_bootloader_flash.md#w6-017).
 - **Confidence:** Medium.
 - **Unanswered questions:** Which contract gap class (mode race, NvM result, Dem discipline) contributes most to systematic safety-mechanism failures?
 - **Lesson learnt:** The happy path integrates itself; the error path never does — every painful integration traces back to an NvM result nobody checked or a mode nobody owned.
 - **AI-ready guideline:** IF safety mechanism depends on BswM/EcuM/NvM/Dem THEN require explicit state/error contract + negative-path tests WITH contract table + test evidence GATE safety engineer + integrator.
 
+<a id="w7-029" name="w7-029"></a>
 ### W7-029 — MCAL portability and verification burden (MCU change, re-verification, safety-manual assumptions)
 
 - **Domain:** MCAL / hardware-software interface
@@ -739,18 +768,19 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Process limitations:** MCU swap treated as procurement change, not safety-relevant change request; impact analysis scoped to compile success.
 - **Frequency/severity:** Frequent on cost-optimised platforms; severity up to ASIL-D where drivers implement safety mechanisms.
 - **Time/cost impact:** Unplanned re-verification of MCAL plus dependent BSW/bootloader layers; schedule slip scales with derivative distance.
-- **Downstream effects:** Bootloader/flash path (W6-017/W6-021) and timing arguments silently invalidated; latent errata exposure.
+- **Downstream effects:** Bootloader/flash path ([W6-017](W6_bootloader_flash.md#w6-017)/[W6-021](W6_bootloader_flash.md#w6-021)) and timing arguments silently invalidated; latent errata exposure.
 - **Existing solutions:** AUTOSAR MCAL SWS, MCU safety manuals, errata sheets, ISO 26262-5 HSI specification.
 - **Why insufficient:** Artefacts exist but the derivative-delta argument and assumption register are rarely maintained as living evidence.
 - **Automation feasibility:** High (register/errata diff, config-migration flags, assumption-register completeness checks).
 - **AI applicability:** Medium (derivative-impact drafting and assumption extraction; human verifies).
 - **Human approval:** Required (hardware-safety architect + MCAL owner approve derivative delta).
-- **Evidence/sources:** MCU safety manuals and errata; ISO 26262-5; AUTOSAR MCAL SWS; G1-020; G1-021; W6-017; W6-021.
+- **Evidence/sources:** MCU safety manuals and errata; ISO 26262-5; AUTOSAR MCAL SWS; [G1-020](G1_semiconductor_hardware.md#g1-020); [G1-021](G1_semiconductor_hardware.md#g1-021); [W6-017](W6_bootloader_flash.md#w6-017); [W6-021](W6_bootloader_flash.md#w6-021).
 - **Confidence:** High.
 - **Unanswered questions:** What verification delta is sufficient for a same-family MCU stepping versus a second-source MCU?
 - **Lesson learnt:** MCAL portability ends where the errata begins — plan the derivative delta like a new development or the silicon will plan it for you.
 - **AI-ready guideline:** IF MCU derivative or stepping changes THEN require verification-delta analysis + errata/assumption-register update WITH delta report + regression evidence GATE hardware-safety architect + MCAL owner.
 
+<a id="w7-030" name="w7-030"></a>
 ### W7-030 — MCU driver safety challenges (watchdog, GPT, ADC, DMA, HSI and lockstep/EDC interaction)
 
 - **Domain:** MCAL drivers / safety mechanisms
@@ -758,7 +788,7 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Problem:** Safety-critical MCU drivers (watchdog, GPT, ADC, DMA, clock/reset, EDC/ECC and lockstep support) carry faults that defeat system safety mechanisms: misconfigured watchdog windows, GPT drift, ADC plausibility gaps, DMA bypassing MPU intent, and hardware-safety-interaction (HSI) assumptions about lockstep/EDC left unvalidated in software.
 - **Who:** MCAL/driver engineers, safety architects, HSI owners.
 - **Root cause:** Drivers treated as proven vendor code while their configuration is the safety mechanism; HSI (ISO 26262-5) assumptions about lockstep comparators, EDC/ECC reporting, and fault-reaction paths are not tested end-to-end.
-- **Contributing factors:** Watchdog serviced in wrong context or with wrong window; DMA masters added without allow-list update (cf. W7-006); ADC redundancy diverse in name only; lockstep/EDC error injection never executed on target.
+- **Contributing factors:** Watchdog serviced in wrong context or with wrong window; DMA masters added without allow-list update (cf. [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006)); ADC redundancy diverse in name only; lockstep/EDC error injection never executed on target.
 - **Technical limitations:** Requires per-driver safety rationale (failure modes, diagnostics, reaction time) + window/timing validation on target + DMA allow-list enforcement + EDC/lockstep error-injection evidence.
 - **Tool limitations:** Driver generators produce initialisation code without checking window, timing, or redundancy semantics against the safety case.
 - **Process limitations:** HSI owned jointly by hardware and software teams, which in practice means owned by neither; driver faults escape unit test into integration.
@@ -770,7 +800,7 @@ This workstream owns ASIL/multicore truth. It complements W2 (AUTOSAR), W3 (test
 - **Automation feasibility:** Medium (window/timing rule checks, DMA-master inventory, injection-test harness generation).
 - **AI applicability:** Medium (driver-config review and injection-case proposal; human approves and witnesses target runs).
 - **Human approval:** Required (safety architect + HSI owner witness target-level evidence).
-- **Evidence/sources:** MCU safety manuals; ISO 26262-5; AUTOSAR MCAL SWS (Wdg, Gpt, Adc, DMA); G1-020; G1-021; W2-005.
+- **Evidence/sources:** MCU safety manuals; ISO 26262-5; AUTOSAR MCAL SWS (Wdg, Gpt, Adc, DMA); [G1-020](G1_semiconductor_hardware.md#g1-020); [G1-021](G1_semiconductor_hardware.md#g1-021); [W2-005](W2_autosar_middleware.md#w2-005).
 - **Confidence:** Medium.
 - **Unanswered questions:** Which driver class yields the highest systematic-fault escape rate after vendor safety-package adoption?
 - **Lesson learnt:** A watchdog is only as honest as its window and its context — every dead programme had a watchdog that barked on schedule and guarded nothing.

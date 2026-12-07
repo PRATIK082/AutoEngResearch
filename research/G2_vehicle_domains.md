@@ -24,6 +24,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 
 ## 2. Problem Catalogue
 
+<a id="g2-001" name="g2-001"></a>
 ### G2-001 — ADAS perception software: sensor fusion, ML model lifecycle, and ODD specification
 
 - **Domain:** ADAS
@@ -47,15 +48,16 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Evidence/sources:**
   - Wikipedia "Advanced driver-assistance system" — real-time preemptive priority scheduling; ODD defines SAE automation level. https://en.wikipedia.org/wiki/Advanced_driver-assistance_system
   - Habibullah et al. 2024, Requirements Eng 29:25–48 — ML-specific RE gaps (ODDs, scenarios, training data). https://link.springer.com/article/10.1007/s00766-023-00410-1
-  - W1-004 (requirements for ML/AI) in W1_requirements_system.md.
+  - [W1-004](W1_requirements_system.md#w1-004) (requirements for ML/AI) in W1_requirements_system.md.
 - **Confidence:** Medium–High.
 - **Unanswered questions:** How do OEMs currently specify training-data requirements? What is the state of practice for ODD specification? What is the achievable scenario coverage?
 
+<a id="g2-002" name="g2-002"></a>
 ### G2-002 — ADAS real-time scheduling and priority assignment risks
 
 - **Domain:** ADAS
 - **Lifecycle stage:** Architecture, design, validation
-- **Problem:** ADAS are real-time systems reacting to multiple inputs; incorrect assignment of preemptive priorities can cause more harm than good; timing predictability on consolidated compute is unsolved (see W1-010).
+- **Problem:** ADAS are real-time systems reacting to multiple inputs; incorrect assignment of preemptive priorities can cause more harm than good; timing predictability on consolidated compute is unsolved (see [W1-010](W1_requirements_system.md#w1-010)).
 - **Who experiences it:** ADAS platform engineers, RTOS/safety-OS engineers, timing analysts.
 - **Root cause:** Complexity of multi-sensor, multi-function real-time scheduling; AUTOSAR standard lacks timing aspects; cache effects.
 - **Contributing factors:** Consolidation onto fewer cores; mixed-criticality; lack of timing models bridging system and implementation.
@@ -65,10 +67,11 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low–Medium.
 - **Human approval:** Required.
-- **Evidence/sources:** Wikipedia ADAS (preemptive priority scheduling; incorrect priority assignment can cause harm); TU Munich/TU Braunschweig timing papers (W1-010).
+- **Evidence/sources:** Wikipedia ADAS (preemptive priority scheduling; incorrect priority assignment can cause harm); TU Munich/TU Braunschweig timing papers ([W1-010](W1_requirements_system.md#w1-010)).
 - **Confidence:** High.
 - **Unanswered questions:** How often do priority/timing errors surface in integration vs. design?
 
+<a id="g2-003" name="g2-003"></a>
 ### G2-003 — Body electronics: BCM feature creep and central body controller complexity
 
 - **Domain:** Body Electronics / BCM
@@ -95,6 +98,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** What fraction of warranty claims trace to body electronics software? How much BCM software is reused across OEM programs?
 
+<a id="g2-004" name="g2-004"></a>
 ### G2-004 — Powertrain/engine management: calibration complexity and emissions compliance
 
 - **Domain:** Powertrain / Engine Management
@@ -117,10 +121,11 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Human approval:** Required for emissions compliance.
 - **Evidence/sources:**
   - Wikipedia "Engine control unit" — fuel injection, ignition, idle, VVT; extensive sensor set; ECU introduced by Bosch Motronic 1979. https://en.wikipedia.org/wiki/Engine_control_unit
-  - W1-010 timing analysis challenges.
+  - [W1-010](W1_requirements_system.md#w1-010) timing analysis challenges.
 - **Confidence:** Medium–High.
 - **Unanswered questions:** What fraction of calibration can be moved virtual? Cost of late emissions failure?
 
+<a id="g2-005" name="g2-005"></a>
 ### G2-005 — Transmission and drivetrain control software: shift quality and coordination
 
 - **Domain:** Transmission / Drivetrain
@@ -139,6 +144,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** How much shift-quality tuning can be automated? Prevalence of drivability complaints?
 
+<a id="g2-006" name="g2-006"></a>
 ### G2-006 — Chassis and vehicle dynamics: ESC/ABS/TCS integration and sensor fusion
 
 - **Domain:** Chassis / Vehicle Dynamics
@@ -155,10 +161,11 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Human approval:** Required for safety.
 - **Evidence/sources:**
   - Wikipedia ADAS — ESC reduces speed and activates individual brakes to prevent understeer/oversteer; uses wheel-speed sensors shared with ABS/TCS. https://en.wikipedia.org/wiki/Advanced_driver-assistance_system
-  - W1-016 zonal/centralised architecture challenges.
+  - [W1-016](W1_requirements_system.md#w1-016) zonal/centralised architecture challenges.
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Prevalence of chassis interaction defects in integration? How much chassis tuning can be virtualised?
 
+<a id="g2-007" name="g2-007"></a>
 ### G2-007 — Braking systems and brake-by-wire: safety-critical redundancy and feel
 
 - **Domain:** Braking / Brake-by-Wire
@@ -176,6 +183,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Failure rates of brake-by-wire systems in field? Cost of redundancy?
 
+<a id="g2-008" name="g2-008"></a>
 ### G2-008 — Steering systems and steer-by-wire: fault tolerance and driver feel
 
 - **Domain:** Steering / Steer-by-Wire
@@ -193,6 +201,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Adoption rate of steer-by-wire? Field reliability?
 
+<a id="g2-009" name="g2-009"></a>
 ### G2-009 — Suspension and active suspension: control algorithms and road preview
 
 - **Domain:** Suspension / Active Suspension
@@ -209,6 +218,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** How much suspension tuning can be automated?
 
+<a id="g2-010" name="g2-010"></a>
 ### G2-010 — EV powertrain software: inverter control, e-motor, and torque management
 
 - **Domain:** EV / Electric Powertrain
@@ -226,6 +236,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Prevalence of EV torque-related defects? Cost of EV powertrain validation?
 
+<a id="g2-011" name="g2-011"></a>
 ### G2-011 — BMS software: SoC/SoH estimation accuracy and cell balancing
 
 - **Domain:** BMS
@@ -252,6 +263,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Achievable SoC/SoH accuracy over battery life? Cost of conservative safety margins on usable capacity?
 
+<a id="g2-012" name="g2-012"></a>
 ### G2-012 — Charging systems and power electronics: protocol interoperability and grid interaction
 
 - **Domain:** Charging / Power Electronics
@@ -269,6 +281,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Field charging failure rates? Cost of interoperability testing?
 
+<a id="g2-013" name="g2-013"></a>
 ### G2-013 — Thermal management: coupled multi-domain control
 
 - **Domain:** Thermal Management
@@ -286,6 +299,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Achievable range improvement from optimised thermal management?
 
+<a id="g2-014" name="g2-014"></a>
 ### G2-014 — Vehicle motion control: integrated chassis control and actuator coordination
 
 - **Domain:** Vehicle Motion Control
@@ -302,6 +316,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Effectiveness of centralised motion control in production?
 
+<a id="g2-015" name="g2-015"></a>
 ### G2-015 — Cockpit and digital cockpit: multi-domain display and HMI integration
 
 - **Domain:** Cockpit / Digital Cockpit
@@ -319,6 +334,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Prevalence of cockpit-related defects? Boot-time requirements?
 
+<a id="g2-016" name="g2-016"></a>
 ### G2-016 — IVI: OS fragmentation, app ecosystem, and smartphone projection
 
 - **Domain:** IVI
@@ -338,6 +354,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** IVI defect rates? Cost of maintaining multiple IVI platforms?
 
+<a id="g2-017" name="g2-017"></a>
 ### G2-017 — Instrument clusters and displays: safety-critical rendering and tell-tales
 
 - **Domain:** Instrument Clusters / Displays
@@ -354,6 +371,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Cluster failure rates in field? Cost of safety-certified graphics?
 
+<a id="g2-018" name="g2-018"></a>
 ### G2-018 — Telematics and connectivity: TCU software, OTA, and data management
 
 - **Domain:** Telematics / Connectivity
@@ -374,6 +392,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** OTA failure rates? Cost of connectivity over vehicle life?
 
+<a id="g2-019" name="g2-019"></a>
 ### G2-019 — Vehicle gateway and central computing: consolidation and virtualisation
 
 - **Domain:** Vehicle Gateway / Central Computing
@@ -389,10 +408,11 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **AI applicability:** Medium.
 - **Human approval:** Required.
 - **Evidence/sources:**
-  - W1-016 (zonal/centralised architecture) — Promwad 2025, Accelerat 2025, Frontiers 2025, ArXiv 2412.01840, Bosch thinking/acting separation, McKinsey 2026 outlook.
+  - [W1-016](W1_requirements_system.md#w1-016) (zonal/centralised architecture) — Promwad 2025, Accelerat 2025, Frontiers 2025, ArXiv 2412.01840, Bosch thinking/acting separation, McKinsey 2026 outlook.
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Failure rates of consolidated compute? Cost of redundancy?
 
+<a id="g2-020" name="g2-020"></a>
 ### G2-020 — Vehicle networking: multi-bus gateways and bandwidth constraints
 
 - **Domain:** Vehicle Networking
@@ -408,10 +428,11 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **AI applicability:** Low–Medium.
 - **Human approval:** Required.
 - **Evidence/sources:**
-  - W1-018 (network architecture and timing); AUTOSAR FO Timing Analysis TR (R24-11).
+  - [W1-018](W1_requirements_system.md#w1-018) (network architecture and timing); AUTOSAR FO Timing Analysis TR (R24-11).
 - **Confidence:** Medium.
 - **Unanswered questions:** Prevalence of network timing violations in production?
 
+<a id="g2-021" name="g2-021"></a>
 ### G2-021 — Zonal architecture: software migration and re-architecture
 
 - **Domain:** Zonal Architecture
@@ -428,6 +449,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Migration cost per program? Success rate of zonal transitions?
 
+<a id="g2-022" name="g2-022"></a>
 ### G2-022 — HPC: compute resource allocation, scheduling, and thermal
 
 - **Domain:** HPC / High-Performance Computing
@@ -444,6 +466,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Real-time performance of shared GPU/NPU? Cost of SoC migration?
 
+<a id="g2-023" name="g2-023"></a>
 ### G2-023 — Vehicle diagnostics: DTC standardisation and proprietary extensions
 
 - **Domain:** Vehicle Diagnostics
@@ -463,6 +486,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Diagnostic coverage gaps in production? Cost of diagnostic database maintenance?
 
+<a id="g2-024" name="g2-024"></a>
 ### G2-024 — Vehicle security: attack surface expansion and cybersecurity engineering
 
 - **Domain:** Vehicle Security
@@ -479,10 +503,11 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Human approval:** Required.
 - **Evidence/sources:**
   - Wikipedia "In-car entertainment" — IVI can access CAN bus; remote car hacking concerns. https://en.wikipedia.org/wiki/In-car_entertainment
-  - W1-014 compliance overhead.
+  - [W1-014](W1_requirements_system.md#w1-014) compliance overhead.
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Field cyber incident rates? Cost of cybersecurity compliance per program?
 
+<a id="g2-025" name="g2-025"></a>
 ### G2-025 — Vehicle energy management: EV range optimisation and energy prediction
 
 - **Domain:** Vehicle Energy Management
@@ -500,6 +525,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Achievable prediction accuracy? User trust impact?
 
+<a id="g2-026" name="g2-026"></a>
 ### G2-026 — Vehicle access and comfort systems: keyless entry and comfort features
 
 - **Domain:** Vehicle Access / Comfort
@@ -516,6 +542,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Keyless theft rates? Cost of UWB migration?
 
+<a id="g2-027" name="g2-027"></a>
 ### G2-027 — Safety-critical embedded systems: mixed criticality and freedom from interference
 
 - **Domain:** Safety-Critical Embedded Systems
@@ -532,6 +559,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Cost of safety certification for virtualised stacks?
 
+<a id="g2-028" name="g2-028"></a>
 ### G2-028 — Aerospace-inspired automotive technologies: certification and reuse gap
 
 - **Domain:** Aerospace-inspired Automotive
@@ -548,6 +576,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Actual reuse of aerospace components in automotive? Cost/benefit?
 
+<a id="g2-029" name="g2-029"></a>
 ### G2-029 — Commercial vehicles and off-highway: harsh environment and diverse variants
 
 - **Domain:** Commercial Vehicles / Off-Highway
@@ -565,6 +594,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** CV software maintenance cost over 20-year lifecycle?
 
+<a id="g2-030" name="g2-030"></a>
 ### G2-030 — Two-wheeler and three-wheeler electronics: cost constraints and feature scaling
 
 - **Domain:** Two/Three-Wheeler Electronics
@@ -582,6 +612,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Cost of ABS compliance for low-end two-wheelers? EV two-wheeler BMS field issues?
 
+<a id="g2-031" name="g2-031"></a>
 ### G2-031 — ADAS scenario validation and real-world coverage gap
 
 - **Domain:** ADAS / Validation
@@ -599,6 +630,7 @@ Vehicle-domain software in the automotive industry is characterised by:
 - **Confidence:** Medium.
 - **Unanswered questions:** Achievable scenario coverage? Regulatory acceptance of virtual validation?
 
+<a id="g2-032" name="g2-032"></a>
 ### G2-032 — Cross-domain integration: motion, energy, and ADAS actuator conflicts
 
 - **Domain:** Cross-domain (Vehicle-level)

@@ -67,7 +67,7 @@
 - **80% of integration issues surface ~6 months before SOP; feedback 4–6 weeks** (W3, "KPIT 2025") — no URL or document located; unverified. (KPIT's public interview discusses 30% SOP-timeline reduction and 60% features by SOP, but not the 80%/4–6-week claim.)
 - **OEMs face SOP delays >2 years** (W3, "HCLTech 2025") — no URL; unverified.
 - **HIL benches ~$50k+ each; 100–200 tests/day; cannot parallelize** (W3/W4) — cost and throughput now verified (NTQ Europe); the "cannot parallelize" claim remains an unsourced industry assertion.
-- **10–30% of engineering effort spent on data transformation/reconciliation** (W4-001) — explicitly labelled as hypothesis in source; no independent quantification.
+- **10–30% of engineering effort spent on data transformation/reconciliation** ([W4-001](W4_toolchain_standards.md#w4-001)) — explicitly labelled as hypothesis in source; no independent quantification.
 - **22% of systems-engineering participants could cite a clear MBSE definition** (W1) — attributed to Maheshwari (Purdue, 2015) via secondary source (Sumaria blog); the figure is widely circulated but the primary source of the 22% within the thesis is not located. Treat as partially verified.
 - **>4 billion ECUs worldwide rely on RTA-CAR** (W2) — ETAS marketing claim; now corroborated by multiple ETAS/LinkedIn sources but self-reported; treat as vendor claim, not independently verified.
 - **ESOL: >90% of CP training Q&A asks "how much AUTOSAR compliance is enough"** (W2) — single Japanese blog; not located in this pass; unverified and possibly anecdotal.
@@ -92,7 +92,7 @@
 - **W1:** "Spread.ai 2025", "Promwad 2025/2026", "Accelerat 2025", "Frontiers 2025" cited without URLs or full titles; "BusinessResearchInsights" and "Purdue dissertation (Maheshwari)" now locatable (BusinessResearchInsights MBSE market report; Maheshwari, Purdue, 2015). Liebel 2018 and Habibullah 2024 URLs are present and valid.
 - **W2:** "ETAS white paper (2025)" and "ETAS news (2025)" now corroborated by ETAS product page and LinkedIn; "SystemWeaver (2025)", "ResearchInChina (2024)" without URLs. AUTOSAR spec references are by release number (R24-11/R25-11) — acceptable but should link to autosar.org. ESOL blog not located in this pass.
 - **W3:** "KPIT 2025", "HCLTech 2025", "NTQ Europe cost analysis" (now locatable — NTQ Europe HIL vs SIL article confirms $50k and 100–200 tests/day), "IPG Rapid HIL", "AVL Nexus", "Aliaro HIL farm", "Renault/dSPACE HELIUM", "Ford SYNECT", "SIMEA 2026", "SAST rapid review" cited without URLs. Several academic references named only by topic (e.g., "arXiv coverage metrics", "ACM TOSEM 2024") without IDs. "Osikowicz 2026" corrected to Osikowicz et al., FTW 2025, White Rose ePrint.
-- **W4:** Generally well-cited with URLs; some figures (W4-001 10–30% effort) are explicitly hypothetical.
+- **W4:** Generally well-cited with URLs; some figures ([W4-001](W4_toolchain_standards.md#w4-001) 10–30% effort) are explicitly hypothetical.
 - **W5:** S9 (arXiv:2507.15025) verified and well-cited. S2 (Talenbrium) now verified as a locatable, paywalled report with a public landing page disclosing stats. S1–S8, S10–S14 are secondary industry articles; treat workforce statistics as estimates. S3 (RunTime Recruitment) and S1 (UST) are biased but locatable. S11 (knowron) is the source of the 16–213% replacement cost and 40% training-time reduction, not Talenbrium.
 
 ---

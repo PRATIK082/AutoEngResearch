@@ -29,7 +29,7 @@ Modes: **research**, **authoring**, **synthesis**, **triage**, **design**, **aut
 
 ## 1. Gap analysis (what is "not up to mark")
 
-1. **Book coverage**: chapters 8 (AUTOSAR), 13 (release/manufacturing), 14 (technical problems) cite W2-010 but not the new W6 workstream (30 records). Problem-ID indices in chapters do not include W6.
+1. **Book coverage**: chapters 8 (AUTOSAR), 13 (release/manufacturing), 14 (technical problems) cite [W2-010](W2_autosar_middleware.md#w2-010) but not the new W6 workstream (30 records). Problem-ID indices in chapters do not include W6.
 2. **Artefacts**: `problem_to_root_cause_matrix.md`, `solution_vs_gap_matrix.md`, `bottleneck_catalogue.md`, `lifecycle_map.md`, `toolchain_map.md`, `requirements_to_release_traceability.md`, `semiconductor_to_vehicle_dependency.md`, `glossary.md` do not yet include W6.
 3. **Interlinks/flow**: CROSS_REFERENCE_INDEX updated; KNOWLEDGE_INDEX updated; DOMAIN_MAP updated; but book↔artefact↔workstream navigation is incomplete for W6.
 4. **Feature/issue tracking**: no single tracker for "old issues vs. current issues vs. future solutions"; Task.md §10 (stakeholders) partial; §14 (book structure) pending.
@@ -94,10 +94,10 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[!]` blocked.
 
 ### Phase D — Register W7/G5 across indexes (mode: interlink)
 
-- [x] D1 Register W7 (30 records, W7-001..W7-030) + G5 (32 records, G5-001..G5-032) in KNOWLEDGE_INDEX, CROSS_REFERENCE_INDEX, DOMAIN_MAP, TASK_COVERAGE — interlink agent — DONE
+- [x] D1 Register W7 (30 records, [W7-001](W7_asil_mixed_criticality_multicore.md#w7-001)..[W7-030](W7_asil_mixed_criticality_multicore.md#w7-030)) + G5 (32 records, [G5-001](G5_domain_deep_dive.md#g5-001)..[G5-032](G5_domain_deep_dive.md#g5-032)) in KNOWLEDGE_INDEX, CROSS_REFERENCE_INDEX, DOMAIN_MAP, TASK_COVERAGE — interlink agent — DONE
 - [x] D2 Book integration (ch7, ch8, ch15, ch16, ch22 problem-ID indices + cross-refs for W7/G5) — book agent — DONE
 - [x] D3 Artefact integration (matrices 62+62 rows, BN-141..152, glossary 17 terms/211 total, maps; issue tracking 62 rows) + CROSS_QUESTIONS — artefact agent — DONE
-- [x] D4 Overlap analysis (W7/G5 vs W1–W6/G1–G4: 50 Partial, 11 Related, 1 Duplicate-ish W7-029) + resolution rationale — review agent (OVERLAP_ANALYSIS_W7_G5.md; ISSUE_TRACKER.md Phase D4) — DONE
+- [x] D4 Overlap analysis (W7/G5 vs W1–W6/G1–G4: 50 Partial, 11 Related, 1 Duplicate-ish [W7-029](W7_asil_mixed_criticality_multicore.md#w7-029)) + resolution rationale — review agent (OVERLAP_ANALYSIS_W7_G5.md; ISSUE_TRACKER.md Phase D4) — DONE
 - [x] D5 Quality & validation (blocking checks PASS: 223 records, 62 tracker rows, 0 broken links/183, 45 chapters, no stray files) — review/tooling agent (QUALITY_REVIEW.md §5) — DONE
 
 ### Phase E — Register CDI/CDD waves (mode: interlink)

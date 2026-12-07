@@ -24,6 +24,7 @@ Key quantitative anchors (all attributed):
 
 ## 2. Problem Catalogue
 
+<a id="w2-001" name="w2-001"></a>
 ### W2-001 — ARXML Configuration Complexity and Manual Burden
 
 - **Domain:** AUTOSAR Classic/Adaptive, configuration
@@ -49,6 +50,7 @@ Key quantitative anchors (all attributed):
 - **Confidence:** High.
 - **Open questions:** How much config can be derived vs authored? What is the minimal human-authored subset?
 
+<a id="w2-002" name="w2-002"></a>
 ### W2-002 — Classic vs Adaptive Interoperability & Gateway Translation
 
 - **Domain:** Classic/Adaptive interoperability
@@ -73,6 +75,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** Cyient migration whitepaper (2022); Vector SOA article (2019); AUTOSAR AP methodology R24-11/R25-11; Promwad (2026); AUTOSAR gateway SRS.
 - **Confidence:** High.
 
+<a id="w2-003" name="w2-003"></a>
 ### W2-003 — Adaptive Platform Immaturity & Stabilization Churn
 
 - **Domain:** AUTOSAR Adaptive
@@ -97,6 +100,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** AUTOSAR AP Release Overview R24-11/R25-11; AP methodology R24-11 known limitations; Cyient whitepaper; Promwad (2026); SystemWeaver (2025).
 - **Confidence:** High.
 
+<a id="w2-004" name="w2-004"></a>
 ### W2-004 — Freedom from Interference on Adaptive: Unsolved Real-Time Safety
 
 - **Domain:** AUTOSAR Adaptive, functional safety
@@ -121,6 +125,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** SAE 2025-01-8074; AUTOSAR AP Platform Design (resource limitation); Safety Overview R24-11; arxiv 2607.05227 industry study.
 - **Confidence:** High.
 
+<a id="w2-005" name="w2-005"></a>
 ### W2-005 — Vendor Lock-in and BSW Toolchain Interoperability
 
 - **Domain:** Toolchain / BSW
@@ -145,6 +150,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** AUTOSAR TR_InteroperabilityOfAutosarTools; TI MCAL integration guide (2025); AutosarToday BSW naming; Vector/PREEvision.
 - **Confidence:** High.
 
+<a id="w2-006" name="w2-006"></a>
 ### W2-006 — Multicore Distribution Complexity in Classic
 
 - **Domain:** AUTOSAR Classic OS / RTE
@@ -169,6 +175,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** ETAS white paper (2025); ETAS case studies; MDH many-core paper (2015); AUTOSAR OS SWS multicore assumptions.
 - **Confidence:** High.
 
+<a id="w2-007" name="w2-007"></a>
 ### W2-007 — SOME/IP Service Discovery Latency & Jitter
 
 - **Domain:** Middleware (SOME/IP)
@@ -193,6 +200,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** SAE 2015-01-0197; SOME/IP SOME/IP blog; Gengini troubleshooting; Sungkyunkwan 2025; LHPES blog.
 - **Confidence:** Medium-High.
 
+<a id="w2-008" name="w2-008"></a>
 ### W2-008 — DDS Real-Time Determinism & Threading Complexity
 
 - **Domain:** Middleware (DDS)
@@ -217,6 +225,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** ECRTS 2023 paper; DATE 2021 paper; Mizutani 2018 comparison; MDPI bridge 2025; Vector middleware article 2020.
 - **Confidence:** Medium-High.
 
+<a id="w2-009" name="w2-009"></a>
 ### W2-009 — Hypervisor/Mixed-Criticality Consolidation Challenges
 
 - **Domain:** Virtualization / hypervisors
@@ -241,6 +250,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** SAE 2017-01-1621; arxiv 2205.12596; ACM survey 2025; Biondi 2018; HyFAR 2024.
 - **Confidence:** Medium-High.
 
+<a id="w2-010" name="w2-010"></a>
 ### W2-010 — OTA/FOTA Background Install, Safe-State Activation, Rollback Complexity
 
 - **Domain:** Bootloader / OTA
@@ -265,6 +275,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** AUTOSAR FOTA EXP R19–R22; NHTSA cybersecurity of firmware updates (2020); Elektrobit OTA webinar; AUTOSAR UCM requirements R20/R24.
 - **Confidence:** High.
 
+<a id="w2-011" name="w2-011"></a>
 ### W2-011 — Variant Management Complexity and Binding-Time Confusion
 
 - **Domain:** Configuration / variants
@@ -289,6 +300,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** AUTOSAR RTE SWS variant handling; MathWorks AUTOSAR variants docs; AUTOSAR ARXML serialization variability.
 - **Confidence:** Medium-High.
 
+<a id="w2-012" name="w2-012"></a>
 ### W2-012 — RTE Generation Contract Phase & Consistency Validation Gaps
 
 - **Domain:** RTE
@@ -313,6 +325,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** AUTOSAR RTE SWS R21-11/R22-11/R24-11; RTE requirements R19–R24.
 - **Confidence:** Medium-High.
 
+<a id="w2-013" name="w2-013"></a>
 ### W2-013 — Classic OS (OSEK) Scheduling Limitations
 
 - **Domain:** AUTOSAR Classic OS
@@ -337,6 +350,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** AUTOSAR OS SWS R20-24; OS requirements R20-22; many-core paper; ETAS multicore paper.
 - **Confidence:** High.
 
+<a id="w2-014" name="w2-014"></a>
 ### W2-014 — Adaptive Dynamic Memory Allocation Non-Determinism
 
 - **Domain:** AUTOSAR Adaptive
@@ -361,6 +375,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** AUTOSAR AP SWArchitecturalDecisions (R21-11/R24-11) dynamic memory section; AP Platform Design; SAE 2025-01-8074.
 - **Confidence:** High.
 
+<a id="w2-015" name="w2-015"></a>
 ### W2-015 — ARXML Round-Trip & Version-Control Friction
 
 - **Domain:** Configuration data management
@@ -385,6 +400,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** autosar.io guide (2026); Audi BUSNET case (Ascendro 2024); AUTOSAR IOAT; ARXML serialization rules.
 - **Confidence:** High.
 
+<a id="w2-016" name="w2-016"></a>
 ### W2-016 — Classic-to-Adaptive Migration Requires Full Communication Redesign
 
 - **Domain:** Migration / architecture
@@ -409,6 +425,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** Cyient whitepaper (2022); Promwad (2025/2026); SystemWeaver (2025).
 - **Confidence:** High.
 
+<a id="w2-017" name="w2-017"></a>
 ### W2-017 — Adaptive Platform Diagnostics, Health Management & Network Management Maturity
 
 - **Domain:** AUTOSAR Adaptive services
@@ -433,6 +450,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** AUTOSAR AP Release Overview R24-11/R25-11 known deficiencies; AP methodology R24-11.
 - **Confidence:** High.
 
+<a id="w2-018" name="w2-018"></a>
 ### W2-018 — Safety Integrity Level Gap: Adaptive Targets ASIL-B (Target D)
 
 - **Domain:** Functional safety
@@ -457,6 +475,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** AP vs CP comparison (China Day 2024); Safety Overview R24-11; SAE 2025-01-8074.
 - **Confidence:** High.
 
+<a id="w2-019" name="w2-019"></a>
 ### W2-019 — Skill/Knowledge Gaps in AUTOSAR Methodology and Tooling
 
 - **Domain:** Human factors
@@ -481,6 +500,7 @@ Key quantitative anchors (all attributed):
 - **Evidence:** ESOL blog (2025); Task.md §5; vendor training.
 - **Confidence:** Medium-High.
 
+<a id="w2-020" name="w2-020"></a>
 ### W2-020 — Adaptive Application Portability vs. Vendor Implementation Divergence
 
 - **Domain:** AUTOSAR Adaptive
@@ -521,26 +541,26 @@ Key quantitative anchors (all attributed):
 
 | ID | Problem | Primary root cause |
 |---|---|---|
-| W2-001 | ARXML config complexity | Configuration-instead-of-implementation pushes variability into verbose, version-fragile XML |
-| W2-002 | Classic/Adaptive interop | Paradigm mismatch (signal vs service) without automated bridge |
-| W2-003 | AP immaturity | Standardization lags market needs; known limitations persist |
-| W2-004 | FFI on Adaptive | Dynamic/soft-RT model conflicts with safety determinism |
-| W2-005 | Vendor lock-in/toolchain | Standard specifies data format not tool behavior |
-| W2-006 | Multicore distribution | Static partitioned scheduling; manual optimization |
-| W2-007 | SOME/IP discovery/jitter | IP multicast/UDP; no standardized dynamic QoS/TSN |
-| W2-008 | DDS determinism | Multi-threaded middleware; impl-specific scheduling |
-| W2-009 | Hypervisor consolidation | Certification uncertainty; real-time virtualization overhead |
-| W2-010 | OTA/FOTA complexity | Bootloader out of scope; safe-state activation; cross-ECU rollback |
-| W2-011 | Variant management | Multi binding-time semantics; tool-specific handling |
-| W2-012 | RTE contract/validation gaps | Per-ECU generation; batch contract phase |
-| W2-013 | Classic OS scheduling limits | OSEK fixed-priority; scope limits |
-| W2-014 | Adaptive dynamic memory | C++ dynamic alloc vs determinism tension |
-| W2-015 | ARXML VCS friction | Non-canonical serialization; tag reordering |
-| W2-016 | Migration redesign | Signal→service paradigm shift; no automated path |
-| W2-017 | AP service maturity gaps | Deferred features; known deficiencies |
-| W2-018 | ASIL level gap | Adaptive targets lower ASIL; FFI unsolved |
-| W2-019 | Skill/knowledge gaps | Standard complexity; attachment-level training insufficient |
-| W2-020 | Portability vs divergence | Platform extensions; version bumps; conformance gaps |
+| [W2-001](W2_autosar_middleware.md#w2-001) | ARXML config complexity | Configuration-instead-of-implementation pushes variability into verbose, version-fragile XML |
+| [W2-002](W2_autosar_middleware.md#w2-002) | Classic/Adaptive interop | Paradigm mismatch (signal vs service) without automated bridge |
+| [W2-003](W2_autosar_middleware.md#w2-003) | AP immaturity | Standardization lags market needs; known limitations persist |
+| [W2-004](W2_autosar_middleware.md#w2-004) | FFI on Adaptive | Dynamic/soft-RT model conflicts with safety determinism |
+| [W2-005](W2_autosar_middleware.md#w2-005) | Vendor lock-in/toolchain | Standard specifies data format not tool behavior |
+| [W2-006](W2_autosar_middleware.md#w2-006) | Multicore distribution | Static partitioned scheduling; manual optimization |
+| [W2-007](W2_autosar_middleware.md#w2-007) | SOME/IP discovery/jitter | IP multicast/UDP; no standardized dynamic QoS/TSN |
+| [W2-008](W2_autosar_middleware.md#w2-008) | DDS determinism | Multi-threaded middleware; impl-specific scheduling |
+| [W2-009](W2_autosar_middleware.md#w2-009) | Hypervisor consolidation | Certification uncertainty; real-time virtualization overhead |
+| [W2-010](W2_autosar_middleware.md#w2-010) | OTA/FOTA complexity | Bootloader out of scope; safe-state activation; cross-ECU rollback |
+| [W2-011](W2_autosar_middleware.md#w2-011) | Variant management | Multi binding-time semantics; tool-specific handling |
+| [W2-012](W2_autosar_middleware.md#w2-012) | RTE contract/validation gaps | Per-ECU generation; batch contract phase |
+| [W2-013](W2_autosar_middleware.md#w2-013) | Classic OS scheduling limits | OSEK fixed-priority; scope limits |
+| [W2-014](W2_autosar_middleware.md#w2-014) | Adaptive dynamic memory | C++ dynamic alloc vs determinism tension |
+| [W2-015](W2_autosar_middleware.md#w2-015) | ARXML VCS friction | Non-canonical serialization; tag reordering |
+| [W2-016](W2_autosar_middleware.md#w2-016) | Migration redesign | Signal→service paradigm shift; no automated path |
+| [W2-017](W2_autosar_middleware.md#w2-017) | AP service maturity gaps | Deferred features; known deficiencies |
+| [W2-018](W2_autosar_middleware.md#w2-018) | ASIL level gap | Adaptive targets lower ASIL; FFI unsolved |
+| [W2-019](W2_autosar_middleware.md#w2-019) | Skill/knowledge gaps | Standard complexity; attachment-level training insufficient |
+| [W2-020](W2_autosar_middleware.md#w2-020) | Portability vs divergence | Platform extensions; version bumps; conformance gaps |
 
 ---
 
