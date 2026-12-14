@@ -8,7 +8,7 @@
 
 ---
 
-**G6-G11** scope-header range `(G6-G11)` — **G6 — CDI Bootloader & Flash Programming** ([G6-001](../KNOWLEDGE_INDEX.md#g6-001)..G6-045) See `research/G6_bootloader_flash.md`, **G7 — SWC partitioning & multicore** ([G7-001](../KNOWLEDGE_INDEX.md#g7-001)..G7-010) See `research/G7_swc_partitioning.md`, **G8 — Body & comfort deep-dive** ([G8-001](../KNOWLEDGE_INDEX.md#g8-001)..G8-024) See `research/G8_body_comfort.md`, **G9 — Powertrain & EV deep-dive** ([G9-001](../KNOWLEDGE_INDEX.md#g9-001)..G9-006) See `research/G9_powertrain_ev.md`, **G10 — AD/ADAS domain deep-dive** ([G10-001](../KNOWLEDGE_INDEX.md#g10-001)..G10-015) See `research/G10_adadas.md`, **G11 — Infotainment & Cockpit deep-dive** ([G11-001](../KNOWLEDGE_INDEX.md#g11-001)..G11-008) See `research/G11_infotainment.md`
+**G6-G11** scope-header range `(G6-G11)` — **G6 — CDI Waves** ([G6-001](../KNOWLEDGE_INDEX.md#g6-001)..G6-045), **G7 — CDI Waves** ([G7-001](../KNOWLEDGE_INDEX.md#g7-001)..G7-010), **G8 — CDI Waves** ([G8-001](../KNOWLEDGE_INDEX.md#g8-001)..G8-024), **G9 — CDI Waves** ([G9-001](../KNOWLEDGE_INDEX.md#g9-001)..G9-006), **G10 — CDI Waves** ([G10-001](../KNOWLEDGE_INDEX.md#g10-001)..G10-015), **G11 — CDI Waves** ([G11-001](../KNOWLEDGE_INDEX.md#g11-001)..G11-008). Records are listed in `KNOWLEDGE_INDEX.md`; no standalone G6-G11 source files are present in the repository.
 
 ## 7.0 Chapter purpose and problem map
 
