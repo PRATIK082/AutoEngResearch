@@ -139,3 +139,13 @@
 ---
 
 **Verdict overall:** W6 bootloader-flash integration (PR #1) ✅ merged. W7/G5 mixed-criticality domains (PR #2) ✅ merged. G6–G11 CDI/CDD waves ✅ integrated on `research/cdd-cdi-training` branch with 289 records, all quality checks PASS. Ready for final commit/push to complete the wave integration.
+
+---
+
+## Addendum (2026-12-14) — G6–G11 source-file availability
+
+This is a dated addendum; the review sections above are left unchanged as historical records.
+
+- The standalone G6–G11 research files cited in §5.4 are not present in the current repository tree. The surviving G6–G11 listing is in `KNOWLEDGE_INDEX.md` (G6 45 records, G7 10, G8 24, G9 6, G10 15, G11 8).
+- The G6–G11 scope lines in `part2_ch7`, `part2_ch8`, `part3_ch15`, `part3_ch16` and `part3_ch22` have been corrected to link to the `KNOWLEDGE_INDEX.md` record anchors and to state that no standalone G6–G11 source files are present. `TASK_COVERAGE.md` was updated the same way.
+- Labels for G9–G11 in earlier documents do not match the `KNOWLEDGE_INDEX.md` domain lines (see `TASK_COVERAGE.md` note, 2026-12-14); reconciliation is pending owner review.
