@@ -1,3 +1,16 @@
+---
+id: DOMAIN_MAP
+title: "Automotive Industry Domain Map"
+type: reference
+summary: "This document is the top-level domain map of the automotive software industry. It enumerates:"
+layer: hardware
+tags: [architecture/zonal, architecture/sdv, process/supplier, domain/cloud-fleet]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Automotive Industry Domain Map
 
 **Artefact:** Complete Automotive Industry Domain Map (Research Artefact #1)  
@@ -106,25 +119,20 @@ Vehicle software is organised by **functional domain**. Historically each domain
 
 - **Semiconductor CDD (G6)** — 45 records: SBC/PMIC ([G6-001](KNOWLEDGE_INDEX.md#g6-001)..G6-015), transceivers/eFuses (G6-016..G6-030), memory/security (G6-031..G6-045). Maps: SBC→BCM, PMIC→Zonal/EV, transceivers→Body/IVI/Ethernet, eFuses→Power distribution, memory→TCU/Adaptive, security→HSM/TPM.
 
-- **SWC partitioning & multicore (G7)** — 10 records: [G7-001](KNOWLEDGE_INDEX.md#g7-001)..G7-003 (ASIL decomposition by core), G7-004..G7-006 (time/space partitioning, dependable scheduling), G7-007..G7-010 (RTE/BSW/MCAL cross-core isolation, depend on [G2-016](G2_vehicle_domains.md#g2-016)).
+- **SWC partitioning & multicore (G7)** — 10 records listed in KNOWLEDGE_INDEX.md only; no standalone source file: [G7-001](KNOWLEDGE_INDEX.md#g7-001)..G7-010. G7 titles restate W7-001..W7-010 (ASIL-A/B/C/D and QM implication sets, freedom-from-interference memory/timing/execution, QM–ASIL coupling, SWC partitioning by ASIL); substantive linked records are in the W7 bullet below, not a standalone G7 deep-dive.
 
-- **Body & comfort deep-dive (G8)** — 24 records: [G8-001](KNOWLEDGE_INDEX.md#g8-001)..G8-008 (MSDI, GPIO, switch debounce, actuator drivers), G8-009..G8-016 (smart switches, load drivers, eFuses), G8-017..G8-024 (LED drivers, matrix lighting, interior/exterior).
+- **Semiconductor/hardware CDI waves (G8)** — 24 records listed in KNOWLEDGE_INDEX.md only; no standalone source file: [G8-001](KNOWLEDGE_INDEX.md#g8-001)..G8-024 (index domain: CDI semiconductor/hardware, memory, chip packaging — e.g. semiconductor content growth, SoC competition, memory hierarchy, chiplet integration, qualification, silicon bring-up and test). The former "Body & comfort deep-dive" label and its MSDI/GPIO/LED range summary were phantom claims and are removed.
 
-- **Powertrain & EV deep-dive (G9)** — 6 records: [G9-001](KNOWLEDGE_INDEX.md#g9-001)..G9-003 (inverter, OBC, on-board charger), G9-004..G9-006 (BMS, thermal management, charging systems).
+- **Chassis/domain CDI waves (G9)** — 6 records listed in KNOWLEDGE_INDEX.md only; no standalone source file: [G9-001](KNOWLEDGE_INDEX.md#g9-001)..G9-006 (index titles: Body G9-001..G9-004, Powertrain G9-005..G9-006). G9 titles restate G5 records (Body and Powertrain/torque path). The former "Powertrain & EV deep-dive" label and its inverter/OBC/BMS-charging range summary were phantom claims and are removed.
 
-- **AD/ADAS domain deep-dive (G10)** — 15 records: [G10-001](KNOWLEDGE_INDEX.md#g10-001)..G10-005 (perception: radar/lidar/camera), G10-006..G10-010 (fusion, localisation, planning), G10-011..G10-015 (vehicle control, actuation, cybersecurity).
+- **Middleware/body/powertrain/AD-ADAS CDI waves (G10)** — 15 records listed in KNOWLEDGE_INDEX.md only; no standalone source file: [G10-001](KNOWLEDGE_INDEX.md#g10-001)..G10-015 (index titles: Middleware G10-001..G10-004, Body G10-005..G10-008, Powertrain G10-009..G10-012, AD/ADAS G10-013..G10-015). G10 titles restate G5 records. The former "AD/ADAS domain deep-dive" label and its perception-only range summary were phantom claims and are removed.
 
-- **Infotainment & Cockpit deep-dive (G11)** — 8 records: [G11-001](KNOWLEDGE_INDEX.md#g11-001)..G11-004 (display, HUD, instrument cluster), G11-005..G11-008 (infotainment: IVI, media, voice, OTA).
+- **Middleware/body/powertrain CDI waves (G11)** — 8 records listed in KNOWLEDGE_INDEX.md only; no standalone source file: [G11-001](KNOWLEDGE_INDEX.md#g11-001)..G11-008 (index titles: Middleware G11-001..G11-003, Body G11-004..G11-006, Powertrain G11-007..G11-008). G11 titles restate G5 records. The former "Infotainment & Cockpit deep-dive" label and its display/HUD/IVI-voice range summary were phantom claims and are removed.
+
+> **Editor note (2026-12-14).** G6–G11 are records listed in KNOWLEDGE_INDEX.md only; no standalone G6, G7, G8, G9, G10 or G11 source files exist in `research/` (standalone domain files are G1–G5). G7 restates W7-001..W7-010, and G9/G10/G11 titles restate G5 records, as corrected in the bullets above. The duplicated unlinked G6–G11 bullet block that followed the W7/G5 bullets has been removed; the linked bullets above are retained.
 
 - **Safety / mixed-criticality / multicore (W7) / ** � ASIL-A/B/C/D implication sets ([W7-001](W7_asil_mixed_criticality_multicore.md#w7-001)..[W7-004](W7_asil_mixed_criticality_multicore.md#w7-004)), FFI memory/timing/execution ([W7-006](W7_asil_mixed_criticality_multicore.md#w7-006)..[W7-008](W7_asil_mixed_criticality_multicore.md#w7-008)), SWC partitioning ([W7-010](W7_asil_mixed_criticality_multicore.md#w7-010)), multicore allocation/scheduling/verification ([W7-014](W7_asil_mixed_criticality_multicore.md#w7-014)..[W7-017](W7_asil_mixed_criticality_multicore.md#w7-017)), partitions and hypervisor ([W7-018](W7_asil_mixed_criticality_multicore.md#w7-018)..[W7-020](W7_asil_mixed_criticality_multicore.md#w7-020)), RTE/BSW/MCAL integration ([W7-022](W7_asil_mixed_criticality_multicore.md#w7-022)..[W7-030](W7_asil_mixed_criticality_multicore.md#w7-030)).
 - **Vehicle domain deep-dives (G5)** � Middleware/COM separation ([G5-001](G5_domain_deep_dive.md#g5-001)..[G5-004](G5_domain_deep_dive.md#g5-004)), Body ([G5-005](G5_domain_deep_dive.md#g5-005)..[G5-008](G5_domain_deep_dive.md#g5-008)), Powertrain/torque path ([G5-009](G5_domain_deep_dive.md#g5-009)..[G5-012](G5_domain_deep_dive.md#g5-012)), AD/ADAS ([G5-013](G5_domain_deep_dive.md#g5-013)..[G5-016](G5_domain_deep_dive.md#g5-016)), IVI/QM-ASIL coexistence ([G5-017](G5_domain_deep_dive.md#g5-017)..[G5-020](G5_domain_deep_dive.md#g5-020)), Cockpit/telltales ([G5-021](G5_domain_deep_dive.md#g5-021)..[G5-024](G5_domain_deep_dive.md#g5-024)), Zonal ([G5-025](G5_domain_deep_dive.md#g5-025)..[G5-028](G5_domain_deep_dive.md#g5-028)), HPC ([G5-029](G5_domain_deep_dive.md#g5-029)..[G5-032](G5_domain_deep_dive.md#g5-032)).
-- **Semiconductor CDD (G6)** — 45 records: SBC/PMIC (G6-001..G6-015), transceivers/eFuses (G6-016..G6-030), memory/security (G6-031..G6-045). Maps: SBC→BCM, PMIC→Zonal/EV, transceivers→Body/IVI/Ethernet, eFuses→Power distribution, memory→TCU/Adaptive, security→HSM/TPM.
-- **SWC partitioning & multicore (G7)** — 10 records: G7-001..G7-003 (ASIL decomposition by core), G7-004..G7-006 (time/space partitioning, dependable scheduling), G7-007..G7-010 (RTE/BSW/MCAL cross-core isolation, depend on G2-016).
-- **Body & comfort deep-dive (G8)** — 24 records: G8-001..G8-008 ( MSDI, GPIO, switch debounce, actuator drivers), G8-009..G8-016 (smart switches, load drivers, eFuses), G8-017..G8-024 (LED drivers, matrix lighting, interior/exterior).
-- **Powertrain & EV deep-dive (G9)** — 6 records: G9-001..G9-003 (inverter, OBC, on-board charger), G9-004..G9-006 (BMS, thermal management, charging systems).
-- **AD/ADAS domain deep-dive (G10)** — 15 records: G10-001..G10-005 (perception: radar/lidar/camera), G10-006..G10-010 (fusion, localisation, planning), G10-011..G10-015 (vehicle control, actuation, cybersecurity).
-- **Infotainment & Cockpit deep-dive (G11)** — 8 records: G11-001..G11-004 (display, HUD, instrument cluster), G11-005..G11-008 (infotainment: IVI, media, voice, OTA).
-
 ---
 
 ## 2. ECU Types (Compute Nodes)
@@ -395,8 +403,9 @@ Update:        ISO 24089 ──► UNECE R156
 | **ECU manufacturer** | Hardware manufacturing | Cost, quality, test coverage |
 | **Software vendor / tool vendor** | AUTOSAR stacks, tools, middleware | Licensing, standards evolution, lock-in |
 | **Engineering service provider** | Contract engineering, integration, testing | Capacity, skill availability, tool access |
-| **Testing service provider** | HIL, vehicle, homologation testing | Capacity, equipment, scenarios |
-| **Automotive startup / EV manufacturer** | New entrants, SDV-first | Cost (tools), talent, speed |
+| **Testing service provider** | HIL bench operation; vehicle-level and homologation testing; scenario databases/test fleets (see stakeholders.md §2.9) | Objectives: capacity and equipment utilisation; scenario coverage; accreditation; on-time delivery of test results; cost efficiency |
+| **Automotive startup** | New entrants, SDV-first | Cost (tools), talent, speed |
+| **EV manufacturer** | Software-centric EV maker owning centralised compute, OTA and charging/BMS in-house (see stakeholders.md §2.11) | Speed; OTA capability; user experience; cost; energy efficiency/range; charging-ecosystem integration |
 | **Autonomous driving company** | AD software, sensor stacks | Safety case, data, compute, talent |
 
 ---

@@ -1,3 +1,16 @@
+---
+id: part7_ch45_open_research_questions
+title: "Part VII — Research Conclusions — Chapter 45 — Open Research Questions"
+type: concept
+summary: "This chapter consolidates the open research questions accumulated across the entire research effort: the 'Unanswered questions' fields of 258 problem records (W1–W5."
+layer: process-tooling
+tags: [documentation, debugging, ai/governance]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part VII — Research Conclusions
 
 ## Chapter 45 — Open Research Questions
@@ -36,7 +49,7 @@ CROSS_CHECK §1 lists seven direct contradictions. Each is an open research ques
 | C1 | MBSE: 66% reliance vs. 22% definitional clarity | [W1-009](../W1_requirements_system.md#w1-009) | Define "reliance" (nominal vs. genuine MBSE) (CQ-055) |
 | C2 | Adaptive "stalled" (W2) vs. zonal/centralised "active transition" (W1, W5) | W2 cross-cutting, [W1-016](../W1_requirements_system.md#w1-016), [W5-024](../W5_skills_ai.md#w5-024) | State which zonal platforms are Adaptive vs. non-AUTOSAR (CQ-007, CQ-008) |
 | C3 | 45% of roles automatable ([W5-021](../W5_skills_ai.md#w5-021)) vs. AI not reliable for safety-critical code ([W5-017](../W5_skills_ai.md#w5-017), [W5-019](../W5_skills_ai.md#w5-019)) | W5 | State whether the 45% excludes safety-critical roles (CQ-043) |
-| C4 | Tesla-only safety-critical OTA (NHTSA 2020) vs. broad OTA compliance urgency ([W4-016](../W4_toolchain_standards.md#w4-016)) | [W2-010](../W2_autosar_middleware.md#w2-010), W4-016 | Refresh the 2020 anchor or remove it (C4) |
+| C4 | OEM-only safety-critical OTA (NHTSA 2020) vs. broad OTA compliance urgency ([W4-016](../W4_toolchain_standards.md#w4-016)) | [W2-010](../W2_autosar_middleware.md#w2-010), W4-016 | Refresh the 2020 anchor or remove it (C4) |
 | C5 | 35–45% requirements-driven rework ([W1-012](../W1_requirements_system.md#w1-012)) vs. 50% testing cost (W3) | W1-012, W3 | Reconcile denominators (rework cost vs. dev cost) (CQ-004) |
 | C6 | MBSE "blocked cure" vs. 66% reliance | W1-009 | Same as C1 |
 | C7 | 80% integration issues found 6 months pre-SOP ([W3-031](../W3_testing_validation.md#w3-031)) vs. "late defect discovery" (W1) | W3-031, W1-012 | Define "late" relative to fix cost, not schedule |
@@ -229,7 +242,7 @@ All problem IDs in the corpus are potentially relevant; the most frequently cite
 
 ### Book completion note
 
-With Chapters 41–45, Part VII (Research Conclusions) is complete. The full book structure (Task.md §14) now has Parts I–VII drafted in `research/book/`. Part VI (Chapters 35–40, consolidated problem discovery) remains to be written by a subsequent pass; Part II Chapters 10–13 (lifecycle deep-dives) are also pending. The problem IDs, cross-references, and evidence limitations in this Part are consistent with the research corpus and with `KNOWLEDGE_INDEX.md`, `CROSS_CHECK.md`, `CROSS_QUESTIONS.md`, and `DATA_VERIFY.md`.
+With Chapters 41–45, Part VII (Research Conclusions) is complete. The full book structure (Task.md §14) now has Parts I–VII complete in `research/book/`, including Part VI (Chapters 35–40, consolidated problem discovery) and Part II Chapters 10–13 (lifecycle deep-dives). The problem IDs, cross-references, and evidence limitations in this Part are consistent with the research corpus and with `KNOWLEDGE_INDEX.md`, `CROSS_CHECK.md`, `CROSS_QUESTIONS.md`, and `DATA_VERIFY.md`.
 
 ---
 See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md)

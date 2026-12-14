@@ -1,3 +1,16 @@
+---
+id: part3_ch18_toolchain_interop_problems
+title: "Part III — Chapter 18: Toolchain and Interoperability Problems"
+type: concept
+summary: "Toolchain fragmentation is a root cause, not just a symptom (knowledge index cross-cutting theme 2). This chapter catalogues the 30 W4 problems."
+layer: build-toolchain
+tags: [process/toolchain, autosar/arxml]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # Part III — Chapter 18: Toolchain and Interoperability Problems
 
 **Book:** *The State of Automotive Software Engineering*  
@@ -9,246 +22,184 @@
 
 ## 18.0 Chapter purpose and problem map
 
-Toolchain fragmentation is a root cause, not just a symptom (knowledge index cross-cutting theme 2). This chapter catalogues the 30 W4 problems plus related toolchain issues in W1/W2/W3/G3.
+This chapter's central claim, carried over from the knowledge index's cross-cutting themes, is that toolchain fragmentation is a **root cause, not merely a symptom**: automotive programmes assemble dozens of specialised tools — requirements, modelling, AUTOSAR configuration, network analysis, static analysis, HIL, PLM — that were never designed to interoperate, and the resulting manual data movement, version friction, and evidence assembly consume engineering capacity and inject defects downstream ([W4-001](../W4_toolchain_standards.md#w4-001)). The mechanism recurs in every section below. Each function buys the tool that optimises its own work; exchange between tools is then file-based, lossy, and manual; compliance regimes multiply the number of evidence trails that must be assembled across those same gaps; and the labour of bridging the gaps — "glue work" — is undocumented, unversioned, and held by individuals.
+
+One quantitative caution applies throughout. The source record for [W4-001](../W4_toolchain_standards.md#w4-001) carries a *hypothesis* that 10–30% of engineering effort is spent on data transformation and reconciliation; it is explicitly **not quantified by an independent source** and is treated in this chapter as a labelled hypothesis, never as a measured figure (see §18.13). Licence costs, false-positive rates, HIL utilisation, and compliance-cost shares are likewise unquantified in the sources and are not invented here.
 
 | Group | Problem IDs | Count |
 |---|---|---|
-| Fragmentation/formats | [W4-001](../W4_toolchain_standards.md#w4-001), [W4-002](../W4_toolchain_standards.md#w4-002), [W4-003](../W4_toolchain_standards.md#w4-003), [W4-005](../W4_toolchain_standards.md#w4-005) | 4 |
-| AUTOSAR config tools | [W4-004](../W4_toolchain_standards.md#w4-004) | 1 |
-| Requirements/ALM tools | [W4-006](../W4_toolchain_standards.md#w4-006), [W4-007](../W4_toolchain_standards.md#w4-007) | 2 |
-| Static analysis/standards | [W4-008](../W4_toolchain_standards.md#w4-008), [W4-009](../W4_toolchain_standards.md#w4-009), [W4-010](../W4_toolchain_standards.md#w4-010) | 3 |
-| Compliance tools/process | [W4-011](../W4_toolchain_standards.md#w4-011), [W4-012](../W4_toolchain_standards.md#w4-012), [W4-013](../W4_toolchain_standards.md#w4-013) | 3 |
-| Cybersecurity tooling | [W4-014](../W4_toolchain_standards.md#w4-014), [W4-015](../W4_toolchain_standards.md#w4-015) | 2 |
-| Software update tooling | [W4-016](../W4_toolchain_standards.md#w4-016) | 1 |
-| SOTIF validation | [W4-017](../W4_toolchain_standards.md#w4-017) | 1 |
-| HIL infrastructure | [W4-018](../W4_toolchain_standards.md#w4-018) | 1 |
-| vECU/simulation | [W4-019](../W4_toolchain_standards.md#w4-019) | 1 |
-| CI/CD | [W4-020](../W4_toolchain_standards.md#w4-020) | 1 |
-| Build | [W4-021](../W4_toolchain_standards.md#w4-021) | 1 |
-| Tool onboarding | [W4-022](../W4_toolchain_standards.md#w4-022) | 1 |
-| Supplier/OEM exchange | [W4-023](../W4_toolchain_standards.md#w4-023) | 1 |
-| PLM/PDM integration | [W4-024](../W4_toolchain_standards.md#w4-024) | 1 |
+| Fragmentation | [W4-001](../W4_toolchain_standards.md#w4-001) | 1 |
+| ARXML formats / manual authoring / diff-merge | [W4-002](../W4_toolchain_standards.md#w4-002), [W4-003](../W4_toolchain_standards.md#w4-003), [W4-005](../W4_toolchain_standards.md#w4-005) | 3 |
+| AUTOSAR config lock-in / licensing | [W4-004](../W4_toolchain_standards.md#w4-004), [W4-027](../W4_toolchain_standards.md#w4-027) | 2 |
+| Requirements/ALM & traceability | [W4-006](../W4_toolchain_standards.md#w4-006), [W4-007](../W4_toolchain_standards.md#w4-007) | 2 |
+| MISRA/CERT (incl. CERT standalone) | [W4-035](../W4_toolchain_standards.md#w4-035), [W4-008](../W4_toolchain_standards.md#w4-008) … [W4-010](../W4_toolchain_standards.md#w4-010) | 4 |
+| Compliance overhead / standards evolution | [W4-011](../W4_toolchain_standards.md#w4-011) … [W4-013](../W4_toolchain_standards.md#w4-013), [W4-026](../W4_toolchain_standards.md#w4-026) | 4 |
+| Cybersecurity / update / SOTIF management | [W4-014](../W4_toolchain_standards.md#w4-014) … [W4-017](../W4_toolchain_standards.md#w4-017) | 4 |
+| Network/diagnostic/EMC standards | [W4-031](../W4_toolchain_standards.md#w4-031) … [W4-034](../W4_toolchain_standards.md#w4-034) | 4 |
+| Bench / vECU / CI / build | [W4-018](../W4_toolchain_standards.md#w4-018) … [W4-021](../W4_toolchain_standards.md#w4-021) | 4 |
+| Onboarding / supplier exchange | [W4-022](../W4_toolchain_standards.md#w4-022), [W4-023](../W4_toolchain_standards.md#w4-023) | 2 |
+| PLM gap | [W4-024](../W4_toolchain_standards.md#w4-024) | 1 |
 | Open-source tooling | [W4-025](../W4_toolchain_standards.md#w4-025) | 1 |
-| Standards evolution | [W4-026](../W4_toolchain_standards.md#w4-026) | 1 |
-| Licensing/cost | [W4-027](../W4_toolchain_standards.md#w4-027) | 1 |
-| Glue work (spreadsheets/scripts) | [W4-028](../W4_toolchain_standards.md#w4-028) | 1 |
-| Test tool interop/evidence | [W4-029](../W4_toolchain_standards.md#w4-029) | 1 |
+| Glue work | [W4-028](../W4_toolchain_standards.md#w4-028) | 1 |
+| Test-tool interop / evidence | [W4-029](../W4_toolchain_standards.md#w4-029) | 1 |
 | AI-assisted tooling trust | [W4-030](../W4_toolchain_standards.md#w4-030) | 1 |
 | ARXML authoring (W1/W2) | [W1-013](../W1_requirements_system.md#w1-013), [W2-001](../W2_autosar_middleware.md#w2-001), [W2-015](../W2_autosar_middleware.md#w2-015) | 3 |
-| AUTOSAR tool lock-in (W2) | [W2-005](../W2_autosar_middleware.md#w2-005) | 1 |
-| Cloud tooling (G3) | [G3-010](../G3_cloud_fleet.md#g3-010), [G3-011](../G3_cloud_fleet.md#g3-011), [G3-024](../G3_cloud_fleet.md#g3-024) | 3 |
+| AUTOSAR lock-in (W2) | [W2-005](../W2_autosar_middleware.md#w2-005) | 1 |
+| Cloud/fleet tooling (G3) | [G3-010](../G3_cloud_fleet.md#g3-010), [G3-011](../G3_cloud_fleet.md#g3-011), [G3-024](../G3_cloud_fleet.md#g3-024) | 3 |
+
+The chapter covers 35 W4 problem records (the original 30 plus five newer records, [W4-031](../W4_toolchain_standards.md#w4-031) … [W4-035](../W4_toolchain_standards.md#w4-035)) and the related records above.
 
 ---
 
-## 18.1 Fragmented heterogeneous toolchain (W4-001, W4-002, W4-003, W4-005, W4-028)
+## 18.1 The fragmented toolchain itself (W4-001)
 
-- **[W4-001](../W4_toolchain_standards.md#w4-001) — Fragmented heterogeneous toolchain, poor interoperability.**
-- **[W4-002](../W4_toolchain_standards.md#w4-002) — Proprietary data formats and ARXML version/dialect fragmentation.**
-- **[W4-003](../W4_toolchain_standards.md#w4-003) — Manual ARXML authoring/editing error-prone and unscalable.**
-- **[W4-005](../W4_toolchain_standards.md#w4-005) — Configuration diff/merge and variant management in ARXML immature.**
-- **[W4-028](../W4_toolchain_standards.md#w4-028) — Manual data transformation via spreadsheets/scripts ("glue work").**
-
-**Root cause:** tools are chosen per organisation for local optimisation; exchange formats are proprietary or inconsistently implemented; a large share of engineering effort is spent moving data between tools by hand.
+The canonical scenario is mundane and devastating: an OEM updates a signal definition in a system model, and the change must be re-entered by hand into the CAN database (DBC), the ARXML, the ECU configuration, the test cases, and the safety analysis — by different engineers in different tools, with no automated propagation ([W4-001](../W4_toolchain_standards.md#w4-001)). The mechanism is historical and commercial. Tools evolved per engineering domain, each optimising its own user experience; vendors monetise proprietary formats; organisations procure per function rather than per flow; and there is no neutral, versioned, machine-readable engineering-data backbone. File-based exchange loses metadata, schemas mismatch, and there is no semantic diff, so conversions are lossy and reconciliation is manual. PLM/ALM suites and AUTOSAR's ARXML standard were supposed to provide the backbone, but PLM covers product data rather than engineering semantics, and importers/exporters lag versions and drop content (§18.11). The result is configuration drift, late defect discovery, and audit findings — the effort hypothesis attached to this record is labelled as such in §18.0 and §18.13, not asserted as measurement.
 
 ---
 
-## 18.2 Requirements and ALM tools (W4-006, W4-007)
+## 18.2 ARXML formats, manual authoring, and diff/merge (W4-002, W4-003, W4-005; W1-013, W2-001, W2-015)
 
-- **[W4-006](../W4_toolchain_standards.md#w4-006) — Requirements management tools legacy-heavy, hard to onboard.**
-- **[W4-007](../W4_toolchain_standards.md#w4-007) — End-to-end traceability gaps (req → code → tests → safety).**
+ARXML is the closest thing automotive software has to a lingua franca, and its practical behaviour is fragmented in three distinct ways. First, **dialect fragmentation**: although AUTOSAR standardises ARXML, real files are version-specific (multiple AUTOSAR releases in simultaneous use), tool-specific (vendor extensions), and frequently invalid against the schema, so exchange fails or needs manual repair ([W4-002](../W4_toolchain_standards.md#w4-002)). A Tier-1 supplier receiving an OEM extract in a newer AUTOSAR release than its BSW tool supports must downgrade or convert, losing or corrupting elements, and validation fails late. The root cause is structural: AUTOSAR releases evolve, tool vendors lag, long programmes pin older releases, and lenient tool parsers coexist with strict schema validators. Comparison tools detect differences but do not reconcile them; open parsers lack semantic validation; general version migration is unsupported.
 
-**Root cause:** DOORS-centric legacy tooling; traceability links are manual and not semantically validated ([W1-003](../W1_requirements_system.md#w1-003)).
-
----
-
-## 18.3 AUTOSAR configuration tool lock-in (W4-004, W2-001, W2-005, W2-015)
-
-- **[W4-004](../W4_toolchain_standards.md#w4-004) — AUTOSAR configuration tool lock-in and licensing cost.**
-- **[W2-001](../W2_autosar_middleware.md#w2-001) — ARXML configuration complexity and manual burden.**
-- **[W2-005](../W2_autosar_middleware.md#w2-005) — Vendor lock-in and BSW toolchain interoperability.**
-- **[W2-015](../W2_autosar_middleware.md#w2-015) — ARXML round-trip and version-control friction.**
-
-**Root cause:** AUTOSAR standardises methodology, not tooling; configuration tools (DaVinci, EB tresos, SystemDesk) are proprietary and expensive; ARXML round-trips badly.
+Second, **manual authoring**: substantial ARXML editing is still done by hand or fragile scripts against a schema of thousands of types and repeated field groups, in files that can reach tens to over a hundred megabytes ([W4-003](../W4_toolchain_standards.md#w4-003), [W1-013](../W1_requirements_system.md#w1-013), [W2-001](../W2_autosar_middleware.md#w2-001)). Renaming a port in a text editor can introduce a duplicate UUID discovered only at ECU build or HIL. Vendor tools lock edits into project databases, generic XML editors lack AUTOSAR semantics, and there are no review-friendly semantic diffs, so the safest edit path is often the most error-prone one. Third, **diff/merge and variants**: merging a supplier's updated BSW configuration into an OEM baseline, or variant A into variant B, requires manual reconciliation of hundreds of elements; generic diff tools drown the signal in whitespace and ordering noise, Git handles text but not semantics, and variant management lives in spreadsheets ([W4-005](../W4_toolchain_standards.md#w4-005), [W2-015](../W2_autosar_middleware.md#w2-015)). Detection is not reconciliation, and no mainstream tool offers a robust semantic three-way merge — configuration drift and release risk are the predictable downstream effects.
 
 ---
 
-## 18.4 Static analysis and coding standards (W4-008, W4-009, W4-010)
+## 18.3 AUTOSAR configuration tool lock-in and licensing economics (W4-004, W4-027; W2-005)
 
-- **[W4-008](../W4_toolchain_standards.md#w4-008) — Static analysis false positives and manual deviation effort (MISRA/CERT).**
-- **[W4-009](../W4_toolchain_standards.md#w4-009) — MISRA/CERT standard version churn and migration burden.**
-- **[W4-010](../W4_toolchain_standards.md#w4-010) — Undecidable MISRA rules require manual review.**
+Classic AUTOSAR specifies artefacts and methodology, not authoring tools, and the authoring market is dominated by a small number of commercial configuration tools (product names: DaVinci, EB tresos, SystemDesk) with high per-seat licence costs, proprietary project formats, and vendor-specific workflows ([W4-004](../W4_toolchain_standards.md#w4-004), [W2-005](../W2_autosar_middleware.md#w2-005)). The mechanism is monetised complexity: the standard's elaborateness makes tooling indispensable, vendors charge for managing it, network effects and supplier mandates entrench the incumbents, and qualification expectations raise switching costs. A small Tier-2 supplier or startup that cannot afford the seat count builds partial open-source stacks and manual ARXML processes instead, slowing development and increasing heterogeneity — which then feeds the supplier-exchange friction of §18.10.
 
-**Root cause:** coding standards evolve faster than tool support; some rules are undecidable by construction, forcing manual review that does not scale.
+Licensing economics generalise the point ([W4-027](../W4_toolchain_standards.md#w4-027)). Concentrated vendor markets, floating-licence contention, server and HIL infrastructure costs, and support contracts constrain adoption; teams stay on older tool versions because upgrades are unaffordable, miss bug fixes, and accumulate compatibility debt. This record is explicitly low direct-evidence (inferred from market structure); licence price ranges are not public and none are asserted here. Open-source alternatives exist (§18.12) but lack the coverage and certification evidence that would let cost-constrained organisations simply substitute them.
 
 ---
 
-## 18.5 Compliance tooling and process overhead (W4-011, W4-012, W4-013, W4-026)
+## 18.4 Requirements tools and end-to-end traceability (W4-006, W4-007)
 
-- **[W4-011](../W4_toolchain_standards.md#w4-011) — ISO 26262 compliance heavy documentation/process overhead.**
-- **[W4-012](../W4_toolchain_standards.md#w4-012) — Safety case maintenance and change-impact re-assessment cost.**
-- **[W4-013](../W4_toolchain_standards.md#w4-013) — Automotive SPICE assessment overhead and tailoring burden.**
-- **[W4-026](../W4_toolchain_standards.md#w4-026) — Standards evolution and regional regulatory fragmentation.**
+Requirements management is dominated by legacy ALM tooling (product names: DOORS, Polarion, Codebeamer) whose document-centric architectures carry steep learning curves, heavy administration, dated user experience, and weak APIs for automation ([W4-006](../W4_toolchain_standards.md#w4-006)). New engineers take weeks to become productive; teams periodically debate replatforming and discover that migration risks exactly the traceability they cannot afford to lose. Tool selection is driven by compliance checklists rather than usability, and incumbents' customisation debt makes change expensive — so organisations persist with tools their engineers route around.
 
-**Root cause:** compliance evidence is generated and maintained manually; safety cases are not incrementally updated; standards overlap and conflict across regions.
+Traceability is where that persistence costs most. ISO 26262 and ASPICE require bidirectional links from stakeholder requirements through architecture, code, tests, and safety analysis, but links are created and maintained manually in separate silos with inconsistent identifiers, so they rot under change ([W4-007](../W4_toolchain_standards.md#w4-007)). After a late requirement change, engineers cannot quickly identify affected tests or safety cases; regression scope is over- or under-estimated; audits find dangling links. ALM traceability features exist, but cross-tool links are fragile and reporting is manual. Automated link generation works reasonably for code/test artefacts and poorly for intent-level links, and any automated compliance evidence still needs human approval — so traceability is maintained as an audit artefact rather than used as an engineering aid, a pattern Chapter 17 meets again as the missing horizontal (cross-XiL) traceability ([W3-023](../W3_testing_validation.md#w3-023)).
 
 ---
 
-## 18.6 Cybersecurity tooling (W4-014, W4-015)
+## 18.5 MISRA and CERT: false positives, churn, undecidability — and CERT standalone (W4-035, W4-008, W4-009, W4-010)
 
-- **[W4-014](../W4_toolchain_standards.md#w4-014) — ISO/SAE 21434 cybersecurity engineering integration cost.**
-- **[W4-015](../W4_toolchain_standards.md#w4-015) — UNECE R155 type-approval and CSMS supply-chain burden.**
+Coding-standard compliance looks automatable and is only partly so. Static analysis against MISRA/CERT rules is conservative and imprecise, so a run over a large codebase yields thousands of findings whose true/false classification and deviation justifications consume weeks; "zero false positives" is unattainable in practice, and every checker generates some ([W4-008](../W4_toolchain_standards.md#w4-008)). Alert fatigue then hides real defects among the noise, and audit sampling of deviations adds a second pass of human judgement. The standards themselves keep moving: MISRA C and C++ editions advance (notably the C++:2023 revision aligned with AUTOSAR C++14 guidance), forcing re-baselining, tool re-qualification, retraining, and deviation re-justification while vendors lag in supporting new rules and legacy programmes stay pinned to old editions ([W4-009](../W4_toolchain_standards.md#w4-009)). And a residue of rules is *undecidable* by construction — semantic properties no tool can prove — so manual review is permanent for them, inconsistent across reviewers and sites, and hard to evidence ([W4-010](../W4_toolchain_standards.md#w4-010)). MISRA's own classification names this boundary (decidable versus undecidable); that label is precisely what CERT lacks, which the newest record exposes.
 
-**Root cause:** cybersecurity engineering is bolted onto existing processes; CSMS evidence spans the supply chain, which most OEMs cannot fully observe.
-
----
-
-## 18.7 Software update tooling (W4-016, G4-023)
-
-- **[W4-016](../W4_toolchain_standards.md#w4-016) — UNECE R156 / ISO 24089 software update engineering complexity.**
-- **[G4-023](../G4_energy_thermal.md#g4-023) — Charging software OTA and version management (EVSE + vehicle).**
-
-**Root cause:** software update engineering requires a full SUMS, version identity, and rollback capability across heterogeneous fleets.
+**CERT as a standalone standard ([W4-035](../W4_toolchain_standards.md#w4-035)).** Treated on its own rather than as a MISRA adjunct, CERT C and CERT C++ are anchored to their 2016 editions: the C edition addresses C11 and earlier (including C99); the C++ edition's published rules predate the C++17 and C++20 revisions; and the associated wiki continues as an explicitly work-in-progress development site. Coupling to MISRA does not remove the friction. The MISRA Addendum 3 mapping covers 99 CERT C guidelines classified by coverage and strength — in the C:2023 mapping, **55 explicit, 16 implicit, 24 restrictive, 1 partial, and 3 none** — and the original C:2012 mapping recorded 15 guidelines as out of scope because they concerned C11 behaviour outside that MISRA edition's C99 scope. But coverage classification is not a decidability classification: teams get no direct automation boundary for CERT rules and must rediscover it per checker tool, whose CERT rule coverage is partial and vendor-specific. Worse, many CERT compliant solutions assume a hosted environment (POSIX-style facilities, file I/O, environment and signal handling); on freestanding/bare-metal targets those solutions may be unusable, and coverage is often achieved "restrictively" — MISRA prohibiting a library feature — rather than by an implementable compliant pattern. The source record's overhead taxonomy is worth preserving: assessing semantic rules and justifying deviations where no pattern fits the target is genuine judgement work; maintaining cross-standard mapping tables and re-evidencing the same code under two schemes is evidence logistics; and dual MISRA+CERT reporting derived from a single tool run without independent checking is flagged there as **candidate incentivised theatre (a hypothesis, not evidenced)**. Downstream, CERT claims diverge between vendors and tools, deviation backlogs grow on bare-metal codebases, and post-2016 language features fall outside any rule at all.
 
 ---
 
-## 18.8 SOTIF validation (W4-017)
+## 18.6 Compliance overhead and standards evolution (W4-011, W4-012, W4-013, W4-026)
 
-- **[W4-017](../W4_toolchain_standards.md#w4-017) — SOTIF validation of unknown unsafe scenarios doesn't scale.**
+ISO 26262 demands hazard analysis, ASIL decomposition, safety requirements, verification evidence, and a safety case; the administrative burden is large and, for lower ASILs or reused components, often disproportionate to the safety value created ([W4-011](../W4_toolchain_standards.md#w4-011)). Safety tooling helps at points, but evidence assembly is manual, safety assets are rarely reused, and conservative audit interpretation inflates requirements — so engineers spend more time maintaining plans, checklists, and traceability matrices than improving safety design, and safety expertise becomes the bottleneck. Every change then reopens the case: without automated impact analysis, teams either over-reassess trivial fixes in non-safety modules or risk under-assessing real ones, because monolithic safety cases do not support incremental argumentation ([W4-012](../W4_toolchain_standards.md#w4-012)). This record is low-to-medium direct evidence and is presented as such. ASPICE adds a parallel process-evidence economy: assessment preparation (assembling plans, reviews, test reports, tailored process descriptions) can consume months per cycle and incentivise processes optimised to pass assessments rather than to improve engineering ([W4-013](../W4_toolchain_standards.md#w4-013)).
 
-**Root cause:** SOTIF (ISO 21448) requires enumerating unknown unsafe scenarios; no tool can generate or bound this set.
-
----
-
-## 18.9 HIL infrastructure (W4-018, W3-010, W3-016)
-
-- **[W4-018](../W4_toolchain_standards.md#w4-018) — HIL test bench scarcity and scheduling bottlenecks.**
-- **[W3-010](../W3_testing_validation.md#w3-010) — HIL cost and scalability.**
-- **[W3-016](../W3_testing_validation.md#w3-016) — HIL test environment management (idle benches, scheduling).**
-
-**Root cause:** HIL benches are capital-intensive and not virtualisable; scheduling is manual.
+Above all of these sits **standards evolution and regional fragmentation** ([W4-026](../W4_toolchain_standards.md#w4-026)): ISO 26262, ASPICE, ISO/SAE 21434, ISO 21448 (SOTIF), AUTOSAR, MISRA, and UNECE regulations (including R155/R156 and the EMC regulation treated in §18.8) evolve on different cycles and are applied regionally with divergent expectations, forcing market-specific variants and repeated homologation work. Compliance tooling is standard-specific, cross-standard mapping is manual, and regulatory expertise is scarce. The record's genuine-value/overhead distinction should be kept: hazard analysis, threat analysis, scenario work, and decidable-rule checking are safety value; evidence assembly, link maintenance, and artefact preparation are logistics that automation should target without touching the judgement.
 
 ---
 
-## 18.10 vECU and simulation (W4-019, W3-004, W3-007)
+## 18.7 Cybersecurity, software-update, and SOTIF management standards (W4-014 … W4-017)
 
-- **[W4-019](../W4_toolchain_standards.md#w4-019) — vECU fidelity gaps and integration friction with simulation.**
-- **[W3-004](../W3_testing_validation.md#w3-004) — SiL cannot test all HiL functionalities; vECU fidelity.**
-- **[W3-007](../W3_testing_validation.md#w3-007) — vECU standardisation gap (FMI vs AUTOSAR).**
-
-**Root cause:** vECU standardisation is split between FMI (simulation) and AUTOSAR (software); fidelity is vendor-specific and unverified.
+Cybersecurity engineering arrives as a second lifecycle layered onto safety-centric processes. ISO/SAE 21434 requires cybersecurity goals, threat analysis (TARA), requirements, verification, and monitoring; in practice safety and security teams maintain parallel requirement sets and evidence, TARA workshops are manual and infrequent, expertise is scarce, and tool integration with ALM is weak ([W4-014](../W4_toolchain_standards.md#w4-014)). UNECE R155 then makes the OEM's certified Cybersecurity Management System (CSMS) a type-approval precondition, cascading audit and evidence obligations to every supplier — including small Tier-2s with limited security maturity — with no standardised evidence-exchange format ([W4-015](../W4_toolchain_standards.md#w4-015)). Software updates face the analogous problem under UNECE R156 and ISO 24089: a compliant Software Update Management System demands versioning, compatibility argumentation, rollback, and state documentation across heterogeneous ECUs and suppliers, while OTA tooling focuses on delivery rather than engineering evidence, so undertakings fail on undocumented ECU state and untested rollback ([W4-016](../W4_toolchain_standards.md#w4-016)). SOTIF (ISO 21448) completes the set: demonstrating sufficiency against *unknown* unsafe scenarios is open-ended, coverage is unmeasurable, and safety arguments rest on process evidence and heuristics ([W4-017](../W4_toolchain_standards.md#w4-017); see also §17.5). In each case the cost driver is not the engineering analysis but the evidence logistics of proving it, repeatedly, across organisational boundaries.
 
 ---
 
-## 18.11 CI/CD and build (W4-020, W4-021)
+## 18.8 Network, diagnostic-transport, diagnostics-over-IP, and EMC standards (W4-031 … W4-034)
 
-- **[W4-020](../W4_toolchain_standards.md#w4-020) — Generic CI/CD pipelines unsuitable for safety-critical embedded.**
-- **[W4-021](../W4_toolchain_standards.md#w4-021) — Long build/compilation times for large AUTOSAR codebases.**
+Four newer records show the same pattern inside the vehicle networks themselves: standards that evolve by adding options, parameters, or approval routes, where the engineering burden moves into configuration management and re-evidence — and where copy-forward evidence quietly stops being valid.
 
-**Root cause:** CI/CD tooling (Jenkins, GitLab CI, GitHub Actions) assumes cloud-native, stateless builds; safety-critical embedded builds require licensed tools, hardware-in-the-loop, and long compilation.
+**CAN option matrices ([W4-031](../W4_toolchain_standards.md#w4-031)).** ISO 11898-1:2024 defines five CAN implementation options (classic only and not FD-tolerant; classic FD-tolerant; classic plus FD; classic plus FD plus XL; FD-light responders), so "CAN compatible" is a per-node pairwise matrix, not a binary property: classic-only nodes cannot communicate with FD-light nodes (attempts generate error frames), while the classic/FD/XL option interoperates with all others. FD and XL raise data-phase rate and payload (XL up to 2048 bytes) over harnesses designed for classic CAN, where stub/connector reflections produce ringing and propagation asymmetry that consume sample-point margin at FD rates — on unchanged wiring. Migration also invalidates classic-CAN bus-load and worst-case response-time results, because arbitration still runs at nominal rate while frame packing changes transmission times. A Tier-1 supplier that migrates a body network to CAN FD can thus pass bench tests and fail intermittently on vehicle harness stubs, while filing the old classic-CAN load analysis as migration evidence for a network whose assumptions no longer hold. The record's taxonomy separates genuine judgement (option selection per node, topology/bit-timing qualification, re-proving response times) from evidence logistics (waveform captures, compatibility/load matrices) and flags re-filing unchanged load reports as *candidate incentivised theatre (a hypothesis)*. Simulation tools compute from configured formats, so stale configurations silently produce classic-CAN answers for FD networks. (Evidence caveat: ISO standard pages returned HTTP 403 on direct fetch on 2026-12-15; TODO(author) fetch licensed text and confirm ISO 11898-2 edition status.)
 
----
+**Diagnostic transport silence ([W4-032](../W4_toolchain_standards.md#w4-032)).** ISO 15765-2:2024 specifies an *unconfirmed* transport service: no application-visible acknowledgement or differentiated error channel exists, so failures surface as timeouts and silent aborts that cannot be attributed. Correctness depends on fragile ordering between two endpoints' state machines — in a documented open-source project issue (#737), a flow-control WAIT arriving before the sender's transmit callback caused a later flow-control CTS to be ignored, failing the transfer by timeout although the receiver was ready in time (found by code reading and state-machine modelling, not target execution; fixed shortly after). The support symptom is diagnostic sessions that stall with only a timeout to show, while teams chase cabling and tester settings. The protocol was designed without security mechanisms; a recent arXiv preprint (labelled as preprint, not peer-reviewed) reports that a subset of transport manipulations — flow-control status abuse, sequence-number violation, oversized first-frame length, session override — induced denial or misleading results on a test vehicle with two diagnostic tester tools, while other attempts had no effect on that implementation. Higher-layer authenticated diagnostics compensate for security but cannot repair silent-abort behaviour or distinguish its causes. Conformance checklists covering only nominal flow-control exchanges are flagged in the record as *candidate incentivised theatre (hypothesis)* presented as transport-layer verification. TODO(author): fetch licensed ISO 15765-2 text; results' generality across production stacks is unanswered.
 
-## 18.12 Tool onboarding and single-person expertise (W4-022, W5-011, W5-013)
+**Diagnostics over IP ([W4-033](../W4_toolchain_standards.md#w4-033)).** ISO 13400-2 (DoIP) separates mandatory features (discovery, connection handling, routing) from optional ones (TLS, entity firewall, status monitoring), and discovery runs over UDP before any secured channel exists. Published academic analysis reports unauthenticated, spoofable vehicle-identification responses, forged "synchronisation incomplete" stalls, and routing activation gated by source-address allowlist checks — performed *before* optional authentication, so it leaks valid addresses as a scanning oracle even in secured deployments. Routing-activation authentication and multi-entity gateway synchronisation are manufacturer-defined rather than profiled, and figure-versus-text inconsistencies on resynchronisation may allow implementation fingerprinting. Each OEM programme therefore presents different activation/confirmation behaviour that independent tester suppliers must absorb programme by programme — a workshop tester failing discovery on one variant until OEM-specific settings are configured is the canonical symptom. Presenting source-address allowlisting (spoofable identifiers, not credentials) as authentication evidence is flagged as *candidate theatre (analysis-supported critique)*. TLS, where enabled, protects the session phase, not earlier discovery. TODO(author): confirm current ISO 13400-2 edition (2019 and 2025 pages both indexed; direct fetch returned HTTP 403 on 2026-12-15) and clause numbering from licensed text.
 
-- **[W4-022](../W4_toolchain_standards.md#w4-022) — Tool onboarding, training time, single-person expertise.**
-- **[W5-011](../W5_skills_ai.md#w5-011) — Toolchain knowledge gaps (vendor-specific).**
-- **[W5-013](../W5_skills_ai.md#w5-013) — Training and onboarding time/cost.**
-
-**Root cause:** tools are vendor-specific and complex; training is informal; expertise concentrates in individuals ([W5-012](../W5_skills_ai.md#w5-012)).
+**EMC approval layering ([W4-034](../W4_toolchain_standards.md#w4-034)).** UNECE Regulation No. 10 is an electromagnetic-compatibility approval regulation — not a cybersecurity regulation, a mis-categorisation the record warns misroutes accountability — offering two routes whose burdens cascade: whole-vehicle approval with electronic systems fitted, and component (ESA) approval portable across programmes. Interference is vehicle-level, so ESA approval does not remove vehicle-level testing, while vehicle approval depends on the state of every ESA approval it relies on. Test scope is widening: charging-mode procedures for electric/hybrid vehicles, environment-differentiated conducted-emission limits, and automated-driving safe-mode behaviour during immunity tests figure in the 07-series summaries. The 06-to-07 transition layers a new series over the old (UNECE documentation records the 07 series entering into force on 12 June 2025; secondary summaries report earlier-series approvals issued before 1 September 2029 remaining accepted while parties may refuse new earlier-series approvals after that date — **TODO(author): verify against the authentic legal text before relying on these transitional provisions**). A Tier-2 supplier holding an ESA approval still faces full vehicle-level evidence at the OEM, now across charging configurations; a programme planned against the 06 series may discover it must evidence against 07 in parallel. Transition paperwork that merely relabels existing evidence is flagged as *candidate incentivised theatre (hypothesis, unverified)*. This record is the approval-side counterpart of the physical-validation problems in [W3-021](../W3_testing_validation.md#w3-021).
 
 ---
 
-## 18.13 Supplier/OEM toolchain mismatch (W4-023)
+## 18.9 Bench scarcity, vECU fidelity, CI/CD, and build time (W4-018 … W4-021)
 
-- **[W4-023](../W4_toolchain_standards.md#w4-023) — Supplier/OEM toolchain mismatch and data exchange friction.**
+Validation infrastructure is capital-gated. HIL benches are expensive, physically constrained, and scheduled; multiple teams queue for the same bench while utilisation oscillates between peak and idle, and hardware availability gates software progress ([W4-018](../W4_toolchain_standards.md#w4-018)) — the toolchain face of the economics in [W3-010](../W3_testing_validation.md#w3-010)/[W3-016](../W3_testing_validation.md#w3-016). Remote/cloud HIL and vECU substitution are the standard answers, and both are limited: remote access has latency, benches are heterogeneous, and vECU fidelity varies by level so timing, peripheral, and RTOS behaviour is abstracted inaccurately ([W4-019](../W4_toolchain_standards.md#w4-019)). Teams run SIL on a vECU, pass, then fail on HIL for timing/peripheral reasons — and either over-trust vECUs (false confidence) or under-use them (continued HIL dependence), because there are no agreed criteria for when vECU evidence is acceptable. Integration of vECUs with plant models and simulation infrastructure is itself non-trivial project work.
 
-**Root cause:** see Chapter 16.6; toolchains are chosen per organisation.
-
----
-
-## 18.14 PLM/PDM integration (W4-024)
-
-- **[W4-024](../W4_toolchain_standards.md#w4-024) — PLM/PDM vs engineering-data (ARXML) integration gaps.**
-
-**Root cause:** PLM systems manage mechanical/ECU hardware data; ARXML manages software configuration; the two do not synchronise.
+Generic CI/CD compounds the mismatch. Pipelines built for web/cloud software optimise for speed and statelessness; safety-critical embedded software needs reproducible builds, qualified tools, certification-grade traceability, cross-compilation, and HIL-in-the-loop execution ([W4-020](../W4_toolchain_standards.md#w4-020)). Bolting qualification and evidence onto generic runners (product names: Jenkins, GitLab CI, GitHub Actions in the source record) is costly and fragile, auditors ask for qualified pipelines, and DevOps-plus-safety expertise is rare. Build cost underneath it all is structural: generated AUTOSAR codebases (tens of thousands of structures, over a hundred megabytes in the repository-scale example) and monolithic, template-heavy builds make full rebuilds take hours, configuration churn invalidates caches, and developers avoid local builds while CI queues grow ([W4-021](../W4_toolchain_standards.md#w4-021)). Incremental generation, modular builds, and caching help but are defeated by regeneration churn — feedback latency then directly reduces how often anything is tested.
 
 ---
 
-## 18.15 Open-source tooling (W4-025)
+## 18.10 Onboarding, single-person expertise, and supplier/OEM exchange (W4-022, W4-023)
 
-- **[W4-025](../W4_toolchain_standards.md#w4-025) — Open-source AUTOSAR tooling immature and unsupported.**
-
-**Root cause:** open-source AUTOSAR tools (OpenAUTOSAR, Arctic Core) exist but lack certification, support, and feature parity with commercial tools.
+Specialised tools (product names in the source record include DaVinci, CANoe, CANape, Tessy) require months of training, documentation is uneven, and expertise concentrates in individuals whose departure stalls projects — the key network-tooling expert leaves and the team cannot maintain its test scripts ([W4-022](../W4_toolchain_standards.md#w4-022)). Vendor training and internal mentoring exist but are costly, unscalable, and walk out of the door with people; this is the toolchain form of the skills problem in [W3-038](../W3_testing_validation.md#w3-038). At organisational boundaries the same heterogeneity becomes exchange friction: OEMs and suppliers run different tool stacks and versions, so engineering data (ARXML, DBC, test evidence) needs conversion and reconciliation, interface control documents are often incomplete, and a supplier's evidence may not import into the OEM's tools at all ([W4-023](../W4_toolchain_standards.md#w4-023)). Neutral formats (ARXML, ODX) mitigate but remain version- and tool-fragmented (§18.2), so acceptance is delayed and disputes over evidence follow. This is also the point where Chapter 16's integration view and this chapter's toolchain view meet: the mismatch is bought in procurement and paid for in integration.
 
 ---
 
-## 18.16 Standards evolution and regional fragmentation (W4-026, W1-014)
+## 18.11 The PLM gap (W4-024)
 
-- **[W4-026](../W4_toolchain_standards.md#w4-026) — Standards evolution and regional regulatory fragmentation.**
-- **[W1-014](../W1_requirements_system.md#w1-014) — Compliance overhead and standards fragmentation.**
-
-**Root cause:** standards (ISO, UNECE, AUTOSAR) evolve on different cycles; regional regulations diverge; OEMs must satisfy multiple overlapping regimes.
+PLM/PDM systems manage mechanical product data and versions well but do not natively understand AUTOSAR engineering semantics, so the digital thread between PLM and software engineering data is weak or manual ([W4-024](../W4_toolchain_standards.md#w4-024)). An ECU software baseline stored in PLM as an opaque file does not propagate PLM changes into ARXML; software teams maintain parallel versioning; mechanical and software organisations work in silos. Software-aware PLM integrations and custom connectors exist, but the semantic gap — hardware-oriented product structures versus software configuration graphs — remains, and baseline inconsistency reaches release. Until engineering data and product data share identity, every cross-domain change pays a manual reconciliation tax.
 
 ---
 
-## 18.17 Licensing, infrastructure, and cost (W4-027)
+## 18.12 Open-source AUTOSAR tooling immaturity (W4-025)
 
-- **[W4-027](../W4_toolchain_standards.md#w4-027) — Tool licensing, infrastructure and cost constraints.**
-
-**Root cause:** automotive toolchains require expensive per-seat licences, dongles, and on-premise infrastructure; cloud-hosted options are limited by IP and security concerns.
+Open-source AUTOSAR parsers, generators, and SWC designers (project names in the source record include AutosarFactory, ParseX, ARForge, OpenBSW, S-CORE, AGL) provide real alternatives to the lock-in of §18.3, but they lack BSW completeness, certification evidence, version support, and sustained maintenance; community projects are often single-maintainer efforts ([W4-025](../W4_toolchain_standards.md#w4-025)). A team adopting an open-source ARXML parser may discover missing support for a needed BSW module and inherit a fork to maintain for production. The structural causes — AUTOSAR's complexity, absent funding and governance, certification barriers, and incumbent dominance — mean the gap closes slowly. Open-source adoption is therefore rational for exploration and constrained teams, and risky as a like-for-like production substitute; Chapter 24 surveys the current landscape.
 
 ---
 
-## 18.18 AI-assisted tooling trust (W4-030, W5-016 … W5-020, W5-025)
+## 18.13 Glue work: spreadsheets, scripts, and a labelled hypothesis (W4-028)
 
-- **[W4-030](../W4_toolchain_standards.md#w4-030) — AI-assisted engineering tooling trust, certification, IP/data constraints.**
-- **[W5-016](../W5_skills_ai.md#w5-016)** AI adoption barriers: confidentiality, IP, NDA constraints.
-- **[W5-017](../W5_skills_ai.md#w5-017)** LLM hallucination in safety-critical engineering.
-- **[W5-018](../W5_skills_ai.md#w5-018)** Lack of automotive-specific datasets for fine-tuning local LLMs.
-- **[W5-019](../W5_skills_ai.md#w5-019)** AI-generated code safety and certification gap.
-- **[W5-020](../W5_skills_ai.md#w5-020)** Explainability and accountability of AI outputs.
-- **[W5-025](../W5_skills_ai.md#w5-025)** Absence of AI governance in engineering workflows.
+Between every pair of tools in §§18.1–18.4 sits undocumented manual transformation: signal lists maintained in spreadsheets and hand-converted to DBC/ARXML, CSV exports re-keyed into ALM systems, ad-hoc scripts known to one engineer ([W4-028](../W4_toolchain_standards.md#w4-028)). These transformations are unversioned, unaudited, and become hidden dependencies; discrepancies surface at integration, and audit findings follow. ETL scripts and middleware exist precisely because this work is continuous, but they are fragile and unmaintained once written.
 
-**Root cause:** AI tooling is promising but blocked by confidentiality, hallucination, certification, and governance gaps (see Chapter 19).
+**Hypothesis label (explicit).** Neither this record nor [W4-001](../W4_toolchain_standards.md#w4-001) quantifies the share of engineering effort consumed by glue work. The often-quoted range attached to [W4-001](../W4_toolchain_standards.md#w4-001) — 10–30% of effort on data transformation/reconciliation — is recorded in the source as a hypothesis *not quantified by an independent source*, and [W4-028](../W4_toolchain_standards.md#w4-028) likewise records its time/cost impact as "unquantified; hypothesised significant." This chapter therefore treats glue work as a pervasive, qualitatively well-evidenced mechanism with an **unmeasured magnitude**: the existence and downstream harm are evidenced; the percentage is not. TODO(author): obtain independent measurement before citing any effort share.
 
 ---
 
-## 18.19 Cloud and fleet tooling (G3-010, G3-011, G3-024)
+## 18.14 Test-tool interoperability and coverage evidence (W4-029)
 
-- **[G3-010](../G3_cloud_fleet.md#g3-010) — Fleet-management platform fragmentation across mixed-OEM fleets.**
-- **[G3-011](../G3_cloud_fleet.md#g3-011) — Lack of common vehicle-data standards and interoperability.**
-- **[G3-024](../G3_cloud_fleet.md#g3-024) — Third-party telematics and API integration fragmentation.**
-
-**Root cause:** fleet and cloud tooling is fragmented; no common vehicle-data standard; third-party APIs are inconsistent.
+Unit, component, and integration test tools (product names in the source record include Tessy, VectorCAST, GoogleTest) emit evidence in disparate formats with different coverage metrics (statement, branch, MC/DC), so aggregating coverage and linking it to requirements and safety cases is manual curation ([W4-029](../W4_toolchain_standards.md#w4-029)). A safety manager compiling coverage from three tools into a safety case faces discrepancies and audit questions, while tool-qualification evidence sits in yet another silo. Aggregation tools and ALM test management help, but manual evidence packs persist because no common test-evidence format exists. This is the evidence-assembly face of Chapter 17's problems: the tests ran, but proving what they proved is itself a project ([W3-036](../W3_testing_validation.md#w3-036)).
 
 ---
 
-## 18.20 Cross-cutting toolchain root causes
+## 18.15 AI-assisted tooling: trust, certification, and data constraints (W4-030)
 
-1. **Tool fragmentation is a root cause, not a symptom** ([W4-001](../W4_toolchain_standards.md#w4-001), W1 cross-cutting theme 2).
-2. **Data does not flow between tools** without manual glue work ([W4-028](../W4_toolchain_standards.md#w4-028), [W4-024](../W4_toolchain_standards.md#w4-024)).
-3. **Lock-in is economic and technical** ([W4-004](../W4_toolchain_standards.md#w4-004), [W4-027](../W4_toolchain_standards.md#w4-027)).
-4. **Compliance multiplies documentation** ([W4-011](../W4_toolchain_standards.md#w4-011), [W4-013](../W4_toolchain_standards.md#w4-013), [W4-026](../W4_toolchain_standards.md#w4-026)).
-5. **AI tooling is blocked by governance** ([W4-030](../W4_toolchain_standards.md#w4-030), [W5-025](../W5_skills_ai.md#w5-025)).
+AI assistance for requirements, ARXML, code, and tests is the newest layer on the same fragmentation ([W4-030](../W4_toolchain_standards.md#w4-030)). Outputs hallucinate and are nondeterministic, provenance and explainability are absent, functional-safety certification has no accepted category for AI-generated engineering artefacts, intellectual-property and confidentiality constraints forbid sending engineering data to external models, and on-premise options are limited. An engineer who drafts ARXML with a language model must still fully validate the output — all of the risk, part of the benefit — while shadow usage grows wherever official channels are blocked. Vendor AI features in ALM tools and on-premise/retrieval-based deployments are emerging, but they are uncertified and unintegrated. The record's automation judgement is asymmetric and should be preserved: drafting assistance is highly automatable; autonomous safety-relevant decisions are not, and human approval requirements are high. Governance frameworks for AI in engineering workflows barely exist ([W5-025](../W5_skills_ai.md#w5-025)), which is why adoption lags capability.
+
+Fleet and cloud tooling shows the same fragmentation at vehicle-data level: fleet-management platforms fragment across mixed fleets, there is no common vehicle-data standard, and third-party telematics APIs are inconsistent ([G3-010](../G3_cloud_fleet.md#g3-010), [G3-011](../G3_cloud_fleet.md#g3-011), [G3-024](../G3_cloud_fleet.md#g3-024)) — the operational-data counterpart of the engineering-data islands in §18.1.
 
 ---
 
-## 18.21 Evidence limitations
+## 18.16 Cross-cutting root causes
 
-- Tool-capability claims reflect vendor positioning and should be treated as indicative.
-- Licensing cost figures are list prices; negotiated discounts are not public.
+1. **Fragmentation is a root cause, not a symptom** ([W4-001](../W4_toolchain_standards.md#w4-001)): per-function procurement plus proprietary formats guarantee manual data movement, whatever tools are chosen.
+2. **Data does not flow between tools without glue** ([W4-028](../W4_toolchain_standards.md#w4-028), [W4-024](../W4_toolchain_standards.md#w4-024)): spreadsheets and scripts are the de facto integration architecture, and the PLM/software semantic gap is their largest instance. The effort magnitude is hypothesised, not measured (§18.13).
+3. **Lock-in is economic and technical** ([W4-004](../W4_toolchain_standards.md#w4-004), [W4-027](../W4_toolchain_standards.md#w4-027)): proprietary project formats, seat economics, and qualification expectations make exit expensive even where standards exist.
+4. **Compliance multiplies documentation** ([W4-011](../W4_toolchain_standards.md#w4-011) … [W4-013](../W4_toolchain_standards.md#w4-013), [W4-026](../W4_toolchain_standards.md#w4-026)): overlapping regimes (ISO 26262, ASPICE, ISO/SAE 21434, UNECE R155/R156/R10, SOTIF/AUTOSAR/MISRA) each demand evidence trails assembled manually across the same tool gaps.
+5. **Standards evolve by options, parameters, and series** ([W4-031](../W4_toolchain_standards.md#w4-031) … [W4-035](../W4_toolchain_standards.md#w4-035)): CAN option matrices, DoCAN flow-control parameters, DoIP OEM-defined activation, R10 approval series, and CERT edition anchoring all push burden into configuration management and re-evidence — where stale evidence (classic-CAN load reports, nominal-only conformance checklists, relabelled transition paperwork) can pass gates without engineering content. The source records label those specific failure modes as hypotheses/candidate theatre; this chapter preserves those labels.
+6. **Validation infrastructure is capital- and expertise-gated** ([W4-018](../W4_toolchain_standards.md#w4-018), [W4-019](../W4_toolchain_standards.md#w4-019), [W4-022](../W4_toolchain_standards.md#w4-022)): benches, fidelity, and the people who can run either are the scarce resources; CI/build latency then throttles how often software can even reach them ([W4-020](../W4_toolchain_standards.md#w4-020), [W4-021](../W4_toolchain_standards.md#w4-021)).
+7. **Evidence does not aggregate** ([W4-007](../W4_toolchain_standards.md#w4-007), [W4-029](../W4_toolchain_standards.md#w4-029)): traceability links rot and coverage formats diverge, so proving compliance is manual work disproportionate to the engineering it evidences.
+8. **AI tooling is blocked by governance, not capability** ([W4-030](../W4_toolchain_standards.md#w4-030)): certification, provenance, IP, and approval-framework gaps keep assistance assistive-only.
 
 ---
 
-## 18.22 Cross-references
+## 18.17 Evidence limitations
 
-- **Chapter 14 (Technical):** static analysis ([W4-008](../W4_toolchain_standards.md#w4-008) … [W4-010](../W4_toolchain_standards.md#w4-010)) and build time ([W4-021](../W4_toolchain_standards.md#w4-021)).
-- **Chapter 15 (Architecture):** MBSE tooling ([W1-009](../W1_requirements_system.md#w1-009)) depends on toolchain.
-- **Chapter 16 (Integration):** ARXML and toolchain mismatch ([W4-002](../W4_toolchain_standards.md#w4-002), [W4-023](../W4_toolchain_standards.md#w4-023)).
-- **Chapter 17 (Testing):** test tool interop ([W3-036](../W3_testing_validation.md#w3-036), [W4-029](../W4_toolchain_standards.md#w4-029)).
-- **Chapter 19 (Human Skills):** toolchain skills ([W5-011](../W5_skills_ai.md#w5-011)) and onboarding ([W4-022](../W4_toolchain_standards.md#w4-022)).
-- **Chapter 20 (Organisational/Supplier):** supplier toolchain mismatch (W4-023).
-- **Chapter 22 (Quality/Safety/Cyber):** compliance overhead ([W4-011](../W4_toolchain_standards.md#w4-011) … [W4-013](../W4_toolchain_standards.md#w4-013)).
+- Tool-capability and market claims reflect vendor positioning and practitioner forums; treat product-level assertions as indicative. Several records ([W4-004](../W4_toolchain_standards.md#w4-004), [W4-006](../W4_toolchain_standards.md#w4-006), [W4-022](../W4_toolchain_standards.md#w4-022)) rest partly on community discussion (confidence: Medium).
+- Licensing economics ([W4-027](../W4_toolchain_standards.md#w4-027)) and safety-case maintenance cost ([W4-012](../W4_toolchain_standards.md#w4-012)) are inferred from market/process structure with low direct evidence; no licence price ranges or compliance-cost shares are asserted because none are sourced.
+- The 10–30% effort figure for data transformation is a hypothesis in the source record, explicitly not independently quantified; glue-work magnitude is likewise unquantified (§18.13). TODO(author): independent measurement required before citing any share.
+- False-positive rates per MISRA tool/rule, invalid-ARXML prevalence, HIL utilisation/queue lengths, and supplier exchange-failure frequency/cost remain unanswered in the sources; none are estimated here.
+- Newer network/standards records rely partly on search-indexed standard pages whose direct fetch returned HTTP 403 on 2026-12-15. TODO(author): fetch licensed texts of ISO 11898, ISO 15765-2, and ISO 13400-2 and confirm current editions/clause numbers; TODO(author): verify UNECE R10 07-series transitional provisions (including the reported 1 September 2029 date) against the authentic legal text before relying on them ([W4-031](../W4_toolchain_standards.md#w4-031) … [W4-034](../W4_toolchain_standards.md#w4-034)).
+- The ISO 15765 manipulation results rest on a single labelled arXiv preprint over two tester tools on one test vehicle; generality across production implementations is unanswered ([W4-032](../W4_toolchain_standards.md#w4-032)).
+- "Candidate incentivised theatre" items in [W4-031](../W4_toolchain_standards.md#w4-031) … [W4-035](../W4_toolchain_standards.md#w4-035) are the source records' labelled hypotheses/critiques, not established findings; this chapter preserves those labels and asserts no prevalence.
+
+---
+
+## 18.18 Cross-references
+
+- [Chapter 11: Testing and Validation](part2_ch11_testing_validation.md) — where toolchain evidence problems ([W4-029](../W4_toolchain_standards.md#w4-029)) meet test execution.
+- [Chapter 12: HIL, Vehicle Testing and Certification](part2_ch12_hil_vehicle_certification.md) — bench scarcity ([W4-018](../W4_toolchain_standards.md#w4-018)), vECU fidelity ([W4-019](../W4_toolchain_standards.md#w4-019)), and EMC approval ([W4-034](../W4_toolchain_standards.md#w4-034)).
+- [Chapter 16: Integration Problems](part3_ch16_integration_problems.md) — ARXML dialect fragmentation ([W4-002](../W4_toolchain_standards.md#w4-002)) and supplier/OEM mismatch ([W4-023](../W4_toolchain_standards.md#w4-023)) as integration failures.
+- [Chapter 17: Testing and Validation Problems](part3_ch17_testing_validation_problems.md) — test-tool interoperability ([W3-036](../W3_testing_validation.md#w3-036), [W4-029](../W4_toolchain_standards.md#w4-029)) and the validation consequences of bench/CI constraints ([W4-018](../W4_toolchain_standards.md#w4-018) … [W4-021](../W4_toolchain_standards.md#w4-021)).
+- [Chapter 22: Quality, Safety, and Cybersecurity Challenges](part3_ch22_quality_safety_cybersecurity.md) — compliance overhead ([W4-011](../W4_toolchain_standards.md#w4-011) … [W4-016](../W4_toolchain_standards.md#w4-016)), MISRA/CERT ([W4-035](../W4_toolchain_standards.md#w4-035), [W4-008](../W4_toolchain_standards.md#w4-008) … [W4-010](../W4_toolchain_standards.md#w4-010)), and SOTIF tooling ([W4-017](../W4_toolchain_standards.md#w4-017)).
+- [Chapter 23: Commercial Automotive Tools](part4_ch23_commercial_tools.md) — the commercial configuration, ALM, analysis, and test tools whose lock-in and formats this chapter catalogues ([W4-004](../W4_toolchain_standards.md#w4-004), [W4-006](../W4_toolchain_standards.md#w4-006), [W4-027](../W4_toolchain_standards.md#w4-027)).
+- [Chapter 24: Open-Source Engineering Tools](part4_ch24_opensource_tools.md) — open-source AUTOSAR and engineering tooling assessed in [W4-025](../W4_toolchain_standards.md#w4-025) and relevant to [W4-004](../W4_toolchain_standards.md#w4-004).
+- Indexes: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md) | [book INDEX.md](INDEX.md)
 
 ---
 
@@ -256,4 +207,3 @@ Toolchain fragmentation is a root cause, not just a symptom (knowledge index cro
 
 ---
 See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md)
-

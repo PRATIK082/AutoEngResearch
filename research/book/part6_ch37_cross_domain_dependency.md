@@ -1,3 +1,16 @@
+---
+id: part6_ch37_cross_domain_dependency
+title: "Part VI — Consolidated Problem Discovery — Chapter 37 — Cross-Domain Dependency Mapping"
+type: concept
+summary: "Problems in automotive software engineering do not occur in isolation. A semiconductor obsolescence decision (G1-007) propagates into ECU redesign (G1-008), which propagates."
+layer: process-tooling
+tags: [process/integration, debugging]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part VI — Consolidated Problem Discovery
 
 ## Chapter 37 — Cross-Domain Dependency Mapping
@@ -80,7 +93,7 @@ AUTOSAR Config (DaVinci/EB tresos/SystemDesk)  [W4-004, W2-001, W2-015]
    ▼
 Code (C/C++, generated)  [W4-008..W4-010, W4-021]
    │
-   ├── Static analysis (QAC/PRQA, Parasoft, LDRA, Polyspace)  [W4-008..W4-010]
+   ├── Static analysis (QAC/PRQA, Tier-2, Tier-2, Polyspace)  [W4-008..W4-010]
    ├── Unit test (Tessy, VectorCAST, GoogleTest)  [W3-032, W4-029]
    │
    ▼
@@ -90,7 +103,7 @@ Build/CI (Jenkins/GitLab/GitHub Actions)  [W4-020, W4-021]
 MIL/SIL (MATLAB/Simulink, vECU)  [W3-001..W3-009, W4-019]
    │
    ▼
-HIL (dSPACE, ETAS)  [W3-010..W3-016, W4-018, G1-032, G1-035]
+HIL (Tier-2, Tier-2)  [W3-010..W3-016, W4-018, G1-032, G1-035]
    │
    ▼
 Vehicle/Proving ground  [W3-017..W3-022, G2-031]

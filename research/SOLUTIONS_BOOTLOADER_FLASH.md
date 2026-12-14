@@ -1,3 +1,16 @@
+---
+id: SOLUTIONS_BOOTLOADER_FLASH
+title: "Solutions — Bootloader & Flash Programming (Future)"
+type: report
+summary: "1. Standardization — industry bootloader specification, AUTOSAR scope extension, standardized UDS timing profiles, standardized memory maps. 2. Security — secure boot reference."
+layer: bootloader-flash
+tags: [flash, ota, security/secure-boot]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Solutions — Bootloader & Flash Programming (Future)
 
 **Purpose:** Solution concepts and roadmap for the problems identified in W6 ([W6-001](W6_bootloader_flash.md#w6-001)..[W6-030](W6_bootloader_flash.md#w6-030)). To be developed by the solution agent (design mode) as part of the multi-agent effort.

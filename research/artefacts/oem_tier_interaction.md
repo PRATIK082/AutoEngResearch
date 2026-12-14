@@ -1,3 +1,16 @@
+---
+id: oem_tier_interaction
+title: "OEM–Tier-1–Tier-2 Engineering Interaction Map"
+type: reference
+summary: "This document maps how engineering work, information, accountability, and ownership flow between the organisations that build automotive software. It contains:"
+layer: process-tooling
+tags: [process/supplier, process/requirements]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # OEM–Tier-1–Tier-2 Engineering Interaction Map
 
 **Artefact:** #4 — OEM–Tier-1–Tier-2 Engineering Interaction Map  
@@ -36,7 +49,7 @@ Core thesis: **automotive software is not built by one organisation; it is assem
 | **Software vendor / tool vendor** | AUTOSAR stacks, middleware, tools | Licensing, standards evolution, lock-in, support | BSW products, configurators, IDEs, test tools |
 | **Engineering service provider (ESP)** | Contract engineering, integration, testing | Capacity, skill availability, tool access, utilisation | Labour, test benches, integration labs |
 | **Testing service provider** | HIL, vehicle, homologation testing | Capacity, equipment, scenario coverage, accreditation | Test benches, tracks, scenario databases |
-| **Automotive startup / EV manufacturer** | New entrant, SDV-first | Cost (tools), talent, speed, differentiation | Full vehicle software stack (often greenfield) |
+| **Automotive startup** | New entrant, SDV-first | Cost (tools), talent, speed, differentiation | Full vehicle software stack (often greenfield) |
 | **Autonomous driving company** | AD software, sensor stacks | Safety case, data, compute, talent, ODD | Perception/planning/control, ML models, data pipelines |
 | **EV manufacturer (non-traditional)** | Software-centric vehicle platform | Speed, OTA, UX, cost | Centralised compute platform, OTA infra |
 
@@ -161,7 +174,7 @@ Core thesis: **automotive software is not built by one organisation; it is assem
 ### 4.9 Semiconductor handoff (Tier-2/silicon ↔ Tier-1/OEM)
 
 - **Problem:** Supply-chain opacity: OEMs/Tier-1s lack visibility beyond first-tier suppliers where semiconductors reside; no end-to-end semiconductor BOM standard ([G1-004](../G1_semiconductor_hardware.md#g1-004)).
-- **Consequence:** During 2021–2022 many OEMs did not know which chips were in their vehicles; chip shortages caused ~15M vehicles cancelled ([G1-005](../G1_semiconductor_hardware.md#g1-005)).
+- **Consequence:** During 2021–2022 many OEMs did not know which chips were in their vehicles; chip shortages caused ~15M vehicles cancelled ($210B/7.7M units = Tier-2 2021 forecast; ~15M figure without located primary source - see G1_semiconductor_hardware.md G1-005 evidence note) ([G1-005](../G1_semiconductor_hardware.md#g1-005)).
 - **Root cause:** Multi-tier opacity; PLM/ERP gaps ([W4-024](../W4_toolchain_standards.md#w4-024)); no semiconductor BOM standard.
 - **Obsolescence ([G1-007](../G1_semiconductor_hardware.md#g1-007)):** semiconductor EOL <7 yr vs. vehicle 15+ yr → ECU redesign; LTB risk ([G1-009](../G1_semiconductor_hardware.md#g1-009)); service/spare unavailability; blocked updates.
 
@@ -177,27 +190,29 @@ Core thesis: **automotive software is not built by one organisation; it is assem
 
 Legend: R = Responsible (does the work), A = Accountable (owns outcome), C = Consulted, I = Informed.
 
-| Activity | OEM | Tier-1 | Tier-2 / Silicon | ESP | Tool vendor |
-|---|---|---|---|---|---|
-| Vehicle architecture authority | A/R | C | I | C | I |
-| System requirements (SYRQ) | A/R | C/R | I | C | I |
-| Software requirements (SWRQ) for domain ECU | C | A/R | C | R (contract) | I |
-| Hardware requirements (HWRQ) | C | C | A/R (silicon) | I | I |
-| ECU hardware design | I | C | A/R (Tier-2/ECU mfr) | I | I |
-| MCAL / BSP delivery | I | C | A/R (silicon vendor) | I | I |
-| BSW configuration (ARXML) | I | A/R | C | R (contract) | C |
-| Application SWC development | C | A/R | C | R (contract) | I |
-| ECU integration | C | A/R | C | R (contract) | I |
-| Multi-ECU / network integration | A/R | R | C | C | I |
-| Unit / component testing | I | A/R | R | R (contract) | I |
-| HIL testing | C | A/R | C | R (contract) | C |
-| Vehicle-level validation | A/R | C | I | C | I |
-| Safety case (ISO 26262) | A | R (domain) | C | C | C |
-| Cybersecurity case (ISO/SAE 21434) | A | R | C | C | C |
-| Homologation / type approval | A | C | I | I | I |
-| Release baseline | A/R | R | I | I | I |
-| OTA campaign | A/R | C | I | C | C |
-| Obsolescence management | A | R | A/R (silicon) | I | I |
+| Activity | OEM | Tier-1 | Tier-2 / Silicon | ESP | Tool vendor | ECU manufacturer | Testing service provider | Automotive startup | EV manufacturer | Autonomous driving company |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Vehicle architecture authority | A/R | C | I | C | I | I | I | A/R | A/R | C (supplier) / A/R (full-stack) |
+| System requirements (SYRQ) | A/R | C/R | I | C | I | I | I | A/R | A/R | C/R |
+| Software requirements (SWRQ) for domain ECU | C | A/R | C | R (contract) | I | I | I | A/R | A/R | A/R (ADS) |
+| Hardware requirements (HWRQ) | C | C | A/R (silicon) | I | I | C | I | C | C | C |
+| ECU hardware design | I | C | A/R (Tier-2/ECU mfr) | I | I | A/R | I | C | C | C |
+| MCAL / BSP delivery | I | C | A/R (silicon vendor) | I | I | C | I | C | C | C |
+| BSW configuration (ARXML) | I | A/R | C | R (contract) | C | I | I | A/R | A/R | C |
+| Application SWC development | C | A/R | C | R (contract) | I | I | I | A/R | A/R | A/R |
+| ECU integration | C | A/R | C | R (contract) | I | C | C | A/R | A/R | R |
+| Multi-ECU / network integration | A/R | R | C | C | I | I | C | A/R | A/R | — (supplier) / R (full-stack) |
+| Unit / component testing | I | A/R | R | R (contract) | I | C | C | A/R | A/R | A/R |
+| HIL testing | C | A/R | C | R (contract) | C | C (hardware) | R (contract) | C/R | C/R | C/R |
+| Vehicle-level validation | A/R | C | I | C | I | I | R (contract) | A/R | A/R | A/R |
+| Safety case (ISO 26262) | A | R (domain) | C | C | C | C | C | A/R | A | A/R (ADS) |
+| Cybersecurity case (ISO/SAE 21434) | A | R | C | C | C | C | C | A/R | A | A/R |
+| Homologation / type approval | A | C | I | I | I | I | R (contract) | A | A | A |
+| Release baseline | A/R | R | I | I | I | I | I | A/R | A/R | A/R |
+| OTA campaign | A/R | C | I | C | C | I | C | A/R | A/R | A/R |
+| Obsolescence management | A | R | A/R (silicon) | I | I | C | I | A/R | A/R | C |
+
+**Editor note (2026-12-15):** Five columns added to the matrix above — ECU manufacturer, Testing service provider, Automotive startup, EV manufacturer, Autonomous driving company — derived from the prose RACI entries in `research/stakeholders.md`: ECU manufacturer from §2.5, Testing service provider from §2.9, Automotive startup from §2.10, EV manufacturer from §2.11, and Autonomous driving company from §2.12. All 19 activity rows were mapped to the corresponding prose entries; no activity required a conservative I/C fill, and no A/R assignment was added without a source entry, so there are no TODO(author) cells in the added columns. For the Autonomous driving company column, the two cells that differ between the §2.12 split rows (vehicle architecture authority; multi-ECU/network integration) are shown as split "supplier / full-stack" entries rather than a single invented value. Existing columns and header text (including the merged "Tier-2 / Silicon" column and the Tool vendor column, into which software vendor remains folded) are unchanged. In §1, the duplicate EV entry in the former "Automotive startup / EV manufacturer" row was removed, leaving distinct Automotive startup and EV manufacturer (non-traditional) rows.
 
 **Key observation:** Accountability (A) and Responsibility (R) are frequently split across organisations with no single owner for cross-cutting concerns (architecture authority, interface governance, system-level requirements, safety case maintenance). This split is the organisational root cause behind [W1-005](../W1_requirements_system.md#w1-005), [W1-007](../W1_requirements_system.md#w1-007), [W1-008](../W1_requirements_system.md#w1-008), [W1-017](../W1_requirements_system.md#w1-017).
 
@@ -313,7 +328,7 @@ Semiconductor vendor  ──►  Tier-2 (component/sensor)  ──►  Tier-1 (E
        │                          │                             │                   │
        └── opacity: OEM/Tier-1 lack visibility beyond first tier (G1-004) ─────────────┘
        └── lifecycle mismatch: 15+ yr vehicle vs <7 yr silicon EOL (G1-007) ─────────┘
-       └── shortages: 15M vehicles cancelled 2021-22 (G1-005) ────────────────────────┘
+       └── shortages: 15M vehicles cancelled 2021-22 (G1-005; $210B/7.7M units = Tier-2 2021 forecast; ~15M figure without located primary source - see G1_semiconductor_hardware.md G1-005 evidence note) ────────────────────────┘
 ```
 
 **Where silicon constraints land on the OEM/Tier chain:**

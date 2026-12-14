@@ -1,3 +1,16 @@
+---
+id: stakeholders
+title: "Industry Stakeholders and Supply-Chain Deep Dive"
+type: report
+summary: "This document deep-dives the stakeholders that build, integrate, test, supply, and operate automotive software. For each stakeholder it records:"
+layer: process-tooling
+tags: [process/supplier, process/requirements, documentation]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Industry Stakeholders and Supply-Chain Deep Dive
 
 **Artefact:** Stakeholder analysis (Task.md §10)  
@@ -231,7 +244,9 @@ These eight mechanisms recur across every stakeholder and are the organisational
 - Hardware revisions and compatibility are poorly tracked against software baselines (G1-031, [W4-024](W4_toolchain_standards.md#w4-024)).
 - EOL test coverage and programming are bottlenecks for high-volume, high-variant production.
 
-**Key problem IDs.** G1-010, G1-011, G1-012, G1-022, G1-023, G1-024, G1-025, G1-027, G1-028, G1-031, G1-032, G1-035, W4-018, W4-024.
+**Software bottleneck at the line.** The EOL bullet above is anchored in existing records rather than being a generic capacity claim: manufacturing/EOL flashing must be fast, reliable and traceable (VIN/serial pairing, image version, calibration), with programmer throughput and traceability gaps causing scrap and audit findings ([W6-015](W6_bootloader_flash.md#w6-015), "Manufacturing/EOL flashing and production programming traceability"); flash programming tools are vendor-specific and fragmented across development, manufacturing and service, with manual data exchange affecting quality and throughput ([W6-023](W6_bootloader_flash.md#w6-023), "Flash toolchain fragmentation" — cited here for line tooling fragmentation, not as a general bootloader-robustness record); hardware revisions break BSP patches/toolchains and compatibility across revisions is not guaranteed ([G1-031](G1_semiconductor_hardware.md#g1-031), "Hardware revisions and compatibility / BSP patch breakage"), while PLM/PDM does not natively understand AUTOSAR engineering semantics (ARXML), so the hardware-revision ↔ software-baseline binding is weakly integrated ([W4-024](W4_toolchain_standards.md#w4-024), "PLM/PDM vs engineering-data (ARXML) integration gaps"); and key/certificate generation, provisioning, rotation and revocation across manufacturing, service and OTA is complex and error-prone, with mis-provisioning bricking or compromising ECUs ([W6-019](W6_bootloader_flash.md#w6-019), "Key and certificate management lifecycle", domain Security / provisioning).
+
+**Key problem IDs.** G1-010, G1-011, G1-012, G1-022, G1-023, G1-024, G1-025, G1-027, G1-028, G1-031, G1-032, G1-035, W4-018, W4-024, W6-015, W6-019, W6-023.
 
 ---
 
@@ -299,7 +314,7 @@ These eight mechanisms recur across every stakeholder and are the organisational
 
 **Objectives.** Licensing and subscription revenue; standards influence and lock-in; ecosystem integration; support contracts; installed-base retention.
 
-**Processes owned.** Development and maintenance of engineering tools: requirements management (DOORS/Polarion/Codebeamer-class), modelling (MATLAB/Simulink, Rhapsody), AUTOSAR configurators (EB tresos, DaVinci), network analysis (CANoe/CANalyzer), calibration (CANape), static analysis (QAC/PRQA, LDRA, Parasoft), test (Tessy, VectorCAST), HIL automation, simulation/vECU platforms, PLM/PDM, CI/CD integration, ARXML editors/parsers, AI-assisted engineering tools.
+**Processes owned.** Development and maintenance of engineering tools: requirements management (DOORS/Polarion/Codebeamer-class), modelling (MATLAB/Simulink, Rhapsody), AUTOSAR configurators (EB tresos, DaVinci), network analysis (CANoe/CANalyzer), calibration (CANape), static analysis (QAC/PRQA, Tier-2, Tier-2), test (Tessy, VectorCAST), HIL automation, simulation/vECU platforms, PLM/PDM, CI/CD integration, ARXML editors/parsers, AI-assisted engineering tools.
 
 **Interfaces.** Customers: all stakeholders (OEM, Tier-1, ESP, test providers). Standards: AUTOSAR, ISO 26262, ASPICE, MISRA, ISO/SAE 21434. Data: proprietary formats and ARXML. Feedback: defect reports, feature requests, certification needs.
 
@@ -423,6 +438,8 @@ These eight mechanisms recur across every stakeholder and are the organisational
 
 ### 2.11 EV manufacturer (non-traditional, software-centric)
 
+**Differentiation from a legacy OEM (§2.1).** Unlike the legacy OEM in §2.1 — which is Accountable for vehicle architecture, system requirements, multi-ECU integration and homologation, but Consulted/Informed for most ECU software delivery — a software-centric EV maker owns centralised compute, OTA and charging/BMS software in-house (see the A/R entries in the RACI below). Its ownership losses therefore occur mainly at ecosystem boundaries — ISO 15118-20:2022 charging interoperability (ISO 15118-20:2022, *Road vehicles — Vehicle to grid communication interface — Part 20*, verified on iso.org), grid/PKI and certificate management, and Tier-2 supply — rather than inside OEM→supplier requirements handoffs.
+
 **Objectives.** Speed; OTA capability; user experience; cost; software-centric platform; energy efficiency and range; charging ecosystem integration.
 
 **Processes owned.** Centralised compute platform; OTA infrastructure; BMS, charging, and thermal management software; vehicle energy management; zonal I/O gateways; cloud/fleet data pipelines; charging interoperability testing.
@@ -482,7 +499,12 @@ These eight mechanisms recur across every stakeholder and are the organisational
 
 **Interfaces.** Sensor suppliers (cameras, radar, lidar, ultrasonics); compute/semiconductor vendors; OEM partners (if not building vehicles); cloud providers; regulators and safety assessors; test providers (tracks, scenarios).
 
-**Responsibilities (RACI).** Vehicle architecture: C (if partner OEM) / A/R (if full-stack). System requirements: C/R. Software requirements: A/R (ADS). Hardware requirements: C. ECU hardware design: C. MCAL/BSP delivery: C. BSW configuration: C. Application SWC: A/R. ECU integration: R. Multi-ECU/network integration: R (if full-stack). Unit/component testing: A/R. HIL testing: C/R. Vehicle-level validation: A/R. Safety case (ADS): A/R. Cybersecurity case: A/R. Homologation: A. Release baseline: A/R. OTA: A/R. Obsolescence management: C.
+**Responsibilities (RACI) — split by operating mode.** The conditional entries in the previous single-line RACI are made explicit as two rows; entries not conditional in the original are repeated unchanged in both rows.
+
+- **AD-software supplier (partner OEM owns the vehicle):** Vehicle architecture: C. System requirements: C/R. Software requirements: A/R (ADS). Hardware requirements: C. ECU hardware design: C. MCAL/BSP delivery: C. BSW configuration: C. Application SWC: A/R. ECU integration: R. Multi-ECU/network integration: — (not R in supplier mode; R only in the full-stack row below). Unit/component testing: A/R. HIL testing: C/R. Vehicle-level validation: A/R. Safety case (ADS): A/R. Cybersecurity case: A/R. Homologation: A. Release baseline: A/R. OTA: A/R. Obsolescence management: C.
+- **Full-stack operator (builds/owns the vehicle):** Vehicle architecture: A/R. System requirements: C/R. Software requirements: A/R (ADS). Hardware requirements: C. ECU hardware design: C. MCAL/BSP delivery: C. BSW configuration: C. Application SWC: A/R. ECU integration: R. Multi-ECU/network integration: R. Unit/component testing: A/R. HIL testing: C/R. Vehicle-level validation: A/R. Safety case (ADS): A/R. Cybersecurity case: A/R. Homologation: A. Release baseline: A/R. OTA: A/R. Obsolescence management: C.
+
+**Regulatory / assessment anchors.** ISO 21448:2022 (*Road vehicles — Safety of the intended functionality*) for SOTIF-related intended-functionality safety; UNECE Regulation No. 157 (Automated Lane Keeping Systems, ALKS) for ALKS type approval; and the Euro NCAP Assisted Driving Protocol (Highway & Interurban Assist Systems) for consumer assessment of assisted-driving systems. These are distinct instruments — a standard, a UN regulation, and a consumer-assessment protocol respectively — not interchangeable approval routes.
 
 **Where ownership gets lost.**
 - ML/AI-specific requirements and traceability gaps (ODD, data, monitors, KPIs) ([W1-004](W1_requirements_system.md#w1-004)).

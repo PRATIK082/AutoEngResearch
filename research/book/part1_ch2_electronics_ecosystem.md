@@ -1,3 +1,16 @@
+---
+id: part1_ch2_electronics_ecosystem
+title: "Part I — Automotive Industry Fundamentals — Chapter 2 — The Complete Automotive Electronics Ecosystem"
+type: concept
+summary: "The automotive electronics ecosystem is a heterogeneous stack of compute nodes (ECUs), communication fabrics (CAN, LIN, FlexRay, Automotive Ethernet), middleware (SOME/IP, DDS."
+layer: hardware
+tags: [process/supplier, architecture/zonal]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part I — Automotive Industry Fundamentals
 
 ## Chapter 2 — The Complete Automotive Electronics Ecosystem
@@ -134,7 +147,7 @@ Key tension: signal-based static (Classic) vs. service-based dynamic (Adaptive) 
 | AUTOSAR Adaptive (ARA) | HPC/zonal, service-oriented | Targets ASIL-B ([W2-018](../W2_autosar_middleware.md#w2-018)) | POSIX/C++, dynamic; immaturity and churn ([W2-003](../W2_autosar_middleware.md#w2-003)) |
 | QNX | Cockpit, IVI, safety partitions | ASIL-certifiable | Microkernel, safety-certified graphics |
 | Linux | IVI, telematics, ADAS middleware | QM (with isolation) | Rich ecosystem; not safety-certified alone |
-| Android Automotive | IVI, apps | QM | App ecosystem; Google control |
+| Android Automotive | IVI, apps | QM | App ecosystem; Tier-2 control |
 | RTOS (FreeRTOS, etc.) | Sensors, actuators, small ECUs | Varies | Low overhead |
 | Hypervisors (PikeOS, QNX Hypervisor, KVM) | Mixed-criticality consolidation | Partitioning | Certification uncertainty, overhead ([W2-009](../W2_autosar_middleware.md#w2-009)) |
 

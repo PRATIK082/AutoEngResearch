@@ -1,3 +1,16 @@
+---
+id: part3_ch19_human_skill_gaps
+title: "Part III — Chapter 19: Human Skill and Knowledge Gaps"
+type: concept
+summary: "The talent shortage is structural, not cyclical (knowledge index cross-cutting theme 10). This chapter collects the 29 W5 problems plus skill gaps."
+layer: process-tooling
+tags: [process/skills]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # Part III — Chapter 19: Human Skill and Knowledge Gaps
 
 **Book:** *The State of Automotive Software Engineering*  
@@ -9,7 +22,7 @@
 
 ## 19.0 Chapter purpose and problem map
 
-The talent shortage is structural, not cyclical (knowledge index cross-cutting theme 10). This chapter collects the 25 W5 problems plus skill gaps cited in other workstreams.
+The talent shortage is structural, not cyclical (knowledge index cross-cutting theme 10). This chapter collects the 29 W5 problems ([W5-001](../W5_skills_ai.md#w5-001) … [W5-029](../W5_skills_ai.md#w5-029)) plus skill gaps cited in other workstreams, and reads them as a single mechanism: automotive programmes need engineers who *combine* several scarce competencies at once, education and hiring produce those combinations only slowly, the knowledge that experienced engineers do hold is often tacit and concentrated in individuals, and AI/automation helps with some routine work but stops — by design — at safety, security, architecture and certification authority. Each section below therefore follows the same chain: mechanism, evidence in the record, why current training and hiring are insufficient, and where the automation boundary lies in that record's own feasibility and human-approval fields.
 
 | Group | Problem IDs | Count |
 |---|---|---|
@@ -18,102 +31,144 @@ The talent shortage is structural, not cyclical (knowledge index cross-cutting t
 | Knowledge management (W5) | [W5-012](../W5_skills_ai.md#w5-012) … [W5-015](../W5_skills_ai.md#w5-015) | 4 |
 | AI adoption barriers (W5) | [W5-016](../W5_skills_ai.md#w5-016) … [W5-020](../W5_skills_ai.md#w5-020) | 5 |
 | Transformation/education/demographics (W5) | [W5-021](../W5_skills_ai.md#w5-021) … [W5-025](../W5_skills_ai.md#w5-025) | 5 |
+| Semiconductor expertise, domain knowledge, collaboration, documentation debt (new W5) | [W5-026](../W5_skills_ai.md#w5-026), [W5-027](../W5_skills_ai.md#w5-027), [W5-028](../W5_skills_ai.md#w5-028), [W5-029](../W5_skills_ai.md#w5-029) | 4 |
 | Cross-workstream skill gaps | [W1-015](../W1_requirements_system.md#w1-015), [W2-019](../W2_autosar_middleware.md#w2-019), [W3-038](../W3_testing_validation.md#w3-038), [W4-022](../W4_toolchain_standards.md#w4-022), [G1-034](../G1_semiconductor_hardware.md#g1-034), [G3-026](../G3_cloud_fleet.md#g3-026) | 6 |
 
----
-
-## 19.1 Workforce shortage (W5-001 … W5-005)
-
-- **[W5-001](../W5_skills_ai.md#w5-001) — Embedded software engineer shortage (capacity bottleneck).**
-- **[W5-002](../W5_skills_ai.md#w5-002) — AUTOSAR expertise gap (Classic & Adaptive).**
-- **[W5-003](../W5_skills_ai.md#w5-003) — Functional safety (ISO 26262) competency scarcity.**
-- **[W5-004](../W5_skills_ai.md#w5-004) — Cybersecurity expertise shortage.**
-- **[W5-005](../W5_skills_ai.md#w5-005) — AI/ML engineering capabilities gap in automotive.**
-
-**Root cause:** automotive competes with tech-native employers on compensation and culture; the skills required (embedded, AUTOSAR, safety, cybersecurity, AI/ML) take years to develop and are not produced by education pipelines at sufficient rate.
+**A note on figures used in this chapter.** Three widely repeated workforce statistics are *not* used here as audited facts. The claim that ~80% of embedded engineering job postings go unfilled comes from a recruiting-firm article cited in [W5-001](../W5_skills_ai.md#w5-001); the record itself warns that posting-fill figures from a recruiting business may be biased toward that business. The claim that demand for data/AI professionals will surge ~40% over two years ([W5-005](../W5_skills_ai.md#w5-005)) and the claim that 45% of current automotive roles could be automated by 2030 ([W5-021](../W5_skills_ai.md#w5-021)) both trace to a single commercial workforce report and are flagged unverified in [Chapter 34](part5_ch34_future_workforce.md). TODO(author): retain those three claims only with a traceable primary source, or remove them. In their place this chapter uses the verified replacement figures already assembled in Chapter 34 and in [W5-026](../W5_skills_ai.md#w5-026): the Semiconductor Industry Association (SIA)-commissioned *Chipping Away* report's modelled US semiconductor-workforce projection (§19.4), and the ECSA, SPRi, *Under the Hood 2025* and 2025 employer-survey figures summarised in §19.1. Those figures are reused with their original scope labels — US semiconductor industry, EU semiconductor workforce, Korean future-auto firms, developer perception, employer survey — and are not transferred to automotive headcounts where the source does not do so.
 
 ---
 
-## 19.2 Discipline skill gaps (W5-006 … W5-011, W1-015, W2-019, W3-038, W4-022)
+## 19.1 Scarce combined profiles: the capacity bottleneck (W5-001 … W5-005)
 
-- **[W5-006](../W5_skills_ai.md#w5-006) — Requirements engineering skills gaps.**
-- **[W5-007](../W5_skills_ai.md#w5-007) — System/architecture engineering skills gaps.**
-- **[W5-008](../W5_skills_ai.md#w5-008) — Software integration expertise gaps.**
-- **[W5-009](../W5_skills_ai.md#w5-009) — Testing and validation expertise gaps.**
-- **[W5-010](../W5_skills_ai.md#w5-010) — Hardware/software co-design knowledge gaps.**
-- **[W5-011](../W5_skills_ai.md#w5-011) — Toolchain knowledge gaps (vendor-specific).**
-- **[W1-015](../W1_requirements_system.md#w1-015) — System engineering skill and workforce gaps.**
-- **[W2-019](../W2_autosar_middleware.md#w2-019) — Skill/knowledge gaps in AUTOSAR methodology and tooling.**
-- **[W3-038](../W3_testing_validation.md#w3-038) — Knowledge and skill gaps in testing/validation.**
-- **[W4-022](../W4_toolchain_standards.md#w4-022) — Tool onboarding, training time, single-person expertise.**
+The shortage described in [W5-001](../W5_skills_ai.md#w5-001) is not a shortage of programmers in general. Its mechanism is combinatorial: an automotive embedded role bundles low-level C/C++, an RTOS, hardware/software integration, AUTOSAR configuration and ISO 26262 safety practice, and the record's scenario is a programme that stalls because *no* available engineer combines that set, teams stretch thin or hire contractors inconsistently, and features are delayed or shipped reduced. The record cites an industry survey of 200 leading embedded-systems companies in which 65% struggled to fill key roles in IoT, microcontroller programming and embedded software, and it repeats the ~80%-unfilled-postings claim only as a recruiting-article figure (see the note in §19.0). The same record is explicit about why the obvious remedies do not close the gap: training to that combined depth takes years, bootcamps rarely cover safety-critical real-time work, and outsourcing fragments architecture. Its automation boundary is correspondingly narrow — Medium feasibility for AI/low-code assistance with routine embedded coding, human approval required for safety-relevant outputs, and LLM-generated automotive C still experimental and in need of verification.
 
-**Root cause:** education lags industry; training is vendor-specific and informal; integration and testing are undervalued as career paths.
+[AUTOSAR expertise](../W5_skills_ai.md#w5-002) ([W5-002](../W5_skills_ai.md#w5-002)) shows the same mechanism in a tool-bound form. Classic AUTOSAR configuration (RTE, BSW, OS, MCAL) and Adaptive work (service-oriented communication, POSIX/Linux) are each deep, vendor-tool-specific bodies of practice — the record names the EB tresos and DaVinci configurators — and the scarcest profile is the engineer who combines AUTOSAR with functional safety and embedded development. In the recorded scenario a safety engineer can plan the ISO 26262 lifecycle but cannot configure the tools to realise the safety concept, so integration waits for the one AUTOSAR specialist. Vendor-led training lags product versions, academic programmes rarely cover the subject, and external help creates dependency, which is why the record rates automation *higher* here than elsewhere (High for configuration generation/validation, Medium-High AI applicability for ARXML assistance) while still requiring human approval for safety-relevant configuration. The related cross-workstream record [W2-019](../W2_autosar_middleware.md#w2-019) adds that shallow, "attachment-level" AUTOSAR knowledge is insufficient to judge how much compliance is enough, and that tool-centric training produces operators of a code generator rather than methodologists.
 
----
+Functional-safety scarcity ([W5-003](../W5_skills_ai.md#w5-003)) is narrower still, and the record insists on locating it precisely. What is scarce is not safety *process* knowledge in the abstract but engineers who connect quantitative hardware safety analysis (FMEDA) to system-level safety goals and can defend the resulting safety case in assessment — job titles, the record notes, are weak indicators of that capability. The scenario is a programme with safety managers but nobody who can run FMEDA end-to-end on a new SoC; external consultants produce analyses that cannot be defended, and the safety case stalls. Training and hiring are insufficient for a structural reason the record states plainly: safety argumentation depends on evidence produced throughout development, so the competence cannot be bought in at the end or exercised by someone without implementation context. The automation boundary is therefore the strictest in this group: Low-Medium feasibility (AI may assist HARA or test-artefact generation), and safety-case ownership *must stay human*.
 
-## 19.3 Knowledge management and communication (W5-012 … W5-015)
+Cybersecurity ([W5-004](../W5_skills_ai.md#w5-004)) and AI/ML engineering ([W5-005](../W5_skills_ai.md#w5-005)) extend the pattern to newer disciplines. [W5-004](../W5_skills_ai.md#w5-004) cites a ~25% vacancy rate for automotive cybersecurity roles from a commercial workforce report — a figure whose independent corroboration the record lists as unanswered — and explains the mechanism: the role is cross-disciplinary (embedded, cryptography, threat modelling, compliance under ISO/SAE 21434 and UNECE R155/R156), the standards are recent, and security work is still added late, so TARA staffing gaps surface as incomplete secure boot and encrypted communication. Its boundary: Medium automation for threat-modelling assistance, mandatory human authority for security architecture. [W5-005](../W5_skills_ai.md#w5-005) describes the mirror problem for ML: researchers hired for generic data science cannot deploy models under ASIL constraints, determinism requirements and real-time budgets, so models fail the safety case and are reworked. The record's ~40%-surge demand claim is flagged unverified (§19.0), but its qualitative mechanism — few engineers bridge ML and functional safety, and compensation drives the rest to technology employers — is corroborated by the Chapter 34 survey figures below. Automation is Low for model safety and Medium only for data pipelines, with mandatory human approval for safety-critical ML.
 
-- **[W5-012](../W5_skills_ai.md#w5-012) — Knowledge silos, single-person expertise, turnover-driven loss.**
-- **[W5-013](../W5_skills_ai.md#w5-013) — Training and onboarding time/cost.**
-- **[W5-014](../W5_skills_ai.md#w5-014) — Communication gaps across disciplines and organisations.**
-- **[W5-015](../W5_skills_ai.md#w5-015) — Compensation disadvantage vs tech-native rivals.**
+The verified replacements for the flagged headline claims, as assembled in [Chapter 34](part5_ch34_future_workforce.md) (Updated 2026-12-14), are these. The European Chips Skills Academy (ECSA) *Skills Strategy 2025* (EU-funded, November 2025) revised the EU semiconductor talent gap from 75,400 to ~65,000 by 2030 (~10,800/year shortfall); its 2025 industry survey (102 respondents, 75 organisations) reports ~114,000 expected retirements in 2024–2030 (~30% of the workforce), software engineers tied as hardest to fill (27%, multiple choices allowed), and system architecture overtaking AI as the scarcest skill ([ECSA Skills Strategy 2025](https://chipsacademy.eu/news/ecsa-skills-strategy-2025/)). A Korea Software Policy & Research Institute (SPRi) sample survey (360 of 2,485 future-auto firms, January 2025) puts the SDV software shortage at 21.1% (~7,000 people) against 6.8% for the future-auto workforce overall ([SPRi Issue Report IS-195](https://spri.kr/download/23603)). The vendor-commissioned *Under the Hood: SDV Developer Report 2025* (QNX, n=1,100 embedded automotive software developers; perception, not audited headcount) finds skills shortage cited by 44% as a cause of the disconnect between consumer expectations and delivery timelines, with cybersecurity (58%), functional safety (53%) and AI/ML integration (51%) expected to be the most critical skills over the next five years ([QNX *Under the Hood* 2025 PDF](https://qnx.software/content/dam/qnx-xwalk/pdf/reports/under-the-hood-sdv-developer-report-oct-2025.pdf)). And a 2025 employer survey (n=40,413 employers in 42 countries) reports 74% of Transport, Logistics & Automotive employers having difficulty finding skilled talent ([2025 Global Talent Shortage report](https://www.manpowerthailand.com/-/media/project/superlight/manpower/sl-manpower-thailand/blogs/pdf/mpg-talent-shortage-2025.pdf)). Read together, these sources support the chapter's central claim — combined safety/security/AI/system profiles are the binding constraint — without needing the flagged 80%, 40% or 45% assertions.
 
-**Root cause:** knowledge is tacit and concentrated; documentation is a by-product, not an asset; cross-discipline communication is not structured; compensation lags.
+**Root cause (this group):** automotive competes with technology-native employers on compensation and culture, while the required combinations (embedded + AUTOSAR + safety; ML + safety + real-time) take years to build and are not produced by education pipelines at sufficient rate ([W5-001](../W5_skills_ai.md#w5-001) … [W5-005](../W5_skills_ai.md#w5-005)).
 
 ---
 
-## 19.4 AI adoption barriers (W5-016 … W5-020, W4-030)
+## 19.2 Discipline skill gaps: requirements, architecture, integration, testing, co-design, tools (W5-006 … W5-011)
 
-- **[W5-016](../W5_skills_ai.md#w5-016) — AI adoption barriers: confidentiality, IP, NDA constraints.**
-- **[W5-017](../W5_skills_ai.md#w5-017) — LLM hallucination in safety-critical engineering.**
-- **[W5-018](../W5_skills_ai.md#w5-018) — Lack of automotive-specific datasets for fine-tuning local LLMs.**
-- **[W5-019](../W5_skills_ai.md#w5-019) — AI-generated code safety and certification gap.**
-- **[W5-020](../W5_skills_ai.md#w5-020) — Explainability and accountability of AI outputs.**
-- **[W4-030](../W4_toolchain_standards.md#w4-030) — AI-assisted engineering tooling trust, certification, IP/data constraints.**
+If §19.1 is about *how many* engineers a programme can field, this group is about *which* engineering judgements programmes cannot field at all. [Requirements engineering](../W5_skills_ai.md#w5-006) ([W5-006](../W5_skills_ai.md#w5-006)) fails upstream: ambiguity, duplication, inconsistent decomposition and weak traceability in natural-language requirements propagate through architecture into code and are discovered at integration. The mechanism is that requirements work is undervalued while standards (ISO 26262, ASPICE) demand testable, safety-traceable statements — tools such as DOORS and Polarion store requirements but do not improve their quality. AI-based analysis and RAG compliance checking are emerging (Medium-High feasibility), but the record marks them experimental, notes hallucination risk and IP limits on cloud models, and requires human approval for safety requirements. The cross-workstream record [W1-015](../W1_requirements_system.md#w1-015) generalises the point to systems engineering: shortages of systems engineers, MBSE modellers and requirements engineers, long onboarding, and communication gaps between software, hardware and system teams, with automation rated Low because the work is judgement.
 
-**Root cause:** automotive engineering data is confidential and IP-protected; LLMs hallucinate; AI outputs cannot be certified; no automotive-specific training data or governance framework exists.
+[System and architecture engineering](../W5_skills_ai.md#w5-007) ([W5-007](../W5_skills_ai.md#w5-007)) is the discipline the SDV transition strains most. Teams can code features but cannot allocate functions across zonal ECUs under timing and resource budgets, so architecture decisions are deferred and integration fails; the record attributes this to education that is component- and coding-focused while centralised computing raises the systems bar. External architects exist but are scarce seniors, and the automation boundary is explicit: Medium feasibility for dependency and change-impact analysis, mandatory human authority for architecture decisions.
 
----
+[Integration](../W5_skills_ai.md#w5-008) ([W5-008](../W5_skills_ai.md#w5-008)) and [testing/validation](../W5_skills_ai.md#w5-009) ([W5-009](../W5_skills_ai.md#w5-009)) form a pair, because both are where tacit, system-specific knowledge concentrates. For integration, the record's scenario — a phase that stalls because only one engineer understands the RTE configuration and a supplier interface, with debugging taking weeks — is a single-person-expertise failure (§19.3) occurring at the worst possible point in the lifecycle, when late integration compresses learning. HIL/SIL automation and CI/CD help (Medium-High feasibility for build/integration automation) but need expert operation, and release stays a human decision. For testing, the gaps are scenario generation and coverage analysis for ADAS, fault injection, and safety/cybersecurity testing on expensive, scarce HIL platforms; AI test generation is Medium-High/experimental, execution automation is High, but safety validation sign-off requires a human. The cross-workstream record [W3-038](../W3_testing_validation.md#w3-038) confirms the same shape from the validation side: HIL, simulation, ML and cloud testing skills are scarce, a bench that only one engineer can repair stalls work for weeks, and knowledge retrieval assistance (AI applicability High in that record) still carries hallucination risk with human approval required.
 
-## 19.5 Transformation, education, and demographics (W5-021 … W5-025, G1-034, G3-026)
+The remaining two gaps close the loop back to hardware and tools. [Hardware/software co-design](../W5_skills_ai.md#w5-010) ([W5-010](../W5_skills_ai.md#w5-010)) fails when software assumes silicon capabilities the hardware cannot deliver, forcing late hardware revisions and software rework; the disciplines are siloed, semiconductor expertise is scarce (§19.4), and automation feasibility is only Low-Medium. [Toolchain knowledge](../W5_skills_ai.md#w5-011) ([W5-011](../W5_skills_ai.md#w5-011)) is vendor-specific and non-portable — proficiency in a site's exact AUTOSAR configurators, modelling, requirements and test tools — so a new hire's competence does not transfer between organisations; the record's 6–12-month time-to-productivity figure is explicitly a hypothesis with no primary data behind it, and should be read as such. [W4-022](../W4_toolchain_standards.md#w4-022) states the organisational consequence: months of tool training, dependence on a few experts, and knowledge loss when they leave. Current training is insufficient across this whole group for one recurrent reason: the knowledge is experiential and system-specific, training is vendor-specific and informal, and integration and testing expertise is acquired late, under schedule pressure, rather than taught (§19.7).
 
-- **[W5-021](../W5_skills_ai.md#w5-021) — Legacy skills obsolescence vs new digital competencies.**
-- **[W5-022](../W5_skills_ai.md#w5-022) — Education pipeline mismatch.**
-- **[W5-023](../W5_skills_ai.md#w5-023) — Aging workforce / retirement cliff.**
-- **[W5-024](../W5_skills_ai.md#w5-024) — SDV / centralised computing skill gap.**
-- **[W5-025](../W5_skills_ai.md#w5-025) — Absence of AI governance in engineering workflows.**
-- **[G1-034](../G1_semiconductor_hardware.md#g1-034) — Semiconductor talent shortage (design, process, test).**
-- **[G3-026](../G3_cloud_fleet.md#g3-026) — Cloud/edge skill gaps.**
-
-**Root cause:** the workforce is aging into retirement while new competencies (SDV, cloud, AI, data) are not being produced fast enough; education pipelines lag by years.
+**Root cause (this group):** education lags industry; training is vendor-specific and informal; integration and testing are undervalued as career paths, so the tacit disciplines are learned late and held by few ([W5-006](../W5_skills_ai.md#w5-006) … [W5-011](../W5_skills_ai.md#w5-011)).
 
 ---
 
-## 19.6 Cross-cutting human root causes
+## 19.3 Knowledge concentration, onboarding cost, and documentation debt (W5-012, W5-013, W5-029)
 
-1. **Talent shortage is structural** ([W5-001](../W5_skills_ai.md#w5-001) … [W5-005](../W5_skills_ai.md#w5-005)): not solvable by hiring alone.
-2. **Knowledge is tacit and concentrated** ([W5-012](../W5_skills_ai.md#w5-012)): turnover causes disproportionate loss.
-3. **AI adoption is blocked by governance, not by capability alone** ([W5-016](../W5_skills_ai.md#w5-016) … [W5-020](../W5_skills_ai.md#w5-020), [W5-025](../W5_skills_ai.md#w5-025)).
-4. **Compensation and culture lag tech-native rivals** ([W5-015](../W5_skills_ai.md#w5-015)).
-5. **Education lags industry by years** ([W5-022](../W5_skills_ai.md#w5-022), [W5-023](../W5_skills_ai.md#w5-023)).
+[Knowledge silos](../W5_skills_ai.md#w5-012) ([W5-012](../W5_skills_ai.md#w5-012)) is the mechanism that converts every shortage in §§19.1–19.2 into fragility. Critical knowledge — the rationale for safety decisions, integration quirks, configuration history — resides in individuals and their networks because documentation is treated as a by-product rather than an asset, PLM/requirements tools store artefacts but not rationale, and no knowledge-capture process exists. When a senior embedded engineer leaves or retires, successors spend months reconstructing what was never written down. The record's quantified figures here must be handled carefully: the "16–213% of annual salary" replacement-cost range and the "up to 40% training-time reduction from AI capture" claim are both marked unverified in the record (see DATA_VERIFY.md), and this chapter does not assert them. What the record does support is the direction and the automation boundary: High feasibility for documentation capture and search (RAG, knowledge graphs), Medium for tacit knowledge itself, and human approval required for safety rationale — because captured text is not the same as defensible reasoning.
 
----
+[Documentation debt](../W5_skills_ai.md#w5-029) ([W5-029](../W5_skills_ai.md#w5-029)) gives that mechanism an evidence base with honestly stated scopes, and the three studies must not be merged. Schmidt, Bell & Warren (2021) studied one multinational OEM product-development department (sequential mixed methods; job-description analysis, then interviews) and found tacit knowledge held socially — through aligning people, networks and personal experience — rather than in documents. Silva et al. (TechDebt 2023) analysed one *non-automotive* industrial software system and classified 318 pure documentation-defect reports (sample n=101), dominated by missing, outdated or erroneous "what" content; that is a defect mechanism, not an automotive rate. Mendes et al. (ACM SAC 2016) studied one *non-automotive* project in which 65 of 132 maintenance/evolution tasks related to documentation debt, and the authors themselves caution against generalisation. The shared mechanism is nonetheless clear: delivery pressure deprioritises capture, manually kept documents drift from code and configuration, and defects surface downstream as maintenance work. Automation is Medium-High for single-source document generation and consistency checks (proposed and tested only in the non-automotive scope), Low-Medium for capturing tacit judgement, and human approval is required for safety rationale and released documentation. Mentorship and networks — the social channel Schmidt et al. actually observed — do not transfer by document existence alone.
 
-## 19.7 Evidence limitations
+Onboarding ([W5-013](../W5_skills_ai.md#w5-013)) is where concentration and debt meet the hiring pipeline. Reaching independent ownership of a safety-relevant component compounds embedded, AUTOSAR, safety, tool and domain learning curves; the record's 12–24-month figure is labelled an inference without primary data, and no automotive-specific onboarding duration or cost dataset was found. Bootcamps and ed-tech partnerships exist but rarely reach safety-critical depth, and mentor availability is itself constrained by the shortages above — a feedback loop, not a simple backlog. [Compensation](../W5_skills_ai.md#w5-015) ([W5-015](../W5_skills_ai.md#w5-015)) worsens the loop: the record cites traditional-OEM software salaries of ~$100K–$158K (median ~$125K) against technology-native rivals, and a "skills swap" pattern of large salaried cuts alongside thousands of open (largely AI) roles, and rates the record High confidence as well-sourced. Pay parity is not realistic near term; the record's suggested counters — competing on reach and speed, global/remote pipelines, non-monetary value — are proposals, not measured remedies.
 
-- Workforce statistics (shortage counts, retirement projections) are industry estimates, not audited.
-- Compensation comparisons are anecdotal/vendor-sourced.
+**Root cause (this group):** knowledge is tacit and concentrated; documentation is a by-product, not an asset; cross-discipline communication is not structured; and compensation lags the market that prices these skills ([W5-012](../W5_skills_ai.md#w5-012), [W5-013](../W5_skills_ai.md#w5-013), [W5-029](../W5_skills_ai.md#w5-029), [W5-015](../W5_skills_ai.md#w5-015)).
 
 ---
 
-## 19.8 Cross-references
+## 19.4 Semiconductor expertise and domain knowledge (W5-026, W5-027; G1-034)
 
-- **Chapter 14 (Technical):** semiconductor talent ([G1-034](../G1_semiconductor_hardware.md#g1-034)) is a technical constraint.
-- **Chapter 15 (Architecture):** MBSE blocked by skills ([W1-009](../W1_requirements_system.md#w1-009), [W5-007](../W5_skills_ai.md#w5-007)).
-- **Chapter 17 (Testing):** testing skills ([W3-038](../W3_testing_validation.md#w3-038), [W5-009](../W5_skills_ai.md#w5-009)).
-- **Chapter 18 (Toolchain):** tool onboarding ([W4-022](../W4_toolchain_standards.md#w4-022), [W5-011](../W5_skills_ai.md#w5-011)).
-- **Chapter 20 (Organisational/Supplier):** communication gaps ([W5-014](../W5_skills_ai.md#w5-014)) are organisational.
-- **Chapter 21 (Time/Cost):** training/onboarding cost ([W5-013](../W5_skills_ai.md#w5-013)).
+[Semiconductor expertise](../W5_skills_ai.md#w5-026) ([W5-026](../W5_skills_ai.md#w5-026)) is the upstream form of the same shortage, and its best quantified source must be scoped exactly. The SIA-commissioned *Chipping Away* report (July 2023) projects the **US semiconductor industry** workforce growing by nearly 115,000 jobs by 2030 (from ~345,000 to ~460,000), of which roughly 67,000 risk going unfilled at current degree-completion rates — 58% of projected new jobs and ~80% of projected new technical jobs — with technicians about 39% of that gap and engineers and computer scientists, including master's/PhD holders, making up the rest ([report PDF](https://www.semiconductors.org/wp-content/uploads/2023/07/SIA_July2023_ChippingAway_website.pdf); [press release](https://www.semiconductors.org/america-faces-significant-shortage-of-tech-workers-in-semiconductor-industry-and-throughout-u-s-economy/)). The record built on it is explicit: these are **not automotive-specific figures**, no automotive share is stated in the source, and they must not be transferred directly to OEM/Tier-1 vehicle programmes. What transfers is the direction of risk: a Tier-1 semiconductor firm that cannot staff device, SoC/MCU design, process or test engineers for an automotive-grade programme exposes dependent ECU work to late or constrained silicon, and the same record rates confidence Medium-High for the US projection as published but Low for any automotive transfer. The older cross-workstream record [G1-034](../G1_semiconductor_hardware.md#g1-034) reaches a compatible conclusion from different sources (aging workforce, declining STEM enrolment, a perception gap against software employers, and a projected 23,000 US chip-designer shortfall by 2030), with automation feasibility Low. Neither source quantifies the automotive-specific gap by occupation or region — TODO(author): obtain an automotive-grade MCU/SoC/process/test occupation-level figure before putting a number on automotive exposure. The automation boundary in [W5-026](../W5_skills_ai.md#w5-026) is Low for tacit process/test judgement and Medium for routine design/verification assistance, with human approval required for safety- and security-relevant silicon decisions; pipeline remedies (regional technician programmes, domestic STEM pipeline, retaining international graduates) take years to produce experienced specialists, which is precisely why hiring alone cannot answer a 2030 projection.
+
+[Domain-specific vehicle knowledge](../W5_skills_ai.md#w5-027) ([W5-027](../W5_skills_ai.md#w5-027)) is the demand-side counterpart: not headcount in a chip firm, but the missing combination of vehicle-domain knowledge with modern software, data and architecture skill inside the OEM. Felser & Wynn (2023), reporting 19 semi-structured interviews (2021) with technology decision-makers from German-industry OEMs, suppliers and Tier-2 consultancies, describe a "knowledge deficit" after years of outsourcing IT/software — deficits in software development, data analytics, architecture, cybersecurity/IT governance, sourcing management and cloud/platforms — with dependency described as a knowledge monopoly held outside the company. The frequently quoted "10%" figure in that study is a single interviewee's claim about code written in-house, not a measured industry share, and the authors caution against generalising beyond Germany. A second source in the record (Li et al. 2021) is a US manufacturing-wide job-posting analysis and is flagged non-automotive transfer only; this chapter does not use it as vehicle-engineering evidence. The mechanism matters more than any percentage: a thin residual in-house base gives new SDV competencies little foundation to build on, partnerships can recreate dependency if knowledge is not rebuilt, and sourcing/architecture judgement cannot be automated — Low feasibility for architecture and domain judgement, human approval required for architecture, sourcing and safety-relevant domain decisions.
+
+**Root cause (this group):** specialist pipelines (semiconductor design/process/test; vehicle-domain-plus-software profiles) lag projected demand by years, and the same technical pool is competed for economy-wide, not only within automotive ([W5-026](../W5_skills_ai.md#w5-026), [W5-027](../W5_skills_ai.md#w5-027), [G1-034](../G1_semiconductor_hardware.md#g1-034)).
+
+---
+
+## 19.5 Collaboration across OEM–Tier-1–semiconductor boundaries (W5-028, W5-014)
+
+[Collaboration breakdown in SDV programmes](../W5_skills_ai.md#w5-028) ([W5-028](../W5_skills_ai.md#w5-028)) is where a skills chapter becomes an organisational one, and the record is careful to frame it as converging *perspectives* on misalignment, not a measured failure rate. Four differently-labelled sources converge: a Tier-2 consultancy survey article (2024; global SDV executive/expert panel, total n not stated in the accessed article) reporting suppliers falling shortest in seven areas OEMs rank most important — continuous updating, differentiation-enabling software, high-performing technology such as AI processing, cost-efficient and plug-and-play solutions, customisability, and cross-model compatibility; a COVESA SDV USA 2024 panel report (Ann Arbor panel of OEM, Tier-1 and Tier-1 semiconductor representatives) stressing standardised data formats and APIs, a shifting make-vs-buy boundary, semiconductor firms building software/systems expertise and reference environments, and clean-sheet versus evolutionary architecture trade-offs; a Tier-1 vendor software-factory white paper (labelled by the record as a vendor document, not an independent survey) arguing that unconnected contributor pipelines create integration bottlenecks; and a Tier-2 consultancy perspective article (2026; explicitly not a survey) arguing that OEMs now take a direct role in architecture-critical silicon decisions, that earlier OEM–semiconductor roadmap alignment is needed before platform lock-in, and that relationships must become strategic rather than transactional. The illustrative mechanism is a centralised SDV platform in which each party optimises locally, interfaces and data formats differ, and silicon choices lock before joint alignment. The record rates confidence Medium for the existence of the misalignment and Low for any quantified prevalence or cost, because none of the sources provides one.
+
+Why current remedies are insufficient is stated in those terms: standardisation adoption is uneven, interconnected pipelines require counterpart investment and IP handling, consultancy archetypes describe options rather than proven outcomes, and direct OEM–semiconductor engagement can conflict with Tier-1 roles if ungoverned. The automation boundary follows: Medium-High once interfaces are agreed (pipeline/artefact interchange, regression automation), Low for trust, sourcing and architecture decisions, with human approval required for architecture lock-in, make-vs-buy, sourcing commitments and release. The underlying communication record [W5-014](../W5_skills_ai.md#w5-014) supplies the older, simpler form of the same failure — a hardware pinout revision learned late by software, integration failure, blame shifting — caused by silos, differing processes and proprietary formats, with no single source of truth. Chapter 20 develops the organisational side of both records; the human-skills point here is that cross-domain fluency and partnering competence are themselves scarce skills ([W5-010](../W5_skills_ai.md#w5-010), [W5-024](../W5_skills_ai.md#w5-024)).
+
+**Root cause (this group):** shifting value-chain roles in SDVs outpace agreed interfaces, responsibilities and collaboration models; traditional tiered, transactional supply relationships fit platform software poorly ([W5-028](../W5_skills_ai.md#w5-028), [W5-014](../W5_skills_ai.md#w5-014)).
+
+---
+
+## 19.6 Why AI does not simply replace the missing skill (W5-016 … W5-020, W5-025)
+
+[AI adoption barriers](../W5_skills_ai.md#w5-016) ([W5-016](../W5_skills_ai.md#w5-016)) explain why the obvious answer to §§19.1–19.2 — automate the scarce work — is blocked before it starts. Requirements and engineering data are NDA-protected IP; sending them to a third-party cloud LLM is unacceptable, so locally deployable fine-tuned models are required, which in turn demand exactly the ML engineers, datasets and compute that are scarce. The GenAI-for-automotive survey cited throughout W5 (Petrovic et al., arXiv:2507.15025) found only 1 of 9 surveyed organisations using GenAI for requirements handling, a datum the record treats as indicative of this barrier rather than as a market rate. [Lack of automotive datasets](../W5_skills_ai.md#w5-018) ([W5-018](../W5_skills_ai.md#w5-018)) is the same wall seen from the data side: because requirements and code are protected assets and no industry data commons exists, small local models fine-tuned on small proprietary corpora are not good enough for requirements work.
+
+Even where data may be used, [hallucination](../W5_skills_ai.md#w5-017) ([W5-017](../W5_skills_ai.md#w5-017)) blocks unverified use: LLMs are statistical next-token predictors whose confident errors (the survey's "Degeneration-of-Thought") can encode wrong safety logic in plausible, compiling code, caught only late. [Explainability and accountability](../W5_skills_ai.md#w5-020) ([W5-020](../W5_skills_ai.md#w5-020)) compounds it — no provenance, poorly calibrated confidence, and standards that demand traceable evidence. And [certification](../W5_skills_ai.md#w5-019) ([W5-019](../W5_skills_ai.md#w5-019)) is the hard boundary: ISO 26262 is deterministic and evidence-based, ML is probabilistic, the ML-specific lifecycle literature covers mainly ASIL A/B, and there is no certified AI development toolchain — so AI may assist analysis but cannot certify, and safety-case ownership stays mandatory-human. The cross-workstream record [W4-030](../W4_toolchain_standards.md#w4-030) states the tooling version of the same constraints (trust, certification, IP/data), and [absence of AI governance](../W5_skills_ai.md#w5-025) ([W5-025](../W5_skills_ai.md#w5-025)) — no agreed rules for which tasks may use AI, what verification and approval gates apply, or what audit trail is kept — is why adoption is inconsistent team by team. Mitigations (RAG grounding, multi-agent debate, uncertainty evaluation, formal methods) reduce but do not eliminate these risks on the evidence here.
+
+**Root cause (this group):** automotive engineering data is confidential and IP-protected; LLMs hallucinate confidently; AI outputs cannot presently be certified; and there is no automotive-specific training data or governance framework ([W5-016](../W5_skills_ai.md#w5-016) … [W5-020](../W5_skills_ai.md#w5-020), [W5-025](../W5_skills_ai.md#w5-025)).
+
+---
+
+## 19.7 Transformation, education, demographics, and the SDV/cloud shift (W5-021 … W5-024, G3-026)
+
+The remaining W5 records explain why the gap persists over time rather than closing. [Legacy skills obsolescence](../W5_skills_ai.md#w5-021) ([W5-021](../W5_skills_ai.md#w5-021)) — mechanical- and component-era profiles that do not transition unaided to SDV software roles — is real as a mechanism, but its headline "45% of roles automatable by 2030" figure is the flagged commercial-report claim discussed in §19.0 and is not asserted here; the Chapter 34 replacements in §19.1 (notably the ECSA survey's ~114,000 expected EU semiconductor retirements and system architecture overtaking AI as scarcest skill) are the verified way to make the demographic point. [Education pipeline mismatch](../W5_skills_ai.md#w5-022) ([W5-022](../W5_skills_ai.md#w5-022)) is the supply side: university programmes emphasise general-purpose computing over embedded, real-time and safety work, curricula lag technology change, and industry–academia collaboration and bootcamps scale slowly; the record's "30% graduate shortfall in EV/smart-manufacturing" figure is likewise a commercial-report estimate. [Aging workforce](../W5_skills_ai.md#w5-023) ([W5-023](../W5_skills_ai.md#w5-023)) closes the loop with §19.3: where succession planning and knowledge capture start late, a retirement is a knowledge-loss event, and compensation disadvantage accelerates exits.
+
+The [SDV skill gap](../W5_skills_ai.md#w5-024) ([W5-024](../W5_skills_ai.md#w5-024)) and [cloud/edge gaps](../G3_cloud_fleet.md#g3-026) ([G3-026](../G3_cloud_fleet.md#g3-026)) are the newest form of the combined-profile problem: hypervisors, service-oriented middleware, OTA orchestration, cloud data engineering, distributed systems, security and FinOps, each combined with automotive domain knowledge. In both records the remedy set (global sourcing, partnerships, managed services, training) is marked insufficient for the same reason — it either recreates dependency or hits the compensation wall — and architecture decisions remain human-required. TODO(author): an SDV skill taxonomy by role would let future editions state this gap more precisely than the present qualitative record allows.
+
+**Root cause (this group):** the workforce is aging into retirement while new competencies (SDV, cloud, AI, data) are not produced fast enough; education pipelines lag by years ([W5-021](../W5_skills_ai.md#w5-021) … [W5-024](../W5_skills_ai.md#w5-024)).
+
+---
+
+## 19.8 Automation boundary: what may be automated, what needs judgement, what must stay human
+
+The table below propagates the logic of W5 §3 ([W5_skills_ai.md](../W5_skills_ai.md)) and the per-record Automation feasibility / Human approval fields used above. The pattern is consistent across the group: assistance with generation, checking, search and execution automates well; interpretation and coverage/architecture judgement need an expert; and four activities — safety-case argumentation, cybersecurity architecture, architecture decisions and certification — are mandatory human authority regardless of tool capability.
+
+| Activity | Automatable now | Needs expert judgement | Must stay human authority |
+|---|---|---|---|
+| Requirements handling (summarisation, Q&A, formalisation) | Medium (LLM/RAG emerging) | Yes — ambiguity resolution | Safety requirements approval |
+| Compliance checking (standards/regulations) | Medium-High (RAG) | Yes — interpretation | Compliance sign-off |
+| Code generation (simulation, configuration scripts) | Medium | Yes — safety logic | Safety-critical code approval |
+| Test scenario generation | Medium-High (LLM/RAG) | Yes — coverage adequacy | Safety validation sign-off |
+| Static analysis / MISRA checks | High (existing tools) | Yes — triage | Release decision |
+| Documentation generation | High (LLM) | Yes — accuracy | Release notes approval |
+| Knowledge capture / search (RAG) | High | Yes — relevance | — |
+| Safety case argumentation | Low | Yes | **Mandatory human** |
+| Cybersecurity architecture | Low-Medium | Yes | **Mandatory human** |
+| Architecture decisions | Low-Medium | Yes | **Mandatory human** |
+| Certification | None | — | **Mandatory human (assessors)** |
+
+---
+
+## 19.9 Cross-cutting root causes
+
+1. **Talent shortage is structural** ([W5-001](../W5_skills_ai.md#w5-001) … [W5-005](../W5_skills_ai.md#w5-005)): scarce *combinations* (safety+AUTOSAR, ML+safety+real-time, silicon+software) are not solvable by hiring alone.
+2. **Knowledge is tacit and concentrated** ([W5-012](../W5_skills_ai.md#w5-012), [W5-029](../W5_skills_ai.md#w5-029)): turnover and retirement cause disproportionate loss; documentation debt is the measurable form of the same failure.
+3. **AI adoption is blocked by governance, IP and certification, not by capability alone** ([W5-016](../W5_skills_ai.md#w5-016) … [W5-020](../W5_skills_ai.md#w5-020), [W5-025](../W5_skills_ai.md#w5-025)).
+4. **Compensation and culture lag technology-native rivals** ([W5-015](../W5_skills_ai.md#w5-015)), accelerating attrition into the shortage.
+5. **Education lags industry by years** ([W5-022](../W5_skills_ai.md#w5-022), [W5-023](../W5_skills_ai.md#w5-023), [W5-026](../W5_skills_ai.md#w5-026)): pipelines produce generalists faster than the combined specialists programmes need.
+6. **Collaboration competence is itself a scarce skill** ([W5-028](../W5_skills_ai.md#w5-028), [W5-014](../W5_skills_ai.md#w5-014)): role and interface misalignment in SDV programmes cannot be automated away (see Chapter 20).
+
+---
+
+## 19.10 Evidence limitations
+
+- Workforce statistics (shortage counts, vacancy and retirement projections) are industry estimates, not audited statistics; the 80%-unfilled, ~40%-surge and 45%-by-2030 claims are flagged unverified in §19.0 and replaced, not repeated as facts. Compensation comparisons are partly anecdotal/vendor-sourced, and the knowledge-loss cost and AI-training-reduction figures in [W5-012](../W5_skills_ai.md#w5-012) are marked unverified in the record.
+- The SIA *Chipping Away* projection in [W5-026](../W5_skills_ai.md#w5-026) is a modelled US-semiconductor-industry forecast (mid-growth scenario), expressly not an automotive figure; the automotive-specific semiconductor gap by occupation/region is unanswered in both [W5-026](../W5_skills_ai.md#w5-026) and [G1-034](../G1_semiconductor_hardware.md#g1-034).
+- The domain-knowledge finding in [W5-027](../W5_skills_ai.md#w5-027) rests on 19 interviews in one German-industry context (authors caution on generalisation); its second source is non-automotive manufacturing data. The documentation-debt rates in [W5-029](../W5_skills_ai.md#w5-029) are single-system/single-project, two of them non-automotive, and are not automotive prevalence figures.
+- The collaboration evidence in [W5-028](../W5_skills_ai.md#w5-028) converges from consultancy, panel and vendor sources with commercial interests; no independent frequency or cost of SDV collaboration failure is established, and one source date is incomplete (TODO(author) in the record).
+- No primary OEM/Tier-1 interviews were conducted for W5; practitioner observations are second-hand, and quantified automotive onboarding duration/cost was not found ([W5-013](../W5_skills_ai.md#w5-013)).
+
+---
+
+## 19.11 Cross-references
+
+- **[Chapter 16 — Integration Problems](part3_ch16_integration_problems.md):** integration expertise and single-person RTE/configuration knowledge ([W5-008](../W5_skills_ai.md#w5-008)); supplier handoff knowledge gaps.
+- **[Chapter 18 — Toolchain and Interoperability Problems](part3_ch18_toolchain_interop_problems.md):** tool onboarding and vendor-specific knowledge ([W4-022](../W4_toolchain_standards.md#w4-022), [W5-011](../W5_skills_ai.md#w5-011)).
+- **[Chapter 20 — Organisational and Supplier Problems](part3_ch20_organisational_supplier_problems.md):** the organisational form of the communication and collaboration gaps in §§19.3 and 19.5 ([W5-014](../W5_skills_ai.md#w5-014), [W5-028](../W5_skills_ai.md#w5-028)).
+- **[Chapter 22 — Quality, Safety, and Cybersecurity Challenges](part3_ch22_quality_safety_cybersecurity.md):** where the mandatory-human rows of §19.8 (safety case, security architecture, certification) are exercised, and AI hallucination/explainability as quality risks ([W5-017](../W5_skills_ai.md#w5-017), [W5-020](../W5_skills_ai.md#w5-020)).
+- **[Chapter 34 — Future Workforce and Engineering Skills](part5_ch34_future_workforce.md):** the forward-looking treatment, and the source of the verified replacement figures reused in §19.1.
+- Indexes: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md)
 
 ---
 
@@ -121,4 +176,3 @@ The talent shortage is structural, not cyclical (knowledge index cross-cutting t
 
 ---
 See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md)
-

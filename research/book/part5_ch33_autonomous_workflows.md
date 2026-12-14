@@ -1,3 +1,16 @@
+---
+id: part5_ch33_autonomous_workflows
+title: "Part V — Future Automotive Engineering — Chapter 33 — Autonomous Engineering Workflows"
+type: concept
+summary: "Autonomous engineering workflows aim to automate large parts of the automotive software lifecycle — requirements analysis, code generation, build, integration, testing, HIL."
+layer: build-toolchain
+tags: [ai/agentic, process/toolchain, testing/hil]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part V — Future Automotive Engineering
 
 ## Chapter 33 — Autonomous Engineering Workflows

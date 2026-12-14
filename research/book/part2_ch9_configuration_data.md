@@ -1,3 +1,16 @@
+---
+id: part2_ch9_configuration_data
+title: "Part II — Chapter 9: Configuration and Engineering Data"
+type: concept
+summary: "Configuration and engineering data management in automotive is dominated by ARXML, the AUTOSAR XML schema. ARXML is the lingua franca of the."
+layer: config-arxml
+tags: [autosar/arxml, process/traceability]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part II — Chapter 9: Configuration and Engineering Data
 
 **Book:** *The State of Automotive Software Engineering*  
@@ -50,7 +63,7 @@ Key friction points:
 
 ## 9.2 Variant management (W1-011, W2-011, W3-011, W4-005)
 
-Vehicle variants (hardware, software, region, regulation) explode combinatorially. AUTOSAR supports variants at multiple binding times (SystemDesign, CodeGen, PreCompile, Link, PostBuild) with complex condition logic; variant explosion across vehicle lines; consistency of variant conditions across tools; postbuild variants require runtime handling ([W2-011](../W2_autosar_middleware.md#w2-011)). MathWorks documents many variant configuration paths; errors surface late. No single source of truth for variant conditions exists (W2-011, [W4-005](../W4_toolchain_standards.md#w4-005)).
+Vehicle variants (hardware, software, region, regulation) explode combinatorially. AUTOSAR supports variants at multiple binding times (SystemDesign, CodeGen, PreCompile, Link, PostBuild) with complex condition logic; variant explosion across vehicle lines; consistency of variant conditions across tools; postbuild variants require runtime handling ([W2-011](../W2_autosar_middleware.md#w2-011)). Tier-2 documents many variant configuration paths; errors surface late. No single source of truth for variant conditions exists (W2-011, [W4-005](../W4_toolchain_standards.md#w4-005)).
 
 Variant explosion propagates into test environments: HIL setup latency and reconfiguration takes weeks per variant ([W3-011](../W3_testing_validation.md#w3-011)), and combinatorial testing multiplies (CQ-015, CQ-030). The question of whether variant management can be unified across system ([W1-011](../W1_requirements_system.md#w1-011)), AUTOSAR binding-time (W2-011), and test (W3-011) dimensions, or whether these are fundamentally different variability models, remains open (CQ-015).
 
@@ -109,7 +122,7 @@ Supplier/OEM toolchain mismatch and data exchange friction arise from format inc
 - The 10–30% glue-work figure is a hypothesis, not a measurement ([W4-028](../W4_toolchain_standards.md#w4-028)).
 - ARXML-related rework cost is unquantified; "hours–days per incident" is anecdotal (CQ-013).
 - Variant explosion cost is cited everywhere but never quantified (CQ-030).
-- Tool-specific claims (autosar.io, Vector, MathWorks) reflect vendor positioning and should be treated as indicative.
+- Tool-specific claims (autosar.io, Tier-2, Tier-2) reflect vendor positioning and should be treated as indicative.
 - PLM integration findings rely on vendor and practitioner sources; no independent study is cited.
 
 ---

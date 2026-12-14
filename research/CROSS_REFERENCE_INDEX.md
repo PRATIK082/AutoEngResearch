@@ -1,3 +1,16 @@
+---
+id: CROSS_REFERENCE_INDEX
+title: "Cross-reference index"
+type: index
+summary: "Maps topics, problem IDs, book chapters, and artefacts."
+layer: process-tooling
+tags: [documentation, process/traceability]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Cross-reference index
 
 Maps topics, problem IDs, book chapters, and artefacts.
@@ -59,7 +72,7 @@ Maps topics, problem IDs, book chapters, and artefacts.
 - research/artefacts/problem_to_root_cause_matrix.md
 - research/artefacts/solution_vs_gap_matrix.md
 - research/artefacts/skills_competency_gap_matrix.md
-- research/artefacts/glossary.md
+- research/artefacts/glossary.md (legacy truncated copy; canonical glossary is research/_meta/glossary.md)
 - research/artefacts/bibliography.md
 
 ## Book index

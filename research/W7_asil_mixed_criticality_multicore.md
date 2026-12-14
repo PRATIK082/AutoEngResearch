@@ -1,3 +1,16 @@
+---
+id: W7_asil_mixed_criticality_multicore
+title: "W7 — ASIL A/B/C/D, Mixed-Criticality, Multicore & Multi-Partition Integration"
+type: report
+summary: "ASIL assignment changes everything downstream: architecture partitioning, SWC granularity, runnable-to-task mapping, BSW/MCAL selection, multicore allocation, interference analysis, test depth, tool qualification, and."
+layer: safety
+tags: [safety/iso26262, safety/asil, architecture/mixed-criticality, architecture/multicore]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # W7 — ASIL A/B/C/D, Mixed-Criticality, Multicore & Multi-Partition Integration
 
 **Workstream:** W7 (ASIL / mixed-criticality / multicore / multi-partition / SWC-BSW-MCAL integration)

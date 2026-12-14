@@ -1,10 +1,23 @@
+---
+id: part2_ch11_testing_validation
+title: "Part II — Chapter 11: Testing and Validation"
+type: concept
+summary: "This chapter covers the testing and validation stage of the automotive lifecycle (Task.md §3.D.6): unit testing, component testing, integration testing, MIL/SIL/PIL, system."
+layer: test-validation
+tags: [testing/mil, testing/sil, testing/hil, testing/vehicle]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part II — Chapter 11: Testing and Validation
 
 ## 11.1 Purpose and scope
 
 This chapter covers the **testing and validation** stage of the automotive lifecycle (Task.md §3.D.6): unit testing, component testing, integration testing, MIL/SIL/PIL, system testing, regression testing, performance/stress testing, fault injection (overview; deep treatment in Chapter 12), safety validation (overview), cybersecurity testing (overview), diagnostic validation, network validation, test strategy, coverage, traceability, compliance documentation, and shift-left. HIL, vehicle-level testing, and certification are treated in Chapter 12.
 
-Testing and validation is the dominant cost and schedule driver in automotive software: V&V is the most time-consuming activity (47% of professionals), testing accounts for up to ~50% of total software development cost, and "testing efforts are not exhaustive — and we do not have time to test more" is the top quality concern (24%, 44% among 5–10-year-experience engineers) (Perforce 2024, W3 executive summary).
+Testing and validation is the dominant cost and schedule driver in automotive software: V&V is the most time-consuming activity (47% of professionals), testing accounts for up to ~50% of total software development cost, and "testing efforts are not exhaustive — and we do not have time to test more" is the top quality concern (24%, 44% among 5–10-year-experience engineers) (Tier-2 2024, W3 executive summary).
 
 ## 11.2 The XiL validation stack
 
@@ -16,7 +29,7 @@ The industry organises validation into a layered "X-in-the-Loop" stack:
 - **HIL (Hardware-in-the-Loop):** production ECU on a test bench with real-time plant simulation (Chapter 12).
 - **VIL/Vehicle-in-the-Loop and proving-ground/road testing** (Chapter 12).
 
-The promise of this stack is shift-left: find defects early, cheaply, and automatically. The reality documented in W3 is that **horizontal traceability across XiL levels is missing**, **fidelity gaps force duplication**, and **invalid failures dominate** (up to 91% of failed executions invalid; 27–53% linked to unreliable infrastructure).
+The promise of this stack is shift-left: find defects early, cheaply, and automatically. The reality documented in W3 is that **horizontal traceability across XiL levels is missing**, **fidelity gaps force duplication**, and **invalid failures dominate** (up to 91% of failed executions invalid in four projects at one company; 27–53% linked to unreliable infrastructure).
 
 ## 11.3 MIL (Model-in-the-Loop) problems
 
@@ -54,7 +67,7 @@ The promise of this stack is shift-left: find defects early, cheaply, and automa
 ## 11.7 Integration testing (software level)
 
 - **[W3-036](../W3_testing_validation.md#w3-036)** — test tool interoperability and fragmented toolchain (no seamless chain from requirements to integration/testing; manual data transformation; proprietary formats).
-- **[W3-027](../W3_testing_validation.md#w3-027)** — invalid test failures and unreliable test infrastructure (up to 91% of failed executions invalid; 27–53% linked to unreliable infrastructure; manual triage).
+- **[W3-027](../W3_testing_validation.md#w3-027)** — invalid test failures and unreliable test infrastructure (up to 91% of failed executions invalid in four projects at one company; 27–53% linked to unreliable infrastructure; manual triage).
 - **[W3-028](../W3_testing_validation.md#w3-028)** — regression testing scalability and repeated regression overhead (test suite growth; no impact-based selection; execution time).
 - **[W3-030](../W3_testing_validation.md#w3-030)** — test data management and artefact versioning across XiL (models, software, parameters, results must be versioned and correlated; reproducibility breaks without TDM).
 
@@ -72,7 +85,7 @@ The promise of this stack is shift-left: find defects early, cheaply, and automa
 - **[W3-029](../W3_testing_validation.md#w3-029)** — non-determinism and flaky tests in ML-based automotive systems (large input spaces, non-explainable code, tolerance thresholds; test maintenance burden).
 - **[W1-004](../W1_requirements_system.md#w1-004)** — ML/AI-specific requirements and traceability gaps (data, ODD, monitors, KPIs; classic RE does not handle).
 - **[W3-018](../W3_testing_validation.md#w3-018)** — ADAS/ADS scenario coverage and completeness unknown (ODD coverage metrics immature; 100% coverage claims need conditions) — deep treatment in Chapter 12.
-- **[W3-019](../W3_testing_validation.md#w3-019)** — simulation nondeterminism/flakiness in ADS testing (43.6% of benchmark scenarios flaky in CARLA; MetaDrive shows high repeatability, indicating simulator-dependent).
+- **[W3-019](../W3_testing_validation.md#w3-019)** — simulation nondeterminism/flakiness in ADS testing (31.3% of benchmark scenarios flaky in CARLA (corrected from 43.6% per DATA_VERIFY.md - 40/128 scenarios); MetaDrive shows high repeatability, indicating simulator-dependent).
 - **[W3-020](../W3_testing_validation.md#w3-020)** — test scenario reuse is unsafe for ADAS/ADS (concrete scenarios are system-dependent; naive reuse cannot guarantee test quality).
 
 ## 11.10 Test strategy, prioritisation and metrics
@@ -94,7 +107,7 @@ The promise of this stack is shift-left: find defects early, cheaply, and automa
 - **[W4-009](../W4_toolchain_standards.md#w4-009)** — MISRA/CERT standard version churn and migration burden.
 - **[W4-010](../W4_toolchain_standards.md#w4-010)** — undecidable MISRA rules require manual review and create inconsistency.
 
-**Existing solutions:** automated reporting, SCADE, Parasoft, VectorCAST, tool qualification, continuous compliance. **Limitations:** still manual gaps; tool qualification costs; hidden costs (TASKING whitepaper).
+**Existing solutions:** automated reporting, SCADE, Tier-2, VectorCAST, tool qualification, continuous compliance. **Limitations:** still manual gaps; tool qualification costs; hidden costs (Tier-2 whitepaper).
 
 ## 11.12 Fault injection (overview)
 
@@ -123,21 +136,21 @@ Deep treatment of fault injection, safety validation, and certification in Chapt
 
 | Metric | Value | Source |
 |---|---|---|
-| V&V most time-consuming activity | 47% | Perforce 2024 |
-| Testing efforts not exhaustive / no time | 24% (44% for 5–10 yrs) | Perforce 2024 |
-| Struggling to test efficiently (top testing concern) | 26% | Perforce 2024 |
-| Not testing early enough (bugs late) | 24% (up 5%) | Perforce 2024 |
-| Documenting tests for compliance | 20% | Perforce 2024 |
-| ISO 26262 requirements challenging/time-consuming | 50% | Perforce 2024 (DE) |
+| V&V most time-consuming activity | 47% | Tier-2 2024 |
+| Testing efforts not exhaustive / no time | 24% (44% for 5–10 yrs) | Tier-2 2024 |
+| Struggling to test efficiently (top testing concern) | 26% | Tier-2 2024 |
+| Not testing early enough (bugs late) | 24% (up 5%) | Tier-2 2024 |
+| Documenting tests for compliance | 20% | Tier-2 2024 |
+| ISO 26262 requirements challenging/time-consuming | 50% | Tier-2 2024 (DE) |
 | Testing cost share of development | up to 50% | Boehm/Basili 2001; Jones 2001 |
-| Invalid failed test executions | up to 91% | ACM ICSE-SEIP 2022 |
+| Invalid failed test executions | up to 91% (four projects, one company) | ACM ICSE-SEIP 2022 |
 | Failed executions linked to unreliable infra | 27–53% | ACM ICSE-SEIP 2022 |
-| Flaky scenarios in CARLA | 43.6% | Osikowicz 2026 |
+| Flaky scenarios in CARLA | 31.3% (corrected from 43.6% - see DATA_VERIFY.md) | Osikowicz 2026 |
 | ADAS test case variations per regulation set | 60+ | Future Transportation 2025 |
-| Shift-left implemented | 33% | Perforce 2024 |
-| No plan for shift-left | 15% (up 6%) | Perforce 2024 |
+| Shift-left implemented | 33% | Tier-2 2024 |
+| No plan for shift-left | 15% (up 6%) | Tier-2 2024 |
 | Code LoC per vehicle | up to 100M | IPG whitepaper |
-| Tata Elxsi testing time reduction via SIL | 10 days → 8 hours | Vector case study |
+| Tata Elxsi testing time reduction via SIL | 10 days → 8 hours | Tier-2 case study |
 | SRM Tech unit test effort reduction | 20% | SRM Tech case |
 | SiL share of tests (research/pre/series) | 17–23% | Altinger et al. (cited MDPI) |
 
@@ -195,6 +208,8 @@ Deep treatment of fault injection, safety validation, and certification in Chapt
 ---
 
 *Sources: research/W3_testing_validation.md, W1_requirements_system.md, W4_toolchain_standards.md, W5_skills_ai.md, G3_cloud_fleet.md, CROSS_QUESTIONS.md, DATA_VERIFY.md, KNOWLEDGE_INDEX.md.*
+
+*End of Chapter 11.*
 
 ---
 See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md)

@@ -1,3 +1,16 @@
+---
+id: OVERLAP_ANALYSIS_W6
+title: "Overlap Analysis — W6 (Bootloader & Flash) vs. existing workstreams"
+type: report
+summary: "See also: ISSUE_TRACKER.md | CROSS_CHECK.md | W6_bootloader_flash.md"
+layer: bootloader-flash
+tags: [flash, ota, documentation]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Overlap Analysis — W6 (Bootloader & Flash) vs. existing workstreams
 
 **Purpose:** Phase 3.3 deliverable. Maps each W6 problem record to existing G1/G3/G4/W2 (and W3/W5) records to identify duplicates, partial overlaps and related problems, with a recommended action for each.

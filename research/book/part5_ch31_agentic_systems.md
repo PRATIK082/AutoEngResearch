@@ -1,3 +1,16 @@
+---
+id: part5_ch31_agentic_systems
+title: "Part V — Future Automotive Engineering — Chapter 31 — Agentic Engineering Systems"
+type: concept
+summary: "Agentic engineering systems use AI agents — autonomous or semi-autonomous LLM-based systems that can plan, use tools, and act over multiple steps."
+layer: adaptive-platform
+tags: [ai/agentic, ai/automation]
+platform: [AUTOSAR Classic, AUTOSAR Adaptive]
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # Part V — Future Automotive Engineering
 
 ## Chapter 31 — Agentic Engineering Systems
@@ -105,6 +118,8 @@ Knowledge graphs are a promising direction but not a solved enabler.
 - Tool-integration prerequisites are not quantified ([W4-001](../W4_toolchain_standards.md#w4-001)).
 - Governance frameworks for autonomous agent actions do not exist ([W5-025](../W5_skills_ai.md#w5-025)).
 
+**Update (2026-12-15):** Eclipse LMOS is listed on the Eclipse Foundation projects site ([projects.eclipse.org/projects/technology.lmos](https://projects.eclipse.org/projects/technology.lmos)) as an incubating, open-source (Apache-2.0) platform for building, deploying, and managing complex multi-agent systems, with the Eclipse Software Defined Vehicle collaboration listed for the project. A named multi-agent platform artefact therefore now exists under an open-source foundation. That does not change the caveat above: production-scale deployment in safety-critical automotive engineering workflows is still not evidenced.
+
 ---
 
 ### 31.9 Cross-references
@@ -116,15 +131,17 @@ Knowledge graphs are a promising direction but not a solved enabler.
 
 ---
 
+### 31.10 Agentic automation for bootloader/flash (W6)
+
+Future agentic systems can target bootloader/flash workflows: automated memory-map verification ([W6-002](../W6_bootloader_flash.md#w6-002)), UDS flash conformance checks ([W6-007](../W6_bootloader_flash.md#w6-007)), power-fault test generation ([W6-014](../W6_bootloader_flash.md#w6-014)), manufacturing/EOL traceability ([W6-015](../W6_bootloader_flash.md#w6-015)), and image-integrity verification ([W6-028](../W6_bootloader_flash.md#w6-028)). See `research/SOLUTIONS_BOOTLOADER_FLASH.md`.
+
+---
+
 ### Problem IDs referenced in this chapter
 
 [W1-001](../W1_requirements_system.md#w1-001), [W1-003](../W1_requirements_system.md#w1-003), [W1-005](../W1_requirements_system.md#w1-005), [W1-007](../W1_requirements_system.md#w1-007); [W2-001](../W2_autosar_middleware.md#w2-001); [W3-023](../W3_testing_validation.md#w3-023), [W3-024](../W3_testing_validation.md#w3-024), [W3-026](../W3_testing_validation.md#w3-026), [W3-037](../W3_testing_validation.md#w3-037); [W4-001](../W4_toolchain_standards.md#w4-001), [W4-002](../W4_toolchain_standards.md#w4-002), [W4-003](../W4_toolchain_standards.md#w4-003), [W4-005](../W4_toolchain_standards.md#w4-005), [W4-006](../W4_toolchain_standards.md#w4-006), [W4-007](../W4_toolchain_standards.md#w4-007), [W4-012](../W4_toolchain_standards.md#w4-012), [W4-024](../W4_toolchain_standards.md#w4-024), [W4-028](../W4_toolchain_standards.md#w4-028), [W4-030](../W4_toolchain_standards.md#w4-030); [W5-003](../W5_skills_ai.md#w5-003), [W5-006](../W5_skills_ai.md#w5-006), [W5-007](../W5_skills_ai.md#w5-007), [W5-009](../W5_skills_ai.md#w5-009), [W5-012](../W5_skills_ai.md#w5-012), [W5-014](../W5_skills_ai.md#w5-014), [W5-017](../W5_skills_ai.md#w5-017), [W5-019](../W5_skills_ai.md#w5-019), [W5-020](../W5_skills_ai.md#w5-020), [W5-025](../W5_skills_ai.md#w5-025).
 
 ---
-
-## 31.x Agentic automation for bootloader/flash (W6)
-
-Future agentic systems can target bootloader/flash workflows: automated memory-map verification ([W6-002](../W6_bootloader_flash.md#w6-002)), UDS flash conformance checks ([W6-007](../W6_bootloader_flash.md#w6-007)), power-fault test generation ([W6-014](../W6_bootloader_flash.md#w6-014)), manufacturing/EOL traceability ([W6-015](../W6_bootloader_flash.md#w6-015)), and image-integrity verification ([W6-028](../W6_bootloader_flash.md#w6-028)). See `research/SOLUTIONS_BOOTLOADER_FLASH.md`.
 
 *End of Chapter 31.*
 

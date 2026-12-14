@@ -1,3 +1,16 @@
+---
+id: part2_ch10_integration
+title: "Part II — Chapter 10: Software Integration"
+type: concept
+summary: "This chapter covers the software integration stage of the automotive lifecycle (Task.md §3.D.5): component integration, ECU integration, BSW/RTE/middleware integration, network integration, multi-ECU."
+layer: rte
+tags: [process/integration, autosar/classic/rte]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part II — Chapter 10: Software Integration
 
 ## 10.1 Purpose and scope
@@ -168,9 +181,9 @@ Environment management ([W3-011](../W3_testing_validation.md#w3-011), [W4-018](.
 
 | Metric | Value | Source |
 |---|---|---|
-| Integration issues surfacing ~6 months before SOP | ~80% (unverified; no URL) | KPIT 2025 (cited W3) |
-| Traditional feedback to dev team | 4–6 weeks | KPIT/HCLTech 2025 |
-| SOP delays due to late software errors | >2 years | HCLTech 2025 |
+| Integration issues surfacing ~6 months before SOP | ~80% (unverified; no URL) | Tier-2 2025 (cited W3) |
+| Traditional feedback to dev team | 4–6 weeks | Tier-2/Tier-2 2025 |
+| SOP delays due to late software errors | >2 years | Tier-2 2025 |
 | Requirements-driven rework share of total rework | 35–45% | Capers Jones/Namcook ([W1-012](../W1_requirements_system.md#w1-012)) |
 | Max product requirements per stakeholder requirement | up to 67 | Wang et al. 2026 ([W1-002](../W1_requirements_system.md#w1-002)) |
 | Practitioner agreement on "unconnected abstraction levels" | 72%+ | Liebel 2018 (W1-002) |
@@ -221,6 +234,8 @@ Note: the 80%/4–6-week/>2-year figures are unverified (no located URL) per DAT
 ---
 
 *Sources: research/W1_requirements_system.md, W2_autosar_middleware.md, W3_testing_validation.md, W4_toolchain_standards.md, W5_skills_ai.md, G1_semiconductor_hardware.md, G2_vehicle_domains.md, CROSS_QUESTIONS.md, DATA_VERIFY.md, KNOWLEDGE_INDEX.md.*
+
+*End of Chapter 10.*
 
 ---
 See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md)

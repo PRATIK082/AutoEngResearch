@@ -1,3 +1,16 @@
+---
+id: G4_energy_thermal
+title: "G4 — Energy Management, Charging and Thermal Management Software (EV)"
+type: report
+summary: "Energy, charging and thermal software is the nervous system of the electrified vehicle. It spans:"
+layer: hardware
+tags: [domain/energy-thermal, domain/powertrain, safety/iso26262]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # G4 — Energy Management, Charging and Thermal Management Software (EV)
 
 **Workstream:** G4 (EV / Energy / Charging / Thermal)  
@@ -130,7 +143,7 @@ This workstream complements W1 (system engineering), W2 (AUTOSAR/middleware), W3
 - **Process limitations:** Thermal validation requires climate chambers and long tests.
 - **Frequency/severity:** Affects charging speed, degradation, safety.
 - **Existing solutions:** Kalman thermal observers, distributed sensors, CFD-based offline calibration, digital twins.
-- **Why insufficient:** Observers need accurate models; CFD not real-time; twins unvalidated (W3-063).
+- **Why insufficient:** Observers need accurate models; CFD not real-time; twins unvalidated ([W3-001](W3_testing_validation.md#w3-001), [W3-012](W3_testing_validation.md#w3-012)).
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium (thermal observers).
 - **Human approval:** For safety limits.

@@ -1,3 +1,16 @@
+---
+id: part7_ch44_opportunities
+title: "Part VII — Research Conclusions — Chapter 44 — Opportunities for Further Investigation"
+type: concept
+summary: "This chapter identifies opportunities for further investigation — areas where the research record is incomplete, contradictory, or where new evidence would materially."
+layer: process-tooling
+tags: [ai/automation, ai/agentic]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part VII — Research Conclusions
 
 ## Chapter 44 — Opportunities for Further Investigation
@@ -94,7 +107,7 @@ P2 items are important but their answers refine rather than change the core conc
 | 56 | Can CI/CD for safety-critical embedded include HIL-in-the-loop without losing determinism? | W4, W3, W2 | W4-020, [W3-003](../W3_testing_validation.md#w3-003), [W2-006](../W2_autosar_middleware.md#w2-006) (CQ-058) |
 | 57 | What is the total cost of a vehicle software release including safety re-assessment, compliance evidence, and OTA readiness? | W4, W2, W1, W3 | W4-011, W4-016, W2-010, W1-014, W3-025 (CQ-060) |
 | 58 | Can fault injection be automated enough to satisfy ISO 26262 without the manual expertise bottleneck? | W3, W2, W4, W5 | [W3-033](../W3_testing_validation.md#w3-033), W2-006, W2-010, W4-011, W5-009 (CQ-061) |
-| 59 | Does 43.6% simulation flakiness in CARLA invalidate simulation-based safety evidence? | W3, W4, W5 | W3-019, W4-017, W5-019 (CQ-062) |
+| 59 | Does the corrected 31.3% (40/128) potentially flaky rate in CARLA invalidate simulation-based safety evidence? (43.6% corrected — see DATA_VERIFY.md) | W3, W4, W5 | W3-019, W4-017, W5-019 (CQ-062) |
 | 60 | What is the optimal level of AUTOSAR compliance ("how much is enough") and its trade-off with speed/cost? | W2, W4, W5, W1 | W2-019, W4-011, W5-002, W1-014 (CQ-066) |
 | 61 | Can ARXML intelligence and standards-aware assistants be combined into a single engineering copilot without violating confidentiality and certification? | W2, W5, W4, W1 | W2-001, W5-016, W4-030 (CQ-067) |
 | 62 | What is the minimum viable skill set for an engineer in a modern automotive program, and how long to acquire? | W5, W4, W2, W1 | W5-013, W4-022, W2-019, W1-015 (CQ-069) |
@@ -177,7 +190,7 @@ These themes map directly to P1/P2/P3 investigations above.
 
 - No primary interviews or OEM-internal data were used (DATA_VERIFY, CROSS_QUESTIONS §16).
 - Workforce statistics are single-source commercial reports, flagged unverified (DATA_VERIFY §3.1).
-- Several quantitative anchors are stale (NHTSA 2020 OTA) or unverified (43.6% CARLA flakiness, 80% integration issues, KPIT 2025, HCLTech 2025).
+- Several quantitative anchors are stale (NHTSA 2020 OTA) or unverified (80% integration issues, Tier-2 2025, Tier-2 2025); CARLA flakiness is corrected to 31.3% (40/128) potentially flaky, not 43.6% (per DATA_VERIFY.md).
 - Counts of problem records (258) are not comparable across workstreams due to granularity differences.
 - No ROI or effectiveness quantification exists for any solution category.
 - Priority ratings (P1/P2/P3) are the subagent's judgement, not industry-validated.

@@ -1,3 +1,16 @@
+---
+id: G1_semiconductor_hardware
+title: "G1 — Semiconductor, Silicon and Hardware Engineering (Automotive)"
+type: report
+summary: "Semiconductor and hardware engineering in automotive is characterised by:"
+layer: hardware
+tags: [process/supplier, architecture/zonal, testing/hil]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # G1 — Semiconductor, Silicon and Hardware Engineering (Automotive)
 
 **Workstream:** G1 (Semiconductor / Silicon / Hardware Engineering)  
@@ -38,9 +51,9 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Tool limitations:** EDA tool complexity; version control not suited to chip design (large files, tool integration).
 - **Process limitations:** Siloed hardware/software; upfront requirements lock-in; long tape-out cycles.
 - **Frequency/severity:** Structural, worsening with SDV/ADAS.
-- **Time/cost impact:** Design cycles 2–5 years; fab build 2+ years; supply-demand mismatch persists (BCG).
+- **Time/cost impact:** Design cycles 2–5 years; fab build 2+ years; supply-demand mismatch persists (Tier-2).
 - **Downstream effects:** Supply shortages, feature deletion, delayed launches, cost overruns.
-- **Existing solutions:** Chiplets, foundry partnerships, OEM in-house silicon (Tesla, etc.), design reuse.
+- **Existing solutions:** Chiplets, foundry partnerships, OEM in-house silicon (OEM, etc.), design reuse.
 - **Why insufficient:** Chiplet standards immature; OEM silicon competence nascent; fab investment slow.
 - **Automation feasibility:** Medium (EDA automation, AI-assisted design).
 - **AI applicability:** Medium (AI-enabled EDA, but certification/IP constraints).
@@ -49,7 +62,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
   - Infosys Automotive Industry Outlook 2025 (semiconductor market $68B 2022 → $155B 2032; three biggest challenges include semiconductor shortages). https://www.infosys.com/iki/documents/automotive-industry-outlook2025.pdf
   - Intel SDV solution brief (100+ ECUs, mile of cable). https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2024-04/automotive-sdv-solution-brief.pdf
   - Keysight 2025 (projected 23,000 skilled chip designer shortage by 2030). https://www.keysight.com/blogs/en/tech/sim-des/why-semiconductor-design-teams-can-t-affor-disconnected-workflows
-  - McKinsey 2022 (automotive chip demand growth; supply-demand mismatch persists). https://www.mckinsey.com/industries/advanced-electronics/our-insights/will-the-supply-demand-mismatch-persist-for-automotive-semiconductors
+  - Tier-2 2022 (automotive chip demand growth; supply-demand mismatch persists). https://www.mckinsey.com/industries/advanced-electronics/our-insights/will-the-supply-demand-mismatch-persist-for-automotive-semiconductors
 - **Confidence:** High.
 - **Unanswered questions:** Quantified per-vehicle semiconductor cost trend; actual OEM in-house silicon adoption rate.
 
@@ -75,7 +88,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Human approval:** Required.
 - **Evidence/sources:**
   - Federal Reserve note 2026 (next disruption: advanced chips/memory; automakers competing with AI for memory). https://www.federalreserve.gov/econres/notes/feds-notes/when-the-chips-went-down-motor-vehicle-production-and-the-2021-2022-semiconductor-shortages-20260928.html
-  - BCG 2022 (cross-industry competition for leading-edge chips). https://www.bcg.com/ja-jp/publications/2022/tracking-next-phase-automotive-semiconductor-shortage
+  - Tier-2 2022 (cross-industry competition for leading-edge chips). https://www.bcg.com/ja-jp/publications/2022/tracking-next-phase-automotive-semiconductor-shortage
   - Congress CRS 2021 (automotive chips must meet higher quality standards; lower margins). https://www.congress.gov/crs-product/IF12000
 - **Confidence:** High.
 - **Unanswered questions:** Magnitude of automotive memory demand by 2030; whether OEM-foundry LTAs will hold under AI demand spikes.
@@ -87,13 +100,13 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Lifecycle stage:** Manufacturing, sourcing
 - **Problem:** Automotive relies heavily on mature nodes (MCUs, analog, power, sensors), but fab investment skews to advanced nodes; mature capacity is reallocated or aged, causing recurring shortages even outside crises.
 - **Root cause:** Lower margins on mature nodes; foundries prioritise advanced-node customers; automotive is ~10% of semiconductor sales (SIA 2019).
-- **Contributing factors:** Geopolitical policy; cost penalty of new vs. depreciated fabs (BCG); capacity concentration in China.
+- **Contributing factors:** Geopolitical policy; cost penalty of new vs. depreciated fabs (Tier-2); capacity concentration in China.
 - **Technical limitations:** Mature node fabs are old; yield/quality drift; EOL of process lines.
 - **Human skill limitations:** Process engineering expertise aging.
 - **Tool limitations:** N/A.
 - **Process limitations:** Demand forecasting poor; node classification disputes.
-- **Frequency/severity:** Recurring structural (BCG: tight supply for analog/MEMS persists).
-- **Time/cost impact:** BCG: imbalance persists at least 4 years; analog/MEMS tight supply due to cost penalty of new fabs.
+- **Frequency/severity:** Recurring structural (Tier-2: tight supply for analog/MEMS persists).
+- **Time/cost impact:** Tier-2: imbalance persists at least 4 years; analog/MEMS tight supply due to cost penalty of new fabs.
 - **Downstream effects:** Obsolescence, price spikes, feature deletion.
 - **Existing solutions:** CHIPS Act investments; OEM-foundry partnerships; multi-sourcing.
 - **Why insufficient:** Investments slow (2+ years to build fab); automotive share small.
@@ -102,7 +115,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Human approval:** Required.
 - **Evidence/sources:**
   - Congress CRS 2021 (automotive chips lower margins; fab build 2+ years; hesitation to invest in mature nodes). https://www.congress.gov/crs-product/IF12000
-  - BCG 2022 (analog/MEMS tight supply; 50% of future capacity planned in mainland China). https://www.bcg.com/ja-jp/publications/2022/tracking-next-phase-automotive-semiconductor-shortage
+  - Tier-2 2022 (analog/MEMS tight supply; 50% of future capacity planned in mainland China). https://www.bcg.com/ja-jp/publications/2022/tracking-next-phase-automotive-semiconductor-shortage
   - WIN SOURCE 2026 (mature process lines enter EOL due to capacity reallocation). https://blog.win-source.net/electronics-expo/managing-automotive-chip-obsolescence-shifting-from-crisis-response-to-strategic-procurement
 - **Confidence:** High.
 - **Unanswered questions:** Whether CHIPS Act funds will measurably improve automotive mature-node capacity.
@@ -141,7 +154,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Lifecycle stage:** Production, release
 - **Problem:** Shortages forced cancellation of ~15M vehicles (2021–2022) and ~$210B loss (2021); OEMs deleted features (heated seats, etc.) and prioritised high-margin models, impacting quality and customer satisfaction.
 - **Root cause:** Demand/supply mismatch; just-in-time inventory; low semiconductor buffers (inventories fell from 40 days to <5 days).
-- **Contributing factors:** Pandemic demand swings; fire at Renesas Naka (2021); logistics.
+- **Contributing factors:** Pandemic demand swings; fire at Tier-1 Naka (2021); logistics.
 - **Technical limitations:** Mature-node capacity; long fab lead times.
 - **Human skill limitations:** Demand forecasting weakness.
 - **Tool limitations:** N/A.
@@ -166,7 +179,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 
 - **Domain:** Semiconductor supply chain / geopolitics
 - **Lifecycle stage:** Sourcing, manufacturing
-- **Problem:** ~50% of future fab capacity planned in mainland China (BCG); concentration of packaging/assembly in Asia; export controls and geopolitical shocks (Nexperia 2025) disrupt supply; automotive exposed.
+- **Problem:** ~50% of future fab capacity planned in mainland China (Tier-2); concentration of packaging/assembly in Asia; export controls and geopolitical shocks (Nexperia 2025) disrupt supply; automotive exposed.
 - **Root cause:** Cost-driven offshoring; policy (CHIPS Act, export controls); geopolitical tensions.
 - **Contributing factors:** Single-source chokepoints; national security policies.
 - **Technical limitations:** N/A (geopolitical).
@@ -182,7 +195,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **AI applicability:** Low.
 - **Human approval:** Required.
 - **Evidence/sources:**
-  - BCG 2022 (50% of future fabrication capacity planned in mainland China). https://www.bcg.com/ja-jp/publications/2022/tracking-next-phase-automotive-semiconductor-shortage
+  - Tier-2 2022 (50% of future fabrication capacity planned in mainland China). https://www.bcg.com/ja-jp/publications/2022/tracking-next-phase-automotive-semiconductor-shortage
   - Reuters 2025 (Nexperia chokepoint). https://www.reuters.com/business/autos-transportation/how-nexperia-chip-crisis-upended-auto-supply-chains-again-2025-11-24
 - **Confidence:** High.
 - **Unanswered questions:** Effectiveness of friend-shoring for automotive; cost premium.
@@ -200,7 +213,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Tool limitations:** Component lifecycle monitoring tools immature; database enrichment needed.
 - **Process limitations:** No standardised obsolescence risk management; reactive LTB/redesign.
 - **Frequency/severity:** Structural, worsening (Automotive-IQ 2026).
-- **Time/cost impact:** ECU contains 300+ unique components; redesign of affected ECU; requalification 6 months (WIN SOURCE 2026 case: NXP S32K144 replacement, 2 months inventory vs 6 months requalification).
+- **Time/cost impact:** ECU contains 300+ unique components; redesign of affected ECU; requalification 6 months (WIN SOURCE 2026 case: Tier-1 S32K144 replacement, 2 months inventory vs 6 months requalification).
 - **Downstream effects:** Production delays, redesign cost, service unavailability, safety/compliance risk, early vehicle obsolescence.
 - **Existing solutions:** LTB, redesign, aftermarket/authorised continuation (LTSA), multi-sourcing, predictive analytics.
 - **Why insufficient:** LTB ties capital and risk of excess/shortage; redesign costly; continuation supply limited; multi-sourcing requalification burden.
@@ -210,7 +223,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Evidence/sources:**
   - Automotive-IQ 2026 (vehicles 15+ years, chips EOL <7 years; semiconductor content doubling). https://www.automotive-iq.com/industry-reports/articles/bridging-the-lifecycle-gap-managing-semiconductor-obsolescence-in-automotive-ecus
   - IJFMR 2025 (15-year service life vs 7–10 year semiconductor obsolescence; EOL notices rising). https://www.ijfmr.com/research-paper.php?id=55624
-  - WIN SOURCE 2026 (NXP S32K144 case: 2 months inventory vs 6 months requalification). https://blog.win-source.net/electronics-expo/managing-automotive-chip-obsolescence-shifting-from-crisis-response-to-strategic-procurement
+  - WIN SOURCE 2026 (Tier-1 S32K144 case: 2 months inventory vs 6 months requalification). https://blog.win-source.net/electronics-expo/managing-automotive-chip-obsolescence-shifting-from-crisis-response-to-strategic-procurement
   - Tieto 2020 (manage hardware dependencies in long software lifecycles). https://www.tietoevry.com/globalassets/files/whitepapers/mastering_long_automotive_software_life_cycles_whitepaper.pdf
 - **Confidence:** High.
 - **Unanswered questions:** Cost of obsolescence per vehicle program; effectiveness of LTSAs; optimal LTB sizing.
@@ -276,10 +289,10 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Contributing factors:** Junction vs. ambient temperature confusion; self-heating; grade 3 rarely usable due to -40°C cold start.
 - **Technical limitations:** Advanced nodes harder to qualify; cost of qualification.
 - **Human skill limitations:** Qualification engineering expertise; PPAP/DFMEA capability.
-- **Tool limitations:** Qualification test infrastructure cost (~30% of characterization cost, per Infineon ATS 2024).
+- **Tool limitations:** Qualification test infrastructure cost (~30% of characterization cost, per Tier-1 ATS 2024).
 - **Process limitations:** AEC-Q100 is qualification not certification; customer-specific add-ons; PPAP/DFMEA often not provided for non-A-grade parts.
 - **Frequency/severity:** Pervasive.
-- **Time/cost impact:** Infineon ATS 2024: characterization hardware cost ~30% of total; qualification sample sizes larger; cold-start forces Grade 2 minimum for most cabin apps.
+- **Time/cost impact:** Tier-1 ATS 2024: characterization hardware cost ~30% of total; qualification sample sizes larger; cold-start forces Grade 2 minimum for most cabin apps.
 - **Downstream effects:** Limited component choice; cost; design constraints; over/under-qualification.
 - **Existing solutions:** AEC-Q100/Q101/Q200; mission-profile-based assessment; supplier qualification reports.
 - **Why insufficient:** AEC-Q100 temperature grades can overburden advanced nodes; not synonymous with "automotive grade" (Silicon Labs); customer-specific requirements beyond baseline.
@@ -289,7 +302,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Evidence/sources:**
   - embien AEC-Q100 guide (grades, cold-start forces Grade 2, industrial grade never substitute). https://www.embien.com/technology-insights/aec-q100-automotive-ic-qualification-guide
   - Silicon Labs AN1421 (AEC-Q100 ≠ Automotive Grade; PPAP/DFMEA not provided for non-A-grade). https://www.silabs.com/documents/public/application-notes/an1421-aec-qualifications-vs-auto-grade.pdf
-  - Infineon ATS 2024 (characterization hardware challenges; cost ~30%). https://www.computer.org/csdl/proceedings-article/ats/2024/10915414/254QXDDYfhS
+  - Tier-1 ATS 2024 (characterization hardware challenges; cost ~30%). https://www.computer.org/csdl/proceedings-article/ats/2024/10915414/254QXDDYfhS
   - ScienceDirect 2018 (AEC-Q100 overburdens advanced nodes; mission-profile alternative). https://www.sciencedirect.com/science/article/abs/pii/S0026271418308151
 - **Confidence:** High.
 - **Unanswered questions:** Actual cost of qualification per device; rate of grade-availability-driven redesigns.
@@ -394,7 +407,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Human approval:** Required.
 - **Evidence/sources:**
   - imec ACP (Plackle 2024). https://www.semi.org/sites/semi.org/files/2024-11/03%20Bart%20Plackl%C3%A9.pdf
-  - Siemens/Fraunhofer 2024 (chiplet challenges for zones/HPC; standardization needed). https://blogs.sw.siemens.com/semiconductor-packaging/2024/09/11/user2user-2024-chiplets-for-future-automotive-application-fraunhofer
+  - Tier-2/Fraunhofer 2024 (chiplet challenges for zones/HPC; standardization needed). https://blogs.sw.siemens.com/semiconductor-packaging/2024/09/11/user2user-2024-chiplets-for-future-automotive-application-fraunhofer
   - U-Michigan 2024 (chiplets democratize design; Mstar forum). https://news.engin.umich.edu/2024/10/u-michigans-lead-role-in-vital-automotive-semiconductor-efforts
 - **Confidence:** Medium.
 - **Unanswered questions:** Timeline for automotive-grade chiplet standards; cost parity with monolithic.
@@ -440,7 +453,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Tool limitations:** Safety analysis tools.
 - **Process limitations:** Architecture decisions locked early.
 - **Frequency/severity:** Pervasive in central compute.
-- **Time/cost impact:** Infineon 2025: using SoC without companion MCU requires safety island, increasing complexity/cost/trade-offs, limiting practicality.
+- **Time/cost impact:** Tier-1 2025: using SoC without companion MCU requires safety island, increasing complexity/cost/trade-offs, limiting practicality.
 - **Downstream effects:** Cost, complexity, validation burden, vendor lock-in.
 - **Existing solutions:** Companion MCU; safety island; virtualisation; hypervisor.
 - **Why insufficient:** Safety island increases complexity; hypervisor overhead; SOA portability limited (Tieto 2025).
@@ -448,7 +461,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **AI applicability:** Low–Medium.
 - **Human approval:** Required.
 - **Evidence/sources:**
-  - Infineon 2025 (companion MCU blog). https://community.infineon.com/t5/Blogs/Accelerating-the-Shift-to-Software-Defined-Vehicles-The-Evolution-of-Automotive/ba-p/987091
+  - Tier-1 2025 (companion MCU blog). https://community.infineon.com/t5/Blogs/Accelerating-the-Shift-to-Software-Defined-Vehicles-The-Evolution-of-Automotive/ba-p/987091
   - [W2-009](W2_autosar_middleware.md#w2-009) (hypervisor/mixed-criticality), [W1-016](W1_requirements_system.md#w1-016) (zonal challenges).
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Cost/complexity comparison of companion MCU vs. safety-island approaches at scale.
@@ -521,7 +534,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Tool limitations:** N/A.
 - **Process limitations:** Memory interface decisions locked early.
 - **Frequency/severity:** Growing.
-- **Time/cost impact:** Infineon SEMPER X1 (2023): xSPI NOR too slow, can't scale beyond 200 MHz; LPDDR4 interface offers scalability; LPDDR flash combines performance + non-volatility.
+- **Time/cost impact:** Tier-1 SEMPER X1 (2023): xSPI NOR too slow, can't scale beyond 200 MHz; LPDDR4 interface offers scalability; LPDDR flash combines performance + non-volatility.
 - **Downstream effects:** Cost, board space, performance, boot time.
 - **Existing solutions:** LPDDR flash (SEMPER X1); eMMC/UFS; shadow code to DRAM.
 - **Why insufficient:** LPDDR flash new; ecosystem/qualification immature; shadow code costly.
@@ -529,7 +542,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **AI applicability:** Low.
 - **Human approval:** Required.
 - **Evidence/sources:**
-  - Infineon SEMPER X1 (2023). https://www.allaboutcircuits.com/news/targeting-automotive-infineon-spins-industrys-first-lpddr-flash-memory
+  - Tier-1 SEMPER X1 (2023). https://www.allaboutcircuits.com/news/targeting-automotive-infineon-spins-industrys-first-lpddr-flash-memory
   - AllAboutCircuits 2023 (LPDDR flash). https://www.allaboutcircuits.com/industry-articles/lpddr-flash-enabling-automotive-e-e-architectures
   - EDN Asia 2023. https://www.ednasia.com/lpddr-flash-targets-next-gen-automotive-systems
 - **Confidence:** Medium–High.
@@ -601,7 +614,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Tool limitations:** Toolchain reproducibility; debug hardware dependency.
 - **Process limitations:** Validation only at bring-up; no production-like CI.
 - **Frequency/severity:** Pervasive in embedded Linux/QNX/AUTOSAR projects.
-- **Time/cost impact:** Promwad 2025: toolchains break after bring-up; hardware revision pin mapping change broke BSP patch; 3 weeks later failure.
+- **Time/cost impact:** Tier-2 2025: toolchains break after bring-up; hardware revision pin mapping change broke BSP patch; 3 weeks later failure.
 - **Downstream effects:** Integration delays; production transfer risk; quality.
 - **Existing solutions:** Version-controlled toolchains; Yocto/Buildroot; CI/CD; modular BSP.
 - **Why insufficient:** Automotive safety/tool qualification; hardware variants; HIL availability.
@@ -609,7 +622,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **AI applicability:** Low–Medium.
 - **Human approval:** Required.
 - **Evidence/sources:**
-  - Promwad 2025 (BSP fragility after bring-up). https://promwad.com/news/top-tools-embedded-software-development-2025
+  - Tier-2 2025 (BSP fragility after bring-up). https://promwad.com/news/top-tools-embedded-software-development-2025
   - Embitel (BSP dev challenges). https://www.embitel.com/board-support-package-bsp-development-services
   - [W4-020](W4_toolchain_standards.md#w4-020) (CI/CD for safety-critical).
 - **Confidence:** Medium–High.
@@ -637,7 +650,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Human approval:** Required.
 - **Evidence/sources:**
   - AVIN case study (40% acceleration). https://www.avinsystems.com/case-studies/bsp-board-support-package-development/
-  - S2C (FPGA prototyping for automotive ASIC). https://jp.s2cinc.com/solution-application-auto
+  - Tier-2 (FPGA prototyping for automotive ASIC). https://jp.s2cinc.com/solution-application-auto
   - [W3-004](W3_testing_validation.md#w3-004), [W4-019](W4_toolchain_standards.md#w4-019).
 - **Confidence:** Medium.
 - **Unanswered questions:** Actual bring-up duration and cost; effectiveness of virtual platforms.
@@ -655,7 +668,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Tool limitations:** Thermal simulation; power analysis.
 - **Process limitations:** Architecture decisions early and hard to change.
 - **Frequency/severity:** Emerging, growing.
-- **Time/cost impact:** Promwad 2025 (redundancy critical; heat/power; single processor failure risk); Intel 2023 (ISO 26262 discourages low-power states in safety ECUs).
+- **Time/cost impact:** Tier-2 2025 (redundancy critical; heat/power; single processor failure risk); Intel 2023 (ISO 26262 discourages low-power states in safety ECUs).
 - **Downstream effects:** New failure modes; cost; validation complexity; supplier renegotiation.
 - **Existing solutions:** Virtualisation, hypervisors, zonal ECUs, SOA, redundancy.
 - **Why insufficient:** Virtualisation overhead; SOA portability limited; standards evolving.
@@ -663,7 +676,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **AI applicability:** Medium.
 - **Human approval:** Required.
 - **Evidence/sources:**
-  - Promwad 2025; Accelerat 2025; Frontiers 2025; ArXiv 2412.01840 ([W1-016](W1_requirements_system.md#w1-016)).
+  - Tier-2 2025; Accelerat 2025; Frontiers 2025; ArXiv 2412.01840 ([W1-016](W1_requirements_system.md#w1-016)).
   - Intel 2023 (power management standard proposal; ISO 26262 discourages low-power states). https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2023-12/vehicle-platform-power-management-standard-whitepaper.pdf
   - [W1-016](W1_requirements_system.md#w1-016).
 - **Confidence:** Medium–High.
@@ -682,15 +695,15 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Tool limitations:** Power/thermal simulation.
 - **Process limitations:** ECU-level vs. vehicle-level power management; no standard.
 - **Frequency/severity:** Pervasive.
-- **Time/cost impact:** ADI 2019/2023; NXP 2021 (power management complexity grows with system complexity; synchronisation of power-up/down sequences).
+- **Time/cost impact:** ADI 2019/2023; Tier-1 2021 (power management complexity grows with system complexity; synchronisation of power-up/down sequences).
 - **Downstream effects:** EMI failures, thermal issues, power consumption, validation cost.
-- **Existing solutions:** Integrated PMICs (NXP BYLink, ADI, Maxim); SBCs; vehicle-level power management proposals.
+- **Existing solutions:** Integrated PMICs (Tier-1 BYLink, ADI, Maxim); SBCs; vehicle-level power management proposals.
 - **Why insufficient:** No vehicle-level standard; ISO 26262 discourages low-power states; OEM-specific designs.
 - **Automation feasibility:** Low–Medium.
 - **AI applicability:** Low.
 - **Human approval:** Required.
 - **Evidence/sources:**
-  - NXP 2021 (missing link to safely power all ECUs). https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-SAFELY-POWER-ALL-ECUS
+  - Tier-1 2021 (missing link to safely power all ECUs). https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-SAFELY-POWER-ALL-ECUS
   - ADI 2019 (high-voltage automotive power challenges). https://www.analog.com/en/resources/technical-articles/addressing-the-challenges-of-highvoltage-automotive-power-applications.html
   - ADI 2023 (off-battery PMIC challenges). https://www.analog.com/en/resources/technical-articles/choosing-off-battery-power-management-ic-for-automotive-electronics.html
   - Intel 2023 (vehicle platform power management standard proposal). https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2023-12/vehicle-platform-power-management-standard-whitepaper.pdf
@@ -789,7 +802,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Tool limitations:** EDA for mixed-signal; FPGA prototyping tools.
 - **Process limitations:** Verification late; re-spin cost.
 - **Frequency/severity:** Pervasive for custom silicon.
-- **Time/cost impact:** SAE 2014 (verification ~70% of SoC dev); S2C (multiple tape-outs risk; low-volume scheduling hard).
+- **Time/cost impact:** SAE 2014 (verification ~70% of SoC dev); Tier-2 (multiple tape-outs risk; low-volume scheduling hard).
 - **Downstream effects:** Cost, schedule, risk; ASIC obsolescence.
 - **Existing solutions:** FPGA prototyping (FiL); model-based design; virtual platforms; eFPGA.
 - **Why insufficient:** Prototyping cost/time; fidelity; foundry scheduling.
@@ -798,8 +811,8 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Human approval:** Required.
 - **Evidence/sources:**
   - SAE 2014-01-0240 (FPGA-based dev for automotive safety-critical SoC; verification ~70%). https://legacy.sae.org/publications/technical-papers/content/2014-01-0240/
-  - MathWorks (FPGA/ASIC algorithm implementation challenges). https://www.mathworks.com/content/dam/mathworks/conference-or-academic-paper/meeting-functional-safety-standards-on-algorithm-implementation-for-fpga-and-asic-in-a-dynamic-automotive-environment.pdf
-  - S2C (automotive ASIC prototyping). https://jp.s2cinc.com/solution-application-auto
+  - Tier-2 (FPGA/ASIC algorithm implementation challenges). https://www.mathworks.com/content/dam/mathworks/conference-or-academic-paper/meeting-functional-safety-standards-on-algorithm-implementation-for-fpga-and-asic-in-a-dynamic-automotive-environment.pdf
+  - Tier-2 (automotive ASIC prototyping). https://jp.s2cinc.com/solution-application-auto
   - Xilinx WP169 (processor obsolescence; FPGA soft cores). https://docs.amd.com/api/khub/documents/SRimXacG67qSXaRyh7tUXw/content
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Cost of automotive ASIC tape-out; FPGA-to-ASIC conversion success rates.
@@ -817,7 +830,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Tool limitations:** Conversion tools.
 - **Process limitations:** Late conversion decisions.
 - **Frequency/severity:** Moderate.
-- **Time/cost impact:** Microchip app note (portability pitfalls); Xilinx WP (soft cores avoid obsolescence).
+- **Time/cost impact:** Tier-1 app note (portability pitfalls); Xilinx WP (soft cores avoid obsolescence).
 - **Downstream effects:** Cost, schedule, risk.
 - **Existing solutions:** Portable RTL; soft processor cores (MicroBlaze); design guidelines.
 - **Why insufficient:** Guidelines not enforced; tool flows differ.
@@ -825,7 +838,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **AI applicability:** Low.
 - **Human approval:** Required.
 - **Evidence/sources:**
-  - Microchip app note (design portability for FPGA/ASIC conversion). https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/doc4412.pdf
+  - Tier-1 app note (design portability for FPGA/ASIC conversion). https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/doc4412.pdf
   - Xilinx WP169.
 - **Confidence:** Medium.
 - **Unanswered questions:** Rate of successful FPGA-to-ASIC conversions in automotive.
@@ -843,7 +856,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Tool limitations:** Version control; diff/merge.
 - **Process limitations:** No revision-aware CI.
 - **Frequency/severity:** Pervasive.
-- **Time/cost impact:** Promwad 2025 (hardware revision pin mapping change broke BSP patch after 3 weeks).
+- **Time/cost impact:** Tier-2 2025 (hardware revision pin mapping change broke BSP patch after 3 weeks).
 - **Downstream effects:** Integration delays; production transfer risk; field service.
 - **Existing solutions:** Revision-aware BSP; CI validation; modular hardware.
 - **Why insufficient:** Automotive safety/tool qualification; hardware variants.
@@ -851,7 +864,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **AI applicability:** Low–Medium.
 - **Human approval:** Required.
 - **Evidence/sources:**
-  - Promwad 2025 (above).
+  - Tier-2 2025 (above).
   - [W4-005](W4_toolchain_standards.md#w4-005) (config diff/merge).
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Cost of hardware-revision software rework.
@@ -895,7 +908,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Tool limitations:** Config tools ([W4-003](W4_toolchain_standards.md#w4-003)/005).
 - **Process limitations:** No end-to-end config validation.
 - **Frequency/severity:** Growing.
-- **Time/cost impact:** Jost & Sinz 2024 (hardware/software co-configuration challenges; Mercedes-Benz).
+- **Time/cost impact:** Jost & Sinz 2024 (hardware/software co-configuration challenges; OEM).
 - **Downstream effects:** Misconfiguration; invalid variants; release delays.
 - **Existing solutions:** Ontologies for function distribution (research); config management tools.
 - **Why insufficient:** Research-stage; tool-specific.
@@ -959,6 +972,293 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - **Confidence:** Medium–High.
 - **Unanswered questions:** Quantified delay due to hardware availability.
 
+<a id="g1-036" name="g1-036"></a>
+### G1-036 — EEPROM emulation on data flash: endurance/retention budget shrinks with temperature and cycling
+
+- **Domain:** Non-volatile memory / data flash
+- **Lifecycle stage:** Design, configuration, production, service
+- **Problem description:** Where no dedicated data EEPROM is available, runtime-modifiable data is emulated in data flash by record-append, block-swap and wear-levelling software. The emulated endurance and the retention of the last-written data are not the headline flash figures: both fall as erase/write cycling accumulates and as junction temperature rises, so a design budget sized on un-cycled, room-temperature retention overstates the service-life budget.
+- **Actual engineering scenario:** A Tier-1 implements emulated EEPROM variables in a data-flash sector pool. Calibration and learned-value variables are updated frequently, others are written once. The pool sizing, guard-page count and block count are chosen from a nominal endurance figure; at operating temperature the same pool delivers a fraction of the nominal cycles and a shorter retention window after the last write.
+- **Who experiences:** ECU software engineers, NvM/FEE integrators, calibration engineers, Tier-1 suppliers.
+- **Root cause:** Flash erase granularity (a whole block/page) versus byte/word EEPROM access forces copy-on-update records and block erasures; charge-loss retention physics is temperature-accelerated and cycling-stressed flash retains worse than fresh flash.
+- **Contributing factors:** Frequent small updates; uneven update rates across variables; high junction temperature from self-heating and Grade 0/1 operating ranges; long service-life expectation ([G1-007](G1_semiconductor_hardware.md#g1-007)); shrinking embedded flash at advanced nodes pushing emulation onto scarce data flash ([G1-018](G1_semiconductor_hardware.md#g1-018)).
+- **Technical limitations:** Applying a write requires erasing a full block; effective endurance is a system property of pool size, record size, update distribution and temperature, not a single device constant; retention after the last write can be far shorter than program-flash retention.
+- **Human skill limitations:** Endurance/retention budgeting across temperature profiles is specialist work; datasheet tables are series- and condition-specific and easy to misapply.
+- **Tool limitations:** Vendor endurance calculators exist for some families but encode family-specific assumptions; general NvM configuration tools do not model a temperature-profile-weighted retention budget.
+- **Process limitations:** Emulated-EEPROM sizing is often fixed early (pool location/count in the linker/memory map) before the temperature profile and update rates are measured.
+- **Frequency/severity:** Pervasive wherever data flash doubles as EEPROM; severity grows with under-hood temperature and update rate.
+- **Time/cost impact:** Vendor examples quantify the squeeze: an emulated pool sized for 100k effective cycles rather than the native ~10k page endurance needs roughly an order of magnitude more flash/pages in the worked sizing example (vendor claim (Tier-1), AN4894).
+- **Downstream effects:** Premature wear-out, loss of learned/calibration data in service, enlarged flash allocation, late re-layout of the memory map and revalidation.
+- **Existing solutions:** Record-based emulation with block swap/round-robin cycling; wear-levelling across page sets; guard pages; limiting the emulated area size; external EEPROM where cost/pins allow.
+- **Why insufficient:** Wear-levelling multiplies endurance only by spending flash area; it does not restore fresh-flash retention, and hot, heavily cycled pages still age fastest.
+- **Potential improvement areas:** Temperature-profile-weighted endurance/retention budgets at design time; per-variable update-rate budgets in NvM configuration; in-service cycle counters and retention margin telemetry.
+- **Automation feasibility:** Medium (sizing calculators and config checks are automatable; temperature profiles and update rates must come from measurement).
+- **AI applicability:** Low–Medium (usage-profile estimation only; wear physics must stay model-based).
+- **Human approval requirements:** Required for memory-map and safety-relevant calibration-data layout changes.
+- **Evidence/sources:**
+  - Tier-1 application note AN4868 Rev. 2 (03/2017), record-based emulation, block swap, worked example with 16 KB blocks specified at a minimum 100,000 native program/erase cycles and a 256-byte record updatable 63 times per block fill; emulation drivers ship with endurance calculators and the user must estimate maximum emulated EEPROM from update frequency and the flash program/erase specification. Vendor claim (Tier-1). https://www.nxp.com/docs/en/application-note/AN4868.pdf (accessed 2026-12-14)
+  - Tier-1 application note AP32384 V1.0 (2017-04-22): program flash 100 erase/write cycles vs EEPROM flash 10,000; retention at Tj −40 to 85 °C is 20 years (program flash, ≤64 KB), 7.5 years for EEPROM emulation at 5k cycles and 4.5 years at 10k cycles (≤4 KB); at Tj up to 100 °C the figures are 8 / 4 / 2 years and at 115 °C they are 4 / 2 / 1 years; a worked mixed-temperature profile gives 17.77 years for program flash. Vendor claim (Tier-1). https://www.infineon.com/assets/row/public/documents/30/42/infineon-ap32384-xmc1000-eeprom-emulation-and-data-retention-an-en.pdf (accessed 2026-12-14)
+  - Tier-1 application note AN5061 Rev. A (08/2023) on car-access NVM: flash endurance 5,000 cycles at 25 °C / 2,000 at 105 °C (10,000 / 4,000 for some products) with 15 years retention; data EEPROM 200,000 / 80,000 cycles with 15 years retention. Vendor claim (Tier-1). https://ww1.microchip.com/downloads/aemDocuments/documents/WSG/ApplicationNotes/ApplicationNotes/Car-Access-NVM-Endurance-and-Retention-DS00005061.pdf (accessed 2026-12-14)
+  - Tier-1 application note AN4894 Rev. 12 (July 2026): wear-levelling over page sets plus guard pages; example EEPROM endurance 4 million cycles at 25 °C, 1.2 million at 85 °C, 600k at 125 °C for the example series, with underlying flash commonly 10k cycles per page; sizing example for a 4,000-byte emulated EEPROM at 32-bit width needs 10 pages / 20 KB for 10k cycles vs 82 pages / 164 KB for 100k cycles (example series). Vendor claim (Tier-1). https://www.st.com/resource/en/application_note/an4894-eeprom-emulation-techniques-and-software-for-stm32-microcontrollers-stmicroelectronics.pdf (accessed 2026-12-14)
+  - [G1-018](G1_semiconductor_hardware.md#g1-018) (embedded flash scalability), [W6-013](W6_bootloader_flash.md#w6-013) (flash endurance and wear-levelling validation), [W7-012](W7_asil_mixed_criticality_multicore.md#w7-012) (data consistency across ASIL boundaries).
+- **Confidence:** Medium (multiple vendor application notes converge on temperature/cycling dependence, but all figures are vendor- and series-specific; no independent field-failure data accessed).
+- **Unanswered:** Automotive field failure rates for emulated EEPROM under measured mission profiles; TODO(author) — verify the retention-table row mapping in AN4894 Rev. 12 against the specific device datasheet before quoting its retention years (the example table mixes series data).
+
+<a id="g1-037" name="g1-037"></a>
+### G1-037 — GPU/NPU accelerators: determinism, safety mechanisms and compiler/toolchain lock-in
+
+- **Domain:** Accelerator architecture / HPC software
+- **Lifecycle stage:** Architecture, design, integration, validation
+- **Problem description:** GPUs (and by extension NPU-style accelerators) are integrated for throughput, but their scheduling, memory-sharing and programming-model opacity undermine execution-time determinism and the diverse-redundancy mechanisms that CPU safety practice relies on; partitioning features available in datacenter parts are absent or inactive in automotive parts, and kernels are bound to a vendor compiler/runtime stack.
+- **Actual engineering scenario:** A Tier-1 offloads perception kernels to an automotive GPU/NPU beside ASIL-rated CPU tasks on the same SoC, sharing caches and DRAM. Kernel launch, driver interaction and co-runner contention make worst-case latency hard to bound; the application cannot control thread-block-to-SM placement to enforce diverse redundant execution, and the safety case falls back to duplicating whole systems.
+- **Who experiences:** ADAS/HPC architects, runtime/driver engineers, safety engineers ([G1-016](G1_semiconductor_hardware.md#g1-016), [G1-024](G1_semiconductor_hardware.md#g1-024)).
+- **Root cause:** Accelerators were designed for throughput per watt, not for temporal/spatial isolation; internal schedulers are undocumented and not software-controllable; safety mechanisms are bolted on rather than native lockstep-style structures.
+- **Contributing factors:** Shared last-level cache and DRAM between CPU and accelerator; opaque kernel scheduling; proprietary programming models and compilers; consolidation of mixed-criticality workloads on one SoC ([W7-006](W7_asil_mixed_criticality_multicore.md#w7-006), [W7-007](W7_asil_mixed_criticality_multicore.md#w7-007)).
+- **Technical limitations:** No by-construction diverse dual-core lockstep on the accelerator; execution time depends on co-running kernels (cache/memory contention); partitioning granularity, where present, is coarse and can starve a kernel of resources.
+- **Human skill limitations:** WCET and interference analysis methods for manycore accelerators are research-stage; few engineers cover both GPU programming and ISO 26262 evidence.
+- **Tool limitations:** Profilers measure observed times, not worst cases; simulators approximate but do not certify scheduler behaviour; no portable kernel-placement control across vendor stacks.
+- **Process limitations:** Whole-system duplication (second accelerator or sensing path) doubles design and V&V cost; safety argument must be rebuilt per vendor, per compiler and per silicon stepping.
+- **Frequency/severity:** Pervasive in centralised ADAS/HPC designs; severity high where ASIL claims rest on accelerator output.
+- **Time/cost impact:** DATE 2019 experiments: a half-SM allocation policy had negligible overhead for 9 of 11 benchmarks (≤10% worst case) whereas a fully serialising policy cost up to 99% on some GPU benchmarks — determinism mechanisms are not free.
+- **Downstream effects:** Unbounded interference budgets, ASIL lift-up of the whole SoC, duplicated hardware/software paths, vendor lock-in at the compiler/runtime/driver layer.
+- **Existing solutions:** Redundant kernel execution with comparison on the safety CPU; cache/memory partitioning where offered; hypervisor/time-triggered scheduling on the host; companion safety MCU keeping the accelerator out of the ASIL path ([G1-016](G1_semiconductor_hardware.md#g1-016)).
+- **Why insufficient:** In 2025 a peer-reviewed study found Multi-Instance GPU (MIG) partitioning improves execution-time determinism on a non-automotive GPU yet MIG is not present, or at least not activated, in automotive GPUs; scheduler-modification proposals need silicon changes that COTS parts do not offer.
+- **Potential improvement areas:** Documented, controllable kernel placement/scheduling; hardware partitioning units sized for automotive memory systems; qualified compiler/runtime evidence packages; standardised interference metrics for accelerators.
+- **Automation feasibility:** Medium (contention measurement and placement search automatable; certification-grade WCET bounds are not).
+- **AI applicability:** Medium (workload characterisation and partition tuning), but any autotuning must itself be safety-assessed.
+- **Human approval requirements:** Required for any ASIL allocation involving accelerator execution.
+- **Evidence/sources:**
+  - IEEE Micro 38(6), 2018, "Safety-Related Challenges and Opportunities for GPUs in the Automotive Domain" (Alcaide et al.). https://doi.org/10.1109/MM.2018.2873870 (accessed 2026-12-14)
+  - ACM Computing Surveys 55(7), Article 147 (Dec 2022), GPU safety survey: temporal independence is threatened above all by shared memory, and adapted WCET/programming-model techniques plus novel architectures with time-predictability support are still needed. https://dl.acm.org/doi/fullHtml/10.1145/3549526 (accessed 2026-12-14)
+  - IEEE IECON 2018 perspective on GPU ADAS safety and real-time issues: WCET threats are kernel execution-path time, CPU/driver-stack interaction, and memory contention, with memory arbitration commonly lacking real-time mechanisms. https://doi.org/10.1109/iecon.2018.8591540 (accessed 2026-12-14)
+  - DATE 2019, "High-Integrity GPU Designs for Critical Real-Time Automotive Systems": GPUs do not support diverse DCLS by construction; scheduler policies are not publicly described and thread-block placement is not controllable; proposed scheduling policies (SRRS/HALF) need lightweight hardware modifications, with SRRS overheads up to 99% and HALF ≤10% in the reported benchmarks. https://past.date-conference.com/proceedings-archive/2019/html/0202.html and https://doi.org/10.23919/date.2019.8715177 (accessed 2026-12-14)
+  - IEEE Embedded Systems Letters (2025), assessment of Multi-Instance GPU (MIG) for automotive use: MIG improves execution-time determinism in experiments on a non-automotive GPU, but MIG is absent/not activated in automotive GPUs; memory-technology, GPU-architecture and market-need explanations are presented as hypotheses. https://doi.org/10.1109/LES.2025.3560428 (accessed 2026-12-14)
+  - [G1-016](G1_semiconductor_hardware.md#g1-016), [G1-024](G1_semiconductor_hardware.md#g1-024), [W7-015](W7_asil_mixed_criticality_multicore.md#w7-015), [W7-017](W7_asil_mixed_criticality_multicore.md#w7-017), [W7-019](W7_asil_mixed_criticality_multicore.md#w7-019).
+- **Confidence:** Medium–High (peer-reviewed IEEE/ACM/DATE sources agree on mechanisms; the MIG-absence reasons and compiler-migration costs are not quantified by independent field data).
+- **Unanswered:** TODO(author) — an NPU-specific (non-GPU) determinism/safety survey of equivalent depth was not verified; quantified cost of migrating kernels between vendor compiler stacks; whether automotive MIG absence is technical or purely product-positioning.
+
+<a id="g1-038" name="g1-038"></a>
+### G1-038 — Silicon errata propagate into MCAL/driver workarounds, placement rules and feature bans
+
+- **Domain:** Silicon errata / MCAL and device drivers
+- **Lifecycle stage:** Bring-up, design, integration, production, service
+- **Problem description:** Errata are not datasheet footnotes: each advisory is resolved (or not) in MCAL/driver code, in linker/memory placement, in configuration restrictions, or in application-level bans on a feature. Workarounds are revision-specific, so a silicon stepping change can silently enable, disable or alter the required workaround.
+- **Actual engineering scenario:** A Tier-1 integrates a safety MCU whose errata list includes a DMA-stale-data advisory (worked around with a dummy DMA channel), a packet-spanning-memory-bank corruption advisory (avoided only by application memory layout), and advisories with no workaround at all (feature must not be used). The MCAL package documents which errata it covers per silicon revision; the integrator must still verify placement and configuration rules in their own build.
+- **Who experiences:** MCAL/driver developers, BSP integrators, safety engineers, production-test engineers ([G1-020](G1_semiconductor_hardware.md#g1-020), [G1-022](G1_semiconductor_hardware.md#g1-022)).
+- **Root cause:** Silicon delivered with known deviations from documented behaviour; the deviation surface is large and module-spanning (ADC, DMA, Ethernet, timers, flash system calls, RAM ECC), and fixes are predominantly software because the silicon is already taped out.
+- **Contributing factors:** Multiple silicon revisions in the field simultaneously; errata documents revised independently of MCAL releases; workarounds that consume cores/channels or forbid features the application wanted ([G1-031](G1_semiconductor_hardware.md#g1-031)).
+- **Technical limitations:** Some advisories have no workaround (documented behaviour simply does not exist); others trade safety mechanisms away (e.g. treating single-error correction as detection-only, or disabling ECC for non-safety use); several workarounds are placement rules (object must/ must-not sit at a specific SRAM address) invisible in source code.
+- **Human skill limitations:** Requires reading revision matrices advisory-by-advisory and mapping them to the project's exact silicon revision, MCAL release and linker layout.
+- **Tool limitations:** Errata-to-MCAL coverage is tracked in vendor HTML tables, but integrator-side checking against the actual linked image (placement, alignment, feature use) is manual; no standard machine-readable errata constraint format.
+- **Process limitations:** Discovery often occurs at bring-up or in production test ([G1-023](G1_semiconductor_hardware.md#g1-023)); a revision bump invalidates prior verification evidence.
+- **Frequency/severity:** Pervasive — the example errata document accessed lists dozens of advisories across all modules for revisions 1.0A/1.1/1.3; severity ranges from cosmetic to safety-relevant spurious writes.
+- **Time/cost impact:** Not quantified in sources (flagged); workaround implementation, re-verification and possible feature loss are per-project costs.
+- **Downstream effects:** BSP/MCAL patch churn, feature bans discovered late, safety-evidence gaps if a workaround is assumed but not verified in the shipped image, field-failure risk on mixed-revision fleets.
+- **Existing solutions:** Vendor errata documents with usage-note/advisory matrices per silicon revision; MCAL errata-coverage pages mapping each errata ID to MCAL support status; workarounds embedded in MCAL FLS/FEE services.
+- **Why insufficient:** Coverage pages lag the newest errata revisions; placement/alignment workarounds live in linker scripts and memory sections, not in the driver API contract; "no workaround" items force redesign.
+- **Potential improvement areas:** Machine-readable errata constraints checked in CI against the linked ELF (placement, alignment, banned register/feature use); errata-diff reporting on every silicon or MCAL update.
+- **Automation feasibility:** High for placement/alignment/feature-use checks once constraints are machine-readable; Medium today (manual matrix reading).
+- **AI applicability:** Medium (document-diff and matrix extraction assist, verification must be deterministic).
+- **Human approval requirements:** Required before adopting any workaround that disables a safety mechanism or bans a feature.
+- **Evidence/sources:**
+  - Tier-1 silicon errata document SPRZ488 (Rev. G, Sept 2026; silicon revisions 1.0A, 1.1, 1.3): usage-note and advisory matrices per module/revision, each entry with severity/trigger and a software workaround or an explicit "None"; examples include discarding the first ADC sample after odd/even channel switch, a dummy DMA channel for stale ADC results, application-side avoidance of packets spanning memory banks, and SEC-handling options for a spurious-write advisory. Vendor claim (Tier-1). https://www.ti.com/lit/pdf/sprz488 (accessed 2026-12-14)
+  - Tier-1 MCAL documentation page "Silicon Errata — MCAL Support and Workarounds" (AM263x): tracks errata coverage in the MCAL implementation, each errata identified by ID and mapped to MCAL support status; silicon revisions analysed 1.0A, 1.1; refers to SPRZ488F for full workaround procedures. Vendor claim (Tier-1). https://software-dl.ti.com/mcu-plus-sdk/esd/PLATFORM_SW_MCAL/AM263x/latest/src/Module_Errata.html (accessed 2026-12-14)
+  - Tier-1 TRAVEO T2G CYT6BJ errata sheet v1.4 (2026-08-27): system-call argument placement erratum whose impact note states MCAL FLS users must ensure the FLS write-data object is not located immediately below the highest SRAM address, using the FLS memory-mapping section and/or linker configuration; a work-flash programming alignment erratum is contained as a workaround inside MCAL FLS/FEE services; MCAL FLS clears/checks a flash status flag around activities that can set it. Vendor claim (Tier-1). https://www.infineon.com/assets/row/public/documents/10/52/infineon-errata-for-cyt6bj-b-errata-sheet-errata-sheet-en.pdf (accessed 2026-12-14)
+  - [G1-020](G1_semiconductor_hardware.md#g1-020), [G1-021](G1_semiconductor_hardware.md#g1-021), [G1-022](G1_semiconductor_hardware.md#g1-022), [G1-031](G1_semiconductor_hardware.md#g1-031), [W7-029](W7_asil_mixed_criticality_multicore.md#w7-029), [W7-030](W7_asil_mixed_criticality_multicore.md#w7-030).
+- **Confidence:** Medium (primary vendor documents on both sides of the mapping, but vendor-only; no independent data on rework cost or escape rate).
+- **Unanswered:** TODO(author) — reconcile coverage lag: the MCAL page analysed revisions 1.0A/1.1 while the errata document already covers 1.3; confirm which MCAL release covers revision 1.3 advisories before claiming coverage. Typical effort per advisory and escape rate of missed placement workarounds.
+
+<a id="g1-039" name="g1-039"></a>
+### G1-039 — LPDDR safety ceiling: SECDED diagnostic coverage does not close ASIL-B KPIs; multi-bit/addressing FIT dominates the residual
+
+- **Domain:** DRAM / functional safety
+- **Lifecycle stage:** Architecture, design, safety validation
+- **Problem description:** Automotive LPDDR, architected for mobile use, carries a failure-mode mix in which single-bit errors are the easy part. Typical in-line SECDED and on-die ECC leave multi-bit and addressing errors largely uncovered, and that residual FIT — not single-bit correction — determines whether system-level ASIL metrics (e.g. ASIL B <100 FIT) can be met.
+- **Actual engineering scenario:** An HPC integrator budgets DRAM FIT against the ASIL-B system target, discovers roughly a third of the device FIT sits in multi-bit/addressing failure modes that SECDED cannot reliably detect, and must either add stronger codes, adopt ASIL-rated memory, or argue decomposition with the host — each with bandwidth, power or evidence cost.
+- **Who experiences:** HPC/ADAS architects, safety engineers, memory-system designers ([G1-017](G1_semiconductor_hardware.md#g1-017), [G1-019](G1_semiconductor_hardware.md#g1-019)).
+- **Root cause:** DRAM failure modes include corrupt-data multi-bit errors, continuous multi-bit errors, wrong-address/lost-data (addressing) errors and bus disturbance; on-die ECC covers the array only (correction at the I/O level, not per cell), and single-bit errors can accumulate across reads.
+- **Contributing factors:** Class-III hardware-element complexity of modern DRAM under ISO 26262-8 clause 13.4.1.1; supplier FIT splits that put only ~70–90% of FIT in single-bit errors depending on device/codeword assumptions (source-dependent, see Unanswered); mobile-first RAS priorities in the base standard.
+- **Technical limitations:** SECDED diagnostic coverage for multi-bit/addressing errors is insufficient by construction (aliasing/mis-correction); detection-only operation trades correction away; stronger codes cost bandwidth/power or need link-level protocols.
+- **Human skill limitations:** FMEDA/FTA ownership for DRAM failure modes sits between memory vendor and SoC integrator; few teams can independently reproduce vendor FIT partitions.
+- **Tool limitations:** ECC properties must be derived analytically or by fault simulation; no standardised, portable FMEDA dataset accompanies commodity LPDDR.
+- **Process limitations:** ISO 26262 allows ASIL-rated parts, HW evaluation (transitional for class III), proven-in-use, or decomposition arguments — the choice is an integrator-owned safety-case decision with long-tail evidence obligations.
+- **Frequency/severity:** Structural for every safety-relevant LPDDR use; severity set by the residual FIT share and the target ASIL.
+- **Time/cost impact:** Vendor white-paper framing: ASIL-rated memory is the low-integrator-effort path, HW evaluation is high effort and transitional for class-III elements, decomposition is medium effort with added system measures; a 2025 vendor DLEP blog claims 15–25% bandwidth recovery vs in-line ECC (vendor claim, see Evidence).
+- **Downstream effects:** Safety-case gaps at integration, late memory-technology switches, bandwidth/power penalties from stronger ECC, dependence on vendor FMEDA data.
+- **Existing solutions:** ASIL-rated LPDDR components; extended codes (e.g. Reed–Solomon-class, CRC/EDC schemes analysed in the MEMSYS paper); link-level ECC protocols (DLEP, vendor claim); decomposition between QM memory and ASIL host.
+- **Why insufficient:** No code operated as SECDED closes multi-bit/addressing coverage; vendor FIT partitions differ by device and assumption, and headline protocol gains are published without FMEDA-grade diagnostic-coverage data.
+- **Potential improvement areas:** Standardised DRAM failure-mode/FIT datasets; real-time error messaging and command/address protection in the base DRAM standard (JEDEC direction noted in 2024); link-level ECC with published coverage.
+- **Automation feasibility:** Medium (code-property derivation and fault simulation are automatable; FIT allocation remains expert judgement).
+- **AI applicability:** Low (safety-metric arithmetic must stay analytical and auditable).
+- **Human approval requirements:** Required for FMEDA assumptions, decomposition claims and any ASIL allocation resting on memory diagnostics.
+- **Evidence/sources:**
+  - Tier-1 vendor white paper "DRAM in Safety Critical Automotive Systems": DRAM treated as a class-III hardware element (ISO 26262-8:2018 clause 13.4.1.1); compares ASIL-rated, HW-evaluation, proven-in-use and decomposition approaches with effort/sustainability arguments. Vendor claim (Tier-1). https://www.micron.com/content/dam/micron/global/public/products/white-paper/lpddr5-safety-critical-auto-systems-white-paper.pdf (accessed 2026-12-14)
+  - JEDEC Automotive Electronics Forum 2024 presentation (Boehm), "Understanding DRAM Failure Modes and Their Impact on Automotive Functional Safety": top-level failure-mode table (single-bit ~90% of critical FIT, double-bit ~10%, plus multi-bit, continuous multi-bit, wrong-address, lost/old-data and DQ-disturbance modes); states typical 64+8 SECDED is not sufficient for ASIL, on-die ECC covers the array only, and single-bit errors can accumulate. Standards-body presentation. https://www.jedec.org/sites/default/files/Final_A_Boehm.pdf (accessed 2026-12-14)
+  - MEMSYS 2023 paper "Error Detecting and Correcting Codes for DRAM Functional Safety" (vendor-authored conference paper): concludes simple SECDED does not provide sufficient diagnostic coverage for multi-bit and addressing errors, with roughly 70% of FIT in single-bit errors and 30% in multi-bit/addressing modes for the analysed 64 Gb LPDDR5X example. https://www.memsys.io/wp-content/uploads/2023/09/15.pdf and https://dl.acm.org/doi/10.1145/3631882.3631888 (accessed 2026-12-14)
+  - Tier-1 vendor blog on LPDDR5X with DLEP (2025-02-12): vendor claim (Tier-1) — DLEP mitigates in-line ECC penalties with a claimed 15–25% bandwidth increase vs typical in-line ECC, ~10% lower power per bit, minimum 6% additional addressable space, and claimed help toward ASIL-D hardware metrics via reduced FIT; no diagnostic-coverage/FMEDA data is given in the blog. https://www.micron.com/about/blog/company/innovations/lpddr5x-with-enhanced-ecc-for-automotive-rises-to-the-challenge (accessed 2026-12-14)
+  - [G1-016](G1_semiconductor_hardware.md#g1-016), [G1-017](G1_semiconductor_hardware.md#g1-017), [W7-002](W7_asil_mixed_criticality_multicore.md#w7-002), [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006), [W7-013](W7_asil_mixed_criticality_multicore.md#w7-013).
+- **Confidence:** Medium (JEDEC presentation plus vendor-authored analysis converge on the SECDED ceiling, but the single-bit FIT share differs between sources — ~90% vs ~70% — and DLEP figures are vendor claims without published FMEDA data).
+- **Unanswered:** TODO(author) — reconcile the ~90% (AEF 2024 slide) vs ~70% (MEMSYS 2023) single-bit FIT shares by device, codeword and assumption before using either in a budget; DLEP diagnostic coverage and latent-fault metrics from the safety manual/FMEDA; field-return FIT by failure mode.
+
+<a id="g1-040" name="g1-040"></a>
+### G1-040 — Traction power semiconductors (SiC/IGBT): dead-time and gate-drive parameters land in software
+
+- **Domain:** Power semiconductors / traction inverter control
+- **Lifecycle stage:** Design, calibration, validation, production
+- **Problem description:** Safe, efficient traction inverting depends on sub-microsecond parameters — PWM dead time, gate resistance, blanking/overcurrent thresholds — that are set in controller software, gate-driver configuration and calibration data, yet are determined by device physics that varies with part, operating point and temperature. Treating them as fixed constants costs either shoot-through risk or measurable loss/harmonic penalties.
+- **Actual engineering scenario:** A Tier-1 calibrates dead time for a SiC traction inverter: too short risks complementary-switch overlap and catastrophic shoot-through; too long raises losses and output distortion, especially at light load. The same build must choose gate resistance (losses vs dV/dt vs overshoot) and desaturation blanking (false-trip immunity vs shutdown delay) per power module, and re-verify when the module or gate driver changes.
+- **Who experiences:** Inverter control and calibration engineers, gate-drive hardware engineers, functional-safety engineers ([G1-025](G1_semiconductor_hardware.md#g1-025)).
+- **Root cause:** Non-instantaneous switch transitions differ between IGBT/diode, SiC MOSFET and hybrid switch technologies; the inverter-level (commanded) dead time and the effective dead time at the power device are not the same quantity, and current direction at light load is hard to sense.
+- **Contributing factors:** High switching frequency enabled by SiC; fast transients coupling through layout parasitics (EMI); part-to-part tolerances; temperature-dependent delays; cost-driven hybrid switch combinations.
+- **Technical limitations:** A single conservative dead time wastes efficiency across the operating map; aggressive dead times need extensive simulation/hardware proof of no overlap under all conditions; blanking and gate-resistance choices trade false trips against fault energy.
+- **Human skill limitations:** Few engineers span power-device physics, gate-drive design and inverter control calibration.
+- **Tool limitations:** Dead-time benefit must be measured on real inverters (thermal imaging, loss and harmonic measurement); controller-side dead-time generation demands finer timer resolution than PWM itself.
+- **Process limitations:** Parameters are typically frozen per platform; a module/driver substitution silently invalidates the calibration basis ([G1-008](G1_semiconductor_hardware.md#g1-008), [G1-010](G1_semiconductor_hardware.md#g1-010)).
+- **Frequency/severity:** Pervasive in electrified powertrains; severity ranges from efficiency/range loss to device destruction on shoot-through.
+- **Time/cost impact:** Experimental study (IET Power Electronics, 2026): PWM dead times can exceed 10% of total inverter losses in high-current-density SiC designs at 10 kHz; optimised dead times cut hybrid-switch inverter losses by up to 5% and light-load distortion by up to ~2–5 percentage points depending on technology; the authors estimate ~6 GWh/year saving per million vehicles vs a conventional 2 µs dead time.
+- **Downstream effects:** Efficiency and thermal stress, harmonic/EMI emissions, calibration rework on second-sourcing, safety exposure if overlap protection relies on a single software layer.
+- **Existing solutions:** Per-technology dead-time optimisation methodology; gate-driver-level dead-time generation and input interlock as an independent barrier; active Miller clamp; tunable gate resistance (including split turn-on/turn-off resistors); desaturation blanking sized by measured ringing.
+- **Why insufficient:** Optimum dead time is operating-point- and part-dependent; light-load current-direction detection is unreliable, undermining dead-time compensation; EMI behaviour of fast SiC edges must be co-simulated with layout parasitics.
+- **Potential improvement areas:** Operating-map dead-time tables with in-service effective-dead-time estimation; gate-driver telemetry (turn-on/off delay sensing) feeding calibration; standardised dead-time/blanking evidence in module substitution (PCN) packages.
+- **Automation feasibility:** Medium (measurement-driven calibration search automatable; safety sign-off remains expert work).
+- **AI applicability:** Low–Medium (calibration search assistance only; overlap protection must remain deterministic hardware interlock).
+- **Human approval requirements:** Required for dead-time, blanking and trip-threshold settings on safety-relevant inverters.
+- **Evidence/sources:**
+  - IET Power Electronics (2026), experimental dead-time study across IGBT/diode, SiC MOSFET and hybrid-switch 200–300 kW-class inverters at 470 V: typical applied dead-time ranges 2,000–3,200 ns (IGBT) and 1,500–2,000 ns (SiC); findings on >10% loss share, up-to-5% loss reduction, distortion reduction and per-million-vehicle energy estimate as summarised above. Journal paper (hosted copy at a Tier-1 vendor site). https://www.infineon.com/assets/row/public/documents/10/54/iet-power-electronics-2026-reiter--pwm-dead-times-in-automotive-traction-inverters-using-igbt-sic-mosfet-or-si-sic.pdf (accessed 2026-12-14)
+  - Tier-1 vendor application note PRD-09301 Rev. 1 (May 2025), gate-driver design for SiC power modules: external gate resistance tunes switching losses, slew rates and overshoot as a trade-off; module dead times are on the order of a few hundred nanoseconds in the worked examples (≥80 ns at the stated condition, 100 ns aggressive vs 150 ns conservative selections, with extensive simulation/hardware testing advised); the controller commonly generates dead time, so an independent interlock barrier is recommended; blanking-capacitor sizing trades false desaturation trips against delayed fault shutdown. Vendor claim (Tier-1). https://assets.wolfspeed.com/uploads/2025/06/Wolfspeed_PRD-09301_Gate_Driver_Design_for_SiC_Power_Modules_Application_Note.pdf (accessed 2026-12-14)
+  - IEEE EMC 2017 transient co-simulation study (doc. 8094649): EMI simulations of a SiC MOSFET traction inverter combining transient circuit simulation with frequency-domain geometry models reproduce conducted and radiated emissions of the inverter. https://ieeexplore.ieee.org/document/8094649 (accessed 2026-12-14)
+  - [G1-008](G1_semiconductor_hardware.md#g1-008), [G1-010](G1_semiconductor_hardware.md#g1-010), [G1-024](G1_semiconductor_hardware.md#g1-024), [G1-025](G1_semiconductor_hardware.md#g1-025), [W7-030](W7_asil_mixed_criticality_multicore.md#w7-030).
+- **Confidence:** Medium–High (peer-reviewed experimental journal paper plus IEEE EMC co-simulation; gate-drive parameter guidance is vendor application-note material and optima are device-specific).
+- **Unanswered:** TODO(author) — verify the IEEE EMC 2017 venue details from the Xplore landing page (document number and 2017 date verified; symposium name not); reconcile commanded (inverter-level, ~1.5–3.2 µs) vs effective (device-level, few-hundred-ns) dead-time reporting so budgets are not mixed; fleet data on dead-time-related failures.
+
+<a id="g1-041" name="g1-041"></a>
+### G1-041 — FPGA soft errors and the safety-architecture cost of mitigation (TMR, scrubbing, isolation)
+
+- **Domain:** FPGA / programmable logic safety
+- **Lifecycle stage:** Design, verification, production, service
+- **Problem description:** SRAM-based FPGAs hold their function in configuration memory that ionizing radiation can upset. Mitigating soft errors is never free: triple-modular redundancy triples the protected registers plus voters and placement constraints, configuration scrubbing adds a controller (and often a processor) load, and isolation flows add floorplanning and verification effort — so the safety architecture competes directly with area, timing and programme budget.
+- **Actual engineering scenario:** A Tier-1 implements a safety-related function in an FPGA SoC: a soft-error mitigation (SEM) core watches configuration memory via the device's readback CRC/ECC primitives and corrects or classifies upsets, while block RAM, distributed RAM, flip-flops and hard processor state still need design-level redundancy or ECC, and safety/non-safety regions must be physically isolated and verified with dedicated tools.
+- **Who experiences:** FPGA designers, safety architects, verification engineers ([G1-029](G1_semiconductor_hardware.md#g1-029), [G1-030](G1_semiconductor_hardware.md#g1-030)).
+- **Root cause:** Configuration memory is large SRAM arrays (frame-based ECC plus whole-array CRC); a single-event upset can silently alter routing/logic function; mitigation mechanisms each cover only part of the state space.
+- **Contributing factors:** Terrestrial neutron/alpha flux at automotive altitudes and latitudes; shrinking geometries raising upset rates per bit (cf. [G1-013](G1_semiconductor_hardware.md#g1-013) advanced-node reliability); mixed-criticality consolidation exposing safety logic to neighbour faults ([G1-024](G1_semiconductor_hardware.md#g1-024)).
+- **Technical limitations:** SEM-type controllers do not operate on block/distributed memory, flip-flops or hardened processor state; TMR voters and placement separation (common-mode avoidance) constrain routing/timing; scrubbing latency bounds how long a corrupted configuration can persist.
+- **Human skill limitations:** Few designers combine FPGA physical implementation, radiation effects and ISO 26262 evidence; manual insertion of redundancy is error-prone.
+- **Tool limitations:** Verification of isolation needs dedicated DRC/impact tools; SEM behaviour cannot be fully observed in simulation (hardware evaluation / error injection required); automated redundancy insertion is flow- and vendor-specific.
+- **Process limitations:** Safety mechanisms inserted late break timing closure and floorplans; essential-bits classification depends on the exact implemented bitstream, so evidence expires on every rebuild.
+- **Frequency/severity:** Low-rate per device but design-pervasive; severity high where an undetected configuration upset defeats a safety function.
+- **Time/cost impact:** Vendor guidance frames the trade explicitly: TMR registers are the most resilient option but the largest; dual-interlocked storage-cell flops save area at transistor level with lower statistical resiliency in advanced geometries; parity-class schemes are smaller but may force lower operating frequency (vendor claim (Tier-2), 2023 white paper). No independent cost quantification accessed (flagged).
+- **Downstream effects:** Area/timing overhead, processor load for external scrubbing, re-verification on every bitstream change, false triage of non-essential upsets if classification is not used.
+- **Existing solutions:** SEM IP (detect/correct/classify configuration upsets, with error injection for test without a radiation facility); isolation design flows with physically separated regions verified by isolation tools; TMR/DMR/DICE/parity register schemes, increasingly via automated insertion flows; research scrubbers combining internal repair with an external processor scrubber (FPL 2020).
+- **Why insufficient:** Coverage is partitioned — configuration memory, user state and hard processors each need different mechanisms, and their combination (plus common-mode placement discipline for redundant copies, clocks, reset and power) is where programmes under-budget.
+- **Potential improvement areas:** Automated, evidence-producing insertion of redundancy with placement constraints carried into sign-off; essential-bits-aware fault injection in CI; standard metrics linking scrubbing period, detection latency and FIT claims.
+- **Automation feasibility:** Medium (insertion and DRC automatable in vendor flows; FIT/diagnostic-coverage argument remains expert work).
+- **AI applicability:** Low (safety-mechanism insertion must be deterministic and auditable).
+- **Human approval requirements:** Required for mitigation coverage claims and isolation/floorplan sign-off.
+- **Evidence/sources:**
+  - Tier-2 tool-vendor white paper "An Automated Method for Adding Resiliency to Mission-Critical SoC Designs" (PDF dated May 2023): manual safety-mechanism insertion is error-prone; TMR (three registers + majority voter, self-correcting) vs DMR (detection only) vs DICE flops (transistor-level redundancy, reduced area) vs parity/EDC/ECC register groups (smaller area, possible frequency trade-off); redundant copies need physical separation and isolated reset/power/clock networks in implementation. Vendor claim (Tier-2). https://www.synopsys.com/content/dam/synopsys/implementation%26signoff/white-papers/fusa-automated-resiliency-addition.pdf (accessed 2026-12-14)
+  - Tier-1 vendor SEM IP page: SEM cores perform single-event-upset detection, correction and classification for configuration memory using ICAP/FRAME_ECC and essential-bits classification, including error injection to evaluate mitigation without a radiation-effects facility. Vendor claim (Tier-1). https://www.amd.com/en/products/adaptive-socs-and-fpgas/intellectual-property/sem.html (accessed 2026-12-14)
+  - Tier-1 vendor SEM controller product guide PG036: SEM does not prevent soft errors and does not operate on block memory, distributed memory, flip-flops or hardened processor state — those need design-level redundancy/ECC or processor software respectively; typical detection latency ~25 ms in many devices; simulation cannot observe SEM behaviour, hardware evaluation is required. Vendor claim (Tier-1). https://docs.amd.com/api/khub/documents/ZXrgiQkBzucpD7cx6~uM2g/content (accessed 2026-12-14)
+  - Tier-1 vendor Isolation Design Flow pages: physically isolated regions on one device verified by isolation-verification tools, enabling modular redundancy, watchdog alarms and segregation by safety level; positioned as aiding ISO 26262 compliance. Vendor claim (Tier-1). https://www.amd.com/en/products/adaptive-socs-and-fpgas/technologies/isolation-design-flow.html and https://www.amd.com/en/products/adaptive-socs-and-fpgas/technologies/functional-safety.html (accessed 2026-12-14)
+  - FPL 2020 paper "LFTSM: Lightweight and Fully Testable SEU Mitigation System for Processor-Based SoCs" (title paraphrased): combines the FPGA's internal configuration-repair mechanism with a robust external scrubber running on processor cores, targeting SRAM-based FPGA SoCs. https://www.computer.org/csdl/proceedings-article/fpl/2020/990200a162/1nTuamM0QH6 and https://dblp.org/rec/conf/fpl/AbidJSP20 (accessed 2026-12-14)
+  - [G1-012](G1_semiconductor_hardware.md#g1-012), [G1-013](G1_semiconductor_hardware.md#g1-013), [G1-029](G1_semiconductor_hardware.md#g1-029), [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006), [W7-017](W7_asil_mixed_criticality_multicore.md#w7-017).
+- **Confidence:** Medium (vendor SEM/isolation documentation plus a tool-vendor white paper and one academic system paper; overhead/FIT quantification is vendor-framed and device-specific).
+- **Unanswered:** TODO(author) — confirm the white paper's publication date from its landing page (May 2023 taken from PDF metadata); extracted overhead numbers for LFTSM-class scrubbers; automotive field upset rates by altitude/geometry and the resulting FIT actually claimed in production safety cases.
+
+<a id="g1-042" name="g1-042"></a>
+### G1-042 — PCN and fab-transfer delta requalification latency gates the whole supply chain
+
+- **Domain:** Supply chain / change management
+- **Lifecycle stage:** Production, sourcing, service
+- **Problem description:** When a Tier-1 silicon supplier changes product or process — including transferring wafer fabrication to another site — automotive practice requires notification and delta requalification before the changed device ships into production. The notice period is contractual rather than defined by the qualification standard, customer feedback loops are slow, and the requalification test subset can be wide, so change latency accumulates at every tier.
+- **Actual engineering scenario:** A fab-site transfer is announced by PCN. Under AEC-Q100 the supplier must present a rationale for any Table 3 test not performed for that change class; the customer side must assess component-, board- and application-level impact, request samples and data, and approve before first shipment of changed parts — while the unchanged part remains the only shippable source.
+- **Who experiences:** OEM supplier-quality and component engineers, Tier-1 purchasing/quality, ECU design teams ([G1-007](G1_semiconductor_hardware.md#g1-007), [G1-008](G1_semiconductor_hardware.md#g1-008)).
+- **Root cause:** Automotive qualification is change-sensitive by design: any product/process change that impacts or could impact form, fit, function, quality or reliability triggers requalification, and fab-site transfer is a defined change class with a broad considered-test list.
+- **Contributing factors:** Multi-tier communication chains (supplier → Tier-1 → OEM) with feedback deadlines measured in weeks at each hop; sample and qualification-data availability; customer-specific requirements layered on the AEC baseline ([G1-010](G1_semiconductor_hardware.md#g1-010)).
+- **Technical limitations:** Delta qualification is a judgement exercise — the matrix lists tests to *consider*, generic-data substitution must be justified, and application-level effects can only be assessed by the customer.
+- **Human skill limitations:** PCN assessment needs AEC-Q100, packaging and application knowledge at every customer tier; small customers often lack a staffed PCN function.
+- **Tool limitations:** PCN forms and delta-qualification matrices are exchanged as spreadsheets/PDFs with manual ID linking; no standard machine-readable change-impact format in wide use.
+- **Process limitations:** Under AEC-Q100 §3.2.1 the supplier "will meet the user requirements" for product/process changes — notice periods therefore live in contracts and vendor policies, not in the standard text; a non-response can constitute acceptance in some vendor systems.
+- **Frequency/severity:** Recurring and structural (process/material/site changes are routine); severity spikes when a transfer gates a sole-source safety part.
+- **Time/cost impact:** ZVEI guideline recommended practice: customer first feedback within 2 weeks of PCN delivery, both feedbacks within 6 weeks total, escalation if no reaction within 3 weeks. One Tier-1 vendor policy states minimum 90-day (non-automotive) and 180-day (automotive) notice for major changes (vendor claim, see Evidence; verify current guideline).
+- **Downstream effects:** Production stops if approval or samples lag the change; LTB/buffer pressure ([G1-007](G1_semiconductor_hardware.md#g1-007)); silent acceptance risk where no-response equals approval; ECU-level revalidation when board/application-level evaluation is triggered.
+- **Existing solutions:** AEC-Q100 Table 3 change-class matrices; ZVEI PCN guideline with delta-qualification matrix and evaluation levels A (application) / B (board) / C (component); vendor PCN systems compliant with J-STD-046 publishing description, reason, qualification plan/results, sample dates and first-ship dates.
+- **Why insufficient:** The matrices recommend and structure the discussion; they do not shorten test durations, sample logistics or multi-tier approval chains, and notice periods vary by contract and vendor.
+- **Potential improvement areas:** Machine-readable PCNs linked to delta-qualification matrices and generic-data repositories; pre-agreed change-class/generic-data libraries per device family; contracted notice periods aligned to requalification durations in long-term agreements.
+- **Automation feasibility:** Medium (intake, routing, deadline tracking and matrix pre-fill automatable; test-selection rationale stays expert-owned).
+- **AI applicability:** Medium (change-description classification against matrix entries), with human disposition mandatory.
+- **Human approval requirements:** Required — customer approval explicitly gates changed-part shipment in automotive practice.
+- **Evidence/sources:**
+  - AEC-Q100 Rev. J1 (24 Mar 2026) §3.2–3.2.2 and Table 3: requalification required when a change impacts or could potentially impact form, fit, function, quality and/or reliability; §3.2.1 requires the supplier to meet user requirements for product/process changes; Table 3 lists considered tests by change class including fab-site transfer (e.g. humidity/HAST, temperature cycling, power temperature cycling for applicable devices, HTOL/ELFR, NVM endurance/retention, package-integrity and reliability-physics tests), with the supplier responsible for justifying omissions. Standards body document. http://www.aecouncil.com/files/Documents/AEC%20Q100-Rev%20J1.pdf (accessed 2026-12-14)
+  - ZVEI guideline "Customer Notifications of Product and/or Process Changes (PCN) of Electronic Components specified for Automotive Applications" V5.1 (2024-07-24) and PCN delta-qualification matrix (2025): risk-based classification, evaluation levels A/B/C, supplier/customer feedback within 2 weeks (first) and 6 weeks (both), escalation after 3 weeks without reaction; notes communication between all parties is crucial for total PCN throughput time in the supply chain. Industry-association guideline. https://www.zvei.org/fileadmin/user_upload/Presse_und_Medien/Publikationen/2024/August/PCN/Guideline-for-Customer-Notifications-PCN-V5-1-2024-07-24-FINAL_Update.pdf and https://www.zvei.org/fileadmin/user_upload/Presse_und_Medien/Publikationen/2025/August/Product_Process_Change_Notification_Method_in_Automotive_Electronics/PCN-Delta-Qualification-Matrix-ZVEI-5_2_1.xlsm (accessed 2026-12-14)
+  - Tier-1 vendor PCN policy page: compliance with J-STD-046 timely notification for major form/fit/function or quality/reliability changes, with description, reason, tracking number, qualification plan/results, sample availability and projected first-ship date; standard obsolescence schedule of 12 months last-order plus 6 months final delivery. Vendor claim (Tier-1). https://www.ti.com/en-us/quality-reliability/quality/product-change-notification (accessed 2026-12-14)
+  - Tier-1 vendor annual paper-audit document (Rev. B): states minimum 90-day notice before major non-automotive changes and 180-day notice before major automotive changes, handled via change-control board; also states customer approval is not always required and non-response past expiry can approve implementation. Vendor claim (Tier-1). https://www.ti.com/lit/ml/szzq302b/szzq302b.pdf (accessed 2026-12-14)
+  - [G1-007](G1_semiconductor_hardware.md#g1-007), [G1-008](G1_semiconductor_hardware.md#g1-008), [G1-010](G1_semiconductor_hardware.md#g1-010), [G1-031](G1_semiconductor_hardware.md#g1-031).
+- **Confidence:** Medium–High (normative AEC text and association guideline are primary for process structure; specific notice minima rest on one vendor's documents).
+- **Unanswered:** TODO(author) — verify current minimum notice periods in the vendor's present General Quality Guidelines (90/180-day figures taken from the paper-audit document, not the PCN landing page); measured end-to-end PCN cycle times in production programmes; fraction of changes accepted by non-response.
+
+<a id="g1-043" name="g1-043"></a>
+### G1-043 — Package/board reliability degradation presents as intermittent software faults
+
+- **Domain:** Package and board-level reliability
+- **Lifecycle stage:** Qualification, production, service, diagnostics
+- **Problem description:** Thermomechanical degradation of packages and board-level solder interconnects (cracking, delamination, bump/underfill damage under temperature and power cycling) is electrically intermittent long before it is permanently fatal. The vehicle/software symptom — sporadic resets, corrupted transfers, sensor dropouts that vanish on the bench — is routinely triaged as a software defect because the qualification evidence shows a passing component, not a degrading assembly.
+- **Actual engineering scenario:** An ECU passes component qualification (temperature cycling to Grade 0/1 conditions at component level), then in the vehicle develops temperature-dependent intermittent faults months later. Bench retest at room temperature passes; software teams debug drivers and timing while the root cause is a fatiguing second-level solder joint or a delaminating die-attach/bond area under cyclic thermal stress.
+- **Who experiences:** ECU/hardware engineers, software integration and diagnostic teams, warranty/field-quality engineers ([G1-023](G1_semiconductor_hardware.md#g1-023)).
+- **Root cause:** Coefficient-of-thermal-expansion mismatch across die, substrate, underfill, solder and board accumulates cyclic strain; high-temperature material degradation (solder resist, build-up layers, underfill) narrows margins; component-level tests do not fully reproduce board-level second-level interconnect stress.
+- **Contributing factors:** Larger packages (up to 45 mm × 45 mm FCBGA in the vendor example) and higher integration; Grade 0/1 targets (max 150 °C operating, 15-year reliability, zero-defect framing); lead-free solder behaviour at board level; powered temperature swings in service that room-temperature bench tests miss.
+- **Technical limitations:** Qualification is pass/fail on samples (e.g. 0 fails in 77 devices × 3 lots for temperature cycling) — it demonstrates margin statistically, not the fatigue state of a given field unit; intermittent opens/shorts evade functional test at benign conditions.
+- **Human skill limitations:** Package/board failure analysis (acoustic microscopy, cross-section, strain simulation) is scarce on software-centric teams; intermittent-fault triage defaults to software suspicion.
+- **Tool limitations:** In-service detection needs temperature-correlated logging the ECU may not record; board-level cycling/drop evaluation is a separate discipline from component AEC-Q100 groups.
+- **Process limitations:** Component qualification, board assembly qualification and vehicle mission profiles are owned by different organisations; drift/parametric monitoring after stress is recommended but not uniformly required or fed into field diagnostics.
+- **Frequency/severity:** Structural with 15-year service expectations; severity high because misdiagnosis burns software-debug cycles and delays containment.
+- **Time/cost impact:** Not quantified in sources (flagged); vendor/qualification framing is Grade 0 temperature cycling −55 °C to +150 °C for 1,500 cycles (Grade 1: 1,000 cycles) and power temperature cycling of 1,000 cycles under defined power-swing conditions.
+- **Downstream effects:** Irreproducible field returns ("no trouble found"), wrong-component replacements, delayed recalls/containment, warranty cost misattributed to software.
+- **Existing solutions:** AEC-Q100 temperature cycling (A4) and power temperature cycling (A5) with before/after electrical test at room/hot (and cold) and acoustic-microscopy delamination checks; package-integrity tests after cycling; low-CTE substrate/build-up material selection guided by thermomechanical simulation; board-level cycling/drop evaluation per packaging literature.
+- **Why insufficient:** Component pass criteria do not certify the board-level assembly or its in-vehicle mission profile; intermittent early-life degradation is below the detection threshold of end-of-line functional test at benign temperature.
+- **Potential improvement areas:** Temperature/power-correlated field logging in diagnostics; board-level mission-profile cycling in ECU validation ([G1-011](G1_semiconductor_hardware.md#g1-011)); joint component+board failure-analysis playbooks for intermittent faults before software escalation.
+- **Automation feasibility:** Medium (correlation analytics on logged field data; physical failure analysis remains manual).
+- **AI applicability:** Medium (pattern mining over temperature-correlated intermittent-fault logs), human disposition required.
+- **Human approval requirements:** Required for containment/recall decisions and for closing field issues as "software cause".
+- **Evidence/sources:**
+  - AEC-Q100 Rev. J1 Table 2, tests A4/A5: temperature cycling per JESD22-A104 — Grade 0: −55 °C to +150 °C, 1,500 cycles; Grade 1: 1,000 cycles; Grade 2: −55 °C to +125 °C, 1,000 cycles; Grade 3: 500 cycles; 77 devices × 3 lots, 0 fails, test before/after at room and hot temperature, acoustic-microscopy delamination checks after cycling. Power temperature cycling per JESD22-A105 — only where repetitive power-dissipation changes ≥1 W with rise times <0.1 s and junction swings ≥40 °C are anticipated; Grade 0: −40 °C to +150 °C, 1,000 cycles; Grade 1: −40 °C to +125 °C, 1,000 cycles; Grades 2/3: −40 °C to +105 °C, 1,000 cycles; 45 devices × 1 lot. Standards body document. http://www.aecouncil.com/files/Documents/AEC%20Q100-Rev%20J1.pdf (accessed 2026-12-14)
+  - Tier-1 packaging vendor white paper "Challenges and Approaches to Developing Automotive Grade 1/0 FCBGA Package Capability" (ECTC 2019 presentation): Grade 1/0 requires more severe temperature cycling/high-temperature storage for max 150 °C operation, 15-year reliability and zero-defect quality; thermomechanical stress and high-temperature material degradation are key factors; low-CTE core/build-up materials were beneficial against solder-resist, underfill and bump cracking in simulation, and a developed material set met Grade 1/0 requirements on a 45 mm × 45 mm FCBGA. Vendor claim (Tier-1). https://amkor.com/wp-content/uploads/2020/08/Challenges-and-Approaches-to-Developing-Automotive-Grade-10-FCBGA-Package-Capability-Amkor-Whitepaper-EN.pdf and https://amkor.com/events/ectc-2019/ (accessed 2026-12-14)
+  - IMAPS Symposium 2022 paper "Board Level Reliability of Flipchip Package" (DOI 10.4071/001c.74741): second-level (package-to-board) solder interconnect reliability including board-level temperature cycling and drop, and lead-free solder alloys. Conference paper. https://imapsource.org/article/74741-board-level-reliability-of-flipchip-package (accessed 2026-12-14)
+  - [G1-010](G1_semiconductor_hardware.md#g1-010), [G1-011](G1_semiconductor_hardware.md#g1-011), [G1-023](G1_semiconductor_hardware.md#g1-023), [G1-032](G1_semiconductor_hardware.md#g1-032).
+- **Confidence:** Medium (normative cycle conditions are primary; the "presents as intermittent software fault" triage claim is a reasoned inference from degradation physics and test structure, not a sourced field statistic).
+- **Unanswered:** TODO(author) — quantitative fatigue-life curves from the IMAPS 2022 paper full text (abstract/tags accessed) and the ECTC 2019 paper via the conference proceedings; measured share of intermittent field returns traced to package/board vs software; whether AEC post-stress parametric-drift guidance is enforced in supplier reports.
+
+<a id="g1-044" name="g1-044"></a>
+### G1-044 — Managed NAND (eMMC/UFS) lifetime in HPCs: wear, housekeeping and power-loss behaviour are opaque to the host
+
+- **Domain:** Managed storage (eMMC/UFS) / HPC platform
+- **Lifecycle stage:** Architecture, design, production, service
+- **Problem description:** Centralised HPCs store operating systems, updates and logs on managed NAND (eMMC/UFS) whose firmware performs wear-levelling, garbage collection, read-refresh and error correction invisibly to the host. Host-visible life is therefore an emergent property of write patterns, capacity headroom, temperature and firmware housekeeping — and power loss during housekeeping is a first-order integrity risk that the host cannot observe directly.
+- **Actual engineering scenario:** A zonal/HPC platform logs continuously and receives frequent OTA updates on a modest-capacity eMMC. Usable capacity shrinks as blocks retire, write amplification rises as the device fills, and an unexpected power loss during garbage collection/metadata update corrupts filesystem state in ways the host OS reports only as generic I/O errors.
+- **Who experiences:** HPC platform and OS engineers, update-system designers, service/diagnostics teams ([G1-017](G1_semiconductor_hardware.md#g1-017), [G1-019](G1_semiconductor_hardware.md#g1-019)).
+- **Root cause:** NAND cells tolerate only thousands of erase/write cycles and cannot be overwritten in place; the managed-device firmware interleaves host writes with relocation, erase and refresh operations whose timing and wear cost depend on fill level and workload.
+- **Contributing factors:** Long vehicle life (>10 years typical expectation in the platform documentation); continuous logging and OTA write patterns; temperature range effects (platform docs cite a usual −20 to 85 °C operating range example); misbehaving applications writing large junk data — explicitly excluded from simple lifespan estimates; shrinking headroom as usable size decreases before outright wear-out.
+- **Technical limitations:** Hosts see only logical blocks and coarse health indications; garbage-collection/write-amplification behaviour worsens as NAND fills; power-loss protection depends on device firmware guarantees (metadata atomicity), not host filesystem journaling alone.
+- **Human skill limitations:** Storage-lifetime budgeting (writes/year × years vs cycles × capacity) is rarely done with measured workload data; UFS/eMMC health-register interpretation is vendor-specific.
+- **Tool limitations:** Platform health monitoring exists (e.g. Android Automotive flash-overuse metrics from AAOS 13, per platform docs) but thresholds and predictive models are immature; no standard cross-vendor lifetime predictor.
+- **Process limitations:** Storage sizing is often driven by BOM cost at start of production, while logging/update workloads grow over the vehicle life; power-loss testing is typically done at OS level, not against device housekeeping states.
+- **Frequency/severity:** Pervasive in HPC/IVI designs; severity high when wear-out or corruption bricks the head unit/HPC or blocks updates.
+- **Time/cost impact:** Platform-documented lifespan model: (max erase cycles × storage capacity) ÷ data written per year = lifespan in years — with the caveat that the system stops functioning properly long before complete wear-out. Vendor brochure features (SmartSLC/Write Booster, read-refresh, power-fail immunity, LDPC ECC) are marketed to extend endurance/throughput (vendor claims, see Evidence).
+- **Downstream effects:** Premature storage failure, filesystem corruption on power loss, update failures late in vehicle life, warranty returns misread as OS defects.
+- **Existing solutions:** Capacity headroom and workload budgeting; wear-aware logging/update design; storage-health monitoring and metrics; device features such as SLC-mode caching (SmartSLC/Write Booster), read-refresh algorithms, power-fail immunity mechanisms and LDPC ECC; power-loss-protection schemes in device firmware.
+- **Why insufficient:** Headline endurance assumes benign write patterns and a fresh device; usable life ends earlier (retired blocks, amplification), eMMC life can be shorter than raw NAND math depending on levelling and patterns, and housekeeping behaviour under power loss is a firmware claim the host cannot verify without device-level test.
+- **Potential improvement areas:** Mandatory per-workload lifetime budgets with measured write rates; standardised health/lifetime registers and predictive alerts; power-loss injection testing against device housekeeping states in platform validation.
+- **Automation feasibility:** Medium (write-rate accounting and health trending automatable; corruption-proof power-loss behaviour needs device test).
+- **AI applicability:** Low–Medium (anomaly detection on health counters only).
+- **Human approval requirements:** Required for storage sizing, log-rate budgets and any safety-relevant data placed on managed NAND.
+- **Evidence/sources:**
+  - Android Automotive OS documentation "Flash wear management" (platform documentation (Tier-2)): internal storage uses flash with thousands of erase/write cycles and vehicles typically live more than 10 years; lifespan depends on number/pattern of writes, available size, wear-levelling technique and environmental factors (usual operating range −20 to 85 °C in the example); lifespan formula (max erase cycles × capacity) ÷ data written per year; the system stops functioning properly long before complete wear-out as usable size decreases, eMMC lifespan may be shorter depending on levelling/write patterns, and misbehaved/malicious app writes are excluded from the estimate; AAOS 13 added flash-overuse monitoring/metrics. https://source.android.com/docs/automotive/flash-wear (accessed 2026-12-14)
+  - Tier-1 vendor automotive embedded-flash brochure (eMMC/UFS managed NAND): vendor claim (Tier-1) — SmartSLC technology and Write Booster leverage SLC-mode benefits to boost throughput and endurance, with smart partitioning, read-refresh algorithm, power-fail immunity and LDPC ECC among the promoted features. https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/embedded-flash/brochure/brochure-sandisk-automotive-ufs-emmc.pdf and https://documents-uat.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/embedded-flash/brochure/brochure-western-digital-automotive-grade-ufs-emmc-embedded-flash-drives.pdf (accessed 2026-12-14)
+  - Tier-1 vendor technical brief on garbage collection in managed flash: as NAND fills, garbage collection drives write-amplification and performance degradation in eMMC/UFS devices. Vendor claim (Tier-1). https://americas.kioxia.com/content/dam/kioxia/en-us/business/memory/mlc-nand/asset/KIOXIA_Efficient_Garbage_Collection_Operations_Tech_Brief.pdf (accessed 2026-12-14)
+  - Power-loss-protection concept paper for eMMC (via distributor library): introduces PLP schemes intended to secure data/NAND operations in progress (including metadata persistence) across unexpected power loss. https://www.digikey.com/Site/Global/Layouts/DownloadPdf.ashx?pdfUrl=544E25021D114BDA8504A4303FA5E7F9 (accessed 2026-12-14)
+  - [G1-007](G1_semiconductor_hardware.md#g1-007), [G1-017](G1_semiconductor_hardware.md#g1-017), [G1-018](G1_semiconductor_hardware.md#g1-018), [W6-013](W6_bootloader_flash.md#w6-013), [W7-012](W7_asil_mixed_criticality_multicore.md#w7-012).
+- **Confidence:** Medium (platform documentation is primary for lifetime modelling; endurance/power-loss features are vendor brochure claims, and no independent HPC field wear data was accessed).
+- **Unanswered:** TODO(author) — locate the distinct vendor design white paper on power-loss housekeeping for managed NAND (brochure-level power-fail-immunity claims and a generic eMMC PLP paper were used instead; title/URL unverified); TODO(author) — per-device UFS/eMMC health-register semantics and predictive thresholds; measured writes/year distributions for production HPC logging+OTA workloads.
+
 ---
 
 ## 3. Cross-Cutting Observations
@@ -978,11 +1278,11 @@ Semiconductor and hardware engineering in automotive is characterised by:
 
 - Federal Reserve note 2026 — motor vehicle production and 2021–2022 semiconductor shortages (advanced chips/memory next). https://www.federalreserve.gov/econres/notes/feds-notes/when-the-chips-went-down-motor-vehicle-production-and-the-2021-2022-semiconductor-shortages-20260928.html
 - Congress CRS 2021 — semiconductor shortage constrains vehicle production. https://www.congress.gov/crs-product/IF12000
-- BCG 2022 — examining the automotive semiconductor shortage. https://www.bcg.com/ja-jp/publications/2022/tracking-next-phase-automotive-semiconductor-shortage
+- Tier-2 2022 — examining the automotive semiconductor shortage. https://www.bcg.com/ja-jp/publications/2022/tracking-next-phase-automotive-semiconductor-shortage
 - ScienceDirect 2025 — feature removal strategy amid shortages. https://www.sciencedirect.com/science/article/abs/pii/S0305048324001919
 - ScienceDirect 2022 — systemic disruption from COVID-induced shortage. https://www.sciencedirect.com/science/article/pii/S030504832200127X
 - Reuters 2025 — Nexperia chip crisis. https://www.reuters.com/business/autos-transportation/how-nexperia-chip-crisis-upended-auto-supply-chains-again-2025-11-24
-- McKinsey 2022 — will supply-demand mismatch persist. https://www.mckinsey.com/industries/advanced-electronics/our-insights/will-the-supply-demand-mismatch-persist-for-automotive-semiconductors
+- Tier-2 2022 — will supply-demand mismatch persist. https://www.mckinsey.com/industries/advanced-electronics/our-insights/will-the-supply-demand-mismatch-persist-for-automotive-semiconductors
 - Infosys 2025 — automotive industry outlook. https://www.infosys.com/iki/documents/automotive-industry-outlook2025.pdf
 - Automotive-IQ 2026 — managing semiconductor obsolescence in ECUs. https://www.automotive-iq.com/industry-reports/articles/bridging-the-lifecycle-gap-managing-semiconductor-obsolescence-in-automotive-ecus
 - IJFMR 2025 — effective management of semiconductor obsolescence. https://www.ijfmr.com/research-paper.php?id=55624
@@ -991,35 +1291,35 @@ Semiconductor and hardware engineering in automotive is characterised by:
 - embien AEC-Q100 guide. https://www.embien.com/technology-insights/aec-q100-automotive-ic-qualification-guide
 - Silicon Labs AN1421 — AEC qualification vs automotive grade. https://www.silabs.com/documents/public/application-notes/an1421-aec-qualifications-vs-auto-grade.pdf
 - ScienceDirect 2018 — mission profile vs AEC-Q100. https://www.sciencedirect.com/science/article/abs/pii/S0026271418308151
-- Infineon ATS 2024 — MCU characterization hardware challenges. https://www.computer.org/csdl/proceedings-article/ats/2024/10915414/254QXDDYfhS
+- Tier-1 ATS 2024 — MCU characterization hardware challenges. https://www.computer.org/csdl/proceedings-article/ats/2024/10915414/254QXDDYfhS
 - U-Michigan 2024 — vital automotive semiconductor efforts. https://news.engin.umich.edu/2024/10/u-michigans-lead-role-in-vital-automotive-semiconductor-efforts
 - imec ACP 2024 (Plackle) — chiplets for automotive HPC. https://www.semi.org/sites/semi.org/files/2024-11/03%20Bart%20Plackl%C3%A9.pdf
-- Siemens/Fraunhofer 2024 — chiplets for automotive. https://blogs.sw.siemens.com/semiconductor-packaging/2024/09/11/user2user-2024-chiplets-for-future-automotive-application-fraunhofer
+- Tier-2/Fraunhofer 2024 — chiplets for automotive. https://blogs.sw.siemens.com/semiconductor-packaging/2024/09/11/user2user-2024-chiplets-for-future-automotive-application-fraunhofer
 - SemiEngineering 2025 — sub-7nm ICs in automotive. https://semiengineering.com/challenges-in-using-sub-7nm-ics-in-automotive
 - Synopsys 2025 — silicon and software automotive value chain. https://www.synopsys.com/blogs/chip-design/silicon-software-automotive-value-chain.html
 - EDN 2025 — architectural opportunities for SDVs. https://www.edn.com/architectural-opportunities-propel-software-defined-vehicles-forward
 - CMU Koopman 2010 — HW/SW codesign. https://users.ece.cmu.edu/~koopman/pubs/abdallah10_aero_auto_codesign.pdf
 - Embedded Computing 2014 — HW/SW co-design. https://embeddedcomputing.com/application/automotive/effective-hardware-software-co-design-for-automotive-systems
-- Infineon 2025 — companion MCU for SDVs. https://community.infineon.com/t5/Blogs/Accelerating-the-Shift-to-Software-Defined-Vehicles-The-Evolution-of-Automotive/ba-p/987091
+- Tier-1 2025 — companion MCU for SDVs. https://community.infineon.com/t5/Blogs/Accelerating-the-Shift-to-Software-Defined-Vehicles-The-Evolution-of-Automotive/ba-p/987091
 - Fraunhofer IESE MEMTONOMY — DRAM in safety-critical automotive. https://www.iese.fraunhofer.de/en/trend/autonomous-systems/memtonomy.html
 - Aal SEMICON 2025 — mission critical. https://www.semi.org/sites/semi.org/files/2025-11/Andreas_Aal.pdf
 - SemiEngineering 2026 — new automotive architectures shaking up processors/memory. https://semiengineering.com/new-automotive-architectures-are-shaking-up-processors-and-memory-choices
 - AllAboutCircuits 2023 — LPDDR flash. https://www.allaboutcircuits.com/industry-articles/lpddr-flash-enabling-automotive-e-e-architectures
-- Infineon SEMPER X1 (via AllAboutCircuits). https://www.allaboutcircuits.com/news/targeting-automotive-infineon-spins-industrys-first-lpddr-flash-memory
+- Tier-1 SEMPER X1 (via AllAboutCircuits). https://www.allaboutcircuits.com/news/targeting-automotive-infineon-spins-industrys-first-lpddr-flash-memory
 - EDN Asia 2023 — LPDDR flash. https://www.ednasia.com/lpddr-flash-targets-next-gen-automotive-systems
 - IEEE 2023 — 28nm RRAM in automotive MCUs. https://ieeexplore.ieee.org/iel7/10145914/10145815/10145951.pdf
 - EEJournal 2025 — MRAM/FRAM/PCM predictions. https://www.eejournal.com/article/want-to-know-the-future-of-new-memories-mram-fram-pcm-tom-coughlin-and-jim-handy-make-predictions
 - SAE 2006-01-1554 — MCAL on 32-bit. https://legacy.sae.org/publications/technical-papers/content/2006-01-1554/
 - TI MCAL docs. https://software-dl.ti.com/C2000/docs/mcal/F29H85x/01.04.00/src/Overview_of_MCAL.html
-- Promwad 2025 — BSP/toolchain break after bring-up. https://promwad.com/news/top-tools-embedded-software-development-2025
+- Tier-2 2025 — BSP/toolchain break after bring-up. https://promwad.com/news/top-tools-embedded-software-development-2025
 - Embitel BSP services. https://www.embitel.com/board-support-package-bsp-development-services
 - AVIN BSP case study. https://www.avinsystems.com/case-studies/bsp-board-support-package-development/
-- S2C automotive prototyping. https://jp.s2cinc.com/solution-application-auto
-- MathWorks FPGA/ASIC paper. https://www.mathworks.com/content/dam/mathworks/conference-or-academic-paper/meeting-functional-safety-standards-on-algorithm-implementation-for-fpga-and-asic-in-a-dynamic-automotive-environment.pdf
+- Tier-2 automotive prototyping. https://jp.s2cinc.com/solution-application-auto
+- Tier-2 FPGA/ASIC paper. https://www.mathworks.com/content/dam/mathworks/conference-or-academic-paper/meeting-functional-safety-standards-on-algorithm-implementation-for-fpga-and-asic-in-a-dynamic-automotive-environment.pdf
 - SAE 2014-01-0240 — FPGA-based automotive safety-critical SoC. https://legacy.sae.org/publications/technical-papers/content/2014-01-0240/
-- Microchip app note — FPGA/ASIC portability. https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/doc4412.pdf
+- Tier-1 app note — FPGA/ASIC portability. https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/doc4412.pdf
 - Xilinx WP169 — processor obsolescence. https://docs.amd.com/api/khub/documents/SRimXacG67qSXaRyh7tUXw/content
-- NXP 2021 — power all ECUs. https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-SAFELY-POWER-ALL-ECUS
+- Tier-1 2021 — power all ECUs. https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-SAFELY-POWER-ALL-ECUS
 - ADI 2019/2023 — automotive power. https://www.analog.com/en/resources/technical-articles/addressing-the-challenges-of-highvoltage-automotive-power-applications.html
 - Intel 2023 — vehicle platform power management. https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2023-12/vehicle-platform-power-management-standard-whitepaper.pdf
 - IEEE 2024 — Axer/Kunz automotive Ethernet. https://standards.ieee.org/wp-content/uploads/2024/11/104-philp-axer-advancements-automotive-ethernet.pdf
@@ -1060,7 +1360,7 @@ Semiconductor and hardware engineering in automotive is characterised by:
 
 - Numerical figures (15M vehicles, $210B, 23,000 designer shortfall, 316 Wh/mi, 17.9%/5.4% power underestimation, 30% characterization hardware cost, 40% BSP acceleration, 70% verification share) are from secondary/cross-industry or vendor sources and are not independently verified automotive-specific data.
 - No direct access to OEM proprietary data, fab capacity plans, or qualification cost breakdowns; findings rely on published studies, vendor blogs, whitepapers, and open papers.
-- Tool/vendor-specific claims (TI MCAL, NXP BYLink, Infineon SEMPER X1, AVIN 40%) reflect vendor positioning; treat as indicative.
+- Tool/vendor-specific claims (TI MCAL, Tier-1 BYLink, Tier-1 SEMPER X1, AVIN 40%) reflect vendor positioning; treat as indicative.
 - Some sources are vendor marketing; contradictory evidence not fully resolved.
 - Tier 2 (Verify) depth; Tier 3 (Auditor) would require full pagination of all sources and additional independent verification.
 - Coverage of analog/mixed-signal, MEMS, power semiconductors, and sensors is partial; deeper dives needed for each.

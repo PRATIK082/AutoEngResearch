@@ -31,7 +31,7 @@ Build a structured, evidence-based research corpus for automotive software engin
 
 - `research/` — primary research content
 - `research/book/` — 45-chapter research book
-- `research/artefacts/` — 14 supporting artefacts
+- `research/artefacts/` — 13 supporting artefacts (plus `research/DOMAIN_MAP.md`)
 - `engineering/` — Rust AUTOSAR tooling and templates
 - `docs/` — supporting documentation
 - `assets/` — branding and diagrams

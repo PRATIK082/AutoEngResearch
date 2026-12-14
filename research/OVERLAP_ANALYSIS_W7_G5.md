@@ -1,3 +1,16 @@
+---
+id: OVERLAP_ANALYSIS_W7_G5
+title: "Overlap Analysis — W7 (ASIL/Mixed-Criticality/Multicore) & G5 (Domain Deep-Dive) vs. existing workstreams"
+type: report
+summary: "Decision per issue: Keep open (active, mitigation in progress), Deferred (out of current scope / future horizon), or Cross-referenced (evidence merged into."
+layer: safety
+tags: [safety/asil, architecture/mixed-criticality, documentation]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Overlap Analysis — W7 (ASIL/Mixed-Criticality/Multicore) & G5 (Domain Deep-Dive) vs. existing workstreams
 
 **Purpose:** Phase D4 deliverable. Maps each W7 ([W7-001](W7_asil_mixed_criticality_multicore.md#w7-001)..[W7-030](W7_asil_mixed_criticality_multicore.md#w7-030)) and G5 ([G5-001](G5_domain_deep_dive.md#g5-001)..[G5-032](G5_domain_deep_dive.md#g5-032)) problem record to existing W1–W6 and G1–G4 records to identify duplicates, partial overlaps and related problems, with a recommended action for each.

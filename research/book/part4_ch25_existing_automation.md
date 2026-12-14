@@ -1,10 +1,23 @@
+---
+id: part4_ch25_existing_automation
+title: "Part IV — Existing Industry Solutions — Chapter 25 — Existing Automation Approaches"
+type: concept
+summary: "Automation in automotive software engineering is real but unevenly distributed: it is mature in build and test execution, partial in configuration and."
+layer: build-toolchain
+tags: [ai/automation, process/toolchain]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part IV — Existing Industry Solutions
 
 ## Chapter 25 — Existing Automation Approaches
 
 ### Summary
 
-Automation in automotive software engineering is **real but unevenly distributed**: it is mature in build and test execution, partial in configuration and requirements handling, and largely absent in safety argumentation, architecture decisions, and certification. The industry has invested heavily in CI/CD pipelines (Jenkins, GitLab, GitHub Actions), test automation (Tessy, VectorCAST, Parasoft), build caching, and ARXML scripting, and these deliver measurable value in developer productivity. But the same automation is **poorly suited to safety-critical embedded software** ([W4-020](../W4_toolchain_standards.md#w4-020)): tool qualification, reproducibility, and HIL integration are bolted on rather than native. Shift-left adoption—the organisational prerequisite for automation to pay off—stands at only ~33% ([W3-031](../W3_testing_validation.md#w3-031)). The result is an automation landscape that speeds up the activities that were already fast (compilation, unit-test execution) while leaving the slow, manual, expensive activities (HIL setup, safety-case maintenance, requirements quality, configuration merge, scenario coverage) largely untouched. This chapter catalogues existing automation approaches, their value, and their limits.
+Automation in automotive software engineering is **real but unevenly distributed**: it is mature in build and test execution, partial in configuration and requirements handling, and largely absent in safety argumentation, architecture decisions, and certification. The industry has invested heavily in CI/CD pipelines (Jenkins, GitLab, GitHub Actions), test automation (Tessy, VectorCAST, Tier-2), build caching, and ARXML scripting, and these deliver measurable value in developer productivity. But the same automation is **poorly suited to safety-critical embedded software** ([W4-020](../W4_toolchain_standards.md#w4-020)): tool qualification, reproducibility, and HIL integration are bolted on rather than native. Shift-left adoption—the organisational prerequisite for automation to pay off—stands at only ~33% ([W3-031](../W3_testing_validation.md#w3-031)). The result is an automation landscape that speeds up the activities that were already fast (compilation, unit-test execution) while leaving the slow, manual, expensive activities (HIL setup, safety-case maintenance, requirements quality, configuration merge, scenario coverage) largely untouched. This chapter catalogues existing automation approaches, their value, and their limits.
 
 ---
 
@@ -33,10 +46,10 @@ This table is the organising frame for the rest of the chapter: high-feasibility
 
 ### 25.4 Test automation
 
-**What exists:** automated unit/component test execution (Tessy, VectorCAST, Parasoft, GoogleTest), regression suites, coverage (MC/DC) measurement, test-data management, automated test prioritisation (partial).
+**What exists:** automated unit/component test execution (Tessy, VectorCAST, Tier-2, GoogleTest), regression suites, coverage (MC/DC) measurement, test-data management, automated test prioritisation (partial).
 
 - **Value delivered:** repeatable execution, coverage evidence, faster regression, reduced manual execution.
-- **Limitations:** test-case design remains manual and quality varies ([W3-024](../W3_testing_validation.md#w3-024)); regression scalability and overhead persist ([W3-028](../W3_testing_validation.md#w3-028)); invalid test failures (up to 91%) undermine trust ([W3-027](../W3_testing_validation.md#w3-027)); test tool interoperability and evidence aggregation are manual ([W4-029](../W4_toolchain_standards.md#w4-029)); fault injection is manual and expertise-dependent ([W3-033](../W3_testing_validation.md#w3-033)); model-based testing does not yet handle hybrid systems ([W3-035](../W3_testing_validation.md#w3-035)).
+- **Limitations:** test-case design remains manual and quality varies ([W3-024](../W3_testing_validation.md#w3-024)); regression scalability and overhead persist ([W3-028](../W3_testing_validation.md#w3-028)); invalid test failures (up to 91%; four projects at one company - see DATA_VERIFY.md) undermine trust ([W3-027](../W3_testing_validation.md#w3-027)); test tool interoperability and evidence aggregation are manual ([W4-029](../W4_toolchain_standards.md#w4-029)); fault injection is manual and expertise-dependent ([W3-033](../W3_testing_validation.md#w3-033)); model-based testing does not yet handle hybrid systems ([W3-035](../W3_testing_validation.md#w3-035)).
 - **What remains manual:** test-case design, coverage adequacy judgement, fault-model definition, evidence assembly, safety validation sign-off.
 - **Problem IDs:** W3-024, [W3-026](../W3_testing_validation.md#w3-026), W3-027, W3-028, [W3-032](../W3_testing_validation.md#w3-032), W3-033, W3-035, [W3-036](../W3_testing_validation.md#w3-036), [W3-037](../W3_testing_validation.md#w3-037), W4-029, [W4-030](../W4_toolchain_standards.md#w4-030).
 
@@ -51,7 +64,7 @@ This table is the organising frame for the rest of the chapter: high-feasibility
 
 ### 25.6 ARXML and configuration automation
 
-**What exists:** ARXML parsers/validators, code generators, configuration scripts, semantic diff tools (dSPACE Compare, IAV Kedu), CI validation gates, automated refactoring attempts.
+**What exists:** ARXML parsers/validators, code generators, configuration scripts, semantic diff tools (Tier-2 Compare, IAV Kedu), CI validation gates, automated refactoring attempts.
 
 - **Value delivered:** catches invalid ARXML early; enables bulk edits; supports code generation; reduces manual entry.
 - **Limitations:** ARXML version/dialect fragmentation persists ([W4-002](../W4_toolchain_standards.md#w4-002)); manual authoring is still error-prone ([W4-003](../W4_toolchain_standards.md#w4-003)); diff/merge and variant management are immature ([W4-005](../W4_toolchain_standards.md#w4-005)); configuration consistency validation gaps ([W2-012](../W2_autosar_middleware.md#w2-012)); round-trip friction ([W2-015](../W2_autosar_middleware.md#w2-015)).
@@ -81,7 +94,7 @@ This table is the organising frame for the rest of the chapter: high-feasibility
 **What exists:** scenario databases, scenario-based testing frameworks, simulation platforms (CARLA, Gazebo), OpenSCENARIO/OpenDRIVE, automated scenario generation (emerging, AI-assisted).
 
 - **Value delivered:** scales scenario testing beyond manual authoring; enables regression; supports SOTIF process.
-- **Limitations:** scenario space is effectively unbounded ([W3-018](../W3_testing_validation.md#w3-018), [W4-017](../W4_toolchain_standards.md#w4-017)); simulation nondeterminism/flakiness ([W3-019](../W3_testing_validation.md#w3-019), up to 43.6%); test scenario reuse is unsafe across systems ([W3-020](../W3_testing_validation.md#w3-020)); coverage completeness is unknown (W3-018); AI-generated scenarios require safety validation (CQ-005).
+- **Limitations:** scenario space is effectively unbounded ([W3-018](../W3_testing_validation.md#w3-018), [W4-017](../W4_toolchain_standards.md#w4-017)); simulation nondeterminism/flakiness ([W3-019](../W3_testing_validation.md#w3-019), up to 31.3%, corrected from 43.6% per DATA_VERIFY.md - 40/128); test scenario reuse is unsafe across systems ([W3-020](../W3_testing_validation.md#w3-020)); coverage completeness is unknown (W3-018); AI-generated scenarios require safety validation (CQ-005).
 - **What remains manual:** scenario adequacy judgement, coverage assessment, safety validation sign-off, unknown-unsafe-scenario reasoning.
 - **Problem IDs:** [W3-017](../W3_testing_validation.md#w3-017), W3-018, W3-019, W3-020, W4-017, [W5-009](../W5_skills_ai.md#w5-009), CQ-001, CQ-005, CQ-051, CQ-062.
 

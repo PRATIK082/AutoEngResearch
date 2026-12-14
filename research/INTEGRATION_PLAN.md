@@ -1,3 +1,16 @@
+---
+id: INTEGRATION_PLAN
+title: "Integration & Completion Plan — AutoEngResearch"
+type: report
+summary: "Modes: research, authoring, synthesis, triage, design, automation, review. Each task row declares its mode."
+layer: process-tooling
+tags: [process/integration, documentation]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Integration & Completion Plan — AutoEngResearch
 
 **Purpose:** Bring the research corpus to "publish-ready" quality by closing gaps between workstreams (W1–W6, G1–G4), the 45-chapter book, 14 artefacts, and cross-references. Designed for execution by a multi-agent, multi-mode team (research agents, book agents, artefact agents, review agents, tooling agents).

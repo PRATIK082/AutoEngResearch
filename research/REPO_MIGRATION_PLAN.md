@@ -1,3 +1,16 @@
+---
+id: REPO_MIGRATION_PLAN
+title: "Repository migration plan — AutoEngResearch"
+type: report
+summary: "AutoEngResearch/ ├── README.md (research landing page) ├── COPYRIGHT.md ├── LICENSE (if chosen) ├── research/ │ ├── book/ │ ├── artefacts/ │ ├──."
+layer: process-tooling
+tags: [documentation, process/toolchain]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Repository migration plan — AutoEngResearch
 
 ## 1. Repository audit

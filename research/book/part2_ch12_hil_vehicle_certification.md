@@ -1,3 +1,16 @@
+---
+id: part2_ch12_hil_vehicle_certification
+title: "Part II — Chapter 12: HIL, Vehicle Testing and Certification"
+type: concept
+summary: "This chapter covers HIL (Hardware-in-the-Loop), vehicle-level testing, and certification (Task.md §3.D.7 and §3.D.6 safety validation): HIL cost/scalability, setup/reconfiguration, model fidelity, sensor/actuator physical."
+layer: test-validation
+tags: [testing/hil, testing/vehicle, testing/fault-injection]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part II — Chapter 12: HIL, Vehicle Testing and Certification
 
 ## 12.1 Purpose and scope
@@ -21,7 +34,7 @@ The boundary with Chapter 11: Chapter 11 covers MIL/SIL/PIL and software-level t
 - **[W3-011](../W3_testing_validation.md#w3-011)** — HIL setup latency, reconfiguration, and variant explosion (reconfiguration can take weeks; multiple vehicle platforms/incarnations require version control of the test tool; variant explosion (drive/gearbox/vehicle combos) makes manual env creation unmanageable).
 - **[W4-019](../W4_toolchain_standards.md#w4-019)** — vECU fidelity gaps and integration friction with simulation (vECUs enable early validation but fidelity varies by level L1–L4; timing/RTOS behaviour, hardware peripherals and sensor/actuator interfaces often abstracted inaccurately).
 
-**Existing solutions:** Ford SYNECT data-driven HIL; Renault HELIUM; dSPACE variant-based automation; Rapid HIL (reconfigure in a day); HIL farms (Aliaro, Renault/dSPACE HELIUM). **Limitations:** significant upfront investment; vendor lock-in.
+**Existing solutions:** OEM SYNECT data-driven HIL; Renault HELIUM; Tier-2 variant-based automation; Rapid HIL (reconfigure in a day); HIL farms (Aliaro, Renault/Tier-2 HELIUM). **Limitations:** significant upfront investment; vendor lock-in.
 
 ### 12.2.3 Model fidelity
 
@@ -57,7 +70,7 @@ The boundary with Chapter 11: Chapter 11 covers MIL/SIL/PIL and software-level t
 
 - **[W3-018](../W3_testing_validation.md#w3-018)** — ADAS/ADS scenario coverage and completeness unknown; ODD coverage metrics immature (impossible to cover all real-world situations; Euro NCAP "can barely scratch the surface"; scenario-based testing covers only parameters in ODD spec; many critical scenarios (fault injection) not in ODD specs; coverage metrics research-stage; 100% coverage claims need conditions).
 - **[W4-017](../W4_toolchain_standards.md#w4-017)** — SOTIF validation of unknown unsafe scenarios does not scale (ISO 21448 requires addressing known and unknown unsafe scenarios; identifying unknown unsafe scenarios is inherently open-ended; scenario-based testing cannot cover the space; evidence of sufficiency hard).
-- **[W3-019](../W3_testing_validation.md#w3-019)** — simulation nondeterminism/flakiness in ADS testing (43.6% of benchmark scenarios flaky in CARLA; same scenario passes/fails across reruns; breaks reproducibility and trust; MetaDrive shows high repeatability, indicating simulator-dependent).
+- **[W3-019](../W3_testing_validation.md#w3-019)** — simulation nondeterminism/flakiness in ADS testing (31.3% of benchmark scenarios flaky in CARLA (corrected from 43.6% per DATA_VERIFY.md - 40/128 scenarios); same scenario passes/fails across reruns; breaks reproducibility and trust; MetaDrive shows high repeatability, indicating simulator-dependent).
 - **[W3-020](../W3_testing_validation.md#w3-020)** — test scenario reuse is unsafe for ADAS/ADS (concrete scenarios are system-dependent; reusing recorded/catalog scenarios for new system versions may not trigger relevant behaviour; faulty behaviour stays unrevealed).
 
 **Unanswered (W3-018, W4-017):** no agreed completeness criterion for ADAS/ADS ODDs; coverage metrics research-stage; how sufficiency is demonstrated in practice; regulator expectations.
@@ -129,12 +142,12 @@ Certification depends on the same traceability gaps documented in Chapter 11:
 | HIL bench cost | ~$50k+ (enterprise) | NTQ Europe 2026 |
 | HIL throughput | ~100–200 tests/day/bench | NTQ Europe 2026 |
 | ADAS test case variations per regulation set | 60+ | Future Transportation 2025 |
-| Flaky scenarios in CARLA | 43.6% | Osikowicz 2026 |
+| Flaky scenarios in CARLA | 31.3% (corrected from 43.6% - see DATA_VERIFY.md) | Osikowicz 2026 |
 | Testing cost share of development | up to 50% | Boehm/Basili 2001; Jones 2001 |
 | Safety testing share of safety-critical dev cost | >50% | Scitepress 2013 (cited [W3-034](../W3_testing_validation.md#w3-034)) |
-| ISO 26262 requirements challenging/time-consuming | 50% | Perforce 2024 (DE) |
-| Invalid failed test executions | up to 91% | ACM ICSE-SEIP 2022 |
-| SOP delays due to late software errors | >2 years | HCLTech 2025 |
+| ISO 26262 requirements challenging/time-consuming | 50% | Tier-2 2024 (DE) |
+| Invalid failed test executions | up to 91% (four projects, one company) | ACM ICSE-SEIP 2022 |
+| SOP delays due to late software errors | >2 years (unverified - see DATA_VERIFY.md) | Tier-2 2025 |
 | Climate chamber test duration | 1000–2500 hours | [W3-021](../W3_testing_validation.md#w3-021) sources |
 
 ## 12.8 Root-cause synthesis
@@ -163,6 +176,8 @@ Certification depends on the same traceability gaps documented in Chapter 11:
 ---
 
 *Sources: research/W3_testing_validation.md, W4_toolchain_standards.md, W1_requirements_system.md, W2_autosar_middleware.md, W5_skills_ai.md, G1_semiconductor_hardware.md, G2_vehicle_domains.md, G3_cloud_fleet.md, CROSS_QUESTIONS.md, DATA_VERIFY.md, KNOWLEDGE_INDEX.md.*
+
+*End of Chapter 12.*
 
 ---
 See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md)

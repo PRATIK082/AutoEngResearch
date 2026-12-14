@@ -297,9 +297,9 @@ Source: `research/artefacts/glossary.md` - the full table recovered from commit 
 **Canonical doc:** TODO(author).
 
 ### Edge AI
-**One-liner (max 25 words, used as tooltip):** AI inference on local devices.
-**Details:** TODO(author): expand beyond the source definition.
-**Canonical doc:** TODO(author).
+**One-liner (max 25 words, used as tooltip):** AI inference running on-vehicle on ECUs/SoCs rather than in cloud data centres.
+**Details:** Running trained AI models (inference) directly on vehicle compute — ECUs, SoCs or HPC platforms in the vehicle — instead of sending data to cloud data centres, so perception, planning and control can run locally and in real time. Tier-1 silicon platforms such as Thor and Ride Pilot publish headline compute specifications, but those figures are vendor claims only; independent real-time, thermal and freedom-from-interference (FFI) evidence for sustained on-vehicle inference is absent from the research record, and mixed-criticality timing/thermal behaviour on shared accelerators remains an open problem.
+**Canonical doc:** [part5_ch32_physical_ai.md](../book/part5_ch32_physical_ai.md).
 
 ### EEPROM/Flash/SRAM/DRAM
 **One-liner (max 25 words, used as tooltip):** Non-volatile and volatile memory technologies used in ECUs.

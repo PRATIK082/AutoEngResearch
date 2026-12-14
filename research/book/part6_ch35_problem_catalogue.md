@@ -1,38 +1,72 @@
+---
+id: part6_ch35_problem_catalogue
+title: "Part VI — Consolidated Problem Discovery — Chapter 35 — Automotive Engineering Problem Catalogue (W1–W5, G1–G4 rows; pointers to W6, W7 and G5)"
+type: concept
+summary: "This chapter lists row by row the original W1–W5 and G1–G4 problem records (258 rows in §§35.1–35.9) and points via the §35.0 pointer table to the W6, W7 and G5 records and to later W1–W5/G1–G4 records held only in the source files. It is not a row-by-row listing of all 397 records currently in the twelve source files."
+layer: process-tooling
+tags: [debugging, documentation]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # Part VI — Consolidated Problem Discovery
 
-## Chapter 35 — Complete Automotive Engineering Problem Catalogue
+## Chapter 35 — Automotive Engineering Problem Catalogue (W1–W5, G1–G4 rows; pointers to W6, W7 and G5)
 
 **Book:** *The State of Automotive Software Engineering*  
 **Part:** VI — Consolidated Problem Discovery  
-**Chapter:** 35 — Complete Automotive Engineering Problem Catalogue  
-**Sources:** research/W1..W5, G1..G4; KNOWLEDGE_INDEX.md; Part III Chapters 14–22  
-**Total problem records:** ~258 (W1: 18, W2: 20, W3: 38, W4: 30, W5: 25, G1: 35, G2: 32, G3: 28, G4: 32)
+**Chapter:** 35 — Automotive Engineering Problem Catalogue (W1–W5, G1–G4 rows; pointers to W6, W7 and G5)  
+**Sources:** research/W1..W7, G1..G5; KNOWLEDGE_INDEX.md; Part III Chapters 14–22  
+**Scope:** §§35.1–35.9 list row by row only the original 258 W1–W5 + G1–G4 records. The remaining records — W6 (30), W7 (30), G5 (32) and 47 later W1–W5/G1–G4 records — are covered only by the pointer table in §35.0. Current total across the twelve source files (W1–W7 + G1–G5): 397 records (305 in W1–W5 + G1–G4, plus 30 + 30 + 32).
+
+> **Editor note (2026-12-15):** The superseded figure “~258 records” (W1: 18, W2: 20, W3: 38, W4: 30, W5: 25, G1: 35, G2: 32, G3: 28, G4: 32 = 258) counted only the original W1–W5 + G1–G4 rows printed in §§35.1–35.9 and excluded W6 (30) and W7 (30), which other chapters count. Counts were recomputed on 2026-12-15 from the primary problem headings in each source file: W1 = 20 (W1-001…W1-020), W2 = 32, W3 = 46, W4 = 35, W5 = 29, G1 = 44, G2 = 39, G3 = 28, G4 = 32 — i.e. 305 for W1–W5 + G1–G4 — plus W6 = 30, W7 = 30 and G5 = 32, for a twelve-file total of 397. Of these, 258 are row-listed here and 139 are pointer-only (47 later W1–W5/G1–G4 records + 30 W6 + 30 W7 + 32 G5).
 
 ---
 
 ## 35.0 How to read this catalogue
 
-This chapter is the **master problem catalogue** for the entire research. Every significant problem discovered across the nine workstreams is listed here with a stable **Problem ID**. IDs are of the form `<workstream>-<number>` (e.g. `W3-018`, `G1-007`). They are the canonical keys used throughout the book: Part III chapters group them by theme, Part IV maps them to existing solutions, and Part VI (this part) consolidates them.
+This chapter is the consolidated problem catalogue for the original nine workstreams (W1–W5, G1–G4). §§35.1–35.9 list those 258 records row by row with a stable **Problem ID**; the pointer table below covers the W6, W7 and G5 records and the later W1–W5/G1–G4 records, which are catalogued in their source files rather than row by row here. Section headings in §§35.1–35.9 retain the original ranges of the rows printed beneath them. IDs are of the form `<workstream>-<number>` (e.g. `W3-018`, `G1-007`, `W6-011`). They are the canonical keys used throughout the book: Part III chapters group them by theme, Part IV maps them to existing solutions, and Part VI (this part) consolidates them.
 
 **Evidence tiers (see KNOWLEDGE_INDEX §6 and each source report):**
 - Problem records follow the structured format: Domain, Lifecycle stage, Problem, Root cause, Evidence, Automation feasibility, AI applicability, Human approval, Confidence, Unanswered questions.
 - Numerical claims are sourced estimates, not audited facts.
 - Confidence is stated per record (Medium/Medium-High/High); no value is invented.
 
-**Counts by workstream:**
+**Counts by workstream** (recomputed 2026-12-15 from primary problem headings in each source file; “row-listed” means printed as a row in §§35.1–35.9):
 
-| Workstream | Count | Focus |
+| Workstream | Row-listed here (original) | Current in source file | Focus |
+|---|---|---|---|
+| W1 Requirements & System Engineering | 18 | 20 | Requirements, architecture, timing, variants, compliance, skills |
+| W2 AUTOSAR Classic/Adaptive & Middleware | 20 | 32 | ARXML, interop, Adaptive maturity, safety, OTA, middleware, skills |
+| W3 Testing & Validation | 38 | 46 | MIL/SIL/PIL/HIL/vehicle, scenario coverage, traceability, compliance |
+| W4 Toolchain & Standards | 30 | 35 | Fragmentation, ARXML, compliance overhead, HIL, CI/CD, cost |
+| W5 Human Skills & AI/Automation | 25 | 29 | Talent gaps, knowledge loss, AI barriers, governance |
+| G1 Semiconductor & Hardware | 35 | 44 | Silicon, MCAL, BSP, memory, power, sensors, obsolescence |
+| G2 Vehicle Domains | 32 | 39 | ADAS, powertrain, EV, chassis, cockpit, networking, zonal, HPC |
+| G3 Cloud, Backend & Fleet | 28 | 28 | OTA orchestration, data volume, latency, privacy, security, fleet |
+| G4 Energy & Thermal | 32 | 32 | SoC/SoH, charging, thermal runaway, energy management |
+| W6 Bootloader & Flash Programming | — (pointer only) | 30 | Bootloader, secure boot, flash programming, OTA update |
+| W7 ASIL, Mixed Criticality & Multicore | — (pointer only) | 30 | ASIL decomposition, mixed criticality, multicore safety |
+| G5 Vehicle Domain Deep-Dive | — (pointer only) | 32 | Middleware, body, powertrain, AD/ADAS, IVI, cockpit, zonal, HPC deep-dives |
+| **Total** | **258 row-listed** | **305 current in W1–W5 + G1–G4; 397 including W6, W7 and G5** | |
+
+**Pointer table — records catalogued in their source files, not row by row in §§35.1–35.9** (139 records = 47 later W1–W5/G1–G4 records + 30 W6 + 30 W7 + 32 G5):
+
+| Record set | Count | Records (source-file links) |
 |---|---|---|
-| W1 Requirements & System Engineering | 18 | Requirements, architecture, timing, variants, compliance, skills |
-| W2 AUTOSAR Classic/Adaptive & Middleware | 20 | ARXML, interop, Adaptive maturity, safety, OTA, middleware, skills |
-| W3 Testing & Validation | 38 | MIL/SIL/PIL/HIL/vehicle, scenario coverage, traceability, compliance |
-| W4 Toolchain & Standards | 30 | Fragmentation, ARXML, compliance overhead, HIL, CI/CD, cost |
-| W5 Human Skills & AI/Automation | 25 | Talent gaps, knowledge loss, AI barriers, governance |
-| G1 Semiconductor & Hardware | 35 | Silicon, MCAL, BSP, memory, power, sensors, obsolescence |
-| G2 Vehicle Domains | 32 | ADAS, powertrain, EV, chassis, cockpit, networking, zonal, HPC |
-| G3 Cloud, Backend & Fleet | 28 | OTA orchestration, data volume, latency, privacy, security, fleet |
-| G4 Energy & Thermal | 32 | SoC/SoH, charging, thermal runaway, energy management |
-| **Total** | **~258** | |
+| W6 Bootloader & Flash Programming | 30 | [W6-001](../W6_bootloader_flash.md#w6-001) … [W6-011](../W6_bootloader_flash.md#w6-011) … [W6-030](../W6_bootloader_flash.md#w6-030) in [W6_bootloader_flash.md](../W6_bootloader_flash.md) |
+| W7 ASIL, Mixed Criticality & Multicore | 30 | [W7-001](../W7_asil_mixed_criticality_multicore.md#w7-001) … [W7-030](../W7_asil_mixed_criticality_multicore.md#w7-030) in [W7_asil_mixed_criticality_multicore.md](../W7_asil_mixed_criticality_multicore.md) |
+| G5 Vehicle Domain Deep-Dive | 32 | [G5-001](../G5_domain_deep_dive.md#g5-001) … [G5-032](../G5_domain_deep_dive.md#g5-032) in [G5_domain_deep_dive.md](../G5_domain_deep_dive.md) |
+| Later W1 records | 2 | [W1-019](../W1_requirements_system.md#w1-019) … [W1-020](../W1_requirements_system.md#w1-020) |
+| Later W2 records | 12 | [W2-021](../W2_autosar_middleware.md#w2-021) … [W2-032](../W2_autosar_middleware.md#w2-032) |
+| Later W3 records | 8 | [W3-039](../W3_testing_validation.md#w3-039) … [W3-046](../W3_testing_validation.md#w3-046) |
+| Later W4 records | 5 | [W4-031](../W4_toolchain_standards.md#w4-031) … [W4-035](../W4_toolchain_standards.md#w4-035) |
+| Later W5 records | 4 | [W5-026](../W5_skills_ai.md#w5-026) … [W5-029](../W5_skills_ai.md#w5-029) |
+| Later G1 records | 9 | [G1-036](../G1_semiconductor_hardware.md#g1-036) … [G1-044](../G1_semiconductor_hardware.md#g1-044) |
+| Later G2 records | 7 | [G2-033](../G2_vehicle_domains.md#g2-033) … [G2-039](../G2_vehicle_domains.md#g2-039) |
+| Later G3 / G4 records | 0 | None — G3 (28) and G4 (32) are unchanged from the row-listed ranges |
 
 ---
 
@@ -377,6 +411,7 @@ This chapter is the **master problem catalogue** for the entire research. Every 
 
 ## 35.11 Coverage and completeness notes
 
+- **Scope (2026-12-15):** this chapter row-lists only the original 258 W1–W5 + G1–G4 records in §§35.1–35.9. It is **not** a row-by-row listing of all 397 records currently in the twelve source files (W1–W7 + G1–G5): the other 139 records — W6 (30), W7 (30), G5 (32) and 47 later W1–W5/G1–G4 records — are covered only by the §35.0 pointer table and are catalogued in their source files. See the editor note at the head of the chapter for the superseded “~258” figure and the recomputed counts.
 - The catalogue is **not** a complete enumeration of every sub-issue; each problem record in the source reports contains contributing factors and unanswered questions that expand the scope.
 - Problem IDs are stable; new problems discovered in future research should be appended with new IDs rather than renumbering.
 - Cross-references in Part III (Chapters 14–22) group these IDs by theme; Part IV (Chapters 23–27) maps them to existing solutions; Part VII concludes.
@@ -386,7 +421,9 @@ This chapter is the **master problem catalogue** for the entire research. Every 
 
 ## 35.12 Problem ID index for this chapter
 
-All IDs listed in §§35.1–35.9: [G1-001](../G1_semiconductor_hardware.md#g1-001)…[G1-035](../G1_semiconductor_hardware.md#g1-035), [G2-001](../G2_vehicle_domains.md#g2-001)…[G2-032](../G2_vehicle_domains.md#g2-032), [G3-001](../G3_cloud_fleet.md#g3-001)…[G3-028](../G3_cloud_fleet.md#g3-028), [G4-001](../G4_energy_thermal.md#g4-001)…[G4-032](../G4_energy_thermal.md#g4-032), [W1-001](../W1_requirements_system.md#w1-001)…[W1-018](../W1_requirements_system.md#w1-018), [W2-001](../W2_autosar_middleware.md#w2-001)…[W2-020](../W2_autosar_middleware.md#w2-020), [W3-001](../W3_testing_validation.md#w3-001)…[W3-038](../W3_testing_validation.md#w3-038), [W4-001](../W4_toolchain_standards.md#w4-001)…[W4-030](../W4_toolchain_standards.md#w4-030), [W5-001](../W5_skills_ai.md#w5-001)…[W5-025](../W5_skills_ai.md#w5-025).
+All IDs row-listed in §§35.1–35.9 (original ranges): [G1-001](../G1_semiconductor_hardware.md#g1-001)…[G1-035](../G1_semiconductor_hardware.md#g1-035), [G2-001](../G2_vehicle_domains.md#g2-001)…[G2-032](../G2_vehicle_domains.md#g2-032), [G3-001](../G3_cloud_fleet.md#g3-001)…[G3-028](../G3_cloud_fleet.md#g3-028), [G4-001](../G4_energy_thermal.md#g4-001)…[G4-032](../G4_energy_thermal.md#g4-032), [W1-001](../W1_requirements_system.md#w1-001)…[W1-018](../W1_requirements_system.md#w1-018), [W2-001](../W2_autosar_middleware.md#w2-001)…[W2-020](../W2_autosar_middleware.md#w2-020), [W3-001](../W3_testing_validation.md#w3-001)…[W3-038](../W3_testing_validation.md#w3-038), [W4-001](../W4_toolchain_standards.md#w4-001)…[W4-030](../W4_toolchain_standards.md#w4-030), [W5-001](../W5_skills_ai.md#w5-001)…[W5-025](../W5_skills_ai.md#w5-025).
+
+Pointer-only IDs (see §35.0 pointer table; catalogued in source files, not row-listed here): [W6-001](../W6_bootloader_flash.md#w6-001)…[W6-011](../W6_bootloader_flash.md#w6-011)…[W6-030](../W6_bootloader_flash.md#w6-030), [W7-001](../W7_asil_mixed_criticality_multicore.md#w7-001)…[W7-030](../W7_asil_mixed_criticality_multicore.md#w7-030), [G5-001](../G5_domain_deep_dive.md#g5-001)…[G5-032](../G5_domain_deep_dive.md#g5-032), [W1-019](../W1_requirements_system.md#w1-019)…[W1-020](../W1_requirements_system.md#w1-020), [W2-021](../W2_autosar_middleware.md#w2-021)…[W2-032](../W2_autosar_middleware.md#w2-032), [W3-039](../W3_testing_validation.md#w3-039)…[W3-046](../W3_testing_validation.md#w3-046), [W4-031](../W4_toolchain_standards.md#w4-031)…[W4-035](../W4_toolchain_standards.md#w4-035), [W5-026](../W5_skills_ai.md#w5-026)…[W5-029](../W5_skills_ai.md#w5-029), [G1-036](../G1_semiconductor_hardware.md#g1-036)…[G1-044](../G1_semiconductor_hardware.md#g1-044), [G2-033](../G2_vehicle_domains.md#g2-033)…[G2-039](../G2_vehicle_domains.md#g2-039).
 
 ---
 

@@ -10,7 +10,7 @@ status: draft
 confidence: needs-verification
 related:
   - {id: W4_toolchain_standards, rel: see-also}
-last_reviewed: "2026-12-06"
+last_reviewed: "2026-12-14"
 ---
 ﻿# Automotive Engineering Toolchain Map
 
@@ -56,7 +56,7 @@ Core thesis: **automotive programmes assemble 10â€“30+ specialised tools th
 
 | Category | Representative tools | Strengths | Limitations | Problems |
 |---|---|---|---|---|
-| Requirements management (ALM) | IBM DOORS / DOORS Next, Siemens Polarion, PTC Codebeamer, Jama Connect, Visure, reqSuite | Traceability modules; compliance workflows; mature in automotive | Legacy UX; steep onboarding; poor APIs; tool-specific data models; fragmented | [W4-006](../W4_toolchain_standards.md#w4-006), [W4-007](../W4_toolchain_standards.md#w4-007), [W1-003](../W1_requirements_system.md#w1-003) |
+| Requirements management (ALM) | Tier-2 DOORS / DOORS Next, Tier-2 Polarion, Tier-2 Codebeamer, Jama Connect, Visure, reqSuite | Traceability modules; compliance workflows; mature in automotive | Legacy UX; steep onboarding; poor APIs; tool-specific data models; fragmented | [W4-006](../W4_toolchain_standards.md#w4-006), [W4-007](../W4_toolchain_standards.md#w4-007), [W1-003](../W1_requirements_system.md#w1-003) |
 | Requirements quality / NLP | (emerging) Trace.Space, AI assistants | Ambiguity detection, drafting | Experimental; not safety-certified | [W1-001](../W1_requirements_system.md#w1-001), [W4-006](../W4_toolchain_standards.md#w4-006) |
 | Change impact | ALM change management modules | Change control boards | Impact not propagated automatically | [W1-005](../W1_requirements_system.md#w1-005), [W1-017](../W1_requirements_system.md#w1-017), [W4-007](../W4_toolchain_standards.md#w4-007) |
 
@@ -65,7 +65,7 @@ Core thesis: **automotive programmes assemble 10â€“30+ specialised tools th
 | Category | Representative tools | Strengths | Limitations | Problems |
 |---|---|---|---|---|
 | MBSE / modelling | Cameo (SysML), Rhapsody, Enterprise Architect, PREEvision, SystemWeaver, MATLAB/Simulink | Model-based architecture; traceability; reuse | Cultural resistance; skill gaps; tool integration; model governance; SysML v2 migration cost | [W1-009](../W1_requirements_system.md#w1-009), [W5-007](../W5_skills_ai.md#w5-007) |
-| Network design / analysis | Vector CANoe, CANalyzer, CANape, ETAS INCA | Bus simulation, measurement, calibration | Manual; tool-specific; network timing not captured in AUTOSAR | [W1-018](../W1_requirements_system.md#w1-018), [W2-007](../W2_autosar_middleware.md#w2-007) |
+| Network design / analysis | Tier-2 CANoe, CANalyzer, CANape, Tier-2 INCA | Bus simulation, measurement, calibration | Manual; tool-specific; network timing not captured in AUTOSAR | [W1-018](../W1_requirements_system.md#w1-018), [W2-007](../W2_autosar_middleware.md#w2-007) |
 | Safety analysis | medini analyze, PREEvision, SCADE | HARA, FMEA, safety case drafting | Manual data entry; evidence assembly manual | [W4-011](../W4_toolchain_standards.md#w4-011), [W4-012](../W4_toolchain_standards.md#w4-012) |
 | Cybersecurity analysis | ThreatGet, TARA tools | Threat modelling | Immature integration with ALM; manual workshops | [W4-014](../W4_toolchain_standards.md#w4-014), [W4-015](../W4_toolchain_standards.md#w4-015) |
 | Timing analysis | Symtavision, AUTOSAR timing extensions | Timing modelling | Research-stage; not integrated into standard toolchains; not certified | [W1-010](../W1_requirements_system.md#w1-010), [W2-004](../W2_autosar_middleware.md#w2-004), [W7-015](../W7_asil_mixed_criticality_multicore.md#w7-015), [W7-017](../W7_asil_mixed_criticality_multicore.md#w7-017) |
@@ -76,42 +76,42 @@ Core thesis: **automotive programmes assemble 10â€“30+ specialised tools th
 |---|---|---|---|---|
 | IDEs / compilers | Eclipse, Visual Studio, IAR Embedded Workbench, Green Hills MULTI, GCC/LLVM | Mature; cross-compilation | Embedded toolchain qualification; safety-qualified variants costly | [W4-020](../W4_toolchain_standards.md#w4-020) |
 | Model-based development | MATLAB/Simulink, Stateflow, Embedded Coder | Code generation; MIL/SIL/PIL | Feature restrictions ([W3-008](../W3_testing_validation.md#w3-008)); model fidelity; unsupported features | [W3-001](../W3_testing_validation.md#w3-001), [W3-002](../W3_testing_validation.md#w3-002), [W3-008](../W3_testing_validation.md#w3-008) |
-| Static analysis | QAC/PRQA, Parasoft, LDRA, Polyspace, PC-lint | MISRA/CERT compliance; defect detection | False positives; undecidable rules; tool disagreement; version churn | [W4-008](../W4_toolchain_standards.md#w4-008), [W4-009](../W4_toolchain_standards.md#w4-009), [W4-010](../W4_toolchain_standards.md#w4-010) |
+| Static analysis | QAC/PRQA, Tier-2, Tier-2, Polyspace, PC-lint | MISRA/CERT compliance; defect detection | False positives; undecidable rules; tool disagreement; version churn | [W4-008](../W4_toolchain_standards.md#w4-008), [W4-009](../W4_toolchain_standards.md#w4-009), [W4-010](../W4_toolchain_standards.md#w4-010) |
 | Code quality / review | SonarQube, Gerrit | General code quality | Not safety-certified; not AUTOSAR-aware | [W4-008](../W4_toolchain_standards.md#w4-008) |
-| Version control | Git, GitLab, GitHub, Bitbucket, Perforce Helix | Collaboration; branching | ARXML merge conflicts; tag reordering noise | [W2-015](../W2_autosar_middleware.md#w2-015), [W4-005](../W4_toolchain_standards.md#w4-005) |
+| Version control | Git, GitLab, GitHub, Bitbucket, Tier-2 Helix | Collaboration; branching | ARXML merge conflicts; tag reordering noise | [W2-015](../W2_autosar_middleware.md#w2-015), [W4-005](../W4_toolchain_standards.md#w4-005) |
 
 ### 2.4 Configuration & engineering data tools (Stage 4)
 
 | Category | Representative tools | Strengths | Limitations | Problems |
 |---|---|---|---|---|
-| AUTOSAR configurators (Classic) | DaVinci Developer/Configurator (Vector), EB tresos Studio (Elektrobit), SystemDesk (dSPACE) | Deep BSW config; code generation | Lock-in; proprietary project formats; high licence cost; vendor-specific | [W4-004](../W4_toolchain_standards.md#w4-004), [W2-005](../W2_autosar_middleware.md#w2-005) |
-| AUTOSAR authoring (Adaptive) | EB corbos, Vector MICROSAR Adaptive, Adaptive toolchains | Service-oriented config | Less mature than Classic; vendor divergence | [W2-003](../W2_autosar_middleware.md#w2-003), [W2-020](../W2_autosar_middleware.md#w2-020) |
+| AUTOSAR configurators (Classic) | DaVinci Developer/Configurator (Tier-2), EB tresos Studio (Tier-2), SystemDesk (Tier-2) | Deep BSW config; code generation | Lock-in; proprietary project formats; high licence cost; vendor-specific | [W4-004](../W4_toolchain_standards.md#w4-004), [W2-005](../W2_autosar_middleware.md#w2-005) |
+| AUTOSAR authoring (Adaptive) | EB corbos, Tier-2 MICROSAR Adaptive, Adaptive toolchains | Service-oriented config | Less mature than Classic; vendor divergence | [W2-003](../W2_autosar_middleware.md#w2-003), [W2-020](../W2_autosar_middleware.md#w2-020) |
 | ARXML editors / parsers | AutoSAR.io, arxml-cli, AutosarFactory, ParseX, ARForge, IAV Kedu | Schema-aware editing; compare | Immature; limited semantic validation; version migration unsupported | [W4-002](../W4_toolchain_standards.md#w4-002), [W4-003](../W4_toolchain_standards.md#w4-003), [W4-005](../W4_toolchain_standards.md#w4-005) |
 | Variant management | PLM variant modules, MATLAB variant blocks, AUTOSAR EvaluatedVariantSet | Variant binding | Tool-specific; no cross-tool consistency checking | [W1-011](../W1_requirements_system.md#w1-011), [W2-011](../W2_autosar_middleware.md#w2-011), [W4-005](../W4_toolchain_standards.md#w4-005), [W7-024](../W7_asil_mixed_criticality_multicore.md#w7-024), [G5-007](../G5_domain_deep_dive.md#g5-007) |
-| RTE generation | Vendor RTE generators (Vector, EB, dSPACE) | Per-ECU RTE generation | Batch; contract phase manual; errors surface late | [W2-012](../W2_autosar_middleware.md#w2-012) |
-| PLM / PDM | Siemens Teamcenter, PTC Windchill, Dassault ENOVIA | Product data, BOM, change management | Covers product data not engineering semantics (ARXML); integration gaps | [W4-024](../W4_toolchain_standards.md#w4-024) |
+| RTE generation | Vendor RTE generators (Tier-2, EB, Tier-2) | Per-ECU RTE generation | Batch; contract phase manual; errors surface late | [W2-012](../W2_autosar_middleware.md#w2-012) |
+| PLM / PDM | Tier-2 Teamcenter, Tier-2 Windchill, Dassault ENOVIA | Product data, BOM, change management | Covers product data not engineering semantics (ARXML); integration gaps | [W4-024](../W4_toolchain_standards.md#w4-024) |
 
 ### 2.5 Integration tools (Stage 5)
 
 | Category | Representative tools | Strengths | Limitations | Problems |
 |---|---|---|---|---|
-| Network analysis / simulation | Vector CANoe, CANalyzer, CANape, ETAS INCA | Multi-bus simulation, measurement | Manual; timing not captured in AUTOSAR | [W1-018](../W1_requirements_system.md#w1-018), [W2-007](../W2_autosar_middleware.md#w2-007) |
+| Network analysis / simulation | Tier-2 CANoe, CANalyzer, CANape, Tier-2 INCA | Multi-bus simulation, measurement | Manual; timing not captured in AUTOSAR | [W1-018](../W1_requirements_system.md#w1-018), [W2-007](../W2_autosar_middleware.md#w2-007) |
 | Integration frameworks | (vendor-specific) | ECU integration | Tool fragmentation; manual data transformation | [W4-001](../W4_toolchain_standards.md#w4-001), [W4-028](../W4_toolchain_standards.md#w4-028) |
-| Gateway configuration | Vector, PREEvision, SystemDesk | Signalâ†”service mapping | Manual; gateway becomes bottleneck/SPOF | [W2-002](../W2_autosar_middleware.md#w2-002), [G5-001](../G5_domain_deep_dive.md#g5-001) |
+| Gateway configuration | Tier-2, PREEvision, SystemDesk | Signalâ†”service mapping | Manual; gateway becomes bottleneck/SPOF | [W2-002](../W2_autosar_middleware.md#w2-002), [G5-001](../G5_domain_deep_dive.md#g5-001) |
 
 ### 2.6 Testing & validation tools (Stage 6)
 
 | Category | Representative tools | Strengths | Limitations | Problems |
 |---|---|---|---|---|
-| Unit / component testing | VectorCAST, Tessy, Parasoft C/C++test, GoogleTest/GoogleMock, LDRA | Automated unit tests; coverage | Informal strategies; weak evidence; tool-specific | [W3-032](../W3_testing_validation.md#w3-032), [W4-029](../W4_toolchain_standards.md#w4-029) |
-| MIL / SIL | MATLAB/Simulink, dSPACE, MathWorks AUTOSAR Blockset | Model-based testing; early validation | Model fidelity; feature restrictions; test reuse gaps | [W3-001](../W3_testing_validation.md#w3-001)..009 |
+| Unit / component testing | VectorCAST, Tessy, Tier-2 C/C++test, GoogleTest/GoogleMock, Tier-2 | Automated unit tests; coverage | Informal strategies; weak evidence; tool-specific | [W3-032](../W3_testing_validation.md#w3-032), [W4-029](../W4_toolchain_standards.md#w4-029) |
+| MIL / SIL | MATLAB/Simulink, Tier-2, Tier-2 AUTOSAR Blockset | Model-based testing; early validation | Model fidelity; feature restrictions; test reuse gaps | [W3-001](../W3_testing_validation.md#w3-001)..009 |
 | PIL | Embedded Coder, target compilers | Reveals compiler/processor faults | Slow; hardware-dependent; not parallelizable | [W3-008](../W3_testing_validation.md#w3-008), [W3-009](../W3_testing_validation.md#w3-009) |
-| HIL | dSPACE (SCALEXIO), NI (VeriStand), OPAL-RT, AVL, Speedgoat | Real-time ECU validation | Cost ~$50k+; ~100â€“200 tests/day; not parallelizable; setup weeks; scarcity | [W3-010](../W3_testing_validation.md#w3-010)..016, [W4-018](../W4_toolchain_standards.md#w4-018), [G5-006](../G5_domain_deep_dive.md#g5-006), [G5-010](../G5_domain_deep_dive.md#g5-010), [G5-014](../G5_domain_deep_dive.md#g5-014), [G5-018](../G5_domain_deep_dive.md#g5-018), [G5-022](../G5_domain_deep_dive.md#g5-022) |
-| vECU / virtual validation | dSPACE VEOS, MathWorks Virtual ECU, Synopsys Silver, QEMU, Renode | Shift-left; early validation | Fidelity gaps; integration friction; no standard | [W3-004](../W3_testing_validation.md#w3-004), [W3-007](../W3_testing_validation.md#w3-007), [W4-019](../W4_toolchain_standards.md#w4-019) |
+| HIL | Tier-2 (SCALEXIO), NI (VeriStand), OPAL-RT, AVL, Speedgoat | Real-time ECU validation | Cost ~$50k+; ~100â€“200 tests/day; not parallelizable; setup weeks; scarcity | [W3-010](../W3_testing_validation.md#w3-010)..016, [W4-018](../W4_toolchain_standards.md#w4-018), [G5-006](../G5_domain_deep_dive.md#g5-006), [G5-010](../G5_domain_deep_dive.md#g5-010), [G5-014](../G5_domain_deep_dive.md#g5-014), [G5-018](../G5_domain_deep_dive.md#g5-018), [G5-022](../G5_domain_deep_dive.md#g5-022) |
+| vECU / virtual validation | Tier-2 VEOS, Tier-2 Virtual ECU, Synopsys Silver, QEMU, Renode | Shift-left; early validation | Fidelity gaps; integration friction; no standard | [W3-004](../W3_testing_validation.md#w3-004), [W3-007](../W3_testing_validation.md#w3-007), [W4-019](../W4_toolchain_standards.md#w4-019) |
 | Test management / traceability | Polarion, Codebeamer, Jama, ALM suites | Requirement-to-test links | Horizontal (MILâ†”SILâ†”HIL) traceability lacking | [W3-023](../W3_testing_validation.md#w3-023), [W4-007](../W4_toolchain_standards.md#w4-007) |
-| Scenario databases / simulation | CARLA, MetaDrive, ASAM OpenSCENARIO, OpenDRIVE, OSI | ADAS/ADS scenario testing | Nondeterminism (43.6% flaky in CARLA); scenario reuse unsafe; coverage unknown | [W3-018](../W3_testing_validation.md#w3-018), [W3-019](../W3_testing_validation.md#w3-019), [W3-020](../W3_testing_validation.md#w3-020), [W4-017](../W4_toolchain_standards.md#w4-017) |
+| Scenario databases / simulation | CARLA, MetaDrive, ASAM OpenSCENARIO, OpenDRIVE, OSI | ADAS/ADS scenario testing | Nondeterminism (31.3% flaky in CARLA; corrected from 43.6% per DATA_VERIFY.md - 40/128 scenarios); scenario reuse unsafe; coverage unknown | [W3-018](../W3_testing_validation.md#w3-018), [W3-019](../W3_testing_validation.md#w3-019), [W3-020](../W3_testing_validation.md#w3-020), [W4-017](../W4_toolchain_standards.md#w4-017) |
 | Test scheduling / lab ops | test.guide, PulseMo, SYNECT, HELIUM | Bench scheduling, utilization | Fragmented; manual; integration effort | [W3-016](../W3_testing_validation.md#w3-016), [W4-018](../W4_toolchain_standards.md#w4-018) |
-| Fault injection | (vendor-specific), dSPACE, NI | Robustness testing | Manual, expertise-dependent, incomplete models | [W3-033](../W3_testing_validation.md#w3-033) |
+| Fault injection | (vendor-specific), Tier-2, NI | Robustness testing | Manual, expertise-dependent, incomplete models | [W3-033](../W3_testing_validation.md#w3-033) |
 
 ### 2.7 Vehicle-level validation tools (Stage 7)
 
@@ -146,15 +146,15 @@ Core thesis: **automotive programmes assemble 10â€“30+ specialised tools th
 
 | Tools | Coverage | Gap |
 |---|---|---|
-| Siemens Teamcenter, PTC Windchill, Dassault ENOVIA (PLM) | Product data, BOM, change management, manufacturing | Does not cover engineering semantics (ARXML); integration with engineering-data layer weak ([W4-024](../W4_toolchain_standards.md#w4-024)) |
-| IBM DOORS/DOORS Next, Siemens Polarion, PTC Codebeamer, Jama Connect (ALM) | Requirements, traceability, test management | Legacy UX; poor APIs; fragmented; no semantic validation of links; cross-tool links brittle ([W4-006](../W4_toolchain_standards.md#w4-006), [W4-007](../W4_toolchain_standards.md#w4-007)) |
+| Tier-2 Teamcenter, Tier-2 Windchill, Dassault ENOVIA (PLM) | Product data, BOM, change management, manufacturing | Does not cover engineering semantics (ARXML); integration with engineering-data layer weak ([W4-024](../W4_toolchain_standards.md#w4-024)) |
+| Tier-2 DOORS/DOORS Next, Tier-2 Polarion, Tier-2 Codebeamer, Jama Connect (ALM) | Requirements, traceability, test management | Legacy UX; poor APIs; fragmented; no semantic validation of links; cross-tool links brittle ([W4-006](../W4_toolchain_standards.md#w4-006), [W4-007](../W4_toolchain_standards.md#w4-007)) |
 
 ### 3.2 CI/CD and DevOps
 
 | Tools | Coverage | Gap |
 |---|---|---|
 | Jenkins, GitLab CI, GitHub Actions (generic) | Build, test automation | Unsuitable for safety-critical embedded: tool qualification, reproducibility, HIL-in-CI, cross-compilation ([W4-020](../W4_toolchain_standards.md#w4-020)) |
-| Safety-qualified variants | LDRA CI, IAR embedded CI/CD, Parasoft CI | Safety-qualified pipelines | Qualification burden; HIL integration; cost ([W4-020](../W4_toolchain_standards.md#w4-020)) |
+| Safety-qualified variants | Tier-2 CI, IAR embedded CI/CD, Tier-2 CI | Safety-qualified pipelines | Qualification burden; HIL integration; cost ([W4-020](../W4_toolchain_standards.md#w4-020)) |
 | Containerisation | Docker, Kubernetes | Environment reproducibility | Not standard in embedded/safety; tool qualification of containers unresolved (W4-020) |
 
 ### 3.3 Standards & compliance tooling
@@ -212,7 +212,7 @@ Core thesis: **automotive programmes assemble 10â€“30+ specialised tools th
 
 | Constraint | Detail | Problems |
 |---|---|---|
-| Licensing cost | DaVinci/EB tresos/SystemDesk seats expensive; HIL benches ~$50k+; toolchain bundles (Vector, ETAS, dSPACE) | [W4-004](../W4_toolchain_standards.md#w4-004), [W4-027](../W4_toolchain_standards.md#w4-027) |
+| Licensing cost | DaVinci/EB tresos/SystemDesk seats expensive; HIL benches ~$50k+; toolchain bundles (Tier-2, Tier-2, Tier-2) | [W4-004](../W4_toolchain_standards.md#w4-004), [W4-027](../W4_toolchain_standards.md#w4-027) |
 | Infrastructure | HIL lab space, benches, maintenance; cloud HIL latency/cyber/compliance | [W4-018](../W4_toolchain_standards.md#w4-018), [W3-015](../W3_testing_validation.md#w3-015) |
 | Training / onboarding | Weeksâ€“months per tool; single-person expertise risk; vendor-specific skills not transferable | [W4-022](../W4_toolchain_standards.md#w4-022), [W5-011](../W5_skills_ai.md#w5-011), [W5-013](../W5_skills_ai.md#w5-013) |
 | Procurement | Vendor lock-in; supplier mandates; M&A inheriting disparate stacks | [W4-001](../W4_toolchain_standards.md#w4-001), [W4-023](../W4_toolchain_standards.md#w4-023) |
@@ -228,10 +228,10 @@ Core thesis: **automotive programmes assemble 10â€“30+ specialised tools th
 Stage 0 Strategy        : PLM (Teamcenter/Windchill), portfolio tools
 Stage 1 Requirements    : ALM (DOORS/Polarion/Codebeamer/Jama), AI assistants (exp.)
 Stage 2 Architecture    : MBSE (Cameo/Rhapsody/PREEvision/SystemWeaver), CANoe, medini, ThreatGet, Symtavision
-Stage 3 Development     : IDEs (Eclipse/IAR/GHS), Simulink, static analysis (QAC/Parasoft/LDRA/Polyspace), Git
+Stage 3 Development     : IDEs (Eclipse/IAR/GHS), Simulink, static analysis (QAC/Tier-2/Tier-2/Polyspace), Git
 Stage 4 Configuration   : DaVinci, EB tresos, SystemDesk, arxml-cli/ARForge, PLM variants
 Stage 5 Integration     : CANoe/CANalyzer, integration frameworks, gateway config tools
-Stage 6 Testing         : VectorCAST/Tessy, Simulink/dSPACE, HIL (dSPACE/NI/OPAL-RT/AVL), vECU (VEOS/Silver), test.guide/PulseMo, CARLA/MetaDrive
+Stage 6 Testing         : VectorCAST/Tessy, Simulink/Tier-2, HIL (Tier-2/NI/OPAL-RT/AVL), vECU (VEOS/Silver), test.guide/PulseMo, CARLA/MetaDrive
 Stage 7 Vehicle valid.  : Fleet mgmt (CONiX.tfs), track/chamber instrumentation, scenario DBs
 Stage 8 Compliance      : medini/PREEvision/SCADE, TARA tools, ALM reporting, tool qualification
 Stage 9 Release/Prod    : Jenkins/GitLab/GitHub Actions (or safety-qualified), flashing, EOL
@@ -364,91 +364,19 @@ Stage 10 Field          : UDS/DoIP diagnostics, telematics, OTA platforms, field
 - W7 (ASIL & Mixed-Criticality) - 30 records [W7-001](../W7_asil_mixed_criticality_multicore.md#w7-001)..[W7-030](../W7_asil_mixed_criticality_multicore.md#w7-030); G5 (Vehicle-Domain Deep Dive) - 32 records [G5-001](../G5_domain_deep_dive.md#g5-001)..[G5-032](../G5_domain_deep_dive.md#g5-032).
 - W1, W2, W3 â€” cross-referenced tool limitations.
 - DOMAIN_MAP.md (domains, ECUs, networks, standards, stakeholders).
-- Vendor documentation: dSPACE, Vector, ETAS, Elektrobit, MathWorks, Parasoft, LDRA, Perforce/PRQA, PTC, Siemens, IBM, MathWorks, Synopsys, IPG, AVL, OPAL-RT, NI, Aliaro, Renault.
+- Vendor documentation: Tier-2, Tier-2, Tier-2, Tier-2, Tier-2, Tier-2, Tier-2, Tier-2/PRQA, Tier-2, Tier-2, Tier-2, Tier-2, Synopsys, IPG, AVL, OPAL-RT, NI, Aliaro, Renault.
 - Standards: AUTOSAR, ISO 26262, ASPICE, ISO/SAE 21434, UNECE, MISRA, ASAM.
 
 ---
 
-## G6–G11 Tool Mapping
+> Editor note (2026-12-14): The former G6-G11 tool-category rows were removed because their Gx IDs collided with the canonical G6-G11 problem records.
 
-| ID | Tool Category | Design | Verification | HIL | PMIC Characterisation | Semiconductor-to-Vehicle Integration |
-|---|---|---|---|---|---|---|
-| G6-045 | Semiconductor CDD tools | Commercial vendor platforms | Limited cross-partition validation | N/A | N/A | CDD schema compliance checking |
-| G6-046 | Semiconductor CDD tools | ARXML model validation | Semantic diff tools | N/A | N/A | Cross-partition consistency |
-| G6-047 | BCM design tools | ECU configuration suites | I/O abstraction verification | N/A | N/A | Pinmap-to-physical mapping |
-| G6-048 | PMIC design tools | Power domain simulators | Power-state verification | N/A | HSM/crypto validation | Power integrity sign-off |
-| G6-049 | Zonal design tools | E/E architecture tools | Zone-level FFI analysis | N/A | N/A | Power/bridge budget checks |
-| G6-050 | Zonal design tools | Cross-domain interference | Worst-case I/O storm | N/A | N/A | Update coupling analysis |
-| G6-051 | Update tools | A/B partition managers | Partial-update verification | N/A | N/A | Dependency-graph checks |
-| G6-052 | Update tools | Rollback policy enforcement | Campaign consistency | N/A | N/A | Semantic compatibility |
-| G6-053 | Verification tools | Mixed-criticality FFI suites | Interference stress testing | N/A | N/A | Cross-domain test coverage |
-| G6-054 | Compliance tools | ISO 26262/21434 evidence | Qualification kits | N/A | N/A | Traceability mapping |
-| G6-055 | HIL tools | Semiconductor-in-the-loop | Real-time validation | Target ECU | N/A | Integration test harness |
+## G6-G11 records
 
-| G7-010 | Zonal tools | Zone-level requirement sets | Cross-domain timing | FFI test cells | Power-domain validation | Update rollout scripts |
-| G7-011 | Update tools | A/B packaging managers | Rollback graphs | Zonal HIL | Bootloader fallback | Cross-zone dependency |
-| G7-012 | HIL tools | Mixed-criticality campaigns | WCET stress tests | Multi-core HIL | Interference measurement | Semiconductor-in-the-loop |
-| G7-013 | Validation tools | Cabinet-level test | Sensor injection | Real vehicle | Attestation evidence | Semiconductor validation |
-| G7-014 | Compliance tools | Type-argument packages | Safety case documents | Evidence bundles | FFI certification | Type-approval packages |
-| G7-015 | Production tools | Flash programming | EOL testing | Production HIL | Secure boot enablement | Manufacturing traceability |
-| G7-016 | OTA tools | Update packages | Campaign atomicity | Fleet verification | Secure boot verification | OTA rollout control |
-| G7-017 | Compliance tools | FFI evidence packages | Safety argument docs | Test evidence | Attestation records | Regulatory submission |
-| G7-018 | Package tools | Configuration signing | Variant combinations | Start-up tests | Key lifecycle management | Release decision gating |
-| G7-018 | Release tools | Jenkins/GitLab pipelines | Integration gates | Deployment pipelines | Key derivation workflows | Fleet-wide update control |
-| G7-019 | EOL tools | Production programmers | End-of-line testing | Flash verification | Manufacturing test | EOL finalisation |
-| G7-020 | Field tools | OTA platform monitoring | Telematics data | Field HIL | Key lifecycle tracking | Fleet analytics |
+G6-G11 problem records are listed in [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md).
+Ranges: [G6-001](../KNOWLEDGE_INDEX.md#g6-001)..045, [G7-001](../KNOWLEDGE_INDEX.md#g7-001)..010, [G8-001](../KNOWLEDGE_INDEX.md#g8-001)..024, [G9-001](../KNOWLEDGE_INDEX.md#g9-001)..006, [G10-001](../KNOWLEDGE_INDEX.md#g10-001)..015, [G11-001](../KNOWLEDGE_INDEX.md#g11-001)..008.
+Tool-category rows reusing these IDs were removed because they conflicted with the problem-record IDs in KNOWLEDGE_INDEX.md.
 
-| G8-024 | Middleware tools | Service mesh config | E2E protection profiles | Network validation | Diagnostics config | Interface contract checks |
-| G8-025 | Interface tools | RTE contract generation | Version consistency checks | Trigger map verification | Calibration binding | Vehicle contract dashboards |
-| G8-026 | Timing tools | Schedule analysis | Interference-channel checklist | Real-time deadline monitoring | Power budget analysis | Cross-domain timing arbitration |
-| G8-027 | Bootloader tools | Safe self-update design | Recovery mode testing | Dual-bank verification | HSM monotonic counters | Recovery path validation |
-| G8-028 | Universal flash tools | Vendor-independent interface | Memory-map verification | Boundary checks in CI | Rollback policy standardisation | Universal flash tool interface |
-| G8-028 | Safety tools | Bootloader safety patterns | Evidence automation | Safety case templates | Doc automation | Mandatory for interface changes |
-| G8-029 | Compliance tools | ISO 26262 processes | ASPICE safety case | V&V evidence | Bootloader safety patterns | Mandatory for safety |
-| G8-030 | Documentation tools | Safety case templates | Evidence automation | Doc generation | Bootloader docs | Mandatory for safety |
-| G8-031 | Test tools | Power-fault test plans | Automated injection | Power emulation | Write-budget correlation | Reliability targets |
-| G8-031 | Analysis tools | Verification depth | Performance trade-off | Verification depth | Performance trade-off | For safety |
-| G8-032 | Calibration tools | Version binding | Automated image binding | Calibration-image versioning | Safety-relevant calibration | For safety-relevant calibration |
-| G8-033 | Test coverage tools | Test plan template | Coverage tracking | XiL/HIL coverage | Write-budget per ECU | For reliability targets |
-| G8-034 | Safety evidence tools | Cost of late rework | vECU acceptance | Cost quantification | vECU acceptance | For process |
-
-| G9-006 | Test tools | Test plan template | Coverage tracking | XiL/HIL coverage | Write-budget per ECU | For reliability targets |
-| G9-007 | Validation tools | Mixed-criticality XiL/HIL | Interference stress suites | Multi-core HIL | Interference measurement | Cross-domain test coverage |
-| G9-008 | Compliance tools | Type-approval packages | Safety case documents | Evidence bundles | FFI certification | Type-approval evidence |
-| G9-008 | Verification tools | E2E protection checks | Deadline/freshness monitoring | Profile consistency | FFI evidence tracing | Coverage-gap flags |
-| G9-009 | Documentation tools | Safety case templates | Evidence automation | Doc generation | FFI evidence tracing | Sign-off requirement |
-| G9-010 | Compliance tools | ISO 26262/21434 evidence | Qualification-scope traceability | FFI regression tests | Qualification-scope traceability | For all FFI claims |
-| G9-011 | Documentation tools | Change-classification gate | Pinned model+map+calibration bill | Regression-suite enforcement | Behavioural-delta summariser | Approval authority |
-| G9-012 | Test fleet tools | Management and scheduling | Vehicle availability | Test fleet instrumentation | Post-sale defect remediation | Campaign risk prediction |
-| G9-013 | Field tools | OTA platform monitoring | Telematics data analysis | Field analytics | Key lifecycle tracking | Post-production validation |
-| G9-014 | Field tools | Callback and recall campaigns | Defect analysis | Returned vehicle analysis | Warranty/recall process | Post-sale defect remediation |
-| G9-015 | Lifecycle tools | Last-time-buy coordination | ECN tracking | Obsolete-part management | EOL part sourcing | Last-time-buy procurement |
-| G9-016 | Lifecycle tools | End-of-life management | Obsolescence mitigation | EOL planning | Part sourcing | ECN and last-time-buy coordination |
-
-| G10-015 | Compliance tools | PMIC characterization suites | Safety manuals | Interference test suites | PMIC safety manuals | For all FFI claims and hypervisor qualification |
-| G10-016 | Compliance tools | ISO 26262/21434 evidence | Qualification kits | Interference regression tests | Qualification-scope traceability | For all FFI claims and hypervisor qualification |
-| G10-017 | Documentation tools | Change-classification gate | Behavioural-delta summariser | Regression-suite enforcement | Behavioural-delta summariser | Approval authority |
-| G10-018 | Compliance tools | Type-approval and certification | Workflow gating | Integration gates | Key derivation workflows | Fleet-wide update control |
-| G10-019 | Production tools | PMIC field programming | EOL testing | Flash verification | Manufacturing test | EOL finalisation |
-| G10-020 | OTA tools | Update compliance monitoring | Telematics data | Field analytics | Key lifecycle tracking | Fleet analytics |
-| G10-021 | FFI tools | Production configuration analysis | Interference testing | Production HIL | Production configuration | For FFI claims |
-| G10-022 | Traceability tools | Qualification-scope traceability | Configuration diffusion | Campaign risk prediction | Log-volume anomaly detection | Campaign-risk prediction |
-| G10-022 | Field tools | Field analytics and anomaly detection | Returned vehicle analysis | Warranty/recall process | Post-sale defect remediation | Post-sale defect remediation |
-| G10-023 | Field tools | Field analytics and anomaly detection | Returned vehicle analysis | Warranty/recall process | Post-sale defect remediation | Post-sale defect remediation |
-| G10-024 | OTA tools | Platform security and update governance | Firmware validation | OTA platform security | Key lifecycle tracking | OTA platform security |
-| G10-025 | Lifecycle tools | End-of-life and regulatory re-certification | Part sourcing | EOL planning | Part sourcing | EOL and regulatory re-certification |
-
-| G11-008 | Semiconductor roadmap tools | Roadmap alignment with CDD | Schema governance | Version mapping | ESD protection mapping | Roadmap-consistency checks |
-| G11-009 | CDD governance tools | Schema governance and versioning | Cross-project consistency | CDD version mapping | Governance policy enforcement | Cross-project CDD governance |
-| G11-010 | PMIC certification tools | Safety/ESD mapping to ISO 26262/21434 | Safety manuals | Interference test suites | PMIC safety manuals | For all FFI claims and hypervisor qualification |
-| G11-011 | CDD governance gap tools | Cross-project CDD governance gap | Policy enforcement | Cross-project consistency | Governance policy enforcement | Cross-project CDD governance |
-| G11-012 | Zonal consolidation tools | Zonal controller software consolidation | Dependency analysis | A/B update validation | Power-domain consolidation | Consolidation dependency graphs |
-| G11-013 | A/B update tools | Partial update semantic compatibility | Rollback test matrices | Package graphs | Dependency manifests | Partial-update/rollback test matrices |
-| G11-014 | OTA campaign tools | Rollback and campaign consistency | Atomicity/rollback tests | Logging-budget enforcement | Campaign gates | Image-compatibility matrices |
-| G11-015 | Mixed-criticality FFI tools | FFI validation gaps | Interference path analysis | Stress test suites | Interference evidence tracing | Gap analysis between interference catalogue and executed cases |
-| G11-016 | Obsolescence tools | Semiconductor obsolescence impact assessment | Last-time-buy planning | EOL part sourcing | EOL part sourcing | Last-time-buy procurement and ECU redesign |
-| G11-017 | Test infrastructure tools | Test infrastructure for cross-domain validation | XiL/HIL coverage | Test infrastructure | Test infrastructure | Test infrastructure for cross-domain validation |
-| G11-018 | Lifecycle tools | Last-time-buy, obsolescence, and EOL coordination | ECN tracking | EOL planning | Part sourcing | ECN and last-time-buy coordination |
 *End of toolchain_map.md â€” Automotive Engineering Toolchain Map (Artefact #5).*
 
 ---

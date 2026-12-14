@@ -1,3 +1,16 @@
+---
+id: W1_requirements_system
+title: "W1 — Requirements Engineering and System Engineering/Architecture"
+type: report
+summary: "Requirements engineering (RE) and system engineering (SE) in automotive software are characterised by:"
+layer: process-tooling
+tags: [process/requirements, process/traceability, process/supplier, autosar/arxml]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # W1 — Requirements Engineering and System Engineering/Architecture
 
 **Workstream:** W1 (Requirements & System Engineering)  
@@ -79,7 +92,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Lifecycle stage:** All (requirements → design → code → test)
 - **Problem:** Traceability is mandated by ISO 26262/ASPICE but creating and maintaining links is cumbersome; engineers fear creating wrong links, so often no links are created; links go stale after changes.
 - **Root cause:** Manual linking cost; tool friction; change propagation not automated.
-- **Evidence:** CEUR traceability paper (automated traceability between requirements and AUTOSAR models) notes engineers often create no trace links because of fear of wrong links. Visure, mgtechsoft, Wind River blogs document fragmented toolchains and manual processes. SodiusWillert/DOORS integration notes.
+- **Evidence:** CEUR traceability paper (automated traceability between requirements and AUTOSAR models) notes engineers often create no trace links because of fear of wrong links. Visure, mgtechsoft, Tier-2 blogs document fragmented toolchains and manual processes. SodiusWillert/DOORS integration notes.
 - **Tool limitations:** Links stored but not semantically validated; cross-domain (ML models, datasets, ODDs) traceability is harder (Habibullah 2024).
 - **Impact:** Compliance evidence gaps; audit findings; recall risk.
 - **Existing solutions:** Polarion/Codebeamer/Jama traceability modules; automated traceability research (CEUR).
@@ -148,7 +161,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Lifecycle stage:** Architecture and integration
 - **Problem:** Interface definitions ambiguous, allowing different interpretations; requirements/interfaces change mid-development; suppliers may not receive updates; no single source of truth for interfaces.
 - **Root cause:** Distributed development by many teams; lack of interface governance authority; proprietary formats.
-- **Evidence:** LinkedIn SE article (unstable interfaces); BMW DATE paper (precise interface description prerequisite for integration; standardized BSW simplifies); SemiEngineering E/E architecture complexity.
+- **Evidence:** LinkedIn SE article (unstable interfaces); OEM DATE paper (precise interface description prerequisite for integration; standardized BSW simplifies); SemiEngineering E/E architecture complexity.
 - **Impact:** Mismatched interfaces; integration failures; over-engineering (oversized ECUs, redundant sensors).
 - **Existing solutions:** AUTOSAR standardized interfaces; ICDs; ARXML interface descriptions.
 - **Why insufficient:** AUTOSAR standardizes BSW not application interfaces; ARXML drift; ICDs not enforced.
@@ -267,7 +280,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Lifecycle stage:** All
 - **Problem:** ISO 26262, ASPICE, ISO/SAE 21434, ISO 21448 (SOTIF), ISO 24089, ISO/PAS 8800, UNECE R155/R156, MISRA create large documentation/evidence burden; overlap and cross-references are complex; ISO 26262 Ed.3 adds SOTIF/AI cross-references.
 - **Root cause:** Multiple standards with overlapping scopes; safety + cybersecurity + AI governance; OEM-specific interpretations.
-- **Evidence:** mgtechsoft compliance landscape; SRES ISO 26262 Ed.3 (cross-references to SOTIF, ISO/PAS 8800); Automotive IQ ISO 26262 guide; Ansys/Parasoft.
+- **Evidence:** mgtechsoft compliance landscape; SRES ISO 26262 Ed.3 (cross-references to SOTIF, ISO/PAS 8800); Automotive IQ ISO 26262 guide; Tier-2/Tier-2.
 - **Impact:** Administrative overhead; slower release; evidence gaps.
 - **Existing solutions:** Integrated compliance tooling (Visure FMEA integration); ASPICE assessments.
 - **Why insufficient:** Overlap not eliminated; tailoring is organisation-specific; AI governance emerging.
@@ -301,7 +314,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Lifecycle stage:** Architecture, integration, validation
 - **Problem:** Shift from distributed ECUs to zonal/centralised HPC introduces mixed-criticality integration on shared compute, resource allocation/scheduling, redundancy/fault tolerance, thermal/power management, cybersecurity, and supplier ecosystem disruption; "thinking vs acting" separation.
 - **Root cause:** Consolidation of functions onto fewer powerful computers; need for virtualisation; new failure modes (single point of failure).
-- **Evidence:** Promwad 2025 (redundancy critical; heat/power; single processor failure risk); Accelerat 2025 (mixed-criticality integration, cybersecurity, runtime reliability); Frontiers 2025 (resource allocation, scheduling); ArXiv 2412.01840 (heat management, ECU integration, cybersecurity); Bosch (thinking/acting separation); McKinsey 2026 market outlook (zonal/central computing).
+- **Evidence:** Tier-2 2025 (redundancy critical; heat/power; single processor failure risk); Accelerat 2025 (mixed-criticality integration, cybersecurity, runtime reliability); Frontiers 2025 (resource allocation, scheduling); ArXiv 2412.01840 (heat management, ECU integration, cybersecurity); Tier-1 (thinking/acting separation); Tier-2 2026 market outlook (zonal/central computing).
 - **Impact:** New failure modes; cost; validation complexity; supplier renegotiation.
 - **Existing solutions:** Virtualisation, hypervisors, zonal ECUs, service-oriented architecture (SOA).
 - **Why insufficient:** Virtualisation overhead; SOA portability limited (Tieto 2025: apps still platform-specific); standards evolving.
@@ -345,6 +358,68 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - **Confidence:** Medium.
 - **Unanswered questions:** Prevalence of network timing violations in production.
 
+<a id="w1-019" name="w1-019"></a>
+### W1-019 — Requirement duplication and inconsistency between parallel safety and cybersecurity analyses
+
+- **Domain:** Requirements engineering / functional safety and cybersecurity interface
+- **Lifecycle stage:** Concept phase (item definition, hazard/threat analysis, safety and cybersecurity concepts)
+- **Problem description:** Functional safety analysis (HARA, under ISO 26262) and cybersecurity analysis (TARA, under ISO/SAE 21434) are typically run by different teams, with different methods, scopes and risk scales, yet both produce requirements on the same item elements. The result is duplicated requirements for the same scenario, mutual inconsistency between the two requirement sets, and safety/cybersecurity requirements that are allocated to elements late or stated in a form that is not testable. Safety and cybersecurity requirements are largely non-functional constraints on behaviour under failure or attack, so if the functional/non-functional distinction and the allocation to a responsible element are not made early, downstream teams cannot verify them and contradictions surface only at integration or assessment.
+- **Actual engineering scenario:** A safety team runs a HARA centred on item functions and malfunctions, while a cybersecurity team runs a TARA centred on assets and attack paths for the same item, starting from separate item/asset definitions. The safety concept allocates redundant monitoring requirements to an element; the cybersecurity concept, aiming to minimise the assets at risk on that same element, restricts its exposed interfaces. Overlapping loss scenarios receive different identifiers and non-comparable ratings (safety integrity level vs. security risk level), and near-duplicate requirements accumulate in different requirement sets. The conflict is discovered late, when neither requirement can be verified as written because the element allocation and the intended constraint were never jointly fixed.
+- **Who experiences:** Functional safety engineers, cybersecurity engineers, systems architects, requirements engineers at OEM and Tier-1 level, and assessors reviewing both concepts.
+- **Root cause:** Organisational and methodological separation: HARA focuses on item functions whereas TARA addresses cybersecurity assets, which prevents alignment; concept development then lacks significant synergies because the two analyses start from differing inputs and distinct scopes. Limited information sharing between the teams leads to duplication of effort and conflicting information, and differing analytical methods make the results hard to harmonise.
+- **Contributing factors:** Separate item/asset identification in the two analyses; different risk parameters and rating scales; both standards still require their own work products for independent submissions, so some parallel documentation is mandated rather than accidental; cybersecurity engineering being layered onto safety-centric processes (see [W1-014](W1_requirements_system.md#w1-014)).
+- **Technical limitations:** No widely adopted unified model that represents functions, assets, hazards and threats on the same elements; risk levels from the two analyses are not directly comparable without an explicit mapping; requirements written as intended solutions rather than testable constraints cannot be verified against the allocated element.
+- **Human skill limitations:** Shortage of engineers competent in both functional safety and cybersecurity; conflicts are recognised only if reviewers from both disciplines examine the same artefacts.
+- **Tool limitations:** Requirements and modelling tools store the two requirement sets in separate silos; cross-set duplicate/conflict detection is not a standard feature, and a shared item definition is not enforced.
+- **Process limitations:** Parallel processes with separate reviews and sign-offs; no mandatory joint concept review where allocation, duplication and conflicts must be resolved before downstream decomposition.
+- **Frequency/severity:** Structural wherever ISO 26262 and ISO/SAE 21434 both apply to the same item and are executed by separate teams; prevalence and cost are not quantified in the sources reviewed.
+- **Time/cost impact:** Not quantified in the sources reviewed. The cited literature argues that identifying safety and security requirements early (concept phase) avoids costly rework when design flaws are discovered later, implying that late discovery of duplicated/contradictory requirements is expensive.
+- **Downstream effects:** Duplicated verification effort; contradictory requirements passed to Tier-1/Tier-2 suppliers; untestable requirements; late concept rework and assessment findings when the safety and cybersecurity concepts are first reviewed together.
+- **Existing solutions:** Safety/security co-analysis approaches that merge hazard and threat analysis into one process with a unified risk assessment mapped to both the safety integrity level and the security risk level; model-based methods that integrate both concepts in a single concept-phase method in a systems-modelling environment, with a shared item definition and explicit allocation of each requirement to item elements.
+- **Why insufficient:** The proposed methods are research-stage and validated on example systems rather than production programmes; they are confined to the concept phase; separate standard-mandated work products remain necessary, limiting how much duplication can be removed; a unified risk matrix is a reference that different teams may tailor differently, so harmonisation is not automatic.
+- **Potential improvement areas:** Shared item definition covering both functions and assets; synchronised information flow between the two analyses from the start; explicit duplicate/conflict detection across the two requirement sets; early allocation of every safety and cybersecurity requirement to a responsible element, stated as a testable constraint with its functional or non-functional nature made explicit; a maintained mapping between the two risk scales.
+- **Automation feasibility:** Medium for duplicate detection, cross-set linking and allocation-completeness checks; low for resolving genuine conflicts, which require engineering judgement.
+- **AI applicability:** Medium for clustering near-duplicate requirements and flagging candidate conflicts for human review; low for autonomous resolution or sign-off of safety/security requirements.
+- **Human approval requirements:** High — conflicts, allocations and risk ratings for safety- and security-relevant requirements require approval by the responsible safety and cybersecurity engineers.
+- **Evidence/sources:**
+  - Li et al., "Complying with ISO 26262 and ISO/SAE 21434: A Safety and Security Co-Analysis Method for Intelligent Connected Vehicle," *Sensors* 2024, 24(6), 1848 (published 13 March 2024). https://www.mdpi.com/1424-8220/24/6/1848 — also available via PMC: https://pmc.ncbi.nlm.nih.gov/articles/PMC10975927/
+  - Nolte et al., "Designing a Method for Identifying Functional Safety and Cybersecurity Requirements Utilizing Model-Based Systems Engineering," *Applied System Innovation* 2025, 8(2), 45 (published 31 March 2025). https://www.mdpi.com/2571-5577/8/2/45
+  - TODO(author): A source described as an MDPI *Systems* HARA/TARA conflict paper dated 2024-12-20 could not be verified (no matching article found in that journal on that date); confirm the intended citation before relying on it. The two sources above were verified directly and cover the same problem.
+- **Related records:** [W1-020](W1_requirements_system.md#w1-020) (conflict resolution in the combined concept); [W1-014](W1_requirements_system.md#w1-014) (standards fragmentation and compliance overlap); [W4-011](W4_toolchain_standards.md#w4-011) (ISO 26262 documentation overhead); [W4-014](W4_toolchain_standards.md#w4-014) (ISO/SAE 21434 integration cost, parallel requirement sets).
+- **Confidence:** Medium-High for the problem mechanism (two independent peer-reviewed method papers describe the same duplication/conflict pattern); Medium for prevalence and cost, which remain unquantified.
+- **Unanswered questions:** How prevalent are duplicated/contradictory safety and cybersecurity requirements in production programmes, and what do they cost? How often are conflicts detected at concept review versus integration or assessment? Has any co-analysis method been validated in production, and with what measured benefit? Who owns the trade-off decision when the two concepts conflict?
+
+<a id="w1-020" name="w1-020"></a>
+### W1-020 — Safety and cybersecurity requirement conflicts are not resolved by independent sign-off (fail-safe vs. fail-secure, encryption latency vs. hard-real-time)
+
+- **Domain:** Requirements engineering / functional safety and cybersecurity interface
+- **Lifecycle stage:** Concept phase through technical concept (safety and cybersecurity concepts, requirement allocation, timing budgeting)
+- **Problem description:** Safety and cybersecurity requirements on the same function can pull in opposite directions, yet they are typically reviewed and signed off independently. Characteristic tensions include: reacting to a fault by entering a safe state (fail-safe behaviour, e.g. shutting down, degrading or ignoring inputs) versus refusing unauthorised or unauthenticated interaction (fail-secure behaviour, e.g. keeping control locked down); adding redundancy and monitoring for safety versus minimising exposed assets and interfaces for security; and adding encryption/authentication for security versus meeting hard-real-time latency deadlines for safety functions. Without a combined concept and an explicit, recorded resolution of each conflict, each discipline can sign off its own requirements while the combined design satisfies neither.
+- **Actual engineering scenario:** A control function must react within a strict deadline and enter a safe state when communication is lost or implausible. The cybersecurity concept requires authenticated, encrypted communication on the same path. On loss of valid communication the two concepts demand opposite reactions — degrade to the safe state promptly, or refuse all unauthenticated commands and stay locked down — and the cryptographic processing adds latency and jitter that the timing budget for the safety reaction cannot absorb. Safety and cybersecurity reviews each pass their own requirement set; the contradiction and the missed deadline emerge only when the combined concept is integrated or tested.
+- **Who experiences:** Functional safety engineers, cybersecurity engineers, systems architects, timing/responsiveness engineers, and assessors of the combined concept at OEM and Tier-1 level.
+- **Root cause:** Safety and security objectives are optimised separately: safety and security often conflict and require prioritisation strategies, consistency between objectives must be actively ensured, and ISO/SAE 21434 has little focus on safety interfaces, so the safety consequences of security mechanisms (and vice versa) are not systematically considered. Integrated processing can resolve such conflicts, but only if the trade-off is recognised and decided explicitly rather than left to parallel sign-off.
+- **Contributing factors:** Separate teams, methods and risk scales (see [W1-019](W1_requirements_system.md#w1-019)); security mechanisms specified without a timing/latency budget shared with the safety concept; no conflict register or prioritisation rationale carried through the concept; integrity levels from ASIL-A to ASIL-D implications applied per discipline rather than jointly on the conflicting function ([W7-001](W7_asil_mixed_criticality_multicore.md#w7-001)..[W7-004](W7_asil_mixed_criticality_multicore.md#w7-004)).
+- **Technical limitations:** Hard-real-time budgets leave little room that can be traded against added cryptographic latency; fail-safe and fail-secure reactions are mutually exclusive for a given fault/attack stimulus unless a priority is defined per situation; unified risk rating does not by itself decide which requirement yields in a concrete conflict.
+- **Human skill limitations:** Engineers competent in both safety and cybersecurity — able to judge, for example, when refusing commands is itself the unsafe reaction — are scarce; each discipline tends to optimise its own objectives.
+- **Tool limitations:** Timing analysis and security analysis are performed in separate tools/models; there is no standard mechanism to check a security mechanism's latency against the safety timing budget or to trace a resolved conflict into both requirement sets.
+- **Process limitations:** Independent review and sign-off per discipline; no mandatory combined concept review with an explicit conflict-resolution record; the overlap of compliance evidence for the two standards adds documentation burden without forcing joint decisions (see [W4-011](W4_toolchain_standards.md#w4-011) and [W4-014](W4_toolchain_standards.md#w4-014)).
+- **Frequency/severity:** Structural wherever safety-related functions gain cybersecurity mechanisms (authenticated/encrypted communication, secure update paths) under tight real-time constraints; the frequency of unresolved conflicts in production programmes is not quantified in the sources reviewed.
+- **Time/cost impact:** Not quantified in the sources reviewed. One cited analysis gives complex encryption increasing latency as the illustrative trade-off, and both cited works motivate early, combined handling precisely to avoid late concept rework; no production cost figures are reported.
+- **Downstream effects:** Late redesign of the communication or reaction concept; missed deadlines or weakened security mechanisms introduced to recover timing; assessment findings because neither concept alone evidences the combined behaviour; risk that fail-safe or fail-secure behaviour is undefined for combined fault-plus-attack scenarios.
+- **Existing solutions:** Combined safety/security co-analysis with a unified risk assessment mapped to both rating scales; integrated model-based concept methods that evaluate safety and security requirements together and require conflicts to be addressed during concept development; both cited works propose such combined handling for the concept phase, including an autonomous emergency braking case in one of them.
+- **Why insufficient:** The approaches are concept-phase methods validated on examples, not production evidence; they presuppose common responsibility and availability of data for both disciplines; they do not remove the need for separate standard-mandated work products and independent submissions; and a shared risk rating still leaves the per-conflict prioritisation decision to the engineers.
+- **Potential improvement areas:** Combined safety+cybersecurity concept with a single conflict register recording each tension, the prioritisation rationale and the resulting requirement changes; per-situation priority rules between safe-state and locked-down reactions; shared budgets that allocate latency/timing headroom to security mechanisms at concept time; joint sign-off of the combined concept in addition to discipline sign-offs, with traceability from each resolved conflict into both requirement sets and their ASIL/security-level implications.
+- **Automation feasibility:** Medium for detecting candidate conflicts (shared elements, shared communication paths, timing-budget violations) and for checking latency budgets; low for deciding the resolution, which is a safety/security judgement.
+- **AI applicability:** Medium for flagging potential conflicts and drafting resolution options for review; low for autonomous resolution or approval of safety/security trade-offs.
+- **Human approval requirements:** High — every conflict resolution affecting safety or security requirements requires explicit approval by the responsible safety and cybersecurity engineers; independent sign-off alone is the failure mode this record describes.
+- **Evidence/sources:**
+  - Li et al., "Complying with ISO 26262 and ISO/SAE 21434: A Safety and Security Co-Analysis Method for Intelligent Connected Vehicle," *Sensors* 2024, 24(6), 1848 (published 13 March 2024). https://www.mdpi.com/1424-8220/24/6/1848 — also available via PMC: https://pmc.ncbi.nlm.nih.gov/articles/PMC10975927/
+  - Nolte et al., "Designing a Method for Identifying Functional Safety and Cybersecurity Requirements Utilizing Model-Based Systems Engineering," *Applied System Innovation* 2025, 8(2), 45 (published 31 March 2025). https://www.mdpi.com/2571-5577/8/2/45
+  - TODO(author): A source described as an MDPI *Systems* HARA/TARA conflict paper dated 2024-12-20 could not be verified (no matching article found in that journal on that date); confirm the intended citation before relying on it. The two sources above were verified directly and cover the same problem.
+- **Related records:** [W1-019](W1_requirements_system.md#w1-019) (duplication/inconsistency feeding unresolved conflicts); [W4-011](W4_toolchain_standards.md#w4-011) (ISO 26262 documentation/process overhead); [W4-014](W4_toolchain_standards.md#w4-014) (ISO/SAE 21434 integration cost and parallel processes); [W7-001](W7_asil_mixed_criticality_multicore.md#w7-001)/[W7-002](W7_asil_mixed_criticality_multicore.md#w7-002)/[W7-003](W7_asil_mixed_criticality_multicore.md#w7-003)/[W7-004](W7_asil_mixed_criticality_multicore.md#w7-004) (per-ASIL design, process, testing and evidence implications that a combined concept must still satisfy).
+- **Confidence:** Medium-High for the existence of the conflict classes (encryption latency vs. responsiveness trade-off and redundancy vs. asset-minimisation tension are stated in the verified sources); Medium for how frequently they remain unresolved in production, which is unquantified. The fail-safe/fail-secure framing is used as the general form of the reaction-priority tension and is not attributed to a specific quantified finding in the sources.
+- **Unanswered questions:** How often are safety/security conflicts resolved late in production programmes, and at what cost? What latency/timing overhead do security mechanisms actually add on production ECUs, and how is it budgeted? Are there accepted per-function patterns for fail-safe vs. fail-secure priority, and how do assessors expect combined-concept evidence to be structured? Has combined-concept handling been validated beyond example systems?
+
 ---
 
 ## 3. Cross-Cutting Observations
@@ -362,7 +437,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 
 - Liebel et al. 2018, Requirements Eng 23(1):145–167 — organisation/communication problems in automotive RE.
 - Habibullah et al. 2024, Requirements Eng 29:25–48 — automotive perception systems RE interview study.
-- Wang et al. 2026, arXiv:2607.05632 (ASE 2026) — stakeholder vs product requirements empirical study (Infineon, 8,082 SHRQ / 5,870 PRQ).
+- Wang et al. 2026, arXiv:2607.05632 (ASE 2026) — stakeholder vs product requirements empirical study (Tier-1, 8,082 SHRQ / 5,870 PRQ).
 - Broy, "Challenges in Automotive Software Engineering," ICSE (TU Munich).
 - TU Munich timing challenges paper (mediatum 1197943).
 - TU Braunschweig, "The Need of a Timing Model for the AUTOSAR software."
@@ -372,7 +447,7 @@ Requirements engineering (RE) and system engineering (SE) in automotive software
 - MDPI 2025, MBSE workforce competencies.
 - SodiusWillert, MBSE challenges.
 - MG Tech Soft, MBSE guide and compliance landscape.
-- Promwad 2025, Accelerat 2025, Frontiers 2025, ArXiv 2412.01840 — zonal/centralised architecture challenges.
+- Tier-2 2025, Accelerat 2025, Frontiers 2025, ArXiv 2412.01840 — zonal/centralised architecture challenges.
 - Spread.ai 2025 — SDV execution gap.
 - ReworkCost.com / Capers Jones — requirements-driven rework 35–45% (cross-industry).
 - AUTOSAR ARXML Serialization Rules; autosar.io ARXML guide; DBC Utility blog.

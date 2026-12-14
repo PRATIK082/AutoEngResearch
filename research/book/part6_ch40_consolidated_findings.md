@@ -1,3 +1,16 @@
+---
+id: part6_ch40_consolidated_findings
+title: "Part VI — Consolidated Problem Discovery — Chapter 40 — Consolidated Research Findings"
+type: concept
+summary: "This chapter is the consolidated conclusion of the problem-discovery phase of the research. It synthesises the findings of Parts I–V and Part."
+layer: process-tooling
+tags: [documentation, debugging]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # Part VI — Consolidated Problem Discovery
 
 ## Chapter 40 — Consolidated Research Findings
@@ -35,7 +48,8 @@ This finding is supported by every workstream:
 
 ## 40.2 Scale of the problem space
 
-- **~258 problem records** across 9 workstreams (W1: 18, W2: 20, W3: 38, W4: 30, W5: 25, G1: 35, G2: 32, G3: 28, G4: 32).
+- **397 problem records** across 12 workstreams (W1: 20, W2: 32, W3: 46, W4: 35, W5: 29, W6: 30, W7: 30, G1: 44, G2: 39, G3: 28, G4: 32, G5: 32).
+- **Editor note (2026-12-15):** This supersedes the earlier 9-workstream scope. The counts above are the wave-2 standalone problem-record heading counts (W1–W7, G1–G5) and are consistent with the updated Chapter 35 scope; the standalone workstream files are authoritative for records beyond the ranges originally listed in this chapter.
 - **8 root-cause families** (RC-1…RC-8) that recur across domains (Chapter 36).
 - **12 structural gaps** with no adequate existing solution (Chapter 38 §38.1).
 - **11 cross-cutting themes** (KNOWLEDGE_INDEX §5).
@@ -47,7 +61,9 @@ This finding is supported by every workstream:
 
 Ranked by the research record's assessment of time/cost/safety impact (not by solution feasibility):
 
-1. **Testing and validation cost and scalability** (W3, [W4-018](../W4_toolchain_standards.md#w4-018)). Up to ~50% of software development cost; invalid failures up to 91%; HIL benches scarce and slow; scenario coverage unmeasurable. (Chapters 17, 21.)
+> **Editorial reconciliation note (2026-12-15) — ranking method:** This §40.3 ordering ranks by **frequency/cost impact across the records**. Chapter 41 ranks by a different criterion — **cross-cutting leverage / root-cause centrality** (Chapter 36) — so testing/validation can be #1 here while toolchain fragmentation is #1 there. Both orderings are retained as published, with this explicit method line, and neither is renumbered. **Neither ordering is scoring-derived:** the Chapter 36 FMEA scores are qualitative analytical constructs (see §40.10), not computed scores, so no arithmetic ranking is claimed in either chapter.
+
+1. **Testing and validation cost and scalability** (W3, [W4-018](../W4_toolchain_standards.md#w4-018)). Up to ~50% of software development cost; invalid failures up to 91% (four projects at one company - see DATA_VERIFY.md); HIL benches scarce and slow; scenario coverage unmeasurable. (Chapters 17, 21.)
 2. **Requirements quality and traceability** (W1, [W4-007](../W4_toolchain_standards.md#w4-007)). 35–45% of rework cost from requirements (cross-industry); ambiguity, late changes, incomplete specs to suppliers; end-to-end traceability gaps. (Chapters 5, 18, 21.)
 3. **Toolchain fragmentation and non-composition** (W4, W1, W2). The root cause of much of the above; glue work consumes an estimated (unverified) 10–30% of effort; no end-to-end digital thread. (Chapters 18, 23, 27.)
 4. **Safety, SOTIF, and cybersecurity compliance burden** (W4, W2, W5, G2, G3, G4). Genuine safety work plus avoidable overhead; the boundary is unmeasured; CSMS spans unobservable supply chains. (Chapters 22, 18.)
@@ -121,7 +137,7 @@ Plus additional gaps from G-series and Part V (Chapter 38 §38.2): obsolescence 
 
 - **Structural shortage** across embedded, AUTOSAR, safety, cybersecurity, AI/ML, systems, integration, testing, hardware/software co-design, toolchain, cloud/data ([W5-001](../W5_skills_ai.md#w5-001)…[W5-011](../W5_skills_ai.md#w5-011), [W5-024](../W5_skills_ai.md#w5-024), [G1-034](../G1_semiconductor_hardware.md#g1-034), [G3-026](../G3_cloud_fleet.md#g3-026)).
 - **Education pipeline mismatch** ([W5-022](../W5_skills_ai.md#w5-022), [W5-021](../W5_skills_ai.md#w5-021)): 30% shortfall in EV/smart-mfg fields; university curricula lag.
-- **Aging workforce / retirement cliff** ([W5-023](../W5_skills_ai.md#w5-023), [W5-012](../W5_skills_ai.md#w5-012)): knowledge loss; replacement cost 16–213% of salary.
+- **Aging workforce / retirement cliff** ([W5-023](../W5_skills_ai.md#w5-023), [W5-012](../W5_skills_ai.md#w5-012)): knowledge loss; replacement cost 16–213% of salary (unverified - see DATA_VERIFY.md).
 - **Compensation disadvantage** ([W5-015](../W5_skills_ai.md#w5-015)): OEMs pay ~$100K–$158K vs tech rivals; pay parity not realistic near term.
 - **Knowledge silos and single-person expertise** (W5-012): bus factor; tacit knowledge.
 - **Communication gaps** across disciplines and organisations ([W5-014](../W5_skills_ai.md#w5-014)).
@@ -230,7 +246,7 @@ A problem may belong to multiple families; counts are approximate groupings.
 - **Part IV — Existing Industry Solutions** (Chapters 23–27): commercial tools, open-source, automation, AI adoption, limitations of existing solutions.
 - **Part V — Future Automotive Engineering** (Chapters 28–34): SDV, zonal/centralised, AI-native, agentic, physical AI, autonomous workflows, future workforce.
 - **Part VI — Consolidated Problem Discovery** (Chapters 35–40): problem catalogue, root-cause analysis, cross-domain dependency, unsolved/underserved, emerging challenges, consolidated findings.
-- **Part VII — Research Conclusions** (Chapters 41–45): most significant problem categories, insufficient solutions, technology/process gaps, opportunities for further investigation, open research questions. *(To be written.)*
+- **Part VII — Research Conclusions** (Chapters 41–45): most significant problem categories, insufficient solutions, technology/process gaps, opportunities for further investigation, open research questions. *(Complete — see Chapters 41–45.)*
 
 **Required artefacts (Task.md §15):** domain map, lifecycle map, semiconductor-to-software-to-vehicle dependency map, OEM–Tier-1–Tier-2 interaction map, toolchain map, requirements-to-release traceability map, integration and validation workflow map, human skills and competency gap matrix, engineering bottleneck catalogue, AI and automation opportunity map, problem-to-root-cause matrix, existing solution vs unresolved gap matrix, glossary, bibliography. These are delivered across Parts III–VI (notably Chapters 35, 37, 38) and the research directory.
 
@@ -240,7 +256,7 @@ A problem may belong to multiple families; counts are approximate groupings.
 
 The automotive software industry is undergoing its most profound transformation in a century: from mechanical engineering to software-defined, centrally computed, AI-assisted, connected vehicles. The research record shows that this transformation is **not blocked by a lack of vision or tools**; it is blocked by **structural conditions** — fragmentation and non-composition, late integration, unclear ownership, skill scarcity, heavy manual compliance, timing unpredictability, unstandardised fidelity, and an AI/certification trust gap — that no single tool, vendor, or standard has resolved.
 
-The ~258 problem records, 8 root-cause families, 12 structural gaps, and 10 emerging trends documented in this research constitute a **comprehensive knowledge foundation** for deciding what the automotive software industry actually needs next. The next step (Part VII and beyond) is to rank these problems, quantify them further, and only then consider solutions, platforms, tools, automation, or AI capabilities (Task.md §17).
+The 397 problem records, 8 root-cause families, 12 structural gaps, and 10 emerging trends documented in this research constitute a **comprehensive knowledge foundation** for deciding what the automotive software industry actually needs next. The next step (Part VII and beyond) is to rank these problems, quantify them further, and only then consider solutions, platforms, tools, automation, or AI capabilities (Task.md §17).
 
 > **"First complete the research, identify the problems, establish the evidence, map their relationships and expose the gaps."** — Task.md §17.
 
@@ -250,7 +266,7 @@ This part completes that mandate for problem discovery and consolidation. Part V
 
 ## 40.16 Problem ID index for this chapter
 
-Cross-references throughout; the full set of problem IDs is catalogued in Chapter 35 ([G1-001](../G1_semiconductor_hardware.md#g1-001)…[G1-035](../G1_semiconductor_hardware.md#g1-035), [G2-001](../G2_vehicle_domains.md#g2-001)…[G2-032](../G2_vehicle_domains.md#g2-032), [G3-001](../G3_cloud_fleet.md#g3-001)…[G3-028](../G3_cloud_fleet.md#g3-028), [G4-001](../G4_energy_thermal.md#g4-001)…[G4-032](../G4_energy_thermal.md#g4-032), [W1-001](../W1_requirements_system.md#w1-001)…[W1-018](../W1_requirements_system.md#w1-018), [W2-001](../W2_autosar_middleware.md#w2-001)…[W2-020](../W2_autosar_middleware.md#w2-020), [W3-001](../W3_testing_validation.md#w3-001)…[W3-038](../W3_testing_validation.md#w3-038), [W4-001](../W4_toolchain_standards.md#w4-001)…[W4-030](../W4_toolchain_standards.md#w4-030), [W5-001](../W5_skills_ai.md#w5-001)…[W5-025](../W5_skills_ai.md#w5-025)). Cross-question IDs: CQ-005, CQ-007, CQ-008, CQ-021, CQ-026, CQ-034, CQ-041, CQ-042, CQ-043, CQ-048, CQ-054, CQ-058, CQ-065, CQ-066.
+Cross-references throughout; the full set of problem IDs is catalogued in Chapter 35 ([G1-001](../G1_semiconductor_hardware.md#g1-001)…[G1-035](../G1_semiconductor_hardware.md#g1-035), [G2-001](../G2_vehicle_domains.md#g2-001)…[G2-032](../G2_vehicle_domains.md#g2-032), [G3-001](../G3_cloud_fleet.md#g3-001)…[G3-028](../G3_cloud_fleet.md#g3-028), [G4-001](../G4_energy_thermal.md#g4-001)…[G4-032](../G4_energy_thermal.md#g4-032), [W1-001](../W1_requirements_system.md#w1-001)…[W1-018](../W1_requirements_system.md#w1-018), [W2-001](../W2_autosar_middleware.md#w2-001)…[W2-020](../W2_autosar_middleware.md#w2-020), [W3-001](../W3_testing_validation.md#w3-001)…[W3-038](../W3_testing_validation.md#w3-038), [W4-001](../W4_toolchain_standards.md#w4-001)…[W4-030](../W4_toolchain_standards.md#w4-030), [W5-001](../W5_skills_ai.md#w5-001)…[W5-025](../W5_skills_ai.md#w5-025)). Cross-question IDs: CQ-005, CQ-007, CQ-008, CQ-021, CQ-026, CQ-034, CQ-041, CQ-042, CQ-043, CQ-048, CQ-054, CQ-058, CQ-065, CQ-066. **Editor note (2026-12-15):** the linked ranges above reflect the original 9-workstream scope; the wave-2 scope extends them to W1-020, W2-032, W3-046, W4-035, W5-029, G1-044, G2-039 and adds W6-001…W6-030, W7-001…W7-030 and G5-001…G5-032 (397 records in total; see §40.2).
 
 ---
 

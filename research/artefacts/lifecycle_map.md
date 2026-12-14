@@ -1,3 +1,16 @@
+---
+id: lifecycle_map
+title: "End-to-End Automotive Software Lifecycle Map"
+type: reference
+summary: "This document maps the complete automotive software lifecycle from stakeholder need to fielded, maintained software. For each stage it records:"
+layer: process-tooling
+tags: [process/requirements, process/release, process/integration]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 ﻿# End-to-End Automotive Software Lifecycle Map
 
 **Artefact:** #2 â€” End-to-End Automotive Software Lifecycle Map  
@@ -114,12 +127,12 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Inputs | Product brief, regulations, prior requirements, field defect data, competitor specs. |
 | Outputs | Requirements database (DOORS/Polarion/Codebeamer), ICDs, traceability matrices. |
 | Stakeholders | OEM requirements engineers, Tier-1/Tier-2 systems engineers, safety/cybersecurity leads, suppliers. |
-| Tool categories | ALM/requirements tools (IBM DOORS, Siemens Polarion, PTC Codebeamer, Jama Connect, Visure, reqSuite). |
+| Tool categories | ALM/requirements tools (Tier-2 DOORS, Tier-2 Polarion, Tier-2 Codebeamer, Jama Connect, Visure, reqSuite). |
 | Standards | ISO 26262 (Part 8 requirements), ASPICE (SWE.1/SWE.2), ISO/SAE 21434, SOTIF, UNECE R155/R156. |
 | Problems | [W1-001](../W1_requirements_system.md#w1-001) (ambiguity), [W1-002](../W1_requirements_system.md#w1-002) (abstraction disconnect), [W1-003](../W1_requirements_system.md#w1-003) (traceability burden), [W1-004](../W1_requirements_system.md#w1-004) (ML/AI requirements), [W1-005](../W1_requirements_system.md#w1-005) (late changes), [W1-006](../W1_requirements_system.md#w1-006) (incomplete specs to suppliers), [W1-012](../W1_requirements_system.md#w1-012) (rework cost), [W1-014](../W1_requirements_system.md#w1-014) (compliance overhead), [W1-015](../W1_requirements_system.md#w1-015) (skills), [W4-006](../W4_toolchain_standards.md#w4-006) (legacy tooling), [W4-007](../W4_toolchain_standards.md#w4-007) (traceability gaps), [W5-006](../W5_skills_ai.md#w5-006) (RE skills). |
 | Duration | Weeksâ€“months per release; continuous throughout program. |
 
-**Key structural fact:** Wang et al. (ASE 2026, Infineon data) report up to **67 product requirements per stakeholder requirement** in extreme decomposition cases across 8,082 SHRQ / 5,870 PRQ. The abstraction gap is structural, not cosmetic.
+**Key structural fact:** Wang et al. (ASE 2026, Tier-1 data) report up to **67 product requirements per stakeholder requirement** in extreme decomposition cases across 8,082 SHRQ / 5,870 PRQ. The abstraction gap is structural, not cosmetic.
 
 ---
 
@@ -150,7 +163,7 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Inputs | Architecture (Stage 2), requirements (Stage 1), hardware specs. |
 | Outputs | Source code, generated code, unit tests, static-analysis reports, build artefacts. |
 | Stakeholders | Embedded developers, model-based developers, BSW engineers, driver engineers (OEM/Tier-1/Tier-2/ESPs). |
-| Tool categories | IDEs (Eclipse, Visual Studio), compilers (IAR, Green Hills, GCC), model tools (MATLAB/Simulink), static analysis (QAC/PRQA, Parasoft, LDRA, Polyspace), version control (Git). |
+| Tool categories | IDEs (Eclipse, Visual Studio), compilers (IAR, Green Hills, GCC), model tools (MATLAB/Simulink), static analysis (QAC/PRQA, Tier-2, Tier-2, Polyspace), version control (Git). |
 | Standards | MISRA C/C++, CERT C/C++, AUTOSAR C++14, ISO 26262 Part 6 (software), ASPICE SWE.3/SWE.4. |
 | Problems | [W2-001](../W2_autosar_middleware.md#w2-001) (ARXML config complexity), [W2-005](../W2_autosar_middleware.md#w2-005) (vendor lock-in), [W2-006](../W2_autosar_middleware.md#w2-006) (multicore distribution), [W2-012](../W2_autosar_middleware.md#w2-012) (RTE contract), [W2-013](../W2_autosar_middleware.md#w2-013) (Classic OS limits), [W2-014](../W2_autosar_middleware.md#w2-014) (Adaptive dynamic memory), [W4-003](../W4_toolchain_standards.md#w4-003) (manual ARXML editing), [W4-008](../W4_toolchain_standards.md#w4-008) (static-analysis false positives), [W4-009](../W4_toolchain_standards.md#w4-009) (MISRA version churn), [W4-010](../W4_toolchain_standards.md#w4-010) (undecidable rules), [W5-001](../W5_skills_ai.md#w5-001) (embedded shortage), [W5-002](../W5_skills_ai.md#w5-002) (AUTOSAR skills), [W5-010](../W5_skills_ai.md#w5-010) (HW/SW co-design)., [W7-010](../W7_asil_mixed_criticality_multicore.md#w7-010)..[W7-013](../W7_asil_mixed_criticality_multicore.md#w7-013), [W7-022](../W7_asil_mixed_criticality_multicore.md#w7-022), [W7-026](../W7_asil_mixed_criticality_multicore.md#w7-026), [W7-028](../W7_asil_mixed_criticality_multicore.md#w7-028)..[W7-030](../W7_asil_mixed_criticality_multicore.md#w7-030), [G5-005](../G5_domain_deep_dive.md#g5-005), [G5-009](../G5_domain_deep_dive.md#g5-009), [G5-013](../G5_domain_deep_dive.md#g5-013), [G5-017](../G5_domain_deep_dive.md#g5-017), [G5-021](../G5_domain_deep_dive.md#g5-021), [G5-025](../G5_domain_deep_dive.md#g5-025) |
 | Duration | Monthsâ€“years (dominant development effort). |
@@ -202,18 +215,18 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 | Inputs | Requirements (Stage 1), architecture (Stage 2), integrated software (Stage 5). |
 | Outputs | Test results, coverage reports, defect reports, compliance evidence. |
 | Stakeholders | Test engineers, developers, quality/safety managers, testing service providers. |
-| Tool categories | Unit/component (VectorCAST, Tessy, GoogleTest/GoogleMock, Parasoft), MIL/SIL (MATLAB/Simulink, dSPACE), HIL (dSPACE, NI, OPAL-RT, AVL), test management (Polarion, Codebeamer). |
+| Tool categories | Unit/component (VectorCAST, Tessy, GoogleTest/GoogleMock, Tier-2), MIL/SIL (MATLAB/Simulink, Tier-2), HIL (Tier-2, NI, OPAL-RT, AVL), test management (Polarion, Codebeamer). |
 | Standards | ISO 26262 Part 4/5/6, ASPICE SWE.4â€“SWE.6, ASAM XIL, ISO 29119. |
 | Problems | [W3-001](../W3_testing_validation.md#w3-001)..[W3-038](../W3_testing_validation.md#w3-038) (38 records), [W4-018](../W4_toolchain_standards.md#w4-018) (HIL scarcity), [W4-019](../W4_toolchain_standards.md#w4-019) (vECU fidelity), [W4-020](../W4_toolchain_standards.md#w4-020) (CI/CD suitability), [W4-021](../W4_toolchain_standards.md#w4-021) (build times), [W4-029](../W4_toolchain_standards.md#w4-029) (test tool interop)., [W7-015](../W7_asil_mixed_criticality_multicore.md#w7-015), [W7-017](../W7_asil_mixed_criticality_multicore.md#w7-017), [W7-025](../W7_asil_mixed_criticality_multicore.md#w7-025), [G5-006](../G5_domain_deep_dive.md#g5-006), [G5-010](../G5_domain_deep_dive.md#g5-010), [G5-014](../G5_domain_deep_dive.md#g5-014), [G5-018](../G5_domain_deep_dive.md#g5-018), [G5-022](../G5_domain_deep_dive.md#g5-022) |
-| Duration | **Dominant cost:** up to ~50% of total software development cost (Boehm/Basili 2001, cited in ISO 26262 context); V&V is the most time-consuming activity (47% of ~600 professionals, Perforce 2024). |
+| Duration | **Dominant cost:** up to ~50% of total software development cost (Boehm/Basili 2001, cited in ISO 26262 context); V&V is the most time-consuming activity (47% of ~600 professionals, Tier-2 2024). |
 
 **Key metrics (sourced):**
-- Testing verifies/vast complexity; "not enough time to test more" top quality concern (24% overall; 44% for 5â€“10 yrs exp) (Perforce 2024).
+- Testing verifies/vast complexity; "not enough time to test more" top quality concern (24% overall; 44% for 5â€“10 yrs exp) (Tier-2 2024).
 - Up to **91% of failed test executions were invalid** in four automotive system-testing projects; **27â€“53%** linked to unreliable test infrastructure (ACM ICSE-SEIP 2022).
 - HIL benches ~$50k+ each, ~100â€“200 tests/day, not parallelizable.
-- 80% of integration issues surface ~6 months before SOP; feedback to dev 4â€“6 weeks (KPIT 2025).
-- OEM SOP delays >2 years due to late software errors (HCLTech 2025).
-- 43.6% of benchmark ADAS/ADS scenarios flaky in CARLA (2026 study).
+- 80% of integration issues surface ~6 months before SOP (unverified - no URL located, see DATA_VERIFY.md); feedback to dev 4â€“6 weeks (Tier-2 2025) (unverified - see DATA_VERIFY.md).
+- OEM SOP delays >2 years due to late software errors (Tier-2 2025) (unverified - see DATA_VERIFY.md).
+- 31.3% (corrected from 43.6% per DATA_VERIFY.md - 40/128 scenarios) of benchmark ADAS/ADS scenarios flaky in CARLA (2026 study).
 
 ---
 
@@ -301,9 +314,9 @@ Feedback loops run from every later stage back to Stage 1 (requirements) and Sta
 
 | Activity | Share of software dev effort | Source |
 |---|---|---|
-| Verification & validation | ~47% (most time-consuming) | Perforce 2024 (~600 professionals) |
+| Verification & validation | ~47% (most time-consuming) | Tier-2 2024 (~600 professionals) |
 | Software testing (cost share) | Up to ~50% of total dev cost | Boehm/Basili 2001, cited ISO 26262 context |
-| Documentation (compliance) | ~41% (2nd most time-consuming) | Perforce 2024 |
+| Documentation (compliance) | ~41% (2nd most time-consuming) | Tier-2 2024 |
 | Data transformation / reconciliation ("glue work") | 10â€“30% (estimate) | [W4-001](../W4_toolchain_standards.md#w4-001) (hypothesis, not independently quantified) |
 | Requirements-driven rework | 35â€“45% of total rework (cross-industry) | Capers Jones / Namcook ([W1-012](../W1_requirements_system.md#w1-012)) |
 
@@ -330,7 +343,7 @@ Reality (research findings):
 - W1 (Requirements & System Engineering), W2 (AUTOSAR & Middleware), W3 (Testing & Validation), W4 (Toolchain & Standards).
 - DOMAIN_MAP.md (domains, ECUs, networks, standards, stakeholders).
 - Part II book chapters 5â€“13 (Requirements, System Engineering, Software Design, AUTOSAR, Configuration, Integration, Testing, HIL/Vehicle, Release).
-- Perforce 2024 State of Automotive Software Development Report; ACM ICSE-SEIP 2022; KPIT 2025; HCLTech 2025; Boehm/Basili 2001 (cited in ISO 26262 context); Capers Jones/Namcook ([W1-012](../W1_requirements_system.md#w1-012)).
+- Tier-2 2024 State of Automotive Software Development Report; ACM ICSE-SEIP 2022; Tier-2 2025; Tier-2 2025; Boehm/Basili 2001 (cited in ISO 26262 context); Capers Jones/Namcook ([W1-012](../W1_requirements_system.md#w1-012)).
 
 ---
 
@@ -339,135 +352,4 @@ Reality (research findings):
 ---
 See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md)
 
-## G6–G11 Wave Lifecycle Mapping
-
-| ID | Primary Lifecycle Stage(s) | Domain Focus |
-|---|---|---|
-| G6-045 | Stage 2–3 (System Engineering & Software Design) | Semiconductor CDD → BCM/PMIC/Zonal |
-| G6-046 | Stage 2–3 (System Engineering & Software Design) | Semiconductor CDD model governance across partitions |
-| G6-047 | Stage 3–4 (Configuration & Software Integration) | PMIC power-domain integration in zonal controllers |
-| G6-048 | Stage 3–4 (Configuration & Software Integration) | Semiconductor-to-vehicle dependency tracking |
-| G6-049 | Stage 4–5 (Software Integration) | Zonal controller software consolidation |
-| G6-050 | Stage 4–5 (Software Integration) | Cross-partition FFI evidence generation |
-| G6-051 | Stage 5 (Software Integration) | A/B partial update semantic compatibility |
-| G6-052 | Stage 5 (Software Integration) | OTA rollback and campaign consistency |
-| G6-053 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality FFI validation |
-| G6-054 | Stage 5–6 (Software Integration → Testing) | Semiconductor obsolescence impact assessment |
-| G6-055 | Stage 6 (Testing & Validation) | Test coverage for semiconductor-to-vehicle integration |
-| G7-010 | Stage 5–7 (Software Integration → Vehicle Validation) | Zonal mixed-criticality FFI evidence |
-| G7-011 | Stage 5–7 (Software Integration → Vehicle Validation) | A/B update rollout across zones |
-| G7-012 | Stage 6–7 (Testing → Vehicle Validation) | HIL validation for mixed-criticality zonal architectures |
-| G7-013 | Stage 6–7 (Testing → Vehicle Validation) | Cabinet-level test for semiconductor-in-the-loop |
-| G7-014 | Stage 7 (Vehicle-Level Validation) | Type-approval and certification workflows |
-| G7-015 | Stage 7 (Vehicle-Level Validation) | Production validation and field quality |
-| G7-016 | Stage 7–8 (Vehicle Validation → Compliance) | Regulatory submission and type-approval |
-| G7-017 | Stage 8 (Compliance) | ISO 26262 and ISO/SAE 21434 evidence assembly |
-| G7-018 | Stage 8–9 (Compliance → Release) | Package configuration and signing |
-| G7-019 | Stage 9 (Release/Prod) | Flash programming and EOL testing |
-| G7-020 | Stage 9–10 (Release → Field) | OTA update and field monitoring |
-| G8-024 | Stage 3–4 (Software Design & Configuration) | Middleware service version skew across ECUs |
-| G8-025 | Stage 3–4 (Software Design & Configuration) | Interface governance stops at single-release |
-| G8-026 | Stage 4–5 (Software Integration) | Cross-domain timing and power budget arbitration |
-| G8-027 | Stage 4–5 (Software Integration) | Bootloader safety patterns and evidence automation |
-| G8-028 | Stage 4–5 (Software Integration) | Universal flash tool interface gaps |
-| G8-029 | Stage 5–6 (Software Integration → Testing) | ISO 26262 processes and ASPICE safety case tools |
-| G8-030 | Stage 5–6 (Software Integration → Testing) | Bootloader safety patterns and doc automation |
-| G8-031 | Stage 5–6 (Software Integration → Testing) | Mandatory safety case documentation |
-| G8-032 | Stage 5–6 (Software Integration → Testing) | For interface and toolchain changes |
-| G8-033 | Stage 6 (Testing & Validation) | Test coverage for safety-relevant changes |
-| G8-034 | Stage 6–7 (Testing → Vehicle Validation) | For safety evidence |
-| G9-006 | Stage 6 (Testing & Validation) | Test coverage gaps for semiconductor-to-vehicle integration |
-| G9-007 | Stage 6–7 (Testing → Vehicle Validation) | XiL/HIL validation for mixed-criticality zonal architectures |
-| G9-008 | Stage 7 (Vehicle-Level Validation) | Type-approval and certification testing |
-| G9-009 | Stage 7–8 (Vehicle Validation → Compliance) | Regulatory submission evidence |
-| G9-010 | Stage 8 (Compliance) | ISO 26262 and ISO/SAE 21434 evidence assembly |
-| G9-011 | Stage 8–9 (Compliance → Release) | Package configuration and signing |
-| G9-012 | Stage 8 (Compliance) | FFI evidence tracing and documentation |
-| G9-013 | Stage 9 (Release/Prod) | Test fleet management and validation |
-| G9-014 | Stage 9–10 (Release → Field) | OTA update monitoring and defect analysis |
-| G9-015 | Stage 10 (Field / Maintenance / OTA) | Field callback and recall campaigns |
-| G9-016 | Stage 10 (Field / Maintenance / OTA) | End-of-life and last-time-buy coordination |
-| G10-015 | Stage 8 (Compliance) | PMIC characterization and semiconductor-to-vehicle certification |
-| G10-016 | Stage 8–9 (Compliance → Release) | Regulatory compliance for PMIC and zonal architecture |
-| G10-017 | Stage 8 (Compliance) | ISO 26262 and ISO/SAE 21434 evidence gaps |
-| G10-018 | Stage 8–9 (Compliance → Release) | Type-approval and certification workflows |
-| G10-019 | Stage 9 (Release/Prod) | PMIC field programming and EOL testing |
-| G10-020 | Stage 9–10 (Release → Field) | OTA update compliance and monitoring |
-| G10-021 | Stage 9 (Release/Prod) | FFI evidence for production configurations |
-| G10-022 | Stage 9–10 (Release → Field) | Qualification-scope traceability |
-| G10-023 | Stage 10 (Field / Maintenance / OTA) | Field analytics and anomaly detection |
-| G10-024 | Stage 10 (Field / Maintenance / OTA) | OTA platform security and update governance |
-| G10-025 | Stage 10 (Field / Maintenance / OTA) | End-of-life and regulatory re-certification |
-| G11-008 | Stage 2–3 (System Engineering & Software Design) | Semiconductor roadmap alignment with CDD |
-| G11-009 | Stage 2–3 (System Engineering & Software Design) | CDD schema governance and versioning |
-| G11-010 | Stage 3–4 (Configuration & Software Integration) | PMIC safety/ESD mapping to ISO 26262/21434 |
-| G11-011 | Stage 3–4 (Configuration & Software Integration) | Cross-project CDD governance gap |
-| G11-012 | Stage 4–5 (Software Integration) | Zonal controller software consolidation gaps |
-| G11-013 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility |
-| G11-014 | Stage 4–5 (Software Integration) | OTA rollback and campaign consistency |
-| G11-015 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality FFI validation gaps |
-| G11-016 | Stage 5–6 (Software Integration → Testing) | Semiconductor obsolescence impact assessment |
-| G11-017 | Stage 6 (Testing & Validation) | Test infrastructure for cross-domain validation |
-| G11-018 | Stage 7–10 (Vehicle Validation → Field) | Last-time-buy, obsolescence, and EOL coordination |
-
-| [G6-001](../KNOWLEDGE_INDEX.md#g6-001) | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
-| G6-002 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
-| G6-003 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
-| G6-004 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
-| G6-005 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
-| G6-006 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
-| G6-007 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
-| G6-008 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
-| G6-009 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
-| G6-010 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
-| G6-011 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
-| G6-012 | Stage 4–5 (Software Integration) | A/B partial update semantic incompatibility for semiconductor CDD |
-| G6-013 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality FFI validation gaps for semiconductor CDD |
-| G6-014 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality FFI validation gaps for semiconductor CDD |
-| G6-015 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality FFI validation gaps for semiconductor CDD |
-| G6-016 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality FFI validation gaps for semiconductor CDD |
-| G6-017 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality FFI validation gaps for semiconductor CDD |
-| G6-018 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality FFI validation gaps for semiconductor CDD |
-| G6-019 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality FFI validation gaps for semiconductor CDD |
-| G6-020 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality FFI validation gaps for semiconductor CDD |
-| G6-021 | Stage 7–10 (Vehicle Validation → Field) | Semiconductor obsolescence impact assessment |
-| G6-022 | Stage 7–10 (Vehicle Validation → Field) | Semiconductor obsolescence impact assessment |
-| G6-023 | Stage 7–10 (Vehicle Validation → Field) | Semiconductor obsolescence impact assessment |
-| G6-024 | Stage 7–10 (Vehicle Validation → Field) | Semiconductor obsolescence impact assessment |
-| G6-025 | Stage 7–10 (Vehicle Validation → Field) | Semiconductor obsolescence impact assessment |
-| G6-026 | Stage 7–10 (Vehicle Validation → Field) | Semiconductor obsolescence impact assessment |
-| G6-027 | Stage 7–10 (Vehicle Validation → Field) | Semiconductor obsolescence impact assessment |
-| [G7-001](../KNOWLEDGE_INDEX.md#g7-001) | Stage 5–6 (Software Integration → Testing) | Mixed-criticality partitioning without FFI evidence |
-| G7-002 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality partitioning without FFI evidence |
-| G7-003 | Stage 5–6 (Software Integration → Testing) | Mixed-criticality partitioning without FFI evidence |
-| G7-004 | Stage 7–10 (Vehicle Validation → Field) | Zonal mixed-criticality FFI evidence gaps |
-| G7-005 | Stage 7–10 (Vehicle Validation → Field) | Zonal mixed-criticality FFI evidence gaps |
-| G7-006 | Stage 7–10 (Vehicle Validation → Field) | Zonal mixed-criticality FFI evidence gaps |
-| [G8-001](../KNOWLEDGE_INDEX.md#g8-001) | Stage 4–5 (Software Integration) | Chip packaging variation impact on ECU configuration |
-| G8-002 | Stage 4–5 (Software Integration) | Chip packaging variation impact on ECU configuration |
-| G8-003 | Stage 4–5 (Software Integration) | Chip packaging variation impact on ECU configuration |
-| G8-004 | Stage 4–5 (Software Integration) | Chip packaging variation impact on ECU configuration |
-| G8-005 | Stage 4–5 (Software Integration) | Chip packaging variation impact on ECU configuration |
-| G8-006 | Stage 4–5 (Software Integration) | Chip packaging variation impact on ECU configuration |
-| G8-007 | Stage 4–5 (Software Integration) | Chip packaging variation impact on ECU configuration |
-| G8-008 | Stage 4–5 (Software Integration) | Chip packaging variation impact on ECU configuration |
-| G8-009 | Stage 5–6 (Software Integration → Testing) | Semiconductor lot-to-lot electrical variation verification |
-| G8-010 | Stage 5–6 (Software Integration → Testing) | Semiconductor lot-to-lot electrical variation verification |
-| G8-011 | Stage 5–6 (Software Integration → Testing) | Semiconductor lot-to-lot electrical variation verification |
-| G8-012 | Stage 5–6 (Software Integration → Testing) | Semiconductor lot-to-lot electrical variation verification |
-| G8-013 | Stage 5–6 (Software Integration → Testing) | Semiconductor lot-to-lot electrical variation verification |
-| G8-014 | Stage 5–6 (Software Integration → Testing) | Semiconductor lot-to-lot electrical variation verification |
-| G8-015 | Stage 5–6 (Software Integration → Testing) | Semiconductor lot-to-lot electrical variation verification |
-| [G9-001](../KNOWLEDGE_INDEX.md#g9-001) | Stage 5–6 (Software Integration → Testing) | Body domain electrification with mixed ASIL levels validation |
-| G9-002 | Stage 5–6 (Software Integration → Testing) | Body domain electrification with mixed ASIL levels validation |
-| G9-003 | Stage 5–6 (Software Integration → Testing) | Body domain electrification with mixed ASIL levels validation |
-| G9-004 | Stage 5–6 (Software Integration → Testing) | Body domain electrification with mixed ASIL levels validation |
-| [G10-001](../KNOWLEDGE_INDEX.md#g10-001) | Stage 4–5 (Software Integration) | PMIC regulatory compliance gap analysis |
-| G10-002 | Stage 4–5 (Software Integration) | PMIC regulatory compliance gap analysis |
-| G10-003 | Stage 4–5 (Software Integration) | PMIC regulatory compliance gap analysis |
-| G10-004 | Stage 4–5 (Software Integration) | PMIC regulatory compliance gap analysis |
-| G10-005 | Stage 4–5 (Software Integration) | PMIC regulatory compliance gap analysis |
-| G10-006 | Stage 7–10 (Vehicle Validation → Field) | AD/ADAS sensor validation under real-world conditions |
-| G10-007 | Stage 7–10 (Vehicle Validation → Field) | AD/ADAS sensor validation under real-world conditions |
-| G10-008 | Stage 7–10 (Vehicle Validation → Field) | AD/ADAS sensor validation under real-world conditions |
-| G10-009 | Stage 7–10 (Vehicle Validation → Field) | AD/ADAS sensor validation under real-world conditions |
+> Editor note (2026-12-14): a duplicated/truncated G6-G11 block previously appended after this footer has been removed under owner-approved cleanup. G6-G11 records are listed in KNOWLEDGE_INDEX.md.

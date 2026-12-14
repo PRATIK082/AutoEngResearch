@@ -1,3 +1,16 @@
+---
+id: part5_ch29_zonal_centralised
+title: "Part V — Future Automotive Engineering — Chapter 29 — Zonal and Centralised Computing"
+type: concept
+summary: "Zonal and centralised computing move vehicle intelligence from dozens of distributed, function-specific ECUs to a small number of zone controllers plus one."
+layer: hardware
+tags: [architecture/zonal, architecture/hpc]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # Part V — Future Automotive Engineering
 
 ## Chapter 29 — Zonal and Centralised Computing
@@ -104,7 +117,19 @@ The research record does not establish whether centralised architectures improve
 
 ---
 
-### 29.8 Evidence limitations
+### 29.8 Production case: *Neue Klasse* zonal harness (Updated 2026-12-15)
+
+**Dated update — OEM-reported, accessed 2026-12-15.** The *Neue Klasse* platform of an OEM (see Chapter 28, §28.8, for the SDV case) is a named production-programme example of zonal architecture. The OEM reported that series production of the first *Neue Klasse* model, the fully electric iX3, would get underway in late October 2025 ([OEM press release, 17 September 2025](https://newsroom.bmwgroup.com/global/efficient-sustainable-digital-new-bmw-group-plant-debrecen-set-to-begin-series-production-of-the-bmw-ix3-in-late-october/)).
+
+The OEM describes a zonal wiring-harness architecture divided into four zones (front end, centre, rear, and roof), with its four central high-performance computers (“Superbrains”) connected via high-speed data connections to smaller zonal controllers that manage and consolidate data flow into and out of each zone ([OEM press release, 11 March 2025](https://newsroom.bmwgroup.com/global/four-superbrains-for-the-neue-klasse-more-intelligent-more-efficient-more-powerful/)).
+
+**Wiring and eFuse economics — OEM-reported claims only.** The OEM reports (OEM-reported) 600 metres less wiring (March 2025 release: “600 meters less wiring”) and 30% weight savings for the harness compared with the previous generation/technology; the September 2025 iX3 release repeats “around 600 metres less wiring” and a 30 per cent weight reduction ([OEM press release, 5 September 2025](https://newsroom.bmwgroup.com/global/the-start-of-a-new-era-the-new-bmw-ix3/)). The OEM also reports that programmable “smart eFuses” — digital fuses — replace up to 150 traditional fuses, enable digitally controlled/selective power distribution and power modes for vehicle states such as driving, parking, charging, and upgrading, and are a prerequisite for thinner, lighter wiring (OEM-reported). No audited cost saving, harness baseline specification, or per-vehicle economic figure is given in the sources consulted; the verified figures are the length and weight deltas above, not a monetised saving.
+
+**Migration-cost caveat.** These OEM-reported harness figures do not quantify migration cost. As §29.6 and §29.9 record, migration cost per programme and success rates for re-partitioning legacy domain software to zonal deployment remain unquantified in the research record ([G2-021](../G2_vehicle_domains.md#g2-021)), and the OEM releases consulted publish no migration, re-partitioning, or re-certification cost for this transition. This case therefore evidences a production zonal harness achieving OEM-reported wiring/weight reductions; it does not close the migration-cost evidence gap.
+
+---
+
+### 29.9 Evidence limitations
 
 - Zonal architecture is an emerging transition; most production vehicles are hybrid (domain + some centralisation). Independent, production-scale reliability data is scarce.
 - Timing-analysis gaps are reported as unsolved but their quantitative impact on programs is not measured.
@@ -113,7 +138,7 @@ The research record does not establish whether centralised architectures improve
 
 ---
 
-### 29.9 Cross-references
+### 29.10 Cross-references
 
 - **Chapter 28 (SDV):** the broader re-platforming context.
 - **Chapter 30 (AI-Native):** AI workloads on HPC.

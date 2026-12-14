@@ -1,3 +1,16 @@
+---
+id: W4_toolchain_standards
+title: "W4 — Engineering Tools and Standards/Compliance"
+type: report
+summary: "Automotive software engineering is constrained less by the absence of tools than by the fragmentation, heterogeneity and poor interoperability of the tools."
+layer: build-toolchain
+tags: [process/toolchain, autosar/arxml, safety/iso26262, cybersecurity/iso21434]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # W4 — Engineering Tools and Standards/Compliance
 
 **Workstream:** W4 (Toolchain & standards)  
@@ -25,7 +38,7 @@ The problems below are recorded in the structured problem-record format requeste
 
 ## 2. Research methodology and evidence notes
 
-- Sources: vendor pages (dSPACE, Vector, ETAS, Elektrobit, MathWorks, Parasoft, LDRA, Perforce/PRQA, PTC, Siemens, IBM), standards bodies (ISO, UNECE, AUTOSAR, MISRA), industry publications (Automotive IQ, dSPACE Insights, MDPI, arXiv, Nature), practitioner forums (Reddit, StackOverflow), open-source projects (GitHub topics, ARForge, ParseX).
+- Sources: vendor pages (Tier-2, Tier-2, Tier-2, Tier-2, Tier-2, Tier-2, Tier-2, Tier-2/PRQA, Tier-2, Tier-2, Tier-2), standards bodies (ISO, UNECE, AUTOSAR, MISRA), industry publications (Automotive IQ, Tier-2 Insights, MDPI, arXiv, Nature), practitioner forums (Reddit, StackOverflow), open-source projects (GitHub topics, ARForge, ParseX).
 - Quantitative claims are only included where a source supports them; otherwise marked as estimates/hypotheses.
 - Confidence: High = multiple independent authoritative sources; Medium = single authoritative or several secondary; Low = practitioner anecdote or single secondary source.
 - Limitations: No access to paid market reports; OEM-internal data unavailable; figures from vendor marketing treated cautiously.
@@ -81,7 +94,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Frequency/severity:** High in multi-party programmes.
 - **Time/cost impact:** Hours–days per conversion incident; unquantified.
 - **Downstream effects:** Integration delays; invalid configurations reaching HIL.
-- **Existing solutions:** AUTOSAR serialization rules; AUTOSAR compare tools (dSPACE AUTOSAR Compare); IAV Kedu; open parsers (AutosarFactory, ParseX, ARForge).
+- **Existing solutions:** AUTOSAR serialization rules; AUTOSAR compare tools (Tier-2 AUTOSAR Compare); IAV Kedu; open parsers (AutosarFactory, ParseX, ARForge).
 - **Why insufficient:** Compare tools detect but do not reconcile; open parsers lack semantic validation; version migration unsupported generally.
 - **Potential improvement areas:** Schema-independent DOM + validation; automated version migration; semantic diff/merge.
 - **Automation feasibility:** Medium.
@@ -89,7 +102,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Human approval:** High.
 - **Evidence/sources:**
   - AUTOSAR ARXML Serialization Rules: https://www.autosar.org/fileadmin/standards/R20-11/FO/AUTOSAR_TPS_ARXMLSerializationRules.pdf
-  - dSPACE AUTOSAR Compare: https://www.dspace.com/en/inc/home/products/sw/system_architecture_software/dspace_autosar_compare.cfm
+  - Tier-2 AUTOSAR Compare: https://www.dspace.com/en/inc/home/products/sw/system_architecture_software/dspace_autosar_compare.cfm
   - arXiv "An Investigation of the AUTOSAR Adaptive Platform" (ARXML heaviness): https://arxiv.org/html/2607.05227v1
   - Reddit open-source AUTOSAR SWC tooling (ARForge): https://www.reddit.com/r/embedded/comments/1s35zsy/i_built_an_open_source_autosar_classic_swc_design/
 - **Confidence:** High
@@ -166,19 +179,19 @@ The problems below are recorded in the structured problem-record format requeste
 - **Contributing factors:** Late changes; multi-variant product lines.
 - **Technical limitations:** No semantic diff algorithms in mainstream tools; whitespace/ordering noise.
 - **Human skill limitations:** Need deep AUTOSAR knowledge to interpret diffs.
-- **Tool limitations:** dSPACE Compare detects differences but merge workflows limited; Git handles text but not semantics.
+- **Tool limitations:** Tier-2 Compare detects differences but merge workflows limited; Git handles text but not semantics.
 - **Process limitations:** Variant management often in spreadsheets.
 - **Frequency/severity:** High for multi-variant programmes.
 - **Time/cost impact:** Days per merge; unquantified.
 - **Downstream effects:** Configuration drift; release risk.
-- **Existing solutions:** dSPACE AUTOSAR Compare; IAV Kedu; Git + custom scripts.
+- **Existing solutions:** Tier-2 AUTOSAR Compare; IAV Kedu; Git + custom scripts.
 - **Why insufficient:** Detection ≠ reconciliation; no automated safe merge.
 - **Potential improvement areas:** Semantic 3-way merge; variant-aware configuration model; automated conflict classification.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium.
 - **Human approval:** High.
 - **Evidence/sources:**
-  - dSPACE AUTOSAR Compare: https://www.dspace.com/en/inc/home/products/sw/system_architecture_software/dspace_autosar_compare.cfm
+  - Tier-2 AUTOSAR Compare: https://www.dspace.com/en/inc/home/products/sw/system_architecture_software/dspace_autosar_compare.cfm
   - IAV Kedu: https://www.iav.com/products-and-services/iav-kedu/
   - arXiv variant-rich CI/CD paper: https://arxiv.org/html/2507.19446v1
 - **Confidence:** Medium
@@ -189,7 +202,7 @@ The problems below are recorded in the structured problem-record format requeste
 
 - **Domain:** Requirements engineering tools
 - **Lifecycle stage:** Requirements
-- **Problem description:** Incumbent tools (IBM DOORS, Siemens Polarion, PTC Codebeamer) are powerful but have steep learning curves, dated UX, heavy administration; onboarding new engineers is rough; teams reassess/replatform frequently.
+- **Problem description:** Incumbent tools (Tier-2 DOORS, Tier-2 Polarion, Tier-2 Codebeamer) are powerful but have steep learning curves, dated UX, heavy administration; onboarding new engineers is rough; teams reassess/replatform frequently.
 - **Actual engineering scenario:** New engineer takes weeks to become productive in DOORS; team debates migration to Polarion/Codebeamer; migration risk of losing traceability.
 - **Who experiences:** Requirements engineers, system engineers, project managers.
 - **Root cause:** Tools evolved from document-centric to ALM but carry legacy architectures; customisation debt; vendor lock-in.
@@ -231,14 +244,14 @@ The problems below are recorded in the structured problem-record format requeste
 - **Frequency/severity:** Continuous; high.
 - **Time/cost impact:** Unquantified; significant in audits.
 - **Downstream effects:** Over-testing or under-testing; compliance findings; release delays.
-- **Existing solutions:** DOORS/Polarion/Codebeamer traceability; Parasoft bidirectional traceability with codeBeamer; Jama.
+- **Existing solutions:** DOORS/Polarion/Codebeamer traceability; Tier-2 bidirectional traceability with codeBeamer; Jama.
 - **Why insufficient:** Links are manual and brittle; cross-tool links fragile; maintenance cost.
 - **Potential improvement areas:** Automated trace generation from code/tests; impact analysis; graph-based traceability.
 - **Automation feasibility:** Medium-High for code/test links; low for intent-level links.
 - **AI applicability:** Medium-High (assisted link suggestions) with human approval.
 - **Human approval:** High for compliance evidence.
 - **Evidence/sources:**
-  - Parasoft "Cut Compliance Costs... traceability codeBeamer": https://www.youtube.com/watch?v=Zv_u9-kY8jo
+  - Tier-2 "Cut Compliance Costs... traceability codeBeamer": https://www.youtube.com/watch?v=Zv_u9-kY8jo
   - mgtechsoft compliance landscape: https://mgtechsoft.com/blog/automotive-software-compliance-landscape/
   - Jama ISO 26262 guide: https://www.jamasoftware.com/requirements-management-guide/automotive-engineering/iso-26262/
 - **Confidence:** High
@@ -261,15 +274,15 @@ The problems below are recorded in the structured problem-record format requeste
 - **Frequency/severity:** Continuous in safety-critical codebases.
 - **Time/cost impact:** Unquantified; potentially weeks per release.
 - **Downstream effects:** Alert fatigue; real defects missed; compliance risk.
-- **Existing solutions:** QA-MISRA (claims zero FP on syntactic rules), Parasoft, LDRA, QAC/PRQA, Polyspace; MISRA Compliance:2020 process.
+- **Existing solutions:** QA-MISRA (claims zero FP on syntactic rules), Tier-2, Tier-2, QAC/PRQA, Polyspace; MISRA Compliance:2020 process.
 - **Why insufficient:** Undecidable rules always need manual review; tool disagreement; false-positive rates non-zero in practice.
 - **Potential improvement areas:** Better precision; ML-based false-positive reduction; standardised deviation exchange.
 - **Automation feasibility:** Medium (triage assistance); low for final judgement.
 - **AI applicability:** Medium (classification assistance) with human approval.
 - **Human approval:** High.
 - **Evidence/sources:**
-  - Parasoft false positives blog: https://www.parasoft.com/blog/false-positives-in-static-code-analysis/
-  - Perforce MISRA rules: https://www.perforce.com/blog/qac/misra-rules-misra-guidelines
+  - Tier-2 false positives blog: https://www.parasoft.com/blog/false-positives-in-static-code-analysis/
+  - Tier-2 MISRA rules: https://www.perforce.com/blog/qac/misra-rules-misra-guidelines
   - MISRA Compliance:2020: https://misra.org.uk/app/uploads/2021/06/MISRA-Compliance-2020.pdf
   - arXiv MISRA C role of static analysis: https://arxiv.org/html/1809.00821v1
 - **Confidence:** High
@@ -292,7 +305,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Frequency/severity:** Periodic but high-impact.
 - **Time/cost impact:** Unquantified; months for large codebases.
 - **Downstream effects:** Delayed adoption of modern language features; technical debt.
-- **Existing solutions:** Vendor migration guides (Qt/Parasoft); MISRA compliance process.
+- **Existing solutions:** Vendor migration guides (Qt/Tier-2); MISRA compliance process.
 - **Why insufficient:** No automated rule migration; manual rework.
 - **Potential improvement areas:** Automated rule mapping; incremental adoption; tool standardisation.
 - **Automation feasibility:** Low-Medium.
@@ -300,8 +313,8 @@ The problems below are recorded in the structured problem-record format requeste
 - **Human approval:** High.
 - **Evidence/sources:**
   - Qt migration guide MISRA C++:2023: https://www.qt.io/quality-assurance/blog/migration-to-misra-c2023
-  - Parasoft MISRA C++ 2023 guide: https://www.parasoft.com/blog/misra-cpp-2023-guide/
-  - Perforce MISRA C++ 2023 intro: https://www.perforce.com/blog/qac/misra-cpp-2023-intro
+  - Tier-2 MISRA C++ 2023 guide: https://www.parasoft.com/blog/misra-cpp-2023-guide/
+  - Tier-2 MISRA C++ 2023 intro: https://www.perforce.com/blog/qac/misra-cpp-2023-intro
   - StackOverflow C++14 vs MISRA C++:2023: https://stackoverflow.com/questions/78299202/can-i-use-misra-c2023-with-c14
 - **Confidence:** Medium
 - **Unanswered:** Adoption rates of new MISRA versions; tool support timelines.
@@ -359,7 +372,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **AI applicability:** Medium (drafting assistance) with human approval.
 - **Human approval:** High.
 - **Evidence/sources:**
-  - PTC ISO 26262 overview: https://www.ptc.com/en/blogs/alm/what-is-iso-26262
+  - Tier-2 ISO 26262 overview: https://www.ptc.com/en/blogs/alm/what-is-iso-26262
   - Jama ISO 26262: https://www.jamasoftware.com/requirements-management-guide/automotive-engineering/iso-26262/
   - Synopsys ISO 26262: https://www.synopsys.com/glossary/what-is-iso-26262.html
 - **Confidence:** Medium
@@ -388,7 +401,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium.
 - **Human approval:** High.
-- **Evidence/sources:** Inferred from ISO 26262 process descriptions (Jama/PTC); low direct evidence.
+- **Evidence/sources:** Inferred from ISO 26262 process descriptions (Jama/Tier-2); low direct evidence.
 - **Confidence:** Low-Medium
 - **Unanswered:** Frequency of over/under-assessment; cost data.
 
@@ -536,7 +549,7 @@ The problems below are recorded in the structured problem-record format requeste
 - **AI applicability:** Medium (scenario generation) with human approval.
 - **Human approval:** High.
 - **Evidence/sources:**
-  - dSPACE SOTIF: https://www.dspace.com/en/inc/home/news/engineers-insights/navigating-the-road-to-iso-21448.cfm
+  - Tier-2 SOTIF: https://www.dspace.com/en/inc/home/news/engineers-insights/navigating-the-road-to-iso-21448.cfm
   - SRM Tech SOTIF: https://www.srmtech.com/knowledge-base/blogs/sotif-guidelines-ensuring-safety-beyond-system-failures/
   - ScienceDirect unknown unsafe scenarios: https://www.sciencedirect.com/science/article/abs/pii/S0001457523004578
   - TÜV SÜD SOTIF whitepaper: https://www.tuvsud.com/-/jssmedia/global/pdf-files/whitepaper-report-e-books/tuvsud-sotif.pdf
@@ -590,17 +603,17 @@ The problems below are recorded in the structured problem-record format requeste
 - **Frequency/severity:** Growing as SDV adoption increases.
 - **Time/cost impact:** Unquantified.
 - **Downstream effects:** False confidence or under-use of vECUs; continued HIL dependence.
-- **Existing solutions:** dSPACE vECU, MathWorks Virtual ECU, Synopsys Silver, RemotiveLabs guidance.
+- **Existing solutions:** Tier-2 vECU, Tier-2 Virtual ECU, Synopsys Silver, RemotiveLabs guidance.
 - **Why insufficient:** Fidelity/cost trade-offs; integration effort.
 - **Potential improvement areas:** Standardised vECU levels/interfaces; fidelity certification; automated integration.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low-Medium.
 - **Human approval:** High.
 - **Evidence/sources:**
-  - dSPACE vECU evolution: https://www.dspace.com/en/inc/home/news/engineers-insights/the-evolution-of-v-ecus.cfm
+  - Tier-2 vECU evolution: https://www.dspace.com/en/inc/home/news/engineers-insights/the-evolution-of-v-ecus.cfm
   - RemotiveLabs "vECUs are not a silver bullet": https://www.remotivelabs.com/blog/why-virtual-ecus-vecus-are-not-a-silver-bullet
-  - MathWorks virtual ECU: https://www.mathworks.com/discovery/virtual-ecu.html
-  - MathWorks accelerating defect detection with vECU: https://www.mathworks.com/videos/accelerating-automotive-software-defect-detection-via-shift-left-with-virtual-ecu-testing-1756218773487.html
+  - Tier-2 virtual ECU: https://www.mathworks.com/discovery/virtual-ecu.html
+  - Tier-2 accelerating defect detection with vECU: https://www.mathworks.com/videos/accelerating-automotive-software-defect-detection-via-shift-left-with-virtual-ecu-testing-1756218773487.html
 - **Confidence:** Medium
 - **Unanswered:** Fidelity acceptance criteria; cost/benefit data.
 
@@ -621,15 +634,15 @@ The problems below are recorded in the structured problem-record format requeste
 - **Frequency/severity:** Structural for safety programmes.
 - **Time/cost impact:** Unquantified.
 - **Downstream effects:** Slower adoption of modern DevOps; manual release processes.
-- **Existing solutions:** LDRA CI, IAR embedded CI/CD, Parasoft CI integration, safety-qualified toolchains.
+- **Existing solutions:** Tier-2 CI, IAR embedded CI/CD, Tier-2 CI integration, safety-qualified toolchains.
 - **Why insufficient:** Qualification burden; HIL integration; cost.
 - **Potential improvement areas:** Safety-qualified CI platforms; containerised qualified toolchains; HIL-as-a-service in CI.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** High.
 - **Evidence/sources:**
-  - LDRA CI for safety-critical: https://ldra.com/capabilities/continuous-integration/
-  - Parasoft CI/CD guide: https://www.parasoft.com/white-paper/guide-to-ci-cd-for-automotive-devops/
+  - Tier-2 CI for safety-critical: https://ldra.com/capabilities/continuous-integration/
+  - Tier-2 CI/CD guide: https://www.parasoft.com/white-paper/guide-to-ci-cd-for-automotive-devops/
   - IAR embedded CI/CD: https://www.iar.com/embedded-development-tools/embedded-ci-cd/
   - arXiv variant-rich CI/CD: https://arxiv.org/html/2507.19446v1
 - **Confidence:** High
@@ -669,7 +682,7 @@ The problems below are recorded in the structured problem-record format requeste
 
 - **Domain:** Human factors / tooling
 - **Lifecycle stage:** All
-- **Problem description:** Specialised automotive tools (DaVinci, CANoe, CANape, dSPACE, Tessy, LDRA) require months of training; organisations depend on a few experts; turnover causes knowledge loss and project risk.
+- **Problem description:** Specialised automotive tools (DaVinci, CANoe, CANape, Tier-2, Tessy, Tier-2) require months of training; organisations depend on a few experts; turnover causes knowledge loss and project risk.
 - **Actual engineering scenario:** Key CANoe/CANalyzer expert leaves; remaining team cannot maintain test scripts; project stalls.
 - **Who experiences:** Engineering managers, teams, new hires.
 - **Root cause:** Tools are complex and vendor-specific; documentation uneven; training expensive; no standardised skill baseline.
@@ -871,7 +884,7 @@ The problems below are recorded in the structured problem-record format requeste
 
 - **Domain:** Testing tools
 - **Lifecycle stage:** Testing, compliance
-- **Problem description:** Unit/component/integration test tools (Tessy, VectorCAST, Parasoft, GoogleTest) produce evidence in disparate formats; aggregating coverage (MC/DC) and linking to requirements/safety cases is manual; tool qualification evidence separate.
+- **Problem description:** Unit/component/integration test tools (Tessy, VectorCAST, Tier-2, GoogleTest) produce evidence in disparate formats; aggregating coverage (MC/DC) and linking to requirements/safety cases is manual; tool qualification evidence separate.
 - **Actual engineering scenario:** Safety manager must manually compile coverage reports from three test tools into a safety case; discrepancies; audit questions.
 - **Who experiences:** Test engineers, safety managers, quality engineers.
 - **Root cause:** No common test evidence format; tool-specific coverage metrics; qualification requirements.
@@ -890,8 +903,8 @@ The problems below are recorded in the structured problem-record format requeste
 - **AI applicability:** Low-Medium.
 - **Human approval:** High.
 - **Evidence/sources:**
-  - Parasoft automotive devops: https://www.parasoft.com/white-paper/guide-to-ci-cd-for-automotive-devops/
-  - LDRA CI: https://ldra.com/capabilities/continuous-integration/
+  - Tier-2 automotive devops: https://www.parasoft.com/white-paper/guide-to-ci-cd-for-automotive-devops/
+  - Tier-2 CI: https://ldra.com/capabilities/continuous-integration/
 - **Confidence:** Medium
 - **Unanswered:** Evidence assembly effort; tool qualification costs.
 
@@ -923,6 +936,163 @@ The problems below are recorded in the structured problem-record format requeste
   - Task.md section 7 AI/automation.
 - **Confidence:** Medium
 - **Unanswered:** AI adoption rates in automotive engineering; certified AI tooling timelines.
+
+<a id="w4-031" name="w4-031"></a>
+### W4-031 — ISO 11898 CAN family: five-option interoperability matrix, FD-rate physical-layer failure, and timing re-analysis on migration
+
+- **Domain:** Vehicle networks / CAN data-link and physical layer
+- **Lifecycle stage:** Network design, ECU integration, validation
+- **Problem description:** ISO 11898-1:2024 defines five CAN implementation options (classic only and not FD-tolerant; classic FD-tolerant; classic plus FD; classic plus FD plus XL; FD-light responders), so "CAN compatible" is a per-node matrix, not a binary property: classic-only nodes cannot communicate with FD-light nodes (attempts generate error frames), while the classic/FD/XL option can communicate with all others. FD and XL raise the data-phase rate and payload (XL up to 2048 bytes) over harnesses often designed for classic CAN, where reflections from stubs, connectors and terminations produce ringing and propagation-delay asymmetry that consume the receiver's sample-point margin at FD rates even when the wiring is unchanged. Migration also invalidates classic-CAN bus-load and worst-case response-time results, because arbitration still runs at the nominal rate while the data phase runs faster and frame packing changes transmission times.
+- **Actual engineering scenario:** A Tier-1 migrates a body network from classic CAN to CAN FD by raising the data-phase rate. Bench tests pass, but on the vehicle harness long stubs cause intermittent errors at the FD rate; separately, an FD-light sensor node placed on a classic segment interacts badly with classic-only controllers. The original classic-CAN load analysis is filed as migration evidence although neither the frame times nor the physical margins it assumed still hold.
+- **Who experiences:** Network architects, ECU hardware engineers, system integrators, validation engineers.
+- **Root cause:** The standard evolves by adding frame-format options whose compatibility is pairwise and asymmetric rather than universal; physical effects (ringing, asymmetry) scale with edge rate while harness topology is inherited; schedulability analysis is specific to frame format and bit rates. Overhead taxonomy (audit framing, applied explicitly): genuine judgement work = choosing the option set per node, qualifying topology and bit timing at the new rate, and re-proving response times; evidence logistics = re-collecting waveform captures and per-variant compatibility/load matrices; candidate incentivised theatre (hypothesis, not evidenced here) = re-filing unchanged classic-CAN load reports as migration evidence to satisfy a gate without re-measurement.
+- **Contributing factors:** Mixed node options across OEM and Tier-1/Tier-2 suppliers; transceiver diversity including signal-improvement variants specified in an annex of the physical-layer part; long-lived harnesses carried across platforms; XL's different physical signalling.
+- **Technical limitations:** Reflection-induced ringing and transceiver asymmetry shrink phase margin as data-phase rate rises; arbitration-phase limits constrain usable bus length and rate even when the data phase is fast; error frames result from incompatible option pairings, not from cabling faults.
+- **Human skill limitations:** Combined signal-integrity, CAN timing and schedulability expertise is scarce; teams tend to treat migration as a controller swap.
+- **Tool limitations:** Load/simulation tools compute from the configured frame formats and databases, so stale configurations silently produce classic-CAN answers for an FD network; waveform-margin assessment still needs specialist measurement and interpretation.
+- **Process limitations:** Change processes rarely gate a rate/format change on physical-layer re-qualification and timing re-analysis; compatibility matrices are maintained, if at all, as documents rather than as generated artefacts.
+- **Frequency/severity:** Per network migration or new platform; high severity because failures are intermittent and harness-dependent.
+- **Time/cost impact:** Unquantified; includes bench and vehicle re-validation and possible harness rework.
+- **Downstream effects:** Intermittent communication errors, late integration failures, error-frame storms, and field returns that bench testing did not reproduce.
+- **Existing solutions:** The five-option structure itself (option 4 interoperates with all); signal-improvement transceivers standardised in the physical-layer part; network simulation and bus-load tooling; published topology/timing guidelines in conference and magazine literature.
+- **Why insufficient:** Options move the burden into configuration management; signal improvement suppresses ringing but adds arbitration constraints and mixed-vendor verification; simulation tools do not force re-qualification when formats or rates change.
+- **Potential improvement areas:** Machine-readable per-node option matrices generated from the network configuration; automated re-analysis (bus load, worst-case response time, physical margin) triggered by any format/rate change; harness-topology checks in the design flow. Taxonomy note: automation should target the evidence-logistics component, leaving topology and timing judgement with engineers.
+- **Automation feasibility:** Medium-High for matrix generation and schedulability recomputation; Medium for physical-margin assessment.
+- **AI applicability:** Low-Medium (anomaly summarisation over captures) with human approval.
+- **Human approval:** High.
+- **Evidence/sources:**
+  - ISO 11898-1:2024 standard page, abstract listing the five implementation options and the FD-light incompatibility note (search-indexed publisher page; direct fetch returned HTTP 403 on 2026-12-15 — TODO(author) fetch licensed text): https://www.iso.org/standard/86384.html
+  - ISO 11898-2:2026 standard page, scope including signal-improvement (SIC) and FAST modes in an annex (search-indexed; direct fetch 403 on 2026-12-15 — TODO(author) confirm current edition/status): https://www.iso.org/standard/90697.html
+  - CAN in Automation magazine article on SIC transceivers and reflections at higher data-phase rates (association publisher PDF, accessed 2026-12-15): https://www.can-cia.org/fileadmin/cia/documents/publications/cnlm/september_2026/cnlm_26-3_p14_can_sic_transceivers_taming_reflections_in_can_fd_networks_uwe_koppe_microcontrol.pdf
+  - IEEE Transactions on Vehicular Technology paper modelling CAN FD ringing, stub effects and propagation asymmetry: https://doi.org/10.1109/TVT.2019.2930110
+  - Migration study noting CAN-to-FD migration is not simply plug-and-play (research-institute publication server): https://publica.fraunhofer.de/entities/publication/d35a872c-6597-4013-aea2-f46acd1843ea
+  - IEEE paper measuring CAN FD bus load and worst-case response time in simulation (product name in source title retained): https://ieeexplore.ieee.org/document/6695598/
+- **Confidence:** Medium
+- **Unanswered:** Prevalence of mixed-option networks in production; quantified re-validation cost per migration; TODO(author) verify ISO 11898-2 edition status from licensed text.
+
+<a id="w4-032" name="w4-032"></a>
+### W4-032 — ISO 15765 DoCAN/ISO-TP: silent aborts, flow-control state-machine races, and no inherent security
+
+- **Domain:** Vehicle networks / diagnostics transport
+- **Lifecycle stage:** Diagnostics development, integration, validation
+- **Problem description:** ISO 15765-2:2024 specifies an unconfirmed transport service: there is no application-visible acknowledgement or differentiated error channel, so failures surface as timeouts and silent aborts that are hard to attribute. Correctness also depends on fragile ordering between the two endpoints' state machines — in an Eclipse Foundation open-source project issue, a flow-control WAIT arriving before the sender's transmit callback caused a later flow-control CTS to be ignored, failing the transfer with a flow-control timeout although the receiver was ready in time (the reporter found this by code reading and a state-machine model, not by running on a target; the issue was closed by a fix a short time later). The protocol was designed without security mechanisms, and a recent arXiv preprint (labelled as such; not peer-reviewed) reports that a subset of transport-layer manipulations — flow-control status abuse, sequence-number violation, oversized first-frame length, and session override — induced denial or misleading results on a test vehicle with two diagnostic tester tools, while other attempted attacks had no effect on that implementation.
+- **Actual engineering scenario:** A diagnostic or flashing session stalls intermittently. The tester sees only a timeout; logs show the receiving side sent flow-control CTS, but the sender had already latched an earlier WAIT state and dropped it. Support teams chase cabling and tester settings because the transport layer provides no error code distinguishing "peer slow", "state-machine race", and "peer rejected".
+- **Who experiences:** Diagnostics developers, ECU software engineers, test and workshop-tooling engineers, security analysts.
+- **Root cause:** Unconfirmed service semantics with abort-plus-timeout as the only failure handling; a distributed state machine whose behaviour depends on callback/flow-control interleaving that happy-path testing does not exercise; security explicitly out of scope in the original design. Overhead taxonomy (audit framing, applied explicitly): genuine judgement work = verifying interleavings, and deciding abort/retry and timeout policy; evidence logistics = capturing and replaying timing interleavings across tester/ECU combinations and documenting timeout evidence; candidate incentivised theatre (hypothesis) = conformance checklists covering only nominal flow-control exchanges, presented as transport-layer verification.
+- **Contributing factors:** Integrator-chosen timeout, block-size and separation-time parameters; multiple addressing modes; implementations differing in whether invalid flow-control frames are ignored or abort the transfer; payload-length escape formats on faster CAN variants.
+- **Technical limitations:** Sequence numbers, wait-frame limits, buffer-size aborts and single-reception override rules each create abort paths with identical external symptoms; no integrity, authenticity or confidentiality at this layer.
+- **Human skill limitations:** Reasoning about asynchronous two-ended state machines and timer interactions is specialist work; generic CAN send tools cannot emulate flow-control timing.
+- **Tool limitations:** Simple frame-injection tools produce misleading timeouts because they do not implement the receiving state machine; conformance tools vary in interleaving coverage.
+- **Process limitations:** Negative and interleaving tests are rarely mandated; parameter choices are buried in integrator configuration rather than reviewed as protocol commitments.
+- **Frequency/severity:** Intermittent in integration and delivery of diagnostic functions; severity high during flashing and end-of-line processes.
+- **Time/cost impact:** Unquantified; repeated workshop/tester escalations and long-tail integration bugs.
+- **Downstream effects:** Failed flashes, aborted diagnostic sessions, misleading diagnostic results in the preprint's experiments, and extended fault-finding because failures are silent.
+- **Existing solutions:** Standardised timers and flow-control mechanisms; model/code-review-led defect finding (the project issue above was found this way and fixed); higher-layer authenticated diagnostic mechanisms and secure gateways deployed by OEMs as compensating controls.
+- **Why insufficient:** Unconfirmed semantics cannot be retrofitted at this layer; races live in implementations of the state machine, not only in the specification; higher-layer security does not repair silent-abort behaviour or distinguish its causes.
+- **Potential improvement areas:** Model-based interleaving test generation for both endpoints; regression tests for callback-ordering races; application-level error reporting that distinguishes timeout causes; OEM specifications requiring authenticated diagnostic channels above the transport. Taxonomy note: generated interleaving evidence targets logistics; judging acceptable recovery behaviour remains genuine engineering work.
+- **Automation feasibility:** Medium-High for interleaving/negative test generation; Low for security policy decisions.
+- **AI applicability:** Low-Medium (state-machine analysis assistance) with human approval.
+- **Human approval:** High.
+- **Evidence/sources:**
+  - ISO 15765-2:2024 standard page, abstract stating the transport protocol specifies unconfirmed communication (search-indexed; direct fetch returned HTTP 403 on 2026-12-15 — TODO(author) fetch licensed text): https://www.iso.org/standard/84211.html
+  - Eclipse OpenBSW project issue #737, flow-control WAIT/CTS ordering defect with state-machine analysis, opened 2026-11-22 and closed 2026-12-03 via PR #740 (project issue; reporter states it was not compiled/run on a target): https://github.com/eclipse-openbsw/openbsw/issues/737
+  - Eclipse OpenBSW project documentation on DoCAN parameterisation and on generic CAN tools hitting flow-control timeouts (project documentation): https://eclipse-openbsw.github.io/openbsw/sphinx_docs/doc/dev/learning/uds/index.html
+  - arXiv preprint 2604.23617 on denial of diagnostic services via CAN transport-protocol manipulation (preprint — not peer-reviewed; tester/product names in source retained there, paraphrased here; accessed 2026-12-15): https://arxiv.org/abs/2604.23617
+- **Confidence:** Medium
+- **Unanswered:** Prevalence of interleaving races across production stacks; whether the preprint's subset results generalise. TODO(author) confirm current ISO 15765-2 edition status (search index shows the 2024 edition under revision procedure with a committee draft in development).
+
+<a id="w4-033" name="w4-033"></a>
+### W4-033 — ISO 13400 DoIP: spoofable discovery and routing activation, optional TLS, and per-OEM tester burden
+
+- **Domain:** Vehicle networks / diagnostics over IP
+- **Lifecycle stage:** Diagnostics development, integration, security review
+- **Problem description:** ISO 13400-2 separates mandatory features (vehicle announcement/discovery, connection handling, data routing) from optional ones (TLS, entity firewall, status monitoring), and its discovery phase runs over UDP before any secured channel exists. Published security analyses report that vehicle identification responses are unauthenticated and can be spoofed, that a forged "synchronisation incomplete" status can stall discovery, and that routing activation depends on source-address allowlist checks an attacker on the local network can spoof or enumerate — a check performed before optional authentication, so it leaks valid addresses even when later protections exist. The optional routing-activation authentication is not specified in detail and is left to the vehicle manufacturer/higher layers, the synchronisation method across vehicle gateway entities is likewise manufacturer-defined, and specification inconsistencies (figure versus text on resynchronisation) may allow implementation fingerprinting. Each OEM programme therefore presents different activation, confirmation and synchronisation behaviour that tester tooling must absorb.
+- **Actual engineering scenario:** A workshop-grade tester intermittently fails discovery against one vehicle variant, connects only after OEM-specific activation settings are configured, and a security review finds the "known source address" control documented as a security measure although addresses on that network segment are trivially spoofable identifiers, not credentials.
+- **Who experiences:** Diagnostic-tool developers, OEM/Tier-1 integration engineers, workshop and aftermarket tooling suppliers, security reviewers.
+- **Root cause:** The protocol was designed for a trusted workshop network; securing mechanisms were added as optional, manufacturer-defined features; an IP source address is treated as an eligibility check rather than an identity; multi-entity gateway synchronisation is delegated rather than specified. Overhead taxonomy (audit framing, applied explicitly): genuine judgement work = threat modelling per vehicle state and setting gateway authorisation policy; evidence logistics = per-programme tester configuration, certificate/activation variant testing and discovery trace collection; candidate incentivised theatre (analysis-supported critique) = presenting source-address allowlisting as authentication evidence in security documentation.
+- **Contributing factors:** UDP discovery preceding any TCP/TLS channel; concurrent-connection and inactivity-timer handling; optional firewall and status-monitoring features; divergent OEM confirmation flows (for example in-vehicle user confirmation).
+- **Technical limitations:** No integrity or authentication in announcement/identification messages; unknown-address responses act as a scanning oracle; TLS, where used, protects the session phase but not earlier discovery or pre-authentication address checks.
+- **Human skill limitations:** Few engineers combine IP networking, diagnostic protocols and automotive security review in one role.
+- **Tool limitations:** Client testers must implement discovery, concurrent sessions, resynchronisation handling and optional TLS variants per target; behaviour differences surface only against real gateway implementations.
+- **Process limitations:** Security requirements are set per OEM specification rather than by the base standard, so tester compliance is re-established programme by programme.
+- **Frequency/severity:** Structural for every DoIP programme; severity rises sharply where diagnostic access crosses trust boundaries (for example third-party or remote access).
+- **Time/cost impact:** Unquantified; repeated per-OEM tester adaptation and security-assessment cycles.
+- **Downstream effects:** Long integration tails for independent tester suppliers, inconsistent security posture across vehicle variants, and discovery denial-of-service exposure on shared networks.
+- **Existing solutions:** TLS-secured communication option; routing-activation response codes including confirmation-required and requires-TLS outcomes; optional entity firewall capabilities; higher-layer authentication recommended by the standard.
+- **Why insufficient:** Protections are optional and activation authentication is manufacturer-defined rather than profiled; discovery remains unauthenticated even in secured deployments; per-OEM variance multiplies tester burden.
+- **Potential improvement areas:** A standardised, mandatory authentication profile for routing activation; authenticated or integrity-protected discovery; a specified gateway synchronisation procedure; negative tests for spoofed discovery and address scanning. Taxonomy note: standardising the profile mainly removes evidence logistics; gateway authorisation policy stays genuine judgement work.
+- **Automation feasibility:** Medium for tester-configuration generation and negative discovery tests; Low for authorisation-policy decisions.
+- **AI applicability:** Low.
+- **Human approval:** High.
+- **Evidence/sources:**
+  - ISO 13400-2 standard pages (search-indexed abstracts; direct fetch returned HTTP 403 on 2026-12-15 — TODO(author) confirm current edition and clause numbers from licensed text): https://www.iso.org/standard/13400-2 and https://www.iso.org/standard/74785.html (mandatory/optional feature split, TLS listed as optional)
+  - "Analysis of the DoIP Protocol for Security Vulnerabilities", ACM digital library (academic paper; accessed 2026-12-15): https://dl.acm.org/doi/fullHtml/10.1145/3568160.3570229
+  - Same analysis, arXiv version 2211.12177 (preprint server copy; paraphrased here): https://arxiv.org/html/2211.12177v1
+- **Confidence:** Medium
+- **Unanswered:** How widely TLS/activation authentication is enabled in production; TODO(author) verify the standard's current edition (2019 and 2025 pages both indexed) and requirement numbering.
+
+<a id="w4-034" name="w4-034"></a>
+### W4-034 — UNECE R10 EMC type approval: dual vehicle/ESA routes, widening charging-mode matrix, and the 06-to-07 series transition
+
+- **Domain:** Regulation / electromagnetic compatibility (homologation)
+- **Lifecycle stage:** Type approval, release, maintenance
+- **Problem description:** UNECE Regulation No. 10 is an electromagnetic-compatibility (EMC) approval regulation — not a cybersecurity regulation (that role belongs to the UNECE cybersecurity regulation) — and mis-categorisation misroutes both evidence and accountability. It offers two approval routes whose burdens cascade into each other: approval of the complete vehicle with its electronic systems fitted, and approval of individual electronic system assemblies (ESAs) as components that can be carried across vehicle programmes. Interference is a vehicle-level phenomenon, so ESA approval does not remove vehicle-level testing, while vehicle approval in turn depends on the state of every ESA approval it relies on. Test scope keeps widening, notably test procedures across charging modes for electric and hybrid vehicles and, in the 07 series, differentiation of conducted-emission limits by residential versus non-residential environment and safe-mode behaviour of automated driving during immunity tests (per technical-service summary, below). The 06-to-07 transition layers a new series over the old: UNECE documentation records the 07 series entering into force on 12 June 2025, and secondary summaries report that earlier-series approvals issued before 1 September 2029 remain accepted while parties may refuse new earlier-series approvals after that date — TODO(author) verify these transitional provisions against the authentic legal text before relying on them.
+- **Actual engineering scenario:** A Tier-2 supplier holds an ESA component approval and expects integration to be a formality, but the OEM vehicle approval still requires vehicle-level emission and immunity evidence, now also across multiple charging configurations. A programme planned against the 06 series then discovers that, as a new type, it must plan against 07-series requirements, with evidence tracked in two series in parallel during the transition window.
+- **Who experiences:** Homologation engineers, EMC test engineers, OEM compliance teams, Tier-1/Tier-2 component suppliers, technical services.
+- **Root cause:** System-level interference physics demands vehicle-level evidence, while supply-chain structure demands portable component evidence — the regulation therefore maintains both routes and their interaction must be managed per programme; charging configurations multiply the test matrix; amendments proceed series-by-series. Overhead taxonomy (audit framing, applied explicitly): genuine judgement work = interpreting failure criteria for safety-related functions during immunity tests and judging ESA-to-vehicle applicability; evidence logistics = maintaining parallel vehicle and ESA evidence stacks, extensions per series, and charging-mode matrix tracking; candidate incentivised theatre (hypothesis, unverified) = transition paperwork that relabels existing evidence under a new series without adding engineering content.
+- **Contributing factors:** Numerous contracting parties applying transitional provisions with their own timelines; absence of a single consolidated 07-series text in secondary guidance (working from consolidated 06 text plus amendment documents in parallel); rapidly changing vehicle electrical architectures (charging, automated driving, emergency-call and acoustic-alerting systems named in the 07-series summary).
+- **Technical limitations:** Bench (ESA) results do not predict installed vehicle coupling; charging states change cable/harness configurations under test; failure criteria must be defined function by function.
+- **Human skill limitations:** EMC homologation expertise is concentrated in few specialists and technical services; scheduling capacity gates programmes.
+- **Tool limitations:** Test-matrix and evidence state is typically tracked in spreadsheets rather than generated from configuration data; no consolidated 07-series text forces parallel-document working.
+- **Process limitations:** Extension-of-approval and series-transition administration is document-heavy and repeated per contracting party and per series.
+- **Frequency/severity:** Structural for every new vehicle/component approval in applying markets; high during series transitions.
+- **Time/cost impact:** Unquantified; includes repeated test campaigns, extension administration and programme replanning at series boundaries.
+- **Downstream effects:** Approval delays, duplicated testing across routes, and programmes optimised for the wrong series at launch.
+- **Existing solutions:** The dual vehicle/ESA approval structure itself; technical services offering pre-compliance testing; UNECE documentation tools consolidating amendment series; EUR-Lex publication of the regulation text.
+- **Why insufficient:** ESA portability stops at the vehicle boundary; transitional layering forces parallel-series evidence management; charging-mode and environment differentiation widen the matrix without tooling support.
+- **Potential improvement areas:** A single evidence graph linking ESA approvals to vehicle configurations and charging-mode test states; generated test matrices from configuration data; consolidated-text tracking with series applicability per market. Taxonomy note: these target evidence logistics; immunity failure-criteria judgement remains genuine work.
+- **Automation feasibility:** Medium for matrix/evidence generation; Low for failure-criteria judgement.
+- **AI applicability:** Low-Medium (document assembly assistance) with human approval.
+- **Human approval:** High.
+- **Evidence/sources:**
+  - UNECE documentation tool for Regulation No. 10 Revision 6 Amendment 4 (search-indexed; direct fetch returned HTTP 403 on 2026-12-15 — TODO(author) fetch): https://unece.org/sites/default/files/2025-10/R10r6am4e.pdf (indexed text states the authentic binding text is ECE/TRANS/WP.29/2024/90 and records 07-series entry into force on 12 June 2025)
+  - EUR-Lex Official Journal entry for UN Regulation No. 10 (search-indexed; TODO(author) fetch and confirm contents): https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A42026X2583
+  - Technical-service summary of the R10 07 series (secondary source, vendor evidence; transitional-date reporting attributed to this summary; accessed 2026-12-15): https://www.applusidiada.com/global/en/news/new-series-07-of-amendments-to-un-r10-regulation-on-electromagnetic-compatibility-enters-into-force
+  - UNECE working-document page for the 07-series proposal: https://unece.org/transport/documents/2024/02/working-documents/iwg-emc-proposal-new-07-series-amendments-un
+- **Confidence:** Medium
+- **Unanswered:** Verified transitional paragraph numbering and dates in the authentic text (TODO(author)); approval lead times and extension volumes; how contracting parties diverge in the transition window.
+
+<a id="w4-035" name="w4-035"></a>
+### W4-035 — CERT C/C++ as a standalone standard: 2016-edition anchoring, mapping asymmetry versus MISRA, and bare-metal fit
+
+- **Domain:** Code quality / secure-coding standards
+- **Lifecycle stage:** Development, verification, compliance
+- **Problem description:** Treated standalone (rather than as an adjunct to MISRA), the CERT C and CERT C++ coding standards are anchored to their 2016 editions: the C edition addresses C11 and earlier standards including C99, and the C++ edition's published rules predate the C++17 and C++20 language revisions, while the associated wiki continues as a development site whose pages are explicitly a work in progress (the index page states the C++ standard currently exposes no recommendations). Coupling to MISRA does not remove the friction: the MISRA Addendum 3 mapping covers 99 CERT C guidelines, classifying each by coverage (explicit, implicit, restrictive, partial, none) and strength — in the C:2023 mapping, 55 explicit, 16 implicit, 24 restrictive, 1 partial and 3 none — and the original C:2012 mapping had to record 15 guidelines as out of scope because they concerned C11 behaviour outside the C99 scope of that MISRA edition. The mapping's classification also differs in kind from MISRA's own: MISRA guidelines carry a decidable/undecidable classification that indicates what tools can check, whereas Addendum 3 classifies coverage/strength only, giving teams no direct automation boundary for CERT rules. Many CERT compliant solutions further assume a hosted environment (POSIX, file I/O, environment and signal chapters); for freestanding/bare-metal targets those solutions may be unusable, and coverage is often achieved "restrictively" — by MISRA prohibiting a library feature — rather than by an implementable compliant pattern.
+- **Actual engineering scenario:** A team adopts CERT C as a security overlay on an existing MISRA codebase. The mapping spreadsheet shows most guidelines covered, but checker vendors implement different subsets, several compliant solutions presuppose hosted-library facilities the target does not have, and deviations multiply; meanwhile C++ code using post-2016 language features is assessed against rules written before those features existed.
+- **Who experiences:** Developers, static-analysis/tooling engineers, quality and security reviewers, functional-safety and cybersecurity assessors.
+- **Root cause:** CERT was written vulnerability-first for general (largely hosted) secure coding, and its published editions have not kept pace with language evolution; MISRA was written safety-first for freestanding critical systems, so the two classify the same behaviours for different purposes (coverage versus decidability). Overhead taxonomy (audit framing, applied explicitly): genuine judgement work = assessing semantic rules and justifying deviations where no compliant pattern fits the target; evidence logistics = maintaining cross-standard mapping tables per tool/version and re-evidencing the same code under two schemes; candidate incentivised theatre (hypothesis) = dual MISRA+CERT compliance reporting where the CERT claim is derived from the same tool run as the MISRA claim without independent checking.
+- **Contributing factors:** Divergence between wiki (development) content and published editions; checker-vendor subsetting of rules; C++ guidance gaps (for example POSIX/Windows chapters not reviewed for C++ applicability, per the publisher's errata); language-feature growth after 2016.
+- **Technical limitations:** No decidability dimension in the mapping, so automation potential per CERT rule must be rediscovered per tool; hosted-environment compliant solutions do not transfer to freestanding targets; pre-C++17/C++20 rules cannot address later language features.
+- **Human skill limitations:** Engineers must reconcile two classification schemes and judge which CERT guidance is target-applicable.
+- **Tool limitations:** Checker coverage of CERT rules is partial and vendor-specific; mapping tables are documents, not machine-readable links between tool findings.
+- **Process limitations:** Deviation and mapping maintenance is manual; wiki-versus-edition divergence makes the applicable text a configuration-management problem.
+- **Frequency/severity:** Continuous in codebases claiming CERT conformance; structural wherever the target is freestanding.
+- **Time/cost impact:** Unquantified; deviation administration and dual-scheme reporting effort dominate.
+- **Downstream effects:** Inconsistent CERT claims between vendors/tools, deviation backlogs on bare-metal, and security-relevant language features falling outside any rule.
+- **Existing solutions:** The MISRA Addendum 3 mapping itself (C:2012 and C:2023 versions); restrictive MISRA coverage of hosted library surfaces; publisher errata and wiki updates; checker-vendor CERT rule packs.
+- **Why insufficient:** Mapping shows coverage, not checkability or target applicability; 2016 anchoring leaves post-2016 language features unaddressed; hosted compliant solutions fail on freestanding targets.
+- **Potential improvement areas:** A decidability/applicability classification per CERT rule (tool-checkable, review-only, hosted-only, freestanding-applicable); machine-readable mappings consumed directly by checker tooling; edition tracking that flags language features newer than the rules. Taxonomy note: this targets logistics (mapping maintenance, dual reporting); semantic judgement and deviation justification remain genuine work.
+- **Automation feasibility:** Medium for applicability tagging and mapping maintenance; Low for semantic rule decisions.
+- **AI applicability:** Medium (triage assistance) with human approval.
+- **Human approval:** High.
+- **Evidence/sources:**
+  - Software Engineering Institute (SEI), as publisher in this evidence list only — 2016 editions of the CERT C and CERT C++ coding standards (accessed 2026-12-15): https://www.sei.cmu.edu/library/sei-cert-c-and-c-coding-standards/
+  - SEI CERT C++ Coding Standard site, books/downloads section stating the 2016 editions and the C11 anchoring of the C edition, with the site described as a work in progress (publisher page): https://cmu-sei.github.io/secure-coding-standards/sei-cert-cpp-coding-standard/
+  - MISRA C:2023 Addendum 3, coverage of MISRA C:2023 against CERT C 2016 Edition, summary totalling 99 guidelines (publisher PDF via search index; accessed 2026-12-15): https://misra.org.uk/app/uploads/2025/03/MISRA-C-2023-ADD3-CERT.pdf
+  - MISRA C:2012 Addendum 3 (January 2018), coverage against CERT C 2016 Edition including out-of-scope C11-related rows (publisher PDF): https://misra.org.uk/app/uploads/2024/01/MISRA-C-2012-Addendum-3-Matrix-v-CERT-C.pdf
+  - SEI CERT C++ errata page (publisher page; POSIX/Windows applicability caveat): https://cmu-sei.github.io/secure-coding-standards/sei-cert-cpp-coding-standard/errata-for-sei-cert-cpp-coding-standard-2016-edition/
+- **Confidence:** Medium
+- **Unanswered:** Current edition status beyond the 2016 books and wiki (TODO(author)); per-rule checker coverage in practice; rule-by-rule gap list for C++17/C++20 features.
 
 ---
 
@@ -957,25 +1127,25 @@ The problems below are recorded in the structured problem-record format requeste
 | Problem | Key sources |
 |---|---|
 | [W4-001](W4_toolchain_standards.md#w4-001) | Autodesk whitepaper; Porsche Consulting; MDPI integration compatibility |
-| [W4-002](W4_toolchain_standards.md#w4-002) | AUTOSAR serialization rules; dSPACE Compare; arXiv AUTOSAR Adaptive; Reddit ARForge |
+| [W4-002](W4_toolchain_standards.md#w4-002) | AUTOSAR serialization rules; Tier-2 Compare; arXiv AUTOSAR Adaptive; Reddit ARForge |
 | [W4-003](W4_toolchain_standards.md#w4-003) | MDPI AUTOSAR BSW automation; selfdata README |
 | [W4-004](W4_toolchain_standards.md#w4-004) | Reddit/Dev.to ARForge; GitHub autosar-classic; Quora |
-| [W4-005](W4_toolchain_standards.md#w4-005) | dSPACE Compare; IAV Kedu; arXiv variant-rich CI/CD |
+| [W4-005](W4_toolchain_standards.md#w4-005) | Tier-2 Compare; IAV Kedu; arXiv variant-rich CI/CD |
 | [W4-006](W4_toolchain_standards.md#w4-006) | Reddit DOORS; mgtechsoft; raiqon |
-| [W4-007](W4_toolchain_standards.md#w4-007) | Parasoft video; mgtechsoft; Jama |
-| [W4-008](W4_toolchain_standards.md#w4-008) | Parasoft false positives; Perforce MISRA; MISRA Compliance:2020; arXiv |
-| [W4-009](W4_toolchain_standards.md#w4-009) | Qt/Parasoft/Perforce migration guides; StackOverflow |
+| [W4-007](W4_toolchain_standards.md#w4-007) | Tier-2 video; mgtechsoft; Jama |
+| [W4-008](W4_toolchain_standards.md#w4-008) | Tier-2 false positives; Tier-2 MISRA; MISRA Compliance:2020; arXiv |
+| [W4-009](W4_toolchain_standards.md#w4-009) | Qt/Tier-2/Tier-2 migration guides; StackOverflow |
 | [W4-010](W4_toolchain_standards.md#w4-010) | Qt blog; MISRA Compliance:2020 |
-| [W4-011](W4_toolchain_standards.md#w4-011) | PTC/Jama/Synopsys ISO 26262 |
+| [W4-011](W4_toolchain_standards.md#w4-011) | Tier-2/Jama/Synopsys ISO 26262 |
 | [W4-012](W4_toolchain_standards.md#w4-012) | Inferred (low evidence) |
 | [W4-013](W4_toolchain_standards.md#w4-013) | Tuxera; DNV; GrammaTech |
 | [W4-014](W4_toolchain_standards.md#w4-014) | mgtechsoft; TÜV SÜD (context) |
 | [W4-015](W4_toolchain_standards.md#w4-015) | Automotive IQ; UNECE R155 PDF; Secura |
 | [W4-016](W4_toolchain_standards.md#w4-016) | Redstone; ModernRequirements; itemis; UNECE R156 |
-| [W4-017](W4_toolchain_standards.md#w4-017) | dSPACE; SRM Tech; ScienceDirect; TÜV SÜD |
+| [W4-017](W4_toolchain_standards.md#w4-017) | Tier-2; SRM Tech; ScienceDirect; TÜV SÜD |
 | [W4-018](W4_toolchain_standards.md#w4-018) | Nature; Automotive IQ; OPAL-RT |
-| [W4-019](W4_toolchain_standards.md#w4-019) | dSPACE; RemotiveLabs; MathWorks |
-| [W4-020](W4_toolchain_standards.md#w4-020) | LDRA; Parasoft; IAR; arXiv |
+| [W4-019](W4_toolchain_standards.md#w4-019) | Tier-2; RemotiveLabs; Tier-2 |
+| [W4-020](W4_toolchain_standards.md#w4-020) | Tier-2; Tier-2; IAR; arXiv |
 | [W4-021](W4_toolchain_standards.md#w4-021) | selfdata README; mgtechsoft |
 | [W4-022](W4_toolchain_standards.md#w4-022) | Reddit; Arorian/Codebeamer |
 | [W4-023](W4_toolchain_standards.md#w4-023) | Porsche Consulting; Autodesk |
@@ -984,8 +1154,13 @@ The problems below are recorded in the structured problem-record format requeste
 | [W4-026](W4_toolchain_standards.md#w4-026) | VDA MoU; Automotive IQ |
 | [W4-027](W4_toolchain_standards.md#w4-027) | Inferred (low evidence) |
 | [W4-028](W4_toolchain_standards.md#w4-028) | Autodesk; arXiv |
-| [W4-029](W4_toolchain_standards.md#w4-029) | Parasoft; LDRA |
+| [W4-029](W4_toolchain_standards.md#w4-029) | Tier-2; Tier-2 |
 | [W4-030](W4_toolchain_standards.md#w4-030) | raiqon; Task.md |
+| [W4-031](W4_toolchain_standards.md#w4-031) | ISO 11898-1:2024 / ISO 11898-2:2026 standard pages (403, TODO); CAN in Automation SIC article; IEEE TVT ringing; Fraunhofer migration study; IEEE CAN FD performance |
+| [W4-032](W4_toolchain_standards.md#w4-032) | ISO 15765-2:2024 standard page (403, TODO); Eclipse OpenBSW project issue #737 and documentation; arXiv preprint 2604.23617 (labelled) |
+| [W4-033](W4_toolchain_standards.md#w4-033) | ISO 13400-2 standard pages (403, TODO); ACM DoIP security analysis; arXiv 2211.12177 |
+| [W4-034](W4_toolchain_standards.md#w4-034) | UNECE R10 documentation tool (403, TODO); EUR-Lex OJ entry (TODO fetch); technical-service summary (secondary, vendor evidence); UNECE 07-series proposal page |
+| [W4-035](W4_toolchain_standards.md#w4-035) | SEI CERT C/C++ 2016 edition pages (publisher, evidence only); MISRA C:2023 Addendum 3; MISRA C:2012 Addendum 3; SEI CERT C++ errata |
 
 ---
 

@@ -1,3 +1,16 @@
+---
+id: requirements_to_release_traceability
+title: "Requirements-to-Release Traceability Map"
+type: reference
+summary: "This artefact maps what must be traceable across the automotive software lifecycle, which artefacts carry the links, where links break, and which."
+layer: process-tooling
+tags: [process/traceability, process/requirements, process/release]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Requirements-to-Release Traceability Map
 
 **Artefact:** #6 (Task.md §15)  
@@ -27,7 +40,7 @@ Traceability in automotive software is mandated by ISO 26262, Automotive SPICE, 
 | L5 | Architecture / interface definitions | System / software architecture | Enterprise Architect, Rhapsody, MBSE | W1-007, W1-008, [W1-017](../W1_requirements_system.md#w1-017), [W1-018](../W1_requirements_system.md#w1-018) |
 | L6 | AUTOSAR / configuration descriptions (ARXML, DBC) | Configuration engineering | EB tresos, DaVinci, SystemDesk, PREEvision | [W1-013](../W1_requirements_system.md#w1-013), [W2-001](../W2_autosar_middleware.md#w2-001), [W2-011](../W2_autosar_middleware.md#w2-011), [W2-012](../W2_autosar_middleware.md#w2-012), [W2-015](../W2_autosar_middleware.md#w2-015), [W4-002](../W4_toolchain_standards.md#w4-002)–[W4-005](../W4_toolchain_standards.md#w4-005) |
 | L7 | Source code / models (C/C++, Simulink, Rust) | Developers | Git, IDEs, MATLAB/Simulink | [W4-008](../W4_toolchain_standards.md#w4-008), [W4-009](../W4_toolchain_standards.md#w4-009), [W4-010](../W4_toolchain_standards.md#w4-010), [W4-020](../W4_toolchain_standards.md#w4-020), [W4-021](../W4_toolchain_standards.md#w4-021) |
-| L8 | Tests (unit, component, integration, system, vehicle) | Test engineering | Tessy, VectorCAST, Parasoft, LDRA, GoogleTest | [W3-023](../W3_testing_validation.md#w3-023), [W3-024](../W3_testing_validation.md#w3-024), [W3-026](../W3_testing_validation.md#w3-026), [W3-030](../W3_testing_validation.md#w3-030), [W3-032](../W3_testing_validation.md#w3-032), [W3-036](../W3_testing_validation.md#w3-036), [W4-029](../W4_toolchain_standards.md#w4-029) |
+| L8 | Tests (unit, component, integration, system, vehicle) | Test engineering | Tessy, VectorCAST, Tier-2, Tier-2, GoogleTest | [W3-023](../W3_testing_validation.md#w3-023), [W3-024](../W3_testing_validation.md#w3-024), [W3-026](../W3_testing_validation.md#w3-026), [W3-030](../W3_testing_validation.md#w3-030), [W3-032](../W3_testing_validation.md#w3-032), [W3-036](../W3_testing_validation.md#w3-036), [W4-029](../W4_toolchain_standards.md#w4-029) |
 | L9 | Safety / cybersecurity evidence | Safety & security engineering | Safety case tools, FMEA tools | [W4-011](../W4_toolchain_standards.md#w4-011), [W4-012](../W4_toolchain_standards.md#w4-012), [W4-014](../W4_toolchain_standards.md#w4-014), [W4-015](../W4_toolchain_standards.md#w4-015), [W5-003](../W5_skills_ai.md#w5-003), [W5-004](../W5_skills_ai.md#w5-004) |
 | L10 | Build / release artefacts (flash image, OTA package) | Release engineering | Build systems, bootloader tooling | [W2-010](../W2_autosar_middleware.md#w2-010), [W4-016](../W4_toolchain_standards.md#w4-016), W4-020, W3-030, [W6-001](../W6_bootloader_flash.md#w6-001), [W6-002](../W6_bootloader_flash.md#w6-002), [W6-007](../W6_bootloader_flash.md#w6-007), [W6-010](../W6_bootloader_flash.md#w6-010), [W6-015](../W6_bootloader_flash.md#w6-015), [W6-024](../W6_bootloader_flash.md#w6-024), [W6-028](../W6_bootloader_flash.md#w6-028), [W6-030](../W6_bootloader_flash.md#w6-030) |
 | L11 | Field evidence (telemetry, DTCs, OTA status) | Fleet / service | Cloud platforms, diagnostics | [G3-012](../G3_cloud_fleet.md#g3-012), [G3-017](../G3_cloud_fleet.md#g3-017), [G3-021](../G3_cloud_fleet.md#g3-021), [G4-029](../G4_energy_thermal.md#g4-029) |
@@ -87,7 +100,7 @@ Traceability in automotive software is mandated by ISO 26262, Automotive SPICE, 
 | Requirements management | DOORS (Classic/Next), Polarion, Codebeamer, Jama Connect, Visure | Stores requirements and links | Legacy-heavy, hard to onboard ([W4-006](../W4_toolchain_standards.md#w4-006)); links not semantically validated ([W1-002](../W1_requirements_system.md#w1-002), [W1-003](../W1_requirements_system.md#w1-003)) |
 | MBSE / systems modelling | Rhapsody, Enterprise Architect, Cameo/SysML | Architecture consistency | Low adoption, skill/tool gaps ([W1-009](../W1_requirements_system.md#w1-009), [W5-007](../W5_skills_ai.md#w5-007)) |
 | AUTOSAR configuration | EB tresos, DaVinci Developer/Configurator, SystemDesk | BSW/RTE generation | Lock-in, licensing cost ([W4-004](../W4_toolchain_standards.md#w4-004), [W4-027](../W4_toolchain_standards.md#w4-027)); ARXML drift ([W1-013](../W1_requirements_system.md#w1-013), [W4-002](../W4_toolchain_standards.md#w4-002), [W4-005](../W4_toolchain_standards.md#w4-005)) |
-| Static analysis / code quality | QAC/PRQA, LDRA, Parasoft, Tessy | Rule checking | False positives, manual deviation ([W4-008](../W4_toolchain_standards.md#w4-008)); undecidable rules ([W4-010](../W4_toolchain_standards.md#w4-010)) |
+| Static analysis / code quality | QAC/PRQA, Tier-2, Tier-2, Tessy | Rule checking | False positives, manual deviation ([W4-008](../W4_toolchain_standards.md#w4-008)); undecidable rules ([W4-010](../W4_toolchain_standards.md#w4-010)) |
 | Test management / execution | VectorCAST, CANoe, Tessy, GoogleTest | Test execution | Interoperability gaps ([W3-036](../W3_testing_validation.md#w3-036), [W4-029](../W4_toolchain_standards.md#w4-029)); coverage evidence management (W4-029) |
 | CI/CD | Jenkins, GitLab CI, GitHub Actions | Automation | Generic pipelines unsuitable for safety-critical embedded ([W4-020](../W4_toolchain_standards.md#w4-020)) |
 | PLM/PDM | PLM systems | Product data | Integration gaps with ARXML engineering data ([W4-024](../W4_toolchain_standards.md#w4-024)) |
@@ -102,9 +115,9 @@ Traceability in automotive software is mandated by ISO 26262, Automotive SPICE, 
 | Requirements-driven rework share of total rework | 35–45% | Capers Jones / Namcook Analytics (cited [W1-012](../W1_requirements_system.md#w1-012)) | Medium (cross-industry, not automotive-specific) |
 | Max product requirements per stakeholder requirement | up to 67 | Wang et al. 2026 ([W1-002](../W1_requirements_system.md#w1-002)) | Medium–High |
 | Practitioner agreement on "unconnected abstraction levels" | 72%+ | Liebel 2018 (W1-002) | High |
-| Integration issues surfacing ~6 months before SOP | ~80% (unverified; no URL) | KPIT 2025 (cited W3) | Low–Medium (unverified) |
-| Traditional feedback to dev team | 4–6 weeks | KPIT/HCLTech 2025 | Low–Medium (unverified) |
-| SOP delays due to late software errors | >2 years | HCLTech 2025 | Low–Medium (unverified) |
+| Integration issues surfacing ~6 months before SOP | ~80% (unverified; no URL) | Tier-2 2025 (cited W3) | Low–Medium (unverified) |
+| Traditional feedback to dev team | 4–6 weeks | Tier-2/Tier-2 2025 | Low–Medium (unverified) |
+| SOP delays due to late software errors | >2 years | Tier-2 2025 | Low–Medium (unverified) |
 | Only 22% could cite a clear MBSE definition | 22% | Purdue dissertation ([W1-009](../W1_requirements_system.md#w1-009)) | Medium |
 
 ---

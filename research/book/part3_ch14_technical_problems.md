@@ -1,3 +1,16 @@
+---
+id: part3_ch14_technical_problems
+title: "Part III — Chapter 14: Technical Problems"
+type: concept
+summary: "This chapter collects the technical (physics-, silicon-, control-, and code-level) problems of automotive software engineering: problems that originate in hardware limits, real-time."
+layer: process-tooling
+tags: [debugging, process/toolchain]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # Part III — Chapter 14: Technical Problems
 
 **Book:** *The State of Automotive Software Engineering*  
@@ -232,7 +245,7 @@ These are technical rather than process problems: undecidable rules (W4-010) can
 
 ---
 
-## 14.7 Bootloader and flash programming technical problems (W6)
+## 14.8 Bootloader and flash programming technical problems (W6)
 
 Bootloader and flash programming sit at the boundary between software and silicon: every release, calibration update and OTA campaign depends on a correctly functioning bootloader and a reliable flash process. AUTOSAR excludes the bootloader, so each OEM/Tier-1 implements its own. The dedicated workstream **W6 — Bootloader & Flash Programming** ([W6-001](../W6_bootloader_flash.md#w6-001)..[W6-030](../W6_bootloader_flash.md#w6-030)) covers:
 
@@ -248,6 +261,7 @@ Bootloader and flash programming sit at the boundary between software and silico
 | [W6-008](../W6_bootloader_flash.md#w6-008) | Flash programming reliability under power transients |
 | [W6-009](../W6_bootloader_flash.md#w6-009) | Bootloader recovery and brick prevention |
 | [W6-010](../W6_bootloader_flash.md#w6-010) | Application/bootloader interface contract gaps |
+| [W6-011](../W6_bootloader_flash.md#w6-011) | Calibration data and flash interaction |
 | [W6-012](../W6_bootloader_flash.md#w6-012) | Bootloader testing coverage gaps |
 | [W6-013](../W6_bootloader_flash.md#w6-013) | Flash endurance and wear-leveling validation |
 | [W6-014](../W6_bootloader_flash.md#w6-014) | Power-loss and interrupted programming recovery testing |
@@ -271,7 +285,7 @@ See `research/W6_bootloader_flash.md` for full records.
 
 ---
 
-## 14.8 Evidence limitations
+## 14.9 Evidence limitations
 
 - G1/G2/G4 findings rely on public sources, standards, and vendor publications; no OEM-internal data.
 - Market and supply-chain statistics (shortage impact) are estimates, not audited figures.
@@ -279,7 +293,7 @@ See `research/W6_bootloader_flash.md` for full records.
 
 ---
 
-## 14.9 Cross-references
+## 14.10 Cross-references
 
 - **Chapter 15 (Architecture):** timing and mixed-criticality ([W2-004](../W2_autosar_middleware.md#w2-004), [W2-009](../W2_autosar_middleware.md#w2-009), [G2-027](../G2_vehicle_domains.md#g2-027)) are architecture-level consequences of these technical limits.
 - **Chapter 17 (Testing & Validation):** XiL fidelity ([W3-001](../W3_testing_validation.md#w3-001) … [W3-016](../W3_testing_validation.md#w3-016)) is both a technical and a process problem.

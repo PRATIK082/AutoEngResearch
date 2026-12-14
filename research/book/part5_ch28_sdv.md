@@ -1,3 +1,16 @@
+---
+id: part5_ch28_sdv
+title: "Part V — Future Automotive Engineering — Chapter 28 — Software-Defined Vehicles (SDV)"
+type: concept
+summary: "A Software-Defined Vehicle (SDV) reorganises the vehicle around centralised compute, service-oriented software, and over-the-air (OTA) updatability, so that vehicle capability is delivered."
+layer: adaptive-platform
+tags: [architecture/sdv, autosar/adaptive, ota]
+platform: [AUTOSAR Classic, AUTOSAR Adaptive]
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # Part V — Future Automotive Engineering
 
 ## Chapter 28 — Software-Defined Vehicles (SDV)
@@ -108,7 +121,19 @@ The research record shows SDV roadmaps are frequently blocked not by technology 
 
 ---
 
-### 28.8 Evidence limitations
+### 28.8 Production case: *Neue Klasse* (Updated 2026-12-15)
+
+**Dated update — OEM-reported, accessed 2026-12-15.** The *Neue Klasse* platform of an OEM provides a named production-programme case for the architecture described in §28.1. The OEM reported that series production of the first *Neue Klasse* model, the fully electric iX3, would get underway in late October 2025, with the first variant rolling off the production line from autumn 2025 ([OEM press release, 17 September 2025](https://newsroom.bmwgroup.com/global/efficient-sustainable-digital-new-bmw-group-plant-debrecen-set-to-begin-series-production-of-the-bmw-ix3-in-late-october/); [OEM press release, 5 September 2025](https://newsroom.bmwgroup.com/global/the-start-of-a-new-era-the-new-bmw-ix3/)). Series production is not the same as market launch: the same OEM release puts European market launch in spring 2026.
+
+The OEM describes the platform's electronic architecture as the basis for its next-generation SDV, and the iX3 as a software-defined vehicle built on four central high-performance computers (“Superbrains”) pooling processing power for driving dynamics, automated driving, infotainment, and basic/body-and-comfort functions (vehicle access, climate control, and comfort). The OEM reports (OEM-reported) that the four Superbrains provide more than 20 times the computing power of the current vehicle generation, and that the architecture is intended to scale across all drivetrain variants and vehicle segments — with the first model, iX3, being fully electric ([OEM press release, 11 March 2025](https://newsroom.bmwgroup.com/global/four-superbrains-for-the-neue-klasse-more-intelligent-more-efficient-more-powerful/)). Software platforms run on the Superbrains with vehicle functions on top and a shared service/middleware layer providing cybersecurity and over-the-air update capability, which the OEM presents as decoupling vehicle and software development so models can receive over-the-air upgrades across generations (OEM-reported).
+
+On software scale, the OEM reported (OEM-reported, March 2025, before series production) that development teams were working on well over 1,000 software modules, around 40 GB of software, and over 500 million lines of code for *Neue Klasse*, to be integrated into the Superbrains and the rest of the vehicle electronics (see Chapter 1 audit of comparable lines-of-code claims).
+
+**Caveat.** This is OEM-reported evidence for one programme, accessed 2026-12-15, not an independent audit. It narrows the “SDV is not yet in production” gap for this programme, but the sources consulted disclose no independent production data on timing guarantees, freedom from interference, hypervisor certification, safety-critical OTA scope, variant/SBOM management, or workforce readiness, so the gaps in §28.2–§28.7 remain open. The production-start and architecture claims are dated September/March 2025 OEM releases respectively; no post-launch operational evidence is cited here.
+
+---
+
+### 28.9 Evidence limitations
 
 - SDV maturity claims are largely vendor/OEM marketing; independent production-scale evidence is limited.
 - Cost figures (e.g., $900M/year) are trade-group estimates, not audited ([G3-001](../G3_cloud_fleet.md#g3-001)).
@@ -117,7 +142,7 @@ The research record shows SDV roadmaps are frequently blocked not by technology 
 
 ---
 
-### 28.9 Cross-references
+### 28.10 Cross-references
 
 - **Chapter 29 (Zonal and Centralised Computing):** the hardware/compute substrate of SDV.
 - **Chapter 30 (AI-Native Automotive Engineering):** AI workloads on central compute.

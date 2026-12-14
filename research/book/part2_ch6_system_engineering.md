@@ -1,3 +1,16 @@
+---
+id: part2_ch6_system_engineering
+title: "Part II — Chapter 6: System Engineering and Architecture"
+type: concept
+summary: "System engineering (SE) and architecture define how vehicle functions are decomposed, allocated to ECUs and compute platforms, and integrated. The research record."
+layer: process-tooling
+tags: [process/requirements, process/traceability, autosar/arxml]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part II — Chapter 6: System Engineering and Architecture
 
 **Book:** *The State of Automotive Software Engineering*  
@@ -36,7 +49,7 @@ System engineering (SE) and architecture define how vehicle functions are decomp
 
 Interface definitions are frequently ambiguous, allowing different interpretations. Requirements and interfaces change mid-development; suppliers may not receive updates; and there is no single source of truth for interfaces ([W1-007](../W1_requirements_system.md#w1-007)). The root causes are distributed development by many teams, lack of interface governance authority, and proprietary formats.
 
-The consequences include mismatched interfaces, integration failures, and over-engineering (oversized ECUs, redundant sensors) (W1-007). BMW's DATE paper (cited in W1-007) notes that precise interface description is a prerequisite for integration and that standardised BSW simplifies integration — but AUTOSAR standardises BSW, not application interfaces, and ARXML interface descriptions drift.
+The consequences include mismatched interfaces, integration failures, and over-engineering (oversized ECUs, redundant sensors) (W1-007). OEM's DATE paper (cited in W1-007) notes that precise interface description is a prerequisite for integration and that standardised BSW simplifies integration — but AUTOSAR standardises BSW, not application interfaces, and ARXML interface descriptions drift.
 
 Architecture consistency across suppliers is similarly weak: suppliers develop to their own architectural vision, misaligned with the OEM's evolving architecture, with no shared system-level requirements and no architecture governance ([W1-008](../W1_requirements_system.md#w1-008)). Winner & Maurer (cited in W1-008, [W1-017](../W1_requirements_system.md#w1-017)) describe "no authority to reject changes that break architecture" and technical debt accumulation. Change requests ignore cross-domain impacts; system-level requirements are not updated after changes; version control is incoherent across suppliers (W1-017).
 
@@ -92,12 +105,12 @@ The shift from distributed ECUs to zonal/centralised high-performance computing 
 - Redundancy and fault tolerance (single point of failure risk).
 - Thermal and power management of consolidated compute.
 - Cybersecurity of consolidated attack surface.
-- Supplier ecosystem disruption ("thinking vs acting" separation, Bosch).
+- Supplier ecosystem disruption ("thinking vs acting" separation, Tier-1).
 - Hypervisor certification uncertainty ([W2-009](../W2_autosar_middleware.md#w2-009)) and real-time virtualisation overhead.
 - Adaptive Platform ASIL target gap (ASIL-B target vs Classic's ASIL-D) ([W2-018](../W2_autosar_middleware.md#w2-018)).
 - Migration cost: Classic-to-Adaptive requires full communication redesign (signal→service) ([W2-016](../W2_autosar_middleware.md#w2-016)).
 
-Promwad (2025), Accelerat (2025), Frontiers (2025), and ArXiv 2412.01840 document these challenges. McKinsey (2026) frames zonal/central computing as a market direction, but the engineering reality is hybrid: most vehicles run Classic + Adaptive + non-AUTOSAR (Linux/QNX/Android) with gateways (W2 cross-cutting). SystemWeaver (2025) confirms Classic is not going away.
+Tier-2 (2025), Accelerat (2025), Frontiers (2025), and ArXiv 2412.01840 document these challenges. Tier-2 (2026) frames zonal/central computing as a market direction, but the engineering reality is hybrid: most vehicles run Classic + Adaptive + non-AUTOSAR (Linux/QNX/Android) with gateways (W2 cross-cutting). SystemWeaver (2025) confirms Classic is not going away.
 
 **Open question:** whether SDV/centralised computing increases or decreases total software engineering effort, and over what time horizon (CROSS_QUESTIONS CQ-050).
 

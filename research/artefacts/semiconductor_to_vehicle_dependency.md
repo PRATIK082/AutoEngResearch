@@ -1,3 +1,16 @@
+---
+id: semiconductor_to_vehicle_dependency
+title: "Semiconductor-to-Vehicle Dependency Map"
+type: reference
+summary: "This document maps the dependency chain from semiconductor design and manufacturing up to the vehicle, and shows how problems originating 'below' software."
+layer: hardware
+tags: [process/supplier, architecture/zonal, architecture/sdv]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Semiconductor-to-Vehicle Dependency Map
 
 **Artefact:** #3 — Semiconductor-to-Software-to-Vehicle Dependency Map  
@@ -85,12 +98,12 @@ Problems can originate at any layer and propagate **upward**. A discontinuation 
 | [G1-002](../G1_semiconductor_hardware.md#g1-002) | Competition with AI/datacenter for advanced nodes & memory | OEMs compete with hyperscalers for capacity. |
 | [G1-003](../G1_semiconductor_hardware.md#g1-003) | Mature-node fab underinvestment / reallocation | Automotive relies on mature nodes (MCUs, analog, power, sensors); fab investment skews advanced; ~50% of future fab capacity planned in mainland China. |
 | [G1-004](../G1_semiconductor_hardware.md#g1-004) | Supply-chain opacity | OEMs/Tier-1s lack visibility beyond first-tier suppliers where semiconductors reside; no end-to-end semiconductor BOM standard. |
-| [G1-005](../G1_semiconductor_hardware.md#g1-005) | Chip shortages & feature deletion | ~15M vehicles cancelled (2021–2022); ~$210B loss (2021); inventories 40 days → <5 days; OEMs deleted features (heated seats, etc.). |
+| [G1-005](../G1_semiconductor_hardware.md#g1-005) | Chip shortages & feature deletion | ~15M vehicles cancelled (2021–2022); ~$210B loss (2021; $210B/7.7M units = Tier-2 2021 forecast; ~15M figure without located primary source - see G1_semiconductor_hardware.md G1-005 evidence note); inventories 40 days → <5 days; OEMs deleted features (heated seats, etc.). |
 | [G1-006](../G1_semiconductor_hardware.md#g1-006) | Geopolitical concentration | Packaging/assembly concentrated in Asia; export controls; Nexperia 2025 chokepoint; reshoring slow/costly. |
 | [G1-007](../G1_semiconductor_hardware.md#g1-007) | Lifecycle mismatch / obsolescence | Vehicle 15+ yr service life vs. semiconductor EOL <7 yr; EOL notices rising; service/spares unavailable; updates blocked by hardware obsolescence. |
 | [G1-008](../G1_semiconductor_hardware.md#g1-008) | Obsolescence-driven ECU redesign | LTB, requalify alternative, or redesign ECU/module; ECU contains 300+ unique components; requalification ~6 months for an MCU swap (2 months inventory vs. 6 months requalification, WIN SOURCE 2026). |
 | [G1-009](../G1_semiconductor_hardware.md#g1-009) | Last-time buy risk | Large capital outlay; excess/shortage risk; demand uncertainty over 15+ yr; storage/aging; counterfeit risk in grey market. |
-| [G1-010](../G1_semiconductor_hardware.md#g1-010) / [G1-011](../G1_semiconductor_hardware.md#g1-011) | AEC-Q100 qualification burden | Stress tests, temperature grades (0–3); sample sizes (2400 devices ELFR vs 1500 commercial), durations (1000h HTOL); not all functions available in all grades; grade availability gaps force design compromises; ~30% of characterisation cost is qualification hardware (Infineon ATS 2024). |
+| [G1-010](../G1_semiconductor_hardware.md#g1-010) / [G1-011](../G1_semiconductor_hardware.md#g1-011) | AEC-Q100 qualification burden | Stress tests, temperature grades (0–3); sample sizes (2400 devices ELFR vs 1500 commercial), durations (1000h HTOL); not all functions available in all grades; grade availability gaps force design compromises; ~30% of characterisation cost is qualification hardware (Tier-1 ATS 2024). |
 | [G1-012](../G1_semiconductor_hardware.md#g1-012) | Zero-defect pressure | Near-zero defects (ppm); screening (burn-in, HTOL, ELFR) cost rises; soft errors (cosmic rays, alpha particles, JESD89). |
 | [G1-013](../G1_semiconductor_hardware.md#g1-013) | Advanced node challenges | Sub-7nm ICs face reliability challenges (aging, variation, soft errors, thermal) in automotive; physical qualification hard; virtual hardware allows pre-silicon software dev but fidelity gaps. |
 | [G1-014](../G1_semiconductor_hardware.md#g1-014) | Chiplets | Promise to address reticle limits/cost, but automotive chiplet ecosystem lacks standards (UCIe AUTO, packaging, AEC-Q for chiplets, die-to-die, thermal); "Lego-style" plug-and-play not yet real. |
@@ -102,17 +115,17 @@ Problems can originate at any layer and propagate **upward**. A discontinuation 
 
 | Problem ID | Title | Key fact |
 |---|---|---|
-| [G1-016](../G1_semiconductor_hardware.md#g1-016) | SoC vs. companion MCU / safety island | High-performance SoCs lack built-in safety mechanisms and safety documentation; companion MCUs (ASIL B–D) handle real-time/safety; "safety island" inside SoC increases complexity/cost; OS functions must be separated from real-time functions (Infineon 2025). Cross-ref [W2-009](../W2_autosar_middleware.md#w2-009), [W1-016](../W1_requirements_system.md#w1-016). |
+| [G1-016](../G1_semiconductor_hardware.md#g1-016) | SoC vs. companion MCU / safety island | High-performance SoCs lack built-in safety mechanisms and safety documentation; companion MCUs (ASIL B–D) handle real-time/safety; "safety island" inside SoC increases complexity/cost; OS functions must be separated from real-time functions (Tier-1 2025). Cross-ref [W2-009](../W2_autosar_middleware.md#w2-009), [W1-016](../W1_requirements_system.md#w1-016). |
 | [G1-017](../G1_semiconductor_hardware.md#g1-017) | Memory wall | Heterogeneous multi-core and accelerators (ADAS/SDV) outpace DRAM/SRAM bandwidth; memory becomes limiting factor; DRAM safety/reliability challenges (refresh, ECC, thermal) in safety-critical use. Fraunhofer IESE MEMTONOMY. |
 | [G1-018](../G1_semiconductor_hardware.md#g1-018) | Embedded flash (eNVM) scalability | At advanced nodes, eFlash faces high cost (die area) and lack of scalability; more flash needed for growing code size (SDV/ADAS); external memory required; emerging NVM (RRAM/FRAM/MRAM) not yet automotive-mature (EEJournal 2025: decade before supplanting Flash). |
-| [G1-019](../G1_semiconductor_hardware.md#g1-019) | External flash bandwidth for XiP | Zonal/centralised architectures use multi-core SoCs without embedded flash; external NOR/xSPI flash too slow (peaks ~200 MHz) for real-time execute-in-place; "shadow code" to DRAM adds cost/space. LPDDR flash (Infineon SEMPER X1) emerging. |
+| [G1-019](../G1_semiconductor_hardware.md#g1-019) | External flash bandwidth for XiP | Zonal/centralised architectures use multi-core SoCs without embedded flash; external NOR/xSPI flash too slow (peaks ~200 MHz) for real-time execute-in-place; "shadow code" to DRAM adds cost/space. LPDDR flash (Tier-1 SEMPER X1) emerging. |
 | [G1-023](../G1_semiconductor_hardware.md#g1-023) | Hardware bring-up late discovery | Integration often happens late; bring-up reveals pinout, timing, power-sequence, memory-map issues; early software validation limited by hardware availability; virtual platforms help but fidelity gaps ([W3-004](../W3_testing_validation.md#w3-004), [W4-019](../W4_toolchain_standards.md#w4-019)). AVIN case: BSP development accelerated bring-up and validation by 40% (vendor claim). |
 | [G1-024](../G1_semiconductor_hardware.md#g1-024) | ECU hardware consolidation, thermal, power, redundancy | Consolidating functions onto zonal/central HPC introduces mixed-criticality integration, resource allocation/scheduling, redundancy/fault tolerance, thermal/power management, single point of failure. ISO 26262 discourages low-power states in safety ECUs (Intel 2023). |
 | [G1-025](../G1_semiconductor_hardware.md#g1-025) / [G1-026](../G1_semiconductor_hardware.md#g1-026) | Power management complexity | Cold crank, start-stop, load dump, EMI (CISPR 25), thermal, multiple rails, sequencing; mixed discrete regulators; no vehicle-level power management standard; cumulative ~316 Wh/mi. |
 | [G1-027](../G1_semiconductor_hardware.md#g1-027) / [G1-028](../G1_semiconductor_hardware.md#g1-028) | Sensor/actuator interface fragmentation | No standardisation of sensor hardware interfaces; proprietary SerDes (GMSL, FPD-Link, APIX) dominate long-reach; MIPI CSI-2 short reach; trend to Ethernet sensors (IEEE 1722). >1/3 of engineers report sensor integration as biggest challenge (Fierce Sensors). AUTOSAR sensor interfaces exclude mechanical/electrical interface and raw data level. |
 | [G1-029](../G1_semiconductor_hardware.md#g1-029) / [G1-030](../G1_semiconductor_hardware.md#g1-030) | ASIC/FPGA development | Long cycles, multiple tape-outs risk, mixed-signal/analogue verification, ISO 26262 compliance, low volumes making foundry scheduling hard; verification ~70% of SoC dev (SAE 2014). FPGA-to-ASIC conversion portability pitfalls (pinout/voltage, clocking, boundary-scan, test, tool flow). |
-| [G1-031](../G1_semiconductor_hardware.md#g1-031) | Hardware revisions and BSP breakage | Hardware revisions (pin mapping, peripheral, power sequence) break BSP patches and toolchains; compatibility across revisions not guaranteed. Promwad 2025: hardware revision pin mapping change broke BSP patch after 3 weeks. |
-| [G1-033](../G1_semiconductor_hardware.md#g1-033) | Hardware/software co-configuration complexity | Hardware and software configurations interdependent but managed separately; variant binding (design/run-time) complex; version constraints in automotive context. Jost & Sinz 2024 (Mercedes-Benz). Cross-ref [W1-011](../W1_requirements_system.md#w1-011), [W2-011](../W2_autosar_middleware.md#w2-011). |
+| [G1-031](../G1_semiconductor_hardware.md#g1-031) | Hardware revisions and BSP breakage | Hardware revisions (pin mapping, peripheral, power sequence) break BSP patches and toolchains; compatibility across revisions not guaranteed. Tier-2 2025: hardware revision pin mapping change broke BSP patch after 3 weeks. |
+| [G1-033](../G1_semiconductor_hardware.md#g1-033) | Hardware/software co-configuration complexity | Hardware and software configurations interdependent but managed separately; variant binding (design/run-time) complex; version constraints in automotive context. Jost & Sinz 2024 (OEM). Cross-ref [W1-011](../W1_requirements_system.md#w1-011), [W2-011](../W2_autosar_middleware.md#w2-011). |
 
 ---
 
@@ -196,7 +209,7 @@ OEM ──► Tier-1 (ECU/system supplier) ──► Tier-2 (components/sensors)
 ```
 
 - **Opacity ([G1-004](../G1_semiconductor_hardware.md#g1-004)):** during 2021–2022 many OEMs did not know which chips were in their vehicles. No end-to-end semiconductor BOM standard; PLM/ERP gaps ([W4-024](../W4_toolchain_standards.md#w4-024)).
-- **Shortages ([G1-005](../G1_semiconductor_hardware.md#g1-005)):** ~15M vehicles cancelled (2021–2022); ~$210B loss (2021); inventories 40 → <5 days; feature deletion (heated seats etc.); prioritisation of high-margin models.
+- **Shortages ([G1-005](../G1_semiconductor_hardware.md#g1-005)):** ~15M vehicles cancelled (2021–2022); ~$210B loss (2021; $210B/7.7M units = Tier-2 2021 forecast; ~15M figure without located primary source - see G1_semiconductor_hardware.md G1-005 evidence note); inventories 40 → <5 days; feature deletion (heated seats etc.); prioritisation of high-margin models.
 - **Geopolitics ([G1-006](../G1_semiconductor_hardware.md#g1-006)):** export controls; Nexperia 2025 chokepoint; reshoring slow/costly; automotive share of capacity small.
 - **Mature-node underinvestment ([G1-003](../G1_semiconductor_hardware.md#g1-003)):** automotive relies heavily on mature nodes; fab investment skews advanced; recurring shortages in analog/MEMS/power.
 
@@ -232,7 +245,7 @@ Proposed cure (HW/SW co-design) is blocked by culture, skills, and tools — the
 - MCAL development complexity (mapping standardised modules to specific MCU resources).
 - Vendor lock-in (MCAL delivered by MCU vendor, tied to vendor tools).
 - BSP fragility (patches don't apply cleanly across hardware revisions; toolchain validated only at bring-up).
-- Hardware revisions break BSP (pin mapping changes broke BSP patch after 3 weeks, Promwad 2025).
+- Hardware revisions break BSP (pin mapping changes broke BSP patch after 3 weeks, Tier-2 2025).
 
 **Effect on software:** silicon porting requires MCAL reconfiguration + BSW revalidation; hardware revisions break software builds; toolchain lock-in limits multi-sourcing.
 

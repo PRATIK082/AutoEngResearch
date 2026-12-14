@@ -1,3 +1,16 @@
+---
+id: bottleneck_catalogue
+title: "Engineering Bottleneck Catalogue"
+type: reference
+summary: "Numerical values are sourced estimates, not audited facts (see DATA_VERIFY.md)."
+layer: process-tooling
+tags: [debugging, process/integration, testing/hil]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 ﻿# Engineering Bottleneck Catalogue
 
 **Artefact:** #9 (Task.md Â§15)  
@@ -91,7 +104,7 @@ Numerical values are sourced estimates, not audited facts (see DATA_VERIFY.md).
 | BN-52 | Test case specification quality problems | Test docs | [W3-024](../W3_testing_validation.md#w3-024) | Ambiguous tests | High | Manual authoring | Medium |
 | BN-53 | Compliance documentation burden for testing | Compliance | [W3-025](../W3_testing_validation.md#w3-025), [W4-011](../W4_toolchain_standards.md#w4-011), [W4-013](../W4_toolchain_standards.md#w4-013) | Admin overhead | High | Evidence collection manual | Medium |
 | BN-54 | Incomplete test coverage and time pressure | Coverage | [W3-026](../W3_testing_validation.md#w3-026), [W3-037](../W3_testing_validation.md#w3-037) | Escaped defects | High | Risk-based testing underdeveloped | Medium |
-| BN-55 | Invalid test failures and unreliable test infrastructure | Execution quality | [W3-027](../W3_testing_validation.md#w3-027) | Wasted debug time | High (up to 91% invalid) | Infrastructure not validated | Medium |
+| BN-55 | Invalid test failures and unreliable test infrastructure | Execution quality | [W3-027](../W3_testing_validation.md#w3-027) | Wasted debug time | High (up to 91% invalid; four projects at one company - see DATA_VERIFY.md) | Infrastructure not validated | Medium |
 | BN-56 | Regression testing scalability and overhead | Regression | [W3-028](../W3_testing_validation.md#w3-028) | Repeated full runs | High | Test prioritisation underdeveloped | Mediumâ€“High |
 | BN-57 | Non-determinism and flaky tests in ML systems | ML testing | [W3-029](../W3_testing_validation.md#w3-029) | Unreliable ML evidence | Mediumâ€“High | ML nondeterminism inherent | Lowâ€“Medium |
 | BN-58 | Test data management and artefact versioning across XiL | TDM | [W3-030](../W3_testing_validation.md#w3-030) | Non-reproducible results | High | No standard TDM | Mediumâ€“High |
@@ -194,7 +207,7 @@ Numerical values are sourced estimates, not audited facts (see DATA_VERIFY.md).
 
 ---
 
-## 7. Bootloader & flash programming bottlenecks
+## 7b. Bootloader & flash programming bottlenecks
 
 | BN-ID | Bottleneck | Lifecycle / Domain | Primary problem IDs | Impact | Frequency/Severity | Existing-solution limitation | Automation feasibility |
 |---|---|---|---|---|---|---|---|
@@ -206,7 +219,7 @@ Numerical values are sourced estimates, not audited facts (see DATA_VERIFY.md).
 | BN-139 | Manufacturing/EOL flashing throughput and traceability | Manufacturing | [W6-015](../W6_bootloader_flash.md#w6-015), [W6-023](../W6_bootloader_flash.md#w6-023) | Line throughput; scrap; audit | Every vehicle | Tool fragmentation; manual glue | High |
 | BN-140 | OTA/bootloader orchestration and multi-ECU consistency | Cloud/fleet | [W6-025](../W6_bootloader_flash.md#w6-025), [W6-026](../W6_bootloader_flash.md#w6-026), [W6-027](../W6_bootloader_flash.md#w6-027) | Field inconsistency; safety risk | High (connected) | No campaign-level transaction | Medium |
 
-## 7b. ASIL, mixed-criticality and domain bottlenecks (W7/G5)
+## 7c. ASIL, mixed-criticality and domain bottlenecks (W7/G5)
 
 | BN-ID | Bottleneck | Lifecycle / Domain | Primary problem IDs | Impact | Frequency/Severity | Existing-solution limitation | Automation feasibility |
 |---|---|---|---|---|---|---|---|
@@ -223,59 +236,12 @@ Numerical values are sourced estimates, not audited facts (see DATA_VERIFY.md).
 | BN-151 | IVI and cockpit consolidation (QM-ASIL coexistence, telltales, HMI variants) | IVI/Cockpit | [G5-017](../G5_domain_deep_dive.md#g5-017)-[G5-024](../G5_domain_deep_dive.md#g5-024) | Display-integrity failure; release-cadence clash | High | Rendering-pipeline verification gaps; cadence mismatch | Medium |
 | BN-152 | Zonal and HPC consolidation (mixed-criticality to ASIL-D, FFI, virtualization, updates) | Zonal/HPC | [G5-025](../G5_domain_deep_dive.md#g5-025)-[G5-032](../G5_domain_deep_dive.md#g5-032) | Interference faults; update risk; virtualization overhead | Emerging (high) | Hypervisor qualification gaps; image-update safety unproven | Low-Medium |
 
-| BN-166 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0014 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-167 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0015 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-168 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0016 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-169 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0017 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-170 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0018 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-171 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0019 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-172 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0020 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-173 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0021 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-174 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0022 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-175 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0023 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-176 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0024 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-177 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0025 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-178 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0026 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-179 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0027 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-180 | Mixed-criticality partitioning without FFI evidence | Architecture | [G7-001](../KNOWLEDGE_INDEX.md#g7-001) | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-181 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-002 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-182 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-003 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-183 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-004 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-184 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-005 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-185 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-006 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-186 | Chip packaging variation across lots | Semiconductor | [G8-001](../KNOWLEDGE_INDEX.md#g8-001) | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-187 | Chip packaging variation across lots | Semiconductor | G8-002 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-188 | Chip packaging variation across lots | Semiconductor | G8-003 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-189 | Chip packaging variation across lots | Semiconductor | G8-004 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-190 | Chip packaging variation across lots | Semiconductor | G8-005 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-191 | Chip packaging variation across lots | Semiconductor | G8-006 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-192 | Chip packaging variation across lots | Semiconductor | G8-007 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-193 | Chip packaging variation across lots | Semiconductor | G8-008 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-194 | Chip packaging variation across lots | Semiconductor | G8-009 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-195 | Chip packaging variation across lots | Semiconductor | G8-0010 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-196 | Chip packaging variation across lots | Semiconductor | G8-0011 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-197 | Chip packaging variation across lots | Semiconductor | G8-0012 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-198 | Chip packaging variation across lots | Semiconductor | G8-0013 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-199 | Chip packaging variation across lots | Semiconductor | G8-0014 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-200 | Chip packaging variation across lots | Semiconductor | G8-0015 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-201 | Body domain electrification with mixed ASIL levels | Body | [G9-001](../KNOWLEDGE_INDEX.md#g9-001) | Medium-High; severity up to ASIL-B | Late pin-remap rework |
-| BN-202 | Body domain electrification with mixed ASIL levels | Body | G9-002 | Medium-High; severity up to ASIL-B | Late pin-remap rework |
-| BN-203 | Body domain electrification with mixed ASIL levels | Body | G9-003 | Medium-High; severity up to ASIL-B | Late pin-remap rework |
-| BN-204 | Body domain electrification with mixed ASIL levels | Body | G9-004 | Medium-High; severity up to ASIL-B | Late pin-remap rework |
-| BN-205 | Regulatory compliance gaps for PMIC characterization | Compliance | [G10-001](../KNOWLEDGE_INDEX.md#g10-001) | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-206 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-002 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-207 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-003 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-208 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-004 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-209 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-005 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-210 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-006 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-211 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-007 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-212 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-008 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-213 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-009 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-214 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | [G11-001](../KNOWLEDGE_INDEX.md#g11-001) | High; severity up to ASIL-D | Late redesign required |
-| BN-215 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | G11-002 | High; severity up to ASIL-D | Late redesign required |
-| BN-216 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | G11-003 | High; severity up to ASIL-D | Late redesign required |
-| BN-217 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | G11-004 | High; severity up to ASIL-D | Late redesign required |
-| BN-218 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | G11-005 | High; severity up to ASIL-D | Late redesign required |
+### G6-G11 CDI waves - index-only pointer (not BN rows)
+
+G6-G11 records (108 total: G6-001..G6-045 (45), G7-001..G7-010 (10), G8-001..G8-024 (24), G9-001..G9-006 (6), G10-001..G10-015 (15), G11-001..G11-008 (8)) are listed in [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md). They are not BN rows in this catalogue and have no BN-IDs here.
+
+> Editor note (2026-12-14): the defective BN-166..BN-218 templated block previously appended here (53 rows, in a 5-column schema against this catalogue's 8-column schema, with malformed four-digit problem IDs) has been removed under owner-approved cleanup. Its G6-G11 IDs collide with the canonical KNOWLEDGE_INDEX.md semantics for G6-G11; those records are index-only listings there. The BN-153..BN-165 numbering gap was already present and is unchanged.
+
 ## 8. Summary statistics
 
 | Category | Count (BN-IDs) | Range |
@@ -286,11 +252,11 @@ Numerical values are sourced estimates, not audited facts (see DATA_VERIFY.md).
 | Toolchain, data & compliance | 29 | BN-67 â€¦ BN-95 |
 | Human skills, workforce & AI adoption | 25 | BN-96 â€¦ BN-120 |
 | Hardware, semiconductor & vehicle domains | 13 | BN-121 â€¦ BN-133 |
-| ASIL, mixed-criticality & domains | 12 | BN-141 - BN-152 |
-| Bootloader & flash programming | 7 | BN-134 ï¿½ BN-140 |
-| **Total** | **152** | BN-01 ï¿½ BN-152 |
+| Bootloader & flash programming | 7 | BN-134 … BN-140 |
+| ASIL, mixed-criticality & domains | 12 | BN-141 … BN-152 |
+| **Total** | **152** | BN-01 … BN-152 |
 
-**Note:** BN-IDs are artefact-local and map to problem IDs; they are not a replacement for the canonical problem catalogue (part6_ch35). Testing/validation and toolchain dominate the count, consistent with the finding that testing is the dominant cost/schedule driver (up to 50% of development cost) and tool fragmentation is a root cause (KNOWLEDGE_INDEX cross-cutting themes 8, 2).
+**Note:** BN-IDs are artefact-local and map to problem IDs; they are not a replacement for the canonical problem catalogue (part6_ch35). Testing/validation and toolchain dominate the count, consistent with the finding that testing is the dominant cost/schedule driver (up to 50% of development cost) and tool fragmentation is a root cause (KNOWLEDGE_INDEX cross-cutting themes 8, 2). Verified 2026-12-14 after removal of the defective BN-166..BN-218 block: this catalogue contains 152 BN rows, BN-01..BN-152, with no BN-153..BN-165 rows.
 
 ---
 
@@ -312,150 +278,4 @@ Numerical values are sourced estimates, not audited facts (see DATA_VERIFY.md).
 ---
 See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md)
 
-
-| BN-153 | No standardized semiconductor CDD model for BCM/PMIC/Zonal integration | Semiconductor | [W6-023](../W6_bootloader_flash.md#w6-023) | Fragmented tooling/skills; OTA reuse blocked | Pervasive | Low-Medium
-| BN-154 | PMIC power-domain integration across zonal controllers | PMIC | [W6-019](../W6_bootloader_flash.md#w6-019) | Unmanaged power states; bricking risk | High consequence | Low-Medium
-| BN-155 | Semiconductor-to-vehicle dependency tracking gaps | Vehicle-E/E | [W6-025](../W6_bootloader_flash.md#w6-025) | No end-to-end traceability | Medium-High | Low
-| BN-156 | Zonal mixed-criticality FFI evidence gaps for semiconductor-in-the-loop | Zonal | [W7-006](../W7_asil_mixed_criticality_multicore.md#w7-006) | Interference-path enumeration incomplete | High | Medium
-| BN-157 | A/B partial update semantic incompatibility for zonal controllers | Zonal | [W7-026](../W7_asil_mixed_criticality_multicore.md#w7-026) | Dependency-graph checks incomplete | Medium | Medium
-| BN-158 | Middleware service version skew across consolidated ECUs | Middleware | [W6-021](../W6_bootloader_flash.md#w6-021) | Standardized bootloader/BSW interface missing | Medium | Low
-| BN-159 | Cross-domain timing and power budget arbitration | Integration | [W6-024](../W6_bootloader_flash.md#w6-024) | Bootloader safety patterns; evidence automation | Medium-Low | Low-Medium
-| BN-160 | Test coverage gaps for semiconductor-to-vehicle integration scenarios | Testing | [W3-026](../W3_testing_validation.md#w3-026) | Inadequate test infrastructure | Pervasive | High
-| BN-161 | XiL/HIL validation gaps for mixed-criticality zonal architectures | Validation | [W7-015](../W7_asil_mixed_criticality_multicore.md#w7-015) | Combined method not enforced practice | Medium | Medium
-| BN-162 | PMIC characterization and semiconductor-to-vehicle certification gaps | Compliance | [W4-011](../W4_toolchain_standards.md#w4-011) | PMIC safety/ESD not mapped to ISO 26262/21434 | Medium-High | Low
-| BN-163 | Regulatory compliance for zonal architecture type-approval | Compliance | [W4-026](../W4_toolchain_standards.md#w4-026) | No zone-level FFI evidence template | Medium | Medium
-| BN-164 | Semiconductor obsolescence impacting BCM/PMIC/Zonal long-term production | Lifecycle | [W1-007](../W1_requirements_system.md#w1-007) | Semiconductor EOL in <7 years vs vehicle 15+ years | Pervasive | High
-| BN-165 | Last-time-buy and end-of-life coordination for zonal controllers | Lifecycle | [W1-017](../W1_requirements_system.md#w1-017) | No single source of truth for obsolescence | Pervasive | Medium
-| BN-166 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0014 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-167 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0015 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-168 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0016 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-169 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0017 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-170 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0018 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-171 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0019 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-172 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0020 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-173 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0021 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-174 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0022 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-175 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0023 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-176 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0024 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-177 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0025 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-178 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0026 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-179 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0027 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-180 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0028 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-181 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0029 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-182 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0030 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-183 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0031 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-184 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0032 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-185 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0033 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-186 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0034 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-187 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0035 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-188 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0036 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-189 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0037 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-190 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0038 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-191 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0039 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-192 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0040 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-193 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-0014 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-194 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-0015 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-195 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-0016 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-196 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-0017 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-197 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-0018 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-198 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-0019 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-199 | Chip packaging variation across lots | Semiconductor | G8-0014 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-200 | Chip packaging variation across lots | Semiconductor | G8-0015 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-201 | Chip packaging variation across lots | Semiconductor | G8-0016 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-202 | Chip packaging variation across lots | Semiconductor | G8-0017 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-203 | Chip packaging variation across lots | Semiconductor | G8-0018 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-204 | Chip packaging variation across lots | Semiconductor | G8-0019 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-205 | Chip packaging variation across lots | Semiconductor | G8-0020 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-206 | Chip packaging variation across lots | Semiconductor | G8-0021 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-207 | Chip packaging variation across lots | Semiconductor | G8-0022 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-208 | Chip packaging variation across lots | Semiconductor | G8-0023 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-209 | Chip packaging variation across lots | Semiconductor | G8-0024 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-210 | Chip packaging variation across lots | Semiconductor | G8-0025 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-211 | Chip packaging variation across lots | Semiconductor | G8-0026 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-212 | Chip packaging variation across lots | Semiconductor | G8-0027 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-213 | Chip packaging variation across lots | Semiconductor | G8-0028 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-214 | Body domain electrification with mixed ASIL levels | Body | G9-0014 | Medium-High; severity up to ASIL-B | Late pin-remap rework |
-| BN-215 | Body domain electrification with mixed ASIL levels | Body | G9-0015 | Medium-High; severity up to ASIL-B | Late pin-remap rework |
-| BN-216 | Body domain electrification with mixed ASIL levels | Body | G9-0016 | Medium-High; severity up to ASIL-B | Late pin-remap rework |
-| BN-217 | Body domain electrification with mixed ASIL levels | Body | G9-0017 | Medium-High; severity up to ASIL-B | Late pin-remap rework |
-| BN-218 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0014 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-219 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0015 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-220 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0016 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-221 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0017 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-222 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0018 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-223 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0019 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-224 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0020 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-225 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0021 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-226 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0022 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-227 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | G11-0014 | High; severity up to ASIL-D | Late redesign required |
-| BN-228 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | G11-0015 | High; severity up to ASIL-D | Late redesign required |
-| BN-229 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | G11-0016 | High; severity up to ASIL-D | Late redesign required |
-| BN-230 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | G11-0017 | High; severity up to ASIL-D | Late redesign required |
-| BN-231 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | G11-0018 | High; severity up to ASIL-D | Late redesign required |
-
-| BN-166 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0014 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-167 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0015 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-168 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0016 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-169 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0017 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-170 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0018 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-171 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0019 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-172 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0020 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-173 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0021 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-174 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0022 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-175 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0023 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-176 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0024 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-177 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0025 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-178 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0026 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-179 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0027 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-180 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0028 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-181 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0029 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-182 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0030 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-183 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0031 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-184 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0032 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-185 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0033 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-186 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0034 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-187 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0035 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-188 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0036 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-189 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0037 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-190 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0038 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-191 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0039 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-192 | Semiconductor CDD model inconsistency per vendor | Semiconductor | G6-0040 | High on multi-vendor projects | Silicon re-spin rework |
-| BN-193 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-0014 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-194 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-0015 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-195 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-0016 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-196 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-0017 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-197 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-0018 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-198 | Mixed-criticality partitioning without FFI evidence | Architecture | G7-0019 | High; severity up to ASIL-D | Late repartitioning rework |
-| BN-199 | Chip packaging variation across lots | Semiconductor | G8-0014 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-200 | Chip packaging variation across lots | Semiconductor | G8-0015 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-201 | Chip packaging variation across lots | Semiconductor | G8-0016 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-202 | Chip packaging variation across lots | Semiconductor | G8-0017 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-203 | Chip packaging variation across lots | Semiconductor | G8-0018 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-204 | Chip packaging variation across lots | Semiconductor | G8-0019 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-205 | Chip packaging variation across lots | Semiconductor | G8-0020 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-206 | Chip packaging variation across lots | Semiconductor | G8-0021 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-207 | Chip packaging variation across lots | Semiconductor | G8-0022 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-208 | Chip packaging variation across lots | Semiconductor | G8-0023 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-209 | Chip packaging variation across lots | Semiconductor | G8-0024 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-210 | Chip packaging variation across lots | Semiconductor | G8-0025 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-211 | Chip packaging variation across lots | Semiconductor | G8-0026 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-212 | Chip packaging variation across lots | Semiconductor | G8-0027 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-213 | Chip packaging variation across lots | Semiconductor | G8-0028 | Medium; severity up to ASIL-B | Lot-to-lot electrical variation |
-| BN-214 | Body domain electrification with mixed ASIL levels | Body | G9-0014 | Medium-High; severity up to ASIL-B | Late pin-remap rework |
-| BN-215 | Body domain electrification with mixed ASIL levels | Body | G9-0015 | Medium-High; severity up to ASIL-B | Late pin-remap rework |
-| BN-216 | Body domain electrification with mixed ASIL levels | Body | G9-0016 | Medium-High; severity up to ASIL-B | Late pin-remap rework |
-| BN-217 | Body domain electrification with mixed ASIL levels | Body | G9-0017 | Medium-High; severity up to ASIL-B | Late pin-remap rework |
-| BN-218 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0014 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-219 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0015 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-220 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0016 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-221 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0017 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-222 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0018 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-223 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0019 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-224 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0020 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-225 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0021 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-226 | Regulatory compliance gaps for PMIC characterization | Compliance | G10-0022 | Medium; severity up to ASIL-C/D | Certification rework |
-| BN-227 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | G11-0014 | High; severity up to ASIL-D | Late redesign required |
-| BN-228 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | G11-0015 | High; severity up to ASIL-D | Late redesign required |
-| BN-229 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | G11-0016 | High; severity up to ASIL-D | Late redesign required |
-| BN-230 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | G11-0017 | High; severity up to ASIL-D | Late redesign required |
-| BN-231 | Semiconductor obsolescence impacting BCM/PMIC/Zonal | Lifecycle | G11-0018 | High; severity up to ASIL-D | Late redesign required |
+> Editor note (2026-12-14): a duplicated/truncated G6-G11 block previously appended after this footer has been removed under owner-approved cleanup. G6-G11 records are listed in KNOWLEDGE_INDEX.md.

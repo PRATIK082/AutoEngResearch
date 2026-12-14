@@ -1,3 +1,16 @@
+---
+id: G5_domain_deep_dive
+title: "G5 — Vehicle Domain Deep-Dive (Middleware, Body, Powertrain, AD/ADAS, IVI, Cockpit, Zonal, HPC)"
+type: report
+summary: "Each domain gets four records: (a) architecture/integration, (b) safety/timing, (c) update/calibration/data, (d) cross-domain lesson-learnt. Domains interact through shared actuators, shared compute, and."
+layer: swc-application
+tags: [domain/adas, domain/powertrain, domain/body-comfort, domain/infotainment, architecture/zonal]
+platform: [AUTOSAR Classic, AUTOSAR Adaptive]
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # G5 — Vehicle Domain Deep-Dive (Middleware, Body, Powertrain, AD/ADAS, IVI, Cockpit, Zonal, HPC)
 
 **Workstream:** G5 (Domain deep-dive)
@@ -49,7 +62,7 @@ Domain frame (ASIL context per DOMAIN_MAP + G2):
 - **Automation feasibility:** High (mapping consistency checks, generated gateway tests, timing-budget tracking).
 - **AI applicability:** Medium (mapping-anomaly detection, impact analysis).
 - **Human approval:** Required for safety-related signal routing.
-- **Evidence/sources:** [W2-002](W2_autosar_middleware.md#w2-002); [W1-018](W1_requirements_system.md#w1-018); [W7-007](W7_asil_mixed_criticality_multicore.md#w7-007)/[W7-023](W7_asil_mixed_criticality_multicore.md#w7-023); Vector/PREEvision docs (context).
+- **Evidence/sources:** [W2-002](W2_autosar_middleware.md#w2-002); [W1-018](W1_requirements_system.md#w1-018); [W7-007](W7_asil_mixed_criticality_multicore.md#w7-007)/[W7-023](W7_asil_mixed_criticality_multicore.md#w7-023); Tier-2/PREEvision docs (context).
 - **Confidence:** High.
 - **Unanswered questions:** What gateway-induced latency budget is acceptable per signal class?
 - **Lesson learnt:** Gateways pass functional tests and fail timing tests — end-to-end deadline measurement across both legs is the test that matters.
@@ -120,7 +133,7 @@ Domain frame (ASIL context per DOMAIN_MAP + G2):
 - **Tool limitations:** No single contract dashboard; consistency checks per-tool only.
 - **Process limitations:** Integration role staffed late; contract reviews skipped.
 - **Frequency/severity:** Pervasive; severity inherits highest integrated ASIL.
-- **Time/cost impact:** Integration-phase rework dominates program delay (cf. [W1-012](W1_requirements_system.md#w1-012), W3 KPIT anchor).
+- **Time/cost impact:** Integration-phase rework dominates program delay (cf. [W1-012](W1_requirements_system.md#w1-012), W3 Tier-2 anchor).
 - **Downstream effects:** Late defect discovery; launch slip.
 - **Existing solutions:** Interface management plans, contract-phase RTE ([W2-012](W2_autosar_middleware.md#w2-012)), integration workflows.
 - **Why insufficient:** Plans exist as documents, not as machine-checked contracts in CI.

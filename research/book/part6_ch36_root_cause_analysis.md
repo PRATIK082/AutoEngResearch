@@ -1,3 +1,16 @@
+---
+id: part6_ch36_root_cause_analysis
+title: "Part VI — Consolidated Problem Discovery — Chapter 36 — Root-Cause Analysis"
+type: concept
+summary: "Part III catalogued *what* problems exist. This chapter explains *why* they exist. It applies structured root-cause methods (5 Whys, fishbone, FMEA, FTA."
+layer: process-tooling
+tags: [debugging, documentation]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part VI — Consolidated Problem Discovery
 
 ## Chapter 36 — Root-Cause Analysis

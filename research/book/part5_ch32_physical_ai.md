@@ -1,10 +1,23 @@
+---
+id: part5_ch32_physical_ai
+title: "Part V — Future Automotive Engineering — Chapter 32 — Physical AI and Intelligent Vehicles"
+type: concept
+summary: "Physical AI is AI that acts in the physical world: perception, prediction, planning, and control running on-vehicle, in real time, under safety."
+layer: swc-application
+tags: [domain/adas, ai/validation]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part V — Future Automotive Engineering
 
 ## Chapter 32 — Physical AI and Intelligent Vehicles
 
 ### Summary
 
-Physical AI is AI that acts in the physical world: perception, prediction, planning, and control running on-vehicle, in real time, under safety constraints. In automotive, this is the ADAS/AD perception and planning stack, plus emerging intelligent control (energy management, thermal, motion control). The research record shows Physical AI is where automotive AI is most advanced in capability and most constrained in certification: ML is probabilistic, ISO 26262 is deterministic, SOTIF and ISO/PAS 8800 are still maturing, scenario coverage is unbounded, and hardware (SoC/GPU/NPU) real-time guarantees are not established ([G2-001](../G2_vehicle_domains.md#g2-001), [G2-031](../G2_vehicle_domains.md#g2-031), [W1-004](../W1_requirements_system.md#w1-004), [W5-019](../W5_skills_ai.md#w5-019), [W4-017](../W4_toolchain_standards.md#w4-017), [G2-022](../G2_vehicle_domains.md#g2-022)). Physical AI is therefore the highest-value, highest-risk frontier of the SDV.
+Physical AI is AI that acts in the physical world: perception, prediction, planning, and control running on-vehicle, in real time, under safety constraints. In automotive, this is the ADAS/AD perception and planning stack, plus emerging intelligent control (energy management, thermal, motion control). The research record shows Physical AI is where automotive AI is most advanced in capability and most constrained in certification: ML is probabilistic, ISO 26262 is deterministic, scenario coverage is unbounded, and hardware (SoC/GPU/NPU) real-time guarantees are not established in general. Updated 2026-12-14: ISO/PAS 8800:2024 was published 2024-12-13 as a Publicly Available Specification (not a full International Standard) for AI in series-production road vehicles, with a follow-on ISO 8800 series under development, complementing ISO 26262/21448 for on-vehicle AI (§32.6); and AUTOSAR Adaptive R25-11 provides a standards-track partial answer on accelerator execution/testing (§32.5) without closing the real-time guarantee gap ([G2-001](../G2_vehicle_domains.md#g2-001), [G2-031](../G2_vehicle_domains.md#g2-031), [W1-004](../W1_requirements_system.md#w1-004), [W5-019](../W5_skills_ai.md#w5-019), [W4-017](../W4_toolchain_standards.md#w4-017), [G2-022](../G2_vehicle_domains.md#g2-022)). Physical AI is therefore the highest-value, highest-risk frontier of the SDV.
 
 ---
 
@@ -63,20 +76,25 @@ AI can assist scenario generation and anomaly detection (G2-031), but coverage m
 
 Physical AI must run in real time on shared SoC/GPU/NPU with mixed-criticality workloads. The problems:
 
-- **Real-time guarantees on GPU/NPU** are not established ([G2-022](../G2_vehicle_domains.md#g2-022)).
+- **Real-time guarantees on GPU/NPU** are not established as a general, portable guarantee ([G2-022](../G2_vehicle_domains.md#g2-022)). Updated 2026-12-14: AUTOSAR Adaptive R25-11 is a standards-track partial answer, not a closure of this gap — (i) *Specification of Safe Hardware Acceleration* (AP SWS SafeHardwareAcceleration, UID 1088; Document Status: published; Initial release 2025-11-27; Part of Standard Release R25-11) specifies functionality/API/configuration for a Safe Hardware Acceleration Functional Cluster that sends tasks for parallel execution to hardware accelerators, with device status monitoring, mandatory asynchronous error handling and a timeout-based locking concept; and (ii) the AP Hardware Test Manager (HTM) — concept CONC 713.1 "Hardware test manager on AP", Status Valid on the AUTOSAR concept roadmap, with AP RS HWTestManager (UID 1130) as an Initial release in R25-11 — provides standardised interfaces for registration/execution of hardware test patterns, supports DSP/GPU/NPU-class accelerators via a vendor-independent adapter pattern, and collects/reports test results, addressing systematic hardware validation particularly for AI/ML accelerators (sources, accessed 2026-12-14: https://www.autosar.org/fileadmin/standards/R25-11/AP/AUTOSAR_AP_SWS_SafeHardwareAcceleration.pdf; https://www.autosar.org/fileadmin/standards/R25-11/AP/AUTOSAR_AP_TR_ReleaseOverview.pdf; https://www.autosar.org/standards/autosar-concept-roadmap).
 - **Resource allocation, scheduling, and thermal management** under combined AI/graphics/control workloads are unsolved (G2-022, [G2-019](../G2_vehicle_domains.md#g2-019)).
 - **Timing analysis** for perception-to-actuation chains is unsolved ([W1-010](../W1_requirements_system.md#w1-010), [G2-002](../G2_vehicle_domains.md#g2-002)).
 - **Software portability across SoC generations** is limited, locking OEMs to silicon vendors (G2-022).
 
-The research record treats these as open engineering problems, not as solved by faster silicon alone.
+Updated 2026-12-14 caveat on the R25-11 partial answer: the Safe Hardware Acceleration concept is still listed as "draft" in concept-lifecycle terms (CONC 712.3 on https://www.autosar.org/standards/autosar-concept-roadmap, accessed 2026-12-14; and Table 2.1 of the AP Release Overview R25-11), even though the SWS document itself is an initial-release published specification; the SWS (§7.2.4) states that Safe Hardware Acceleration does not implement unified hardware resource management (accelerators differ too much) and leaves that to vendor extension, and the companion Explanation (§7.1; https://www.autosar.org/fileadmin/standards/R25-11/AP/AUTOSAR_AP_EXP_SafeHardwareAccelerationAPI.pdf, accessed 2026-12-14) states the API on its own cannot provide the required safety level and that actual implementation/integration is the platform vendor's responsibility. HTM in R25-11 is likewise requirements-level (AP RS, initial release) and concerns hardware test/health validation, not a scheduling or worst-case timing guarantee. The research record therefore still treats end-to-end real-time guarantees on shared accelerators as open engineering problems, not as solved by faster silicon or by these specifications alone.
 
 ---
 
 ### 32.6 Safety certification of ML (W5-019, W4-017, W1-004)
 
-ML-based perception cannot be certified with conventional ISO 26262 evidence: ISO 26262 is deterministic/evidence-based; ML is probabilistic/data-driven ([W5-019](../W5_skills_ai.md#w5-019)). Standards (SOTIF ISO 21448, ISO/PAS 8800) only partially address; published ML-enhancements to ISO 26262 cover only ASIL A/B (W5-019, S13). Assessors and engineers lack ML safety expertise ([W5-005](../W5_skills_ai.md#w5-005), W5-019).
+ML-based perception cannot be certified with conventional ISO 26262 evidence alone: ISO 26262 is deterministic/evidence-based; ML is probabilistic/data-driven ([W5-019](../W5_skills_ai.md#w5-019)). Updated 2026-12-14: the earlier literature-scoped ML-enhancement claim and any "PAS still maturing" framing are superseded. ISO/PAS 8800:2024, *Road vehicles — Safety and artificial intelligence*, was published 2024-12-13 (Edition 1; ISO lifecycle stage 60.60) as a Publicly Available Specification — i.e. a PAS, not a full International Standard (source: ISO standard 83303 page, https://www.iso.org/standard/83303.html, accessed 2026-12-14; TODO(author): direct fetch of that page returned 403 on 2026-12-14, so confirm against the live page before publication). Its scope is safety-related systems including E/E systems that use AI technology installed in series-production road vehicles (excluding mopeds), and it describes safety-related properties usable to construct a safety assurance claim for absence of unreasonable risk. A follow-on ISO 8800 series is under development as Approved Work Items (e.g. ISO/AWI 8800-1, https://www.iso.org/standard/94070.html; ISO/AWI 8800-2, https://www.iso.org/standard/94071.html; both accessed 2026-12-14). Assessors and engineers still lack ML safety expertise ([W5-005](../W5_skills_ai.md#w5-005), W5-019).
 
-The consequence is that ML-based features are often scoped to lower ASIL levels or restricted ODDs to remain certifiable (W5-019). Full ASIL-D ML certification is not established as feasible (W5-019 unanswered).
+The consequence is that ML-based features are often scoped to lower ASIL levels or restricted ODDs to remain certifiable (W5-019). Updated 2026-12-14: publication of ISO/PAS 8800:2024 does not by itself establish that position as resolved — full ASIL-D ML certification feasibility/certification precedent remains not established on the evidence here (W5-019 unanswered).
+
+Updated 2026-12-14 — two assurance objects must not be conflated (this chapter is primarily about (a)):
+
+- **(a) AI IN the vehicle** (perception/planning/control and other on-vehicle AI elements): ISO/PAS 8800:2024 applies. Its AI safety assurance lifecycle complements ISO 26262 and ISO 21448 (SOTIF) for safety-related AI elements in series-production road vehicles. It is a PAS, not a full International Standard, and the follow-on ISO 8800 series is still under development (AWIs; see citations above).
+- **(b) AI-ASSISTED ENGINEERING** (code/config/test generation and other software tools that use AI methods, including tools used to build the systems in (a)): ISO/PAS 8800:2024 explicitly "does not provide specific guidelines for software tools that use AI methods" (ISO abstract for standard 83303, https://www.iso.org/standard/83303.html, accessed 2026-12-14; TODO(author): direct fetch returned 403 on 2026-12-14 — confirm against the live page), so PAS 8800 does not apply here. Governance for (b) is instead via general AI management/risk frameworks — ISO/IEC 42001 and the NIST AI Risk Management Framework — plus tool-confidence/tool-qualification evidence proportionate to the engineering use; see [automotive_ai_regulation.md](../ai_governance/automotive_ai_regulation.md) and [ai_engineering_accountability.md](../ai_governance/ai_engineering_accountability.md).
 
 ---
 
