@@ -9,7 +9,7 @@ platform: []
 status: draft
 confidence: needs-verification
 related: []
-last_reviewed: "2026-12-14"
+last_reviewed: "2026-12-15"
 ---
 # W3 — Testing and Validation (SIL/MIL/PIL/HIL/Vehicle)
 
@@ -69,25 +69,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Software design & development / unit verification (SWE.4)
 - **Problem:** Plant models used in MIL must be simplified to meet real-time/computational constraints (reduced nonlinearities, omitted thermal effects and wear, reduced-order models). As a result, physical behaviors observed in real vehicles are not fully reproduced, especially in safety-critical scenarios.
 - **Scenario:** Control algorithm validated in MIL passes; same algorithm in vehicle exhibits instability due to unmodeled thermal/aging effects.
-- **Who:** Control engineers, model-based developers, safety engineers.
+- **Who experiences:** Control engineers, model-based developers, safety engineers.
 - **Root cause:** Computational/real-time constraints force model reduction; plant model validation (V&V of the model itself) is under-resourced and treated as secondary.
 - **Contributing factors:** Lack of standardized model validation methodology; no "model V-cycle" routinely run; model fidelity not tracked as a KPI.
-- **Technical limits:** Real-time execution constraints; inability to capture second/third-order effects.
-- **Human/skill limits:** Shortage of multidisciplinary modeling expertise (mechanical + control + software).
-- **Tool limits:** Simulink/MATLAB model fidelity tools; co-simulation interfaces.
-- **Process limits:** Model validation not gated; no model credibility assessment in CI.
+- **Technical limitations:** Real-time execution constraints; inability to capture second/third-order effects.
+- **Human skill limitations:** Shortage of multidisciplinary modeling expertise (mechanical + control + software).
+- **Tool limitations:** Simulink/MATLAB model fidelity tools; co-simulation interfaces.
+- **Process limitations:** Model validation not gated; no model credibility assessment in CI.
 - **Frequency/severity:** Pervasive in MIL-heavy workflows; severity high for safety-critical (ASIL C/D).
 - **Time/cost impact:** Late discovery in HIL/vehicle rework; defect escape to integration.
 - **Downstream effects:** False confidence; rework from early stages; safety-case gaps.
 - **Existing solutions:** Digital twins; model credibility frameworks; VIL/road-to-rig; model validation V-cycle (Tier-2/Harlammer).
 - **Why insufficient:** Regulators still mandate physical testing; model validation requires continuous real-world data feed; high initial investment.
-- **Improvement areas:** Automated model validation against recorded data; model fidelity metrics; model versioning in CI.
+- **Potential improvements:** Automated model validation against recorded data; model fidelity metrics; model versioning in CI.
 - **Automation feasibility:** Medium (model validation can be automated; fidelity assessment needs expert judgement).
 - **AI applicability:** Medium — AI for model calibration and anomaly detection; hallucination risk for safety claims.
 - **Human approval:** Required for safety-relevant model acceptance.
 - **Evidence:** SIMEA 2026 paper (simplified models, model instability); IEEE/AV whitepaper (simulation realism gap); IPG whitepaper (models only as good as hardware mimicked).
 - **Confidence:** High.
-- **Unanswered:** How much model error is acceptable per ASIL? No unified KPIs for model fidelity.
+- **Unanswered questions:** How much model error is acceptable per ASIL? No unified KPIs for model fidelity.
 
 <a id="w3-002" name="w3-002"></a>
 #### W3-002 — MIL test cases are not reused for code verification; disconnect between model and code tests
@@ -95,24 +95,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Software unit verification
 - **Problem:** MIL random test cases generated for the model are not reused to verify generated production code; completely different test cases are used for model and code, increasing effort and missing equivalence checking.
 - **Scenario:** Model passes MIL; generated code fails SIL on cases never run at MIL; back-to-back comparison missing.
-- **Who:** Software developers, test engineers.
+- **Who experiences:** Software developers, test engineers.
 - **Root cause:** Tool/workflow gap; test case portability not designed in; manual test case creation dominates.
 - **Contributing factors:** Lack of automated test case generation from models; domain terminology ambiguity.
-- **Technical limits:** Continuous sample times, multiword fixed-point signals not supported in SIL/PIL (Tier-2 limitations).
-- **Human/skill limits:** Test engineers lack modeling skills; modelers lack test skills.
-- **Tool limits:** Simulink Test harness generation; SIL/PIL Manager restrictions.
-- **Process limits:** No mandatory back-to-back (model vs code) equivalence gate in CI.
+- **Technical limitations:** Continuous sample times, multiword fixed-point signals not supported in SIL/PIL (Tier-2 limitations).
+- **Human skill limitations:** Test engineers lack modeling skills; modelers lack test skills.
+- **Tool limitations:** Simulink Test harness generation; SIL/PIL Manager restrictions.
+- **Process limitations:** No mandatory back-to-back (model vs code) equivalence gate in CI.
 - **Frequency/severity:** Common in MBD workflows; severity medium-high.
 - **Time/cost impact:** Duplicated test effort; late defect discovery.
 - **Downstream effects:** Rework; compliance evidence gaps.
 - **Existing solutions:** Simulink Test equivalence tests; Tier-2 AUTOSAR SIL/PIL verification.
 - **Why insufficient:** Tool-specific; partial feature support; manual harness setup.
-- **Improvement areas:** Automated equivalence test generation; unified test case format.
+- **Potential improvements:** Automated equivalence test generation; unified test case format.
 - **Automation feasibility:** High for code-generated paths; medium for hand-written.
 - **AI applicability:** Medium — AI test generation from models.
 - **Human approval:** Required for safety-relevant equivalence claims.
 - **Evidence:** Tier-2 MIL/SIL/PIL paradigm doc (reuse problem); arXiv test case spec review; OEM MBTCC survey.
 - **Confidence:** High.
+- **Unanswered questions:** Which model features (continuous sample times, multiword fixed-point signals) can be equivalently covered in SIL/PIL for a given programme, and how is back-to-back equivalence evidenced when model test cases are not reused for the code?
 
 <a id="w3-003" name="w3-003"></a>
 #### W3-003 — MIL/SIL model instability prevents deterministic CI execution
@@ -120,24 +121,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** CI/CT
 - **Problem:** Complex plant models in HIL exhibit unstable behavior during initialization depending on initial conditions and real-time delays, requiring multiple restarts before stable state; this breaks deterministic automated test execution in CI.
 - **Scenario:** Overnight CI regression fails because ECU not operational after flashing new software; flaky test results.
-- **Who:** CI/CT engineers, validation engineers.
+- **Who experiences:** CI/CT engineers, validation engineers.
 - **Root cause:** Real-time delay sensitivity; model initialization transients; lack of stabilization procedures.
 - **Contributing factors:** Simplified models; hardware timing jitter; no health-check gating.
-- **Technical limits:** Real-time constraints; model stiffness.
-- **Human/skill limits:** Limited expertise in numerical stabilization.
-- **Tool limits:** HIL real-time OS; model compilation.
-- **Process limits:** No standardized "ECU ready" handshake; no retry/quarantine policy.
+- **Technical limitations:** Real-time constraints; model stiffness.
+- **Human skill limitations:** Limited expertise in numerical stabilization.
+- **Tool limitations:** HIL real-time OS; model compilation.
+- **Process limitations:** No standardized "ECU ready" handshake; no retry/quarantine policy.
 - **Frequency/severity:** Frequent in complex HIL; severity high for CI adoption.
 - **Time/cost impact:** Wasted CI cycles; manual intervention; reduced automation coverage.
 - **Downstream effects:** Low CI trust; fallback to manual testing.
 - **Existing solutions:** Health checks; retry policies; model warm-up procedures; Rapid HIL.
 - **Why insufficient:** Not standardized; vendor-specific.
-- **Improvement areas:** Deterministic initialization contracts; model health telemetry; quarantine + auto-retry.
+- **Potential improvements:** Deterministic initialization contracts; model health telemetry; quarantine + auto-retry.
 - **Automation feasibility:** Medium-High.
 - **AI applicability:** Medium — anomaly detection on init telemetry.
 - **Human approval:** For safety-critical test gating.
 - **Evidence:** SIMEA 2026 (model instability); PulseMo metrics.
 - **Confidence:** High.
+- **Unanswered questions:** What initialisation-stability criteria and health-check/handshake define "ECU ready" for deterministic CI, and when should an unstable run be retried or quarantined rather than treated as a failure?
 
 ---
 
@@ -149,24 +151,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Software integration verification (SWE.5)
 - **Problem:** SiL cannot test all functionalities a HiL can. Hardware-specific tests (timing, electrical effects, bus latency, interrupts, multi-core parallelism) remain majority. vECU creation requires considerable effort with strong hardware coupling or platform-specific code; host-compiled is faster but less accurate; target-compiled is slower but more accurate.
 - **Scenario:** SiL passes; HiL fails on interrupt timing; bug escapes to vehicle.
-- **Who:** Software/integration engineers, test engineers.
+- **Who experiences:** Software/integration engineers, test engineers.
 - **Root cause:** Abstraction gap between virtual and physical; host PC single-task execution vs MCU microsecond real-time; analog signal response <1ms hard to simulate.
 - **Contributing factors:** No uniform vECU approach; proprietary formats (Silver, VEOS, Simulink); varying quality.
-- **Technical limits:** Multi-core parallelism; interrupts; analog; microsecond timing; cloud scaling vs fidelity trade-off.
-- **Human/skill limits:** vECU development expertise scarce.
-- **Tool limits:** vECU levels 0–4; commercial tools up to Level 3; Level 4 needs custom peripheral models.
-- **Process limits:** No standardized vECU exchange format (ProSTEP SmartSE requirements vs. reality).
+- **Technical limitations:** Multi-core parallelism; interrupts; analog; microsecond timing; cloud scaling vs fidelity trade-off.
+- **Human skill limitations:** vECU development expertise scarce.
+- **Tool limitations:** vECU levels 0–4; commercial tools up to Level 3; Level 4 needs custom peripheral models.
+- **Process limitations:** No standardized vECU exchange format (ProSTEP SmartSE requirements vs. reality).
 - **Frequency/severity:** Pervasive; severity high for MCAL/CDD and timing-critical code.
 - **Time/cost impact:** Duplicated HiL effort; limited SiL ROI.
 - **Downstream effects:** Late hardware-dependent defect discovery.
 - **Existing solutions:** Level-4 vECU (Renode, QEMU); ProSTEP SmartSE vECU standardization; AUTOSAR vECU requirements.
 - **Why insufficient:** Level-4 custom per MCU; no universal standard; IP protection; scalability vs fidelity trade-off; false positives at high parallelism (Robot Framework slower than vECU).
-- **Improvement areas:** Standardized vECU container (FMI 3.0 + bus interface); cloud-native Level-4; automated hardware-dependency classification.
+- **Potential improvements:** Standardized vECU container (FMI 3.0 + bus interface); cloud-native Level-4; automated hardware-dependency classification.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium — AI for vECU model generation; verification needed.
 - **Human approval:** Required for hardware-dependent claims.
 - **Evidence:** MDPI vECU evaluation; Synopsys vECU WP; ProSTEP SmartSE; MDPI Level-4 vECU paper (false positives at 40+ jobs).
 - **Confidence:** High.
+- **Unanswered questions:** Which hardware-dependent behaviours (timing, interrupts, electrical effects, multi-core parallelism) must remain on HIL rather than be trusted in a vECU for a given function, and how is vECU fidelity quantified beyond level labels?
 
 <a id="w3-005" name="w3-005"></a>
 #### W3-005 — Temporal synchronization in hybrid SiL/HiL environments
@@ -174,23 +177,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Integration testing
 - **Problem:** Simulators operate on different time bases (virtual vs real time), making precise co-simulation difficult; leads to communication delays and data loss, affecting test reliability.
 - **Scenario:** Multi-ECU co-simulation with mixed real-time/virtual nodes produces intermittent message loss; false failures.
-- **Who:** Integration/test engineers.
+- **Who experiences:** Integration/test engineers.
 - **Root cause:** Heterogeneous time bases; no unified time synchronization standard across tools.
 - **Contributing factors:** Vendor-specific simulators; network jitter.
-- **Technical limits:** Real-time constraints; distributed clocks.
-- **Tool limits:** FMI co-simulation; tool interoperability.
-- **Process limits:** No standard time-sync contract.
+- **Technical limitations:** Real-time constraints; distributed clocks.
+- **Human skill limitations:** Expertise in distributed timing/time-synchronisation across heterogeneous simulators is scarce.
+- **Tool limitations:** FMI co-simulation; tool interoperability.
+- **Process limitations:** No standard time-sync contract.
 - **Frequency/severity:** Common in multi-ECU; severity medium-high.
 - **Time/cost impact:** Flaky results; manual triage.
 - **Downstream effects:** Loss of trust in automation.
 - **Existing solutions:** Relative time sync; formal analysis of time effects (SAST 2024); FMI 3.0.
 - **Why insufficient:** Still vendor-fragmented; no industry-wide adoption.
-- **Improvement areas:** Standardized time-sync protocol; deterministic replay.
+- **Potential improvements:** Standardized time-sync protocol; deterministic replay.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low-Medium.
 - **Human approval:** For safety-relevant timing claims.
 - **Evidence:** SIMEA 2026 (temporal sync); SAST rapid review.
 - **Confidence:** High.
+- **Unanswered questions:** What time-synchronisation accuracy and determinism contract is required across mixed real-time/virtual nodes, and how are communication delay and data loss bounded and evidenced?
 
 <a id="w3-006" name="w3-006"></a>
 #### W3-006 — SiL simulation inputs limited; realistic stimuli hard to generate
@@ -198,24 +203,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Software unit/integration verification
 - **Problem:** A weakness of SiL is limitation in simulating inputs to the system. Generating realistic, varied input stimuli (sensor signals, bus traffic) is hard; GAN-based approaches explored but not mainstream.
 - **Scenario:** SiL tests use idealized inputs; real sensor noise/latency not captured; defects escape.
-- **Who:** Test engineers, developers.
+- **Who experiences:** Test engineers, developers.
 - **Root cause:** Lack of realistic environment models; input space explosion.
 - **Contributing factors:** Simplified plant models; no standardized scenario databases for component-level.
-- **Technical limits:** Input space dimensionality; real-time.
-- **Human/skill limits:** Scenario engineering expertise.
-- **Tool limits:** Stimulus generation tools.
-- **Process limits:** No systematic input coverage criteria.
+- **Technical limitations:** Input space dimensionality; real-time.
+- **Human skill limitations:** Scenario engineering expertise.
+- **Tool limitations:** Stimulus generation tools.
+- **Process limitations:** No systematic input coverage criteria.
 - **Frequency/severity:** Pervasive; severity medium.
 - **Time/cost impact:** Incomplete coverage; false confidence.
 - **Downstream effects:** Late defect discovery in HiL/vehicle.
 - **Existing solutions:** GAN-based stimuli (research); scenario databases; data replay.
 - **Why insufficient:** Research-stage; not integrated.
-- **Improvement areas:** Automated realistic stimulus generation from recorded data; coverage metrics.
+- **Potential improvements:** Automated realistic stimulus generation from recorded data; coverage metrics.
 - **Automation feasibility:** Medium-High (with data).
 - **AI applicability:** High — generative models for stimuli.
 - **Human approval:** For safety-relevant stimuli.
 - **Evidence:** SAST rapid review (SiL input limitation, GAN exploration); ASAM scenario standardization.
 - **Confidence:** Medium-High.
+- **Unanswered questions:** What input-coverage criteria and realism thresholds for sensor/bus stimuli make SIL evidence credible, and how are generated stimuli validated before use?
 
 <a id="w3-007" name="w3-007"></a>
 #### W3-007 — vECU standardization gap (FMI vs AUTOSAR; bus communication representation)
@@ -223,24 +229,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Integration testing
 - **Problem:** Lack of consolidated standardization for vECUs. Initiatives based on FMI and AUTOSAR exist but limitations remain in bus communication representation and interoperability among vendor tools. Heterogeneity increases costs and complexity in OEM-supplier collaboration.
 - **Scenario:** Supplier delivers vECU in proprietary format; OEM cannot run in own SiL farm; rework/re-creation.
-- **Who:** OEMs, Tier-1 suppliers, tool vendors.
+- **Who experiences:** OEMs, Tier-1 suppliers, tool vendors.
 - **Root cause:** No single standard covering all vECU levels + bus/network simulation + IP protection + multi-simulator execution; FMI too simple for bus comms; AUTOSAR too complex for non-AUTOSAR.
 - **Contributing factors:** Vendor lock-in; IP protection requirements; time pressure.
-- **Technical limits:** Complex data exchange; real-time vs non-real-time platforms.
-- **Human/skill limits:** Standardization expertise.
-- **Tool limits:** Vendor-specific containers.
-- **Process limits:** No enforced standard in procurement.
+- **Technical limitations:** Complex data exchange; real-time vs non-real-time platforms.
+- **Human skill limitations:** Standardization expertise.
+- **Tool limitations:** Vendor-specific containers.
+- **Process limitations:** No enforced standard in procurement.
 - **Frequency/severity:** Pervasive in multi-party; severity high.
 - **Time/cost impact:** Duplicated vECU creation; integration delays.
 - **Downstream effects:** Reduced SiL reuse; late integration.
 - **Existing solutions:** ProSTEP SmartSE requirements (9 reqs); AUTOSAR vECU; FMI 3.0; ASAM.
 - **Why insufficient:** Requirements not fully met; "enormous time pressure"; no short-term roadmap clarity.
-- **Improvement areas:** Industry-wide vECU standard with bus interface; procurement mandates.
+- **Potential improvements:** Industry-wide vECU standard with bus interface; procurement mandates.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** Standards governance.
 - **Evidence:** SIMEA 2026; ProSTEP SmartSE V4; MDPI vECU eval (no uniform approach across 5 ECUs).
 - **Confidence:** High.
+- **Unanswered questions:** Which vECU level, bus-communication representation, and IP-protection properties must a single standard guarantee for OEM/supplier exchange, and how complete must it be before proprietary containers can be retired?
 
 ---
 
@@ -252,24 +259,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Software unit verification
 - **Problem:** PIL (and SIL) have significant limitations: no local data stores, no multiword fixed-point signals across boundaries, no continuous sample times at component boundary (top-model), no tunable dialog box parameters, no code coverage for SIL blocks (Tier-2), conditional execution restrictions, sample-time-independent model constraints. PIL block code coverage depends on target connectivity.
 - **Scenario:** PIL run fails or silently skips coverage due to unsupported feature; team unaware of gaps.
-- **Who:** Developers using Tier-2/AUTOSAR toolchains.
+- **Who experiences:** Developers using Tier-2/AUTOSAR toolchains.
 - **Root cause:** Code generation/runtime instrumentation constraints; host-target mismatch.
 - **Contributing factors:** Tool-specific feature matrices; poor documentation awareness.
-- **Technical limits:** As listed.
-- **Human/skill limits:** Engineers not aware of limitations.
-- **Tool limits:** Embedded Coder, AUTOSAR target.
-- **Process limits:** No tool-limitation checklist in test planning.
+- **Technical limitations:** As listed.
+- **Human skill limitations:** Engineers not aware of limitations.
+- **Tool limitations:** Embedded Coder, AUTOSAR target.
+- **Process limitations:** No tool-limitation checklist in test planning.
 - **Frequency/severity:** Frequent in complex models; severity medium.
 - **Time/cost impact:** Rework; false coverage claims.
 - **Downstream effects:** Compliance evidence gaps.
 - **Existing solutions:** Tier-2 documentation; workarounds; different SIL/PIL modes.
 - **Why insufficient:** Tool-specific; requires manual adaptation.
-- **Improvement areas:** Automated tool-capability checking; standard feature matrix.
+- **Potential improvements:** Automated tool-capability checking; standard feature matrix.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** For coverage claims.
 - **Evidence:** Tier-2 SIL/PIL limitations doc; AUTOSAR SIL/PIL verification doc.
 - **Confidence:** High.
+- **Unanswered questions:** For a given model and toolchain, which unsupported PIL/SIL features and silent coverage gaps apply, and how are they detected in test planning before coverage is claimed?
 
 <a id="w3-009" name="w3-009"></a>
 #### W3-009 — PIL reveals compiler/processor faults but is slow and hardware-dependent
@@ -277,24 +285,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Software unit verification
 - **Problem:** PIL validates object code on production target hardware, revealing compiler/processor/architecture faults, but is slower than SIL, hardware-dependent, and harder to parallelize; target connectivity for code coverage varies.
 - **Scenario:** PIL campaign takes days on single target; cannot scale for regression.
-- **Who:** Developers, test engineers.
+- **Who experiences:** Developers, test engineers.
 - **Root cause:** Physical target dependency; serial execution.
 - **Contributing factors:** Limited target boards; probe/debug setup complexity.
-- **Technical limits:** Target throughput; debug probe bandwidth.
-- **Human/skill limits:** Target toolchain expertise.
-- **Tool limits:** Target connectivity.
-- **Process limits:** No PIL-in-CI strategy.
+- **Technical limitations:** Target throughput; debug probe bandwidth.
+- **Human skill limitations:** Target toolchain expertise.
+- **Tool limitations:** Target connectivity.
+- **Process limitations:** No PIL-in-CI strategy.
 - **Frequency/severity:** Common; severity medium.
 - **Time/cost impact:** Slow feedback; limited coverage.
 - **Downstream effects:** Defects escape to HiL.
 - **Existing solutions:** Instruction set simulators; cloud emulation; rapid PIL.
 - **Why insufficient:** ISS fidelity gaps; cloud target emulation costly/complex.
-- **Improvement areas:** Scalable target farms; ISS validation; cloud PIL.
+- **Potential improvements:** Scalable target farms; ISS validation; cloud PIL.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** For safety-critical object code claims.
 - **Evidence:** Tier-2 MIL/SIL/PIL doc (PIL reveals compiler faults); NI HIL fundamentals.
 - **Confidence:** High.
+- **Unanswered questions:** How many physical targets and what parallelisation are needed to make PIL regression viable at scale, and when is instruction-set/cloud emulation fidelity sufficient instead of the production target?
 
 ---
 
@@ -306,24 +315,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** System/integration verification
 - **Problem:** Enterprise HIL systems cost ~$50k+ each (up to much more), handle ~100–200 tests/day per bench, cannot parallelize on a single bench; scaling requires ~10x benches/engineers/capital. Conventional system HIL is too expensive, too slow, not scalable; becomes bottleneck in validation.
 - **Scenario:** Team needs 10,000 tests; one bench takes ~50 days; cannot add benches fast enough.
-- **Who:** Validation managers, test engineers, OEMs/Tier-1s.
+- **Who experiences:** Validation managers, test engineers, OEMs/Tier-1s.
 - **Root cause:** Physical hardware dependency; capital-intensive; single-DUT-per-bench architecture.
 - **Contributing factors:** Long procurement; lab space; maintenance; specialized staff.
-- **Technical limits:** I/O, real-time compute, ECU count per bench.
-- **Human/skill limits:** HIL setup expertise; model fidelity.
-- **Tool limits:** Vendor platforms (Tier-2, NI, OPAL-RT).
-- **Process limits:** No shared/scalable resource model; poor scheduling.
+- **Technical limitations:** I/O, real-time compute, ECU count per bench.
+- **Human skill limitations:** HIL setup expertise; model fidelity.
+- **Tool limitations:** Vendor platforms (Tier-2, NI, OPAL-RT).
+- **Process limitations:** No shared/scalable resource model; poor scheduling.
 - **Frequency/severity:** Pervasive; severity high.
 - **Time/cost impact:** Capital ~$50k+/bench; throughput wall; schedule risk.
 - **Downstream effects:** Late validation; SOP delays.
 - **Existing solutions:** Rapid HIL (IPG); HIL farms (Aliaro, Renault Tier-2 HELIUM); shared scalable platforms (AVL Nexus); cloud-based HIL (research).
 - **Why insufficient:** Still hardware-bound; reconfiguration time; cloud HIL latency/cybersecurity/compliance concerns; legacy integration.
-- **Improvement areas:** vECU-first filtering; HIL farms with swappable I/O; centralized scheduling (test.guide, PulseMo).
+- **Potential improvements:** vECU-first filtering; HIL farms with swappable I/O; centralized scheduling (test.guide, PulseMo).
 - **Automation feasibility:** Medium-High (scheduling/automation); hardware remains.
 - **AI applicability:** Medium — scheduling optimization; predictive maintenance.
 - **Human approval:** For safety-critical HIL acceptance.
 - **Evidence:** NTQ Europe cost analysis; IPG Rapid HIL; HIL challenges article; AVL Nexus; Aliaro HIL farm; Renault/Tier-2.
 - **Confidence:** High.
+- **Unanswered questions:** What throughput, cost-per-test, and reconfiguration-time targets justify HIL farms, cloud HIL, or vECU-first filtering for a given programme, and which tests must remain physical?
 
 <a id="w3-011" name="w3-011"></a>
 #### W3-011 — HIL setup latency, reconfiguration, and variant explosion
@@ -331,24 +341,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Test environment preparation
 - **Problem:** HIL test benches need frequent updates to support new hardware/test scenarios/variants; reconfiguration can take weeks; supporting multiple vehicle platforms/incarnations requires version control of the test tool; variant explosion (drive/gearbox/vehicle combos) makes manual env creation unmanageable.
 - **Scenario:** New vehicle program requires weeks to reconfigure HIL; test start delayed.
-- **Who:** HIL engineers, test managers.
+- **Who experiences:** HIL engineers, test managers.
 - **Root cause:** Monolithic bench customization; no automated env build; manual signal mapping.
 - **Contributing factors:** Lack of variant management; tool fragmentation.
-- **Technical limits:** I/O reconfiguration; model assembly.
-- **Human/skill limits:** Specialized HIL engineers.
-- **Tool limits:** Configuration tools; SYNECT/HELIUM.
-- **Process limits:** Manual env creation; no CI for test env.
+- **Technical limitations:** I/O reconfiguration; model assembly.
+- **Human skill limitations:** Specialized HIL engineers.
+- **Tool limitations:** Configuration tools; SYNECT/HELIUM.
+- **Process limitations:** Manual env creation; no CI for test env.
 - **Frequency/severity:** Pervasive; severity high.
 - **Time/cost impact:** Weeks per reconfiguration; idle benches.
 - **Downstream effects:** Reduced test throughput; capacity planning failures.
 - **Existing solutions:** OEM SYNECT data-driven HIL; Renault HELIUM; Tier-2 variant-based automation; Rapid HIL (reconfigure in a day).
 - **Why insufficient:** Requires significant upfront investment and toolchain adoption; vendor lock-in.
-- **Improvement areas:** Automated env build pipelines; infrastructure-as-code for HIL; variant-aware scheduling.
+- **Potential improvements:** Automated env build pipelines; infrastructure-as-code for HIL; variant-aware scheduling.
 - **Automation feasibility:** High (with tooling investment).
 - **AI applicability:** Medium — config generation.
 - **Human approval:** For env acceptance.
 - **Evidence:** OEM/Tier-2 case; Renault/Tier-2; Tier-2 variant automation; HIL challenges article.
 - **Confidence:** High.
+- **Unanswered questions:** How are bench configurations and variants identified, versioned, and reproduced, and what automated environment-build coverage and reconfiguration-time target are required?
 
 <a id="w3-012" name="w3-012"></a>
 #### W3-012 — HIL model fidelity: simplified plant models and missing second/third-order effects
@@ -356,24 +367,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** System verification
 - **Problem:** HIL models are only as good as hardware mimicked; capturing second/third-order effects and dynamic behaviors makes models complex and demands powerful simulation hardware; inaccurate/incomplete models lead to misleading test outcomes.
 - **Scenario:** HIL passes; vehicle fails due to unmodeled actuator dynamics.
-- **Who:** Validation engineers, model engineers.
+- **Who experiences:** Validation engineers, model engineers.
 - **Root cause:** Computational/real-time constraints; model simplification; cost.
 - **Contributing factors:** Lack of high-fidelity component data; supplier model quality.
-- **Technical limits:** Real-time execution; I/O bandwidth.
-- **Human/skill limits:** Multidisciplinary modeling.
-- **Tool limits:** Real-time simulators.
-- **Process limits:** No model credibility assessment.
+- **Technical limitations:** Real-time execution; I/O bandwidth.
+- **Human skill limitations:** Multidisciplinary modeling.
+- **Tool limitations:** Real-time simulators.
+- **Process limitations:** No model credibility assessment.
 - **Frequency/severity:** Pervasive; severity high for safety-critical.
 - **Time/cost impact:** False passes; late rework.
 - **Downstream effects:** Safety-case gaps; recalls.
 - **Existing solutions:** Digital twins; component characterization; road-to-rig; component test benches.
 - **Why insufficient:** Requires physical characterization; expensive; time-consuming.
-- **Improvement areas:** Automated model calibration from test data; fidelity KPIs; hybrid testing.
+- **Potential improvements:** Automated model calibration from test data; fidelity KPIs; hybrid testing.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium-High — AI for model calibration/surrogate models.
 - **Human approval:** Required.
 - **Evidence:** HIL challenges article; IPG whitepaper; IPG virtual endurance.
 - **Confidence:** High.
+- **Unanswered questions:** What model-fidelity KPIs and thresholds for second/third-order effects are required per safety-critical function, and how is supplier model quality assessed?
 
 <a id="w3-013" name="w3-013"></a>
 #### W3-013 — HIL sensor/actuator physical constraints and latency/desynchronization
@@ -381,24 +393,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** System verification
 - **Problem:** Sensors, actuators, other hardware have physical/signal constraints; some real-world behavior cannot be fully replicated; even minor latency or signal desynchronization skews results and masks faults. Hardware must coordinate multiple ECUs/protocols avoiding timing mismatches.
 - **Scenario:** Timing-sensitive function passes HIL but fails in vehicle due to bus latency differences.
-- **Who:** HIL engineers.
+- **Who experiences:** HIL engineers.
 - **Root cause:** Lab hardware cannot replicate all physical signal characteristics; real-time latency.
 - **Contributing factors:** Incomplete characterization; cost of high-fidelity I/O.
-- **Technical limits:** Signal fidelity; latency; jitter.
-- **Human/skill limits:** Expertise to identify and close gaps.
-- **Tool limits:** I/O modules; real-time OS.
-- **Process limits:** No documented "simulation limits" per bench.
+- **Technical limitations:** Signal fidelity; latency; jitter.
+- **Human skill limitations:** Expertise to identify and close gaps.
+- **Tool limitations:** I/O modules; real-time OS.
+- **Process limitations:** No documented "simulation limits" per bench.
 - **Frequency/severity:** Common; severity medium-high.
 - **Time/cost impact:** Misleading results; engineering time to uncover gaps.
 - **Downstream effects:** False confidence; late discovery.
 - **Existing solutions:** High-fidelity I/O; characterization; documented limitations.
 - **Why insufficient:** Cost; cannot close all gaps.
-- **Improvement areas:** Standardized fidelity documentation; gap-tracking per bench.
+- **Potential improvements:** Standardized fidelity documentation; gap-tracking per bench.
 - **Automation feasibility:** Low-Medium.
 - **AI applicability:** Low.
 - **Human approval:** Required.
 - **Evidence:** HIL challenges article.
 - **Confidence:** High.
+- **Unanswered questions:** Which physical signal characteristics, latency/jitter bounds, and unreplicable behaviours must be documented per bench, and how are residual fidelity gaps tracked?
 
 <a id="w3-014" name="w3-014"></a>
 #### W3-014 — HIL fixture/test-bench verification is itself difficult; "quality of test fixture" unquantified
@@ -406,24 +419,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Test infrastructure qualification
 - **Problem:** The test and verification of the test fixture becomes more difficult with HIL complexity; making tangible statements about quality/limits of HIL takes time and effort; understanding veracity and limits of HIL is nontrivial. No standardized fixture qualification.
 - **Scenario:** HIL reports pass; later found bench wiring fault caused false pass; no fixture-level evidence.
-- **Who:** HIL engineers, quality.
+- **Who experiences:** HIL engineers, quality.
 - **Root cause:** Fixture complexity; lack of fixture V&V standards; no "golden" fixture data.
 - **Contributing factors:** Configuration drift; manual wiring.
-- **Technical limits:** Fixture complexity.
-- **Human/skill limits:** Specialized knowledge.
-- **Tool limits:** No fixture test tools.
-- **Process limits:** No fixture qualification gate.
+- **Technical limitations:** Fixture complexity.
+- **Human skill limitations:** Specialized knowledge.
+- **Tool limitations:** No fixture test tools.
+- **Process limitations:** No fixture qualification gate.
 - **Frequency/severity:** Common; severity medium-high.
 - **Time/cost impact:** False results; rework.
 - **Downstream effects:** Loss of trust; audit findings.
 - **Existing solutions:** ASAM XIL; configuration management; golden test data.
 - **Why insufficient:** Not standardized; manual.
-- **Improvement areas:** Automated fixture health checks; golden data comparison; fixture V&V standard.
+- **Potential improvements:** Automated fixture health checks; golden data comparison; fixture V&V standard.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium — anomaly detection.
 - **Human approval:** Required.
 - **Evidence:** HIL challenges article ("veracity and limits of the HIL").
 - **Confidence:** Medium-High.
+- **Unanswered questions:** What fixture-qualification criteria, golden data, and health-check coverage define a trustworthy bench, and how is configuration drift detected?
 
 <a id="w3-015" name="w3-015"></a>
 #### W3-015 — Cloud-based HIL: latency, cybersecurity, compliance, legacy integration
@@ -431,24 +445,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** System verification
 - **Problem:** Cloud-based HIL offers virtualization/scalability but faces latency constraints for real-time, cybersecurity and regulatory compliance concerns, integration complexity with legacy systems, connectivity dependence.
 - **Scenario:** OEM wants cloud HIL for global teams; real-time constraints and compliance block adoption.
-- **Who:** IT, validation, security.
+- **Who experiences:** IT, validation, security.
 - **Root cause:** Real-time requirements vs cloud latency; regulatory mandate for physical testing; legacy.
 - **Contributing factors:** Data sovereignty; safety certification.
-- **Technical limits:** Latency; bandwidth; determinism.
-- **Human/skill limits:** Cloud + safety expertise.
-- **Tool limits:** Cloud real-time platforms.
-- **Process limits:** Compliance acceptance.
+- **Technical limitations:** Latency; bandwidth; determinism.
+- **Human skill limitations:** Cloud + safety expertise.
+- **Tool limitations:** Cloud real-time platforms.
+- **Process limitations:** Compliance acceptance.
 - **Frequency/severity:** Emerging; severity medium.
 - **Time/cost impact:** Delayed cloud adoption; continued capital spend.
 - **Downstream effects:** Slower scaling.
 - **Existing solutions:** Cloud-based HIL research; hybrid edge-cloud.
 - **Why insufficient:** Not yet production-ready for safety-critical real-time.
-- **Improvement areas:** Edge-real-time + cloud orchestration; compliance frameworks.
+- **Potential improvements:** Edge-real-time + cloud orchestration; compliance frameworks.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium.
 - **Human approval:** Required for safety/compliance.
 - **Evidence:** SIMEA 2026 (cloud HIL challenges); Tier-2 (regulatory concerns).
 - **Confidence:** Medium.
+- **Unanswered questions:** What latency, determinism, cybersecurity, and regulatory-acceptance criteria would allow cloud HIL for safety-critical real-time tests, and which tests must remain on hardware/edge?
 
 <a id="w3-016" name="w3-016"></a>
 #### W3-016 — HIL test environment management: idle benches, scheduling, utilization
@@ -456,24 +471,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Test execution management
 - **Problem:** HIL labs suffer underutilized/idle benches, fragmented scheduling across teams, manual regression, limited visibility into bench health/availability, repeated config/troubleshooting, increasing operational costs.
 - **Scenario:** Benches idle while other teams queue; no centralized scheduling; utilization low.
-- **Who:** Lab managers, test engineers.
+- **Who experiences:** Lab managers, test engineers.
 - **Root cause:** Fragmented tooling; no centralized orchestration; manual scheduling.
 - **Contributing factors:** Departmental silos; proprietary tools.
-- **Technical limits:** Heterogeneous benches.
-- **Human/skill limits:** Lab ops expertise.
-- **Tool limits:** Scheduling tools (test.guide, PulseMo, SYNECT).
-- **Process limits:** No KPI-driven lab management.
+- **Technical limitations:** Heterogeneous benches.
+- **Human skill limitations:** Lab ops expertise.
+- **Tool limitations:** Scheduling tools (test.guide, PulseMo, SYNECT).
+- **Process limitations:** No KPI-driven lab management.
 - **Frequency/severity:** Pervasive; severity medium.
 - **Time/cost impact:** Wasted capital; delays.
 - **Downstream effects:** Reduced throughput.
 - **Existing solutions:** test.guide, PulseMo Edge, SYNECT, HELIUM.
 - **Why insufficient:** Requires adoption/investment; integration effort.
-- **Improvement areas:** Centralized orchestration; utilization KPIs; remote access.
+- **Potential improvements:** Centralized orchestration; utilization KPIs; remote access.
 - **Automation feasibility:** High.
 - **AI applicability:** Medium — predictive scheduling.
 - **Human approval:** For lab policy.
 - **Evidence:** PulseMo; test.guide; HIL farm docs.
 - **Confidence:** High.
+- **Unanswered questions:** What utilisation KPIs and centralised scheduling coverage are needed across heterogeneous benches, and how are idle, queueing, and troubleshooting time measured?
 
 ---
 
@@ -485,24 +501,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** System/vehicle validation
 - **Problem:** **Proving-ground track:** Regulatory tightening (GSR, Euro NCAP, UNECE) increases scope/cost of proving-ground testing for ADAS/ADS; >60 dynamic test case variations per regulation set, doubling if all cases included; physical testing remains indispensable for type approval.
 - **Scenario:** ADAS validation requires hundreds of proving-ground runs; budget/time overrun.
-- **Who:** Validation engineers, homologation teams.
+- **Who experiences:** Validation engineers, homologation teams.
 - **Root cause:** Regulatory expansion; scenario combinatorics; physical test dependency.
 - **Contributing factors:** Variant explosion; regional differences.
-- **Technical limits:** Track capacity; weather/season.
-- **Human/skill limits:** Test drivers; scenario engineers.
-- **Tool limits:** Track instrumentation.
-- **Process limits:** No systematic scenario reduction methodology.
+- **Technical limitations:** Track capacity; weather/season.
+- **Human skill limitations:** Test drivers; scenario engineers.
+- **Tool limitations:** Track instrumentation.
+- **Process limitations:** No systematic scenario reduction methodology.
 - **Frequency/severity:** Pervasive for ADAS/ADS; severity high.
 - **Time/cost impact:** Weeks of track time; high cost.
 - **Downstream effects:** SOP delays; homologation risk.
 - **Existing solutions:** Complex scenario construction methodology (ZalaZONE); virtual testing; **Road testing:** real-world data collection.
 - **Why insufficient:** Regulators still require physical end testing; virtual results need credibility analysis; standardization of simulation credibility lacking.
-- **Improvement areas:** Scenario prioritization; combined complex scenarios; virtual type-approval acceptance.
+- **Potential improvements:** Scenario prioritization; combined complex scenarios; virtual type-approval acceptance.
 - **Automation feasibility:** Medium (scenario generation); physical execution remains.
 - **AI applicability:** Medium — scenario selection.
 - **Human approval:** Regulators.
 - **Evidence:** Future Transportation 2025 (GSR, >60 variations); Euro NCAP feature; SAE 2025-01-8052.
 - **Confidence:** High.
+- **Unanswered questions:** Which proving-ground cases can be credibly virtualised or reduced, and what scenario-reduction and simulation-credibility criteria are accepted in place of physical runs?
 
 <a id="w3-018" name="w3-018"></a>
 #### W3-018 — ADAS/ADS scenario coverage and completeness unknown; ODD coverage metrics immature
@@ -510,24 +527,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** System/vehicle validation
 - **Problem:** Impossible to cover all real-world situations; Euro NCAP "can barely scratch the surface"; scenario-based testing can only cover parameters in ODD spec; many parameters/critical scenarios (fault injection) not in ODD specs; coverage metrics for scenario databases are research-stage; 100% coverage claims need conditions.
 - **Scenario:** System passes all Euro NCAP tests but fails in untested real-world edge case; recall.
-- **Who:** ADAS/ADS developers, safety engineers.
+- **Who experiences:** ADAS/ADS developers, safety engineers.
 - **Root cause:** Infinite scenario space; ODD specification limits; lack of standardized scenario validation.
 - **Contributing factors:** Data acquisition scale; scenario parameter explosion.
-- **Technical limits:** Computational; data volume.
-- **Human/skill limits:** Scenario engineering.
-- **Tool limits:** Scenario databases; coverage tools.
-- **Process limits:** No agreed completeness criterion.
+- **Technical limitations:** Computational; data volume.
+- **Human skill limitations:** Scenario engineering.
+- **Tool limitations:** Scenario databases; coverage tools.
+- **Process limitations:** No agreed completeness criterion.
 - **Frequency/severity:** Pervasive; severity very high.
 - **Time/cost impact:** Unbounded testing effort; residual risk.
 - **Downstream effects:** Safety incidents; regulatory pushback.
 - **Existing solutions:** Scenario databases; coverage metrics (arXiv 2024); ASAM OpenSCENARIO; critical scenario identification (ACM TOSEM 2024).
 - **Why insufficient:** Coverage metrics research-stage; industry lacks joint effort; tools/platforms lacking; critical scenario identification approaches have limitations.
-- **Improvement areas:** Standardized ODD coverage criteria; scenario completeness metrics; fault-injection scenario integration.
+- **Potential improvements:** Standardized ODD coverage criteria; scenario completeness metrics; fault-injection scenario integration.
 - **Automation feasibility:** Medium-High (generation); completeness judgement human.
 - **AI applicability:** High — scenario generation/mining; risk of hallucinated scenarios.
 - **Human approval:** Safety case; regulators.
 - **Evidence:** Euro NCAP (Bernal); ACM TOSEM 2024; arXiv coverage metrics; IEEE STV2 whitepaper; SAE 2025-01-8052.
 - **Confidence:** High.
+- **Unanswered questions:** What ODD coverage/completeness criteria, including fault-injection scenarios outside ODD specifications, are sufficient, and how is residual risk from the uncovered scenario space quantified?
 
 <a id="w3-019" name="w3-019"></a>
 #### W3-019 — Simulation nondeterminism/flakiness in ADS testing
@@ -535,24 +553,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** System verification
 - **Problem:** 31.3% of benchmark scenarios flaky due to nondeterministic executions in CARLA; test scenarios produce varying outcomes; breaks reproducibility and trust. MetaDrive shows high repeatability, indicating simulator-dependent.
 - **Scenario:** Same scenario passes/fails across reruns; CI cannot gate on flaky tests.
-- **Who:** ADS developers, CI engineers.
+- **Who experiences:** ADS developers, CI engineers.
 - **Root cause:** Simulator internal nondeterminism (physics, rendering, multi-threading); randomness in events.
 - **Contributing factors:** Lack of deterministic execution contracts; floating point; scheduling.
-- **Technical limits:** Simulator architecture.
-- **Human/skill limits:** Debugging nondeterminism.
-- **Tool limits:** CARLA vs MetaDrive differences.
-- **Process limits:** No flakiness tracking/quarantine.
+- **Technical limitations:** Simulator architecture.
+- **Human skill limitations:** Debugging nondeterminism.
+- **Tool limitations:** CARLA vs MetaDrive differences.
+- **Process limitations:** No flakiness tracking/quarantine.
 - **Frequency/severity:** 31.3% (CARLA) — significant; severity high.
 - **Time/cost impact:** Repeated runs; false confidence; wasted compute.
 - **Downstream effects:** Unreliable safety evidence.
 - **Existing solutions:** Deterministic mode configs; multiple reevaluations; MetaDrive repeatability; DeFT deterministic test extraction.
 - **Why insufficient:** Not standardized; simulator-specific; extraction adds effort.
-- **Improvement areas:** Determinism standards for simulators; flakiness dashboards; deterministic replay.
+- **Potential improvements:** Determinism standards for simulators; flakiness dashboards; deterministic replay.
 - **Automation feasibility:** Medium-High.
 - **AI applicability:** Medium — flakiness prediction.
 - **Human approval:** For safety evidence.
 - **Evidence:** Osikowicz 2026 (31.3% flaky); DeFT ICSE 2026.
 - **Confidence:** High.
+- **Unanswered questions:** What determinism contract (physics, rendering, threading, scheduling) must a simulator meet for safety evidence, and how are flaky scenarios triaged consistently across simulators?
 
 <a id="w3-020" name="w3-020"></a>
 #### W3-020 — Test scenario reuse is unsafe for ADAS/ADS (system-dependent quality)
@@ -560,24 +579,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Regression testing
 - **Problem:** Concrete test scenarios are system-dependent; reusing recorded/catalog scenarios for new system versions may not trigger relevant behavior; faulty behavior can stay unrevealed. Naive reuse cannot guarantee test quality; regression testing methodology needs rethinking.
 - **Scenario:** Best scenario for version A fails to reveal bug in version B; regression passes falsely.
-- **Who:** Test engineers, safety engineers.
+- **Who experiences:** Test engineers, safety engineers.
 - **Root cause:** System behavior changes alter scenario effectiveness; scenario quality not invariant.
 - **Contributing factors:** Lack of system-specific scenario generation; reliance on catalogs.
-- **Technical limits:** Scenario space.
-- **Human/skill limits:** Scenario quality assessment.
-- **Tool limits:** Scenario management.
-- **Process limits:** Reuse assumed without quality verification.
+- **Technical limitations:** Scenario space.
+- **Human skill limitations:** Scenario quality assessment.
+- **Tool limitations:** Scenario management.
+- **Process limitations:** Reuse assumed without quality verification.
 - **Frequency/severity:** Pervasive in ADS; severity high.
 - **Time/cost impact:** False regression confidence; missed defects.
 - **Downstream effects:** Safety risk; late discovery.
 - **Existing solutions:** System-specific scenario generation; quality metrics; re-evaluation.
 - **Why insufficient:** Generation cost; no standard quality metric.
-- **Improvement areas:** Automated scenario quality scoring; regeneration triggers on system change.
+- **Potential improvements:** Automated scenario quality scoring; regeneration triggers on system change.
 - **Automation feasibility:** Medium.
 - **AI applicability:** High — scenario generation/optimization.
 - **Human approval:** For safety regression claims.
 - **Evidence:** TUM paper (reusing concrete scenarios generally bad idea).
 - **Confidence:** High.
+- **Unanswered questions:** How is concrete-scenario quality/effectiveness measured for each new system version, and what triggers regeneration instead of reuse of a catalogued scenario?
 
 <a id="w3-021" name="w3-021"></a>
 #### W3-021 — Environmental/EMC/durability validation remains largely physical and slow
@@ -585,24 +605,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Vehicle/system validation
 - **Problem:** **EMC/EMI:** EMC, climate, durability, vibration testing require physical prototypes, environmental chambers, proving grounds; **Durability:** physical dissection destructive; virtual robust design emerging but not replacing; test-to-pass qualification provides little engineering info; **Chamber/climate:** extreme conditions (-40 to +85°C, etc.) hard to virtualize.
 - **Scenario:** **Chamber/climate:** Climate chamber test runs 1000–2500 hours; virtual replication in progress but not validated.
-- **Who:** Reliability/robustness engineers, OEMs.
+- **Who experiences:** Reliability/robustness engineers, OEMs.
 - **Root cause:** Physical phenomena complexity; lack of validated virtual models; regulatory requirements.
 - **Contributing factors:** Prototype availability; seasonal/weather dependence.
-- **Technical limits:** Virtual model fidelity; computational.
-- **Human/skill limits:** Robustness engineering.
-- **Tool limits:** Virtual robust design tools.
-- **Process limits:** Test-to-pass culture.
+- **Technical limitations:** Virtual model fidelity; computational.
+- **Human skill limitations:** Robustness engineering.
+- **Tool limitations:** Virtual robust design tools.
+- **Process limitations:** Test-to-pass culture.
 - **Frequency/severity:** Pervasive; severity medium-high.
 - **Time/cost impact:** Weeks-months; prototype consumption.
 - **Downstream effects:** Late defect discovery; SOP risk.
 - **Existing solutions:** Virtual robust design (Audi); virtual endurance (IPG); customized env simulation (Tier-2).
 - **Why insufficient:** Not yet validated/replacement; regulators require physical.
-- **Improvement areas:** Virtual-physical correlation programs; damage-equivalent condensation.
+- **Potential improvements:** Virtual-physical correlation programs; damage-equivalent condensation.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium — report analysis, surrogate models.
 - **Human approval:** Required.
 - **Evidence:** Audi virtual robust design; IPG virtual endurance; ZVEI robustness handbook; Tier-2 bulletproof validation; UNECE R10 (Regulation No. 10, electromagnetic compatibility, EMC-adjacent approval context): https://unece.org/fileadmin/DAM/trans/main/wp29/wp29regs/R010r4e.pdf
 - **Confidence:** High.
+- **Unanswered questions:** Which environmental, EMC, and durability cases can be credibly virtualised, and what virtual-physical correlation evidence would regulators accept in place of physical chamber/proving-ground tests?
 
 <a id="w3-022" name="w3-022"></a>
 #### W3-022 — Test fleet management and real-world data collection inefficiency
@@ -610,24 +631,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Vehicle validation
 - **Problem:** Managing test fleets, data collection, health monitoring, campaign planning is complex; disruptions detected late; data silos; remote diagnostics/OTA updates needed; efficiency of data collection determines cost/time.
 - **Scenario:** Test drive data unusable due to vehicle health issue discovered post-hoc; wasted campaign.
-- **Who:** Test fleet managers, developers.
+- **Who experiences:** Test fleet managers, developers.
 - **Root cause:** Fragmented data management; lack of real-time health monitoring; manual planning.
 - **Contributing factors:** Tool fragmentation; connectivity.
-- **Technical limits:** Data volume; bandwidth.
-- **Human/skill limits:** Fleet ops expertise.
-- **Tool limits:** Fleet management platforms (CONiX.tfs).
-- **Process limits:** No standardized data pipeline.
+- **Technical limitations:** Data volume; bandwidth.
+- **Human skill limitations:** Fleet ops expertise.
+- **Tool limitations:** Fleet management platforms (CONiX.tfs).
+- **Process limitations:** No standardized data pipeline.
 - **Frequency/severity:** Common; severity medium.
 - **Time/cost impact:** Wasted test miles; delayed feedback.
 - **Downstream effects:** Incomplete ODD coverage data.
 - **Existing solutions:** Fleet management systems; remote diagnostics; OTA.
 - **Why insufficient:** Integration effort; vendor-specific.
-- **Improvement areas:** Standardized test data management; real-time health monitoring; cloud analytics.
+- **Potential improvements:** Standardized test data management; real-time health monitoring; cloud analytics.
 - **Automation feasibility:** High.
 - **AI applicability:** Medium-High — anomaly detection, campaign optimization.
 - **Human approval:** For campaign changes.
 - **Evidence:** ADT test fleet management; IEEE scenario coverage.
 - **Confidence:** Medium-High.
+- **Unanswered questions:** What real-time vehicle-health monitoring and standardised data pipeline are required to avoid wasted campaigns, and how is collected-data completeness for ODD coverage judged?
 
 ---
 
@@ -639,24 +661,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** V&V across lifecycle
 - **Problem:** Traceability is primarily vertical (requirements↔tests) for ISO 26262 compliance but does not systematically extend across MIL/SIL/HIL levels. If a test fails in HIL, no established traceability to determine whether equivalent MIL test functioned. Hinders result comparison, test reuse, fault origin identification.
 - **Scenario:** HIL failure; team cannot determine if MIL equivalent passed; manual investigation weeks.
-- **Who:** Test managers, quality, safety.
+- **Who experiences:** Test managers, quality, safety.
 - **Root cause:** Different tools/models/time bases; no common test case identity across levels; vertical-only ALM.
 - **Contributing factors:** Tool fragmentation; lack of standard test case format.
-- **Technical limits:** Model differences; time bases; stimulation methods.
-- **Human/skill limits:** Traceability engineering.
-- **Tool limits:** ALM/PLM tools; test management.
-- **Process limits:** Compliance focuses on vertical traceability.
+- **Technical limitations:** Model differences; time bases; stimulation methods.
+- **Human skill limitations:** Traceability engineering.
+- **Tool limitations:** ALM/PLM tools; test management.
+- **Process limitations:** Compliance focuses on vertical traceability.
 - **Frequency/severity:** Pervasive; severity high.
 - **Time/cost impact:** Weeks of investigation; reduced reuse.
 - **Downstream effects:** Late fault origin; audit gaps.
 - **Existing solutions:** ALM tools; ASAM test spec standard (proposed); requirements-to-test mapping.
 - **Why insufficient:** Horizontal traceability not standardized; tool-specific.
-- **Improvement areas:** Unified cross-level test case identity; standardized test spec format (ASAM); automated result correlation.
+- **Potential improvements:** Unified cross-level test case identity; standardized test spec format (ASAM); automated result correlation.
 - **Automation feasibility:** Medium-High.
 - **AI applicability:** Medium — traceability mining.
 - **Human approval:** For compliance claims.
 - **Evidence:** SIMEA 2026 (lack of traceability MIL-SIL-HIL); ASAM recommendations (test spec standard); Magna SiL article (traceability).
 - **Confidence:** High.
+- **Unanswered questions:** What common test-case identity/format and cross-level result correlation are required to trace a HIL failure back to its MIL/SIL equivalent?
 
 <a id="w3-024" name="w3-024"></a>
 #### W3-024 — Test case specification quality problems
@@ -664,24 +687,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Test design
 - **Problem:** Test case specifications suffer availability/content problems with input artifacts, lack of knowledge, description ambiguity, process/communication/tool issues, weak quality assurance. Producers and consumers differ; faulty specs cause testing to take too long, be too expensive, or detect no defects. High communication effort to clarify ambiguities; incorrectly implemented test cases.
 - **Scenario:** Test designer writes spec; tester implements wrong case due to ambiguity; defect missed.
-- **Who:** Test designers, testers, OEMs/suppliers.
+- **Who experiences:** Test designers, testers, OEMs/suppliers.
 - **Root cause:** Informal specs; poor input artifact quality; knowledge gaps; no quality gates.
 - **Contributing factors:** Time pressure; distributed teams; tool limitations.
-- **Technical limits:** Natural language ambiguity.
-- **Human/skill limits:** Test design skills; domain knowledge.
-- **Tool limits:** Test spec tools; ALM.
-- **Process limits:** No spec review/quality criteria; no traceability to requirements.
+- **Technical limitations:** Natural language ambiguity.
+- **Human skill limitations:** Test design skills; domain knowledge.
+- **Tool limitations:** Test spec tools; ALM.
+- **Process limitations:** No spec review/quality criteria; no traceability to requirements.
 - **Frequency/severity:** Pervasive (26 internal + 10 external assessed); severity high.
 - **Time/cost impact:** Redundant tests; missed defects; clarifications.
 - **Downstream effects:** Late defect discovery; compliance gaps.
 - **Existing solutions:** Reviews; templates; ISO 29119; machine-readable test specs (Springer 2024 XML schema).
 - **Why insufficient:** Manual; inconsistent; tool-specific.
-- **Improvement areas:** Machine-readable test spec standard; automated spec quality checks; NLP-based ambiguity detection.
+- **Potential improvements:** Machine-readable test spec standard; automated spec quality checks; NLP-based ambiguity detection.
 - **Automation feasibility:** Medium-High (NLP).
 - **AI applicability:** High — LLM for spec drafting/review; risk of hallucination.
 - **Human approval:** Required for safety-relevant specs.
 - **Evidence:** Juhnke et al. 2020 (9 challenge categories, 36 assessors); Springer 2024 (machine-readable spec); arXiv test case spec review 2025.
 - **Confidence:** High.
+- **Unanswered questions:** What test-specification quality criteria, review gates, and machine-readable format are required, and how are ambiguity and input-artifact gaps measured before implementation?
 
 <a id="w3-025" name="w3-025"></a>
 #### W3-025 — Compliance documentation burden (ISO 26262/ASPICE) for testing
@@ -689,24 +713,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** V&V documentation
 - **Problem:** Documenting automated and manual testing efforts for compliance is difficult (20% top testing concern); ISO 26262/ASPICE require extensive evidence (verification plans/specs/logs/reports); 50% find ensuring ISO 26262 requirements challenging and time-consuming; documentation is 2nd most time-consuming activity (41%).
 - **Scenario:** Team spends weeks assembling compliance evidence; audit findings due to missing logs.
-- **Who:** Quality, safety managers, developers.
+- **Who experiences:** Quality, safety managers, developers.
 - **Root cause:** Standards demand extensive documentation; manual collection; tool fragmentation.
 - **Contributing factors:** Late documentation; poor traceability.
-- **Technical limits:** Evidence formats; tool interoperability.
-- **Human/skill limits:** Compliance expertise.
-- **Tool limits:** ALM/CM tools.
-- **Process limits:** Documentation as afterthought.
+- **Technical limitations:** Evidence formats; tool interoperability.
+- **Human skill limitations:** Compliance expertise.
+- **Tool limitations:** ALM/CM tools.
+- **Process limitations:** Documentation as afterthought.
 - **Frequency/severity:** Pervasive; severity medium-high.
 - **Time/cost impact:** 41% time-consuming; audit risk.
 - **Downstream effects:** Release delays; certification delays.
 - **Existing solutions:** Automated reporting; SCADE; Tier-2; VectorCAST; tool qualification.
 - **Why insufficient:** Still manual gaps; tool qualification costs; hidden costs (Tier-2 whitepaper).
-- **Improvement areas:** Automated evidence generation in CI; continuous compliance.
+- **Potential improvements:** Automated evidence generation in CI; continuous compliance.
 - **Automation feasibility:** High.
 - **AI applicability:** Medium-High — report summarization; risk of hallucination in safety evidence.
 - **Human approval:** Required for certification.
 - **Evidence:** Tier-2 2024 (20% doc concern; 47% V&V most time-consuming; 41% documentation); Tier-2 hidden cost WP; SCADE handbook.
 - **Confidence:** High.
+- **Unanswered questions:** What automated evidence generation in CI and continuous-compliance coverage are achievable, and how are tool-qualification and hidden compliance costs quantified per programme?
 
 <a id="w3-026" name="w3-026"></a>
 #### W3-026 — Incomplete test coverage and time pressure ("not enough time to test more")
@@ -714,24 +739,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** All test levels
 - **Problem:** "Testing efforts are not exhaustive — and we do not have time to test more" is top quality concern (24% overall; 44% for 5–10 yrs exp). Testing verifies/vast software complexity; coverage metrics often structural only; requirements coverage gaps; corner cases missed in SDV transition.
 - **Scenario:** Release with known untested corner cases; post-SOP defect.
-- **Who:** Developers, test managers, quality.
+- **Who experiences:** Developers, test managers, quality.
 - **Root cause:** Exponential scenario growth; limited time/resources; coverage metrics inadequate.
 - **Contributing factors:** Late testing; poor prioritization; tool limitations.
-- **Technical limits:** State space explosion; continuous dynamics.
-- **Human/skill limits:** Test design expertise.
-- **Tool limits:** Coverage tools (structural vs requirements).
-- **Process limits:** No coverage gating; no risk-based prioritization.
+- **Technical limitations:** State space explosion; continuous dynamics.
+- **Human skill limitations:** Test design expertise.
+- **Tool limitations:** Coverage tools (structural vs requirements).
+- **Process limitations:** No coverage gating; no risk-based prioritization.
 - **Frequency/severity:** Pervasive; severity high.
 - **Time/cost impact:** Defect escape; recalls.
 - **Downstream effects:** Safety incidents; warranty.
 - **Existing solutions:** Risk-based testing; coverage tools; MBT; AI test generation.
 - **Why insufficient:** Coverage ≠ correctness; structural coverage misses requirements; MBT model effort.
-- **Improvement areas:** Requirements-based coverage metrics; risk-based prioritization; AI-assisted test generation with human review.
+- **Potential improvements:** Requirements-based coverage metrics; risk-based prioritization; AI-assisted test generation with human review.
 - **Automation feasibility:** Medium-High.
 - **AI applicability:** High — test generation; must verify.
 - **Human approval:** Required for coverage claims.
 - **Evidence:** Tier-2 2024 (24%); IPG whitepaper (corner cases); IEEE scenario coverage.
 - **Confidence:** High.
+- **Unanswered questions:** What requirements-based coverage and risk-based prioritisation criteria demonstrate sufficient testing beyond structural coverage, given that coverage alone does not prove correctness?
 
 <a id="w3-027" name="w3-027"></a>
 #### W3-027 — Invalid test failures and unreliable test infrastructure
@@ -739,24 +765,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** System testing
 - **Problem:** Up to 91% of failed test executions are invalid (non-responding components, faulty sim models, faulty test case impl, misconfigurations); 27–53% of failed executions linked to unreliable test infrastructure (four projects at one company; see DATA_VERIFY.md). Manual triage tedious and costly.
 - **Scenario:** CI red; engineer spends days determining failure is infra-related; real defects masked.
-- **Who:** Test engineers, CI engineers.
+- **Who experiences:** Test engineers, CI engineers.
 - **Root cause:** Fragile test infra; lack of automated failure classification; environment drift.
 - **Contributing factors:** Hardware flakiness; config errors.
-- **Technical limits:** Infra reliability.
-- **Human/skill limits:** Triage expertise.
-- **Tool limits:** No automated failure classification.
-- **Process limits:** No quarantine/flakiness policy.
+- **Technical limitations:** Infra reliability.
+- **Human skill limitations:** Triage expertise.
+- **Tool limitations:** No automated failure classification.
+- **Process limitations:** No quarantine/flakiness policy.
 - **Frequency/severity:** Up to 91% invalid failures (four projects at one company; see DATA_VERIFY.md); severity high.
 - **Time/cost impact:** Massive wasted effort; delayed feedback.
 - **Downstream effects:** Loss of trust in automation; manual fallback.
 - **Existing solutions:** Failure classification research; quarantine; retry; infra monitoring.
 - **Why insufficient:** Not productized; vendor-specific.
-- **Improvement areas:** Automated failure root-cause classification; infra health monitoring; deterministic env.
+- **Potential improvements:** Automated failure root-cause classification; infra health monitoring; deterministic env.
 - **Automation feasibility:** High.
 - **AI applicability:** High — ML classification of failure causes.
 - **Human approval:** For quarantining tests.
 - **Evidence:** ACM ICSE-SEIP 2022 (91% invalid; 27–53% infra; four projects at one company — see DATA_VERIFY.md).
 - **Confidence:** High.
+- **Unanswered questions:** How are invalid and infrastructure-related failures classified automatically at scale, and what quarantine/retry policy prevents them from masking real defects?
 
 <a id="w3-028" name="w3-028"></a>
 #### W3-028 — Regression testing scalability and repeated regression overhead
@@ -764,24 +791,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** All levels
 - **Problem:** Regression testing overhead grows with codebase; repeated regression across ECUs/targets/environments; regression testing does not scale efficiently; manual unit testing limited scalability (SRM Tech case: automated framework reduced effort 20%).
 - **Scenario:** Every change triggers full regression; days to complete; blocks releases.
-- **Who:** Developers, test managers.
+- **Who experiences:** Developers, test managers.
 - **Root cause:** Test suite growth; lack of impact-based selection; environment constraints.
 - **Contributing factors:** Test duplication; no test prioritization.
-- **Technical limits:** Execution time; parallelism.
-- **Human/skill limits:** Test architecture.
-- **Tool limits:** Test runners; CI.
-- **Process limits:** No risk-based regression selection.
+- **Technical limitations:** Execution time; parallelism.
+- **Human skill limitations:** Test architecture.
+- **Tool limitations:** Test runners; CI.
+- **Process limitations:** No risk-based regression selection.
 - **Frequency/severity:** Pervasive; severity high.
 - **Time/cost impact:** Days per regression; release delays.
 - **Downstream effects:** Reduced change velocity.
 - **Existing solutions:** Impact-based test selection; test parallelization; cloud; test.guide.
 - **Why insufficient:** Requires test metadata; tooling.
-- **Improvement areas:** Change-impact analysis for tests; predictive test selection; cloud parallelization.
+- **Potential improvements:** Change-impact analysis for tests; predictive test selection; cloud parallelization.
 - **Automation feasibility:** High.
 - **AI applicability:** High — predictive test selection.
 - **Human approval:** For skipping tests.
 - **Evidence:** SRM Tech case study; Tier-2 (QA cycles long decreasing); industry.
 - **Confidence:** High.
+- **Unanswered questions:** What change-impact metadata and predictive test-selection accuracy are required to safely reduce regression scope, and how is the risk of skipped tests measured?
 
 <a id="w3-029" name="w3-029"></a>
 #### W3-029 — Non-determinism and flaky tests in ML-based automotive systems
@@ -789,24 +817,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Software testing
 - **Problem:** ML systems introduce non-determinism, large input spaces, non-explainable code; flaky tests; tolerant oracles needed; test maintenance burden; knowledge sharing gaps.
 - **Scenario:** ML-based perception test fails intermittently; team cannot distinguish SUT vs test flakiness.
-- **Who:** ML engineers, test engineers.
+- **Who experiences:** ML engineers, test engineers.
 - **Root cause:** ML non-determinism; tolerance thresholds; large input spaces.
 - **Contributing factors:** Lack of ML test practices; explainability gaps.
-- **Technical limits:** Determinism.
-- **Human/skill limits:** ML testing expertise.
-- **Tool limits:** Test frameworks.
-- **Process limits:** No ML-specific test strategy.
+- **Technical limitations:** Determinism.
+- **Human skill limitations:** ML testing expertise.
+- **Tool limitations:** Test frameworks.
+- **Process limitations:** No ML-specific test strategy.
 - **Frequency/severity:** Growing; severity medium-high.
 - **Time/cost impact:** Maintenance effort; delayed feedback.
 - **Downstream effects:** Coverage gaps; safety concerns.
 - **Existing solutions:** Tolerant oracles; forced determinism; test maintenance practices (Chalmers study).
 - **Why insufficient:** Emerging; not standardized.
-- **Improvement areas:** ML test patterns; deterministic replay; tolerance frameworks.
+- **Potential improvements:** ML test patterns; deterministic replay; tolerance frameworks.
 - **Automation feasibility:** Medium.
 - **AI applicability:** High (but self-referential risk).
 - **Human approval:** Required.
 - **Evidence:** Chalmers ML test maintenance study.
 - **Confidence:** Medium-High.
+- **Unanswered questions:** What tolerance thresholds, determinism, and oracle criteria distinguish a genuine SUT failure from ML/test flakiness, and how is the resulting test-maintenance burden measured?
 
 <a id="w3-030" name="w3-030"></a>
 #### W3-030 — Test data management and artifact versioning across XiL
@@ -814,24 +843,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** All test levels
 - **Problem:** Test data, models, software, parameters, results must be versioned and correlated across MIL/SIL/HIL/VIL/proving ground; without TDM, reproducibility breaks; large-scale simulation needs cloud data management; ASAM recommends TDM deep dive; traceability of test data not sufficiently considered.
 - **Scenario:** Cannot reproduce a 6-month-old HIL result; model/software versions unknown.
-- **Who:** All test stakeholders.
+- **Who experiences:** All test stakeholders.
 - **Root cause:** Fragmented data storage; no unified TDM; tool-specific formats.
 - **Contributing factors:** Data volume; IP protection.
-- **Technical limits:** Storage; bandwidth; versioning.
-- **Human/skill limits:** Data engineering.
-- **Tool limits:** TDM platforms.
-- **Process limits:** No TDM standard; traceability gaps.
+- **Technical limitations:** Storage; bandwidth; versioning.
+- **Human skill limitations:** Data engineering.
+- **Tool limitations:** TDM platforms.
+- **Process limitations:** No TDM standard; traceability gaps.
 - **Frequency/severity:** Pervasive; severity high.
 - **Time/cost impact:** Wasted reruns; audit gaps.
 - **Downstream effects:** Non-reproducible results; compliance risk.
 - **Existing solutions:** SYNECT; cloud workflow management (IEEE 2025); ASAM TDM recommendations.
 - **Why insufficient:** Not standardized; integration effort.
-- **Improvement areas:** Standardized TDM; cloud-native; automated provenance.
+- **Potential improvements:** Standardized TDM; cloud-native; automated provenance.
 - **Automation feasibility:** High.
 - **AI applicability:** Medium — data mining.
 - **Human approval:** For data governance.
 - **Evidence:** ASAM recommendations; IEEE 2025 customized data/workflow; OEM/SYNECT.
 - **Confidence:** High.
+- **Unanswered questions:** What standardised test-data management and provenance (data, model, software, parameter, and result versions) are needed to reproduce results across MIL/SIL/HIL/VIL and proving ground, subject to IP constraints?
 
 <a id="w3-031" name="w3-031"></a>
 #### W3-031 — Shift-left adoption incomplete; testing still late
@@ -839,24 +869,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Development lifecycle
 - **Problem:** 15% have no plan to implement shift-left (up 6% YoY); not testing early enough is 2nd top testing concern (24%, up 5%); 33% implemented, 26% in process, 26% aware. Traditional hardware-centric sequential validation too slow; real ECU dependency delays decoupling.
 - **Scenario:** Bugs found months before SOP; 4–6 week feedback loops; SOP delays >2 years.
-- **Who:** OEMs, suppliers.
+- **Who experiences:** OEMs, suppliers.
 - **Root cause:** Cultural resistance; legacy systems; high initial investment; talent shortage; regulatory physical testing mandates.
 - **Contributing factors:** Hardware dependency; organizational inertia.
-- **Technical limits:** Tool integration; legacy.
-- **Human/skill limits:** Simulation/ML/cloud talent shortage.
-- **Tool limits:** Legacy toolchains.
-- **Process limits:** V-model culture; supplier contracts with uncertainty.
+- **Technical limitations:** Tool integration; legacy.
+- **Human skill limitations:** Simulation/ML/cloud talent shortage.
+- **Tool limitations:** Legacy toolchains.
+- **Process limitations:** V-model culture; supplier contracts with uncertainty.
 - **Frequency/severity:** Pervasive; severity high.
 - **Time/cost impact:** SOP delays >2 years; 4–6 week feedback.
 - **Downstream effects:** Cost overruns; competitive disadvantage.
 - **Existing solutions:** Virtual validation; CI/CD; vECU; shift-left strategies.
 - **Why insufficient:** Cultural; investment; regulatory; talent.
-- **Improvement areas:** Incremental adoption; training; virtual-first pilots.
+- **Potential improvements:** Incremental adoption; training; virtual-first pilots.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium.
 - **Human approval:** Organizational change.
 - **Evidence:** Tier-2 2024 (shift-left stats); Tier-2 2025; Tier-2 2025 (4–6 weeks; >2 years).
 - **Confidence:** High.
+- **Unanswered questions:** Which barriers (culture, legacy toolchains, investment, talent shortage, physical-testing mandates) bind shift-left adoption per organisation/programme, and what incremental sequence measurably shortens feedback loops?
 
 <a id="w3-032" name="w3-032"></a>
 #### W3-032 — Unit testing informal, weak strategies, poor evidence (ASPICE SWE.4 weakness)
@@ -864,24 +895,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Software unit verification
 - **Problem:** Software unit verification (SWE.4) and integration (SWE.5) practices often perform poorly due to informal execution and lack of well-defined test strategies (no explicit scope, plans, methods); little evidence (specs/logs/reports); heavy reliance on verifier experience; no clear targets/procedures.
 - **Scenario:** Unit tests run ad hoc; no coverage evidence; audit findings.
-- **Who:** Developers, quality.
+- **Who experiences:** Developers, quality.
 - **Root cause:** Standards require but don't prescribe concrete methods; tooling gaps; culture.
 - **Contributing factors:** Time pressure; skill gaps.
-- **Technical limits:** Tool support.
-- **Human/skill limits:** Test design expertise.
-- **Tool limits:** Unit test frameworks; coverage tools.
-- **Process limits:** No defined unit test strategy.
+- **Technical limitations:** Tool support.
+- **Human skill limitations:** Test design expertise.
+- **Tool limitations:** Unit test frameworks; coverage tools.
+- **Process limitations:** No defined unit test strategy.
 - **Frequency/severity:** Pervasive; severity medium-high.
 - **Time/cost impact:** Rework; compliance risk.
 - **Downstream effects:** Late defect discovery.
 - **Existing solutions:** Automated unit test frameworks (SRM Tech 20% effort reduction); VectorCAST; GoogleTest; Tessy.
 - **Why insufficient:** Adoption; integration; maintenance.
-- **Improvement areas:** Standardized unit test strategy templates; automated coverage reporting; CI integration.
+- **Potential improvements:** Standardized unit test strategy templates; automated coverage reporting; CI integration.
 - **Automation feasibility:** High.
 - **AI applicability:** Medium — test generation.
 - **Human approval:** For safety-relevant unit tests.
 - **Evidence:** arXiv review 2025; SAST rapid review; SRM Tech case.
 - **Confidence:** High.
+- **Unanswered questions:** What defined unit/integration test strategy, scope, methods, and coverage evidence are required for consistent SWE.4/SWE.5 execution instead of reliance on individual verifier experience?
 
 <a id="w3-033" name="w3-033"></a>
 #### W3-033 — Fault injection: manual, expertise-dependent, incomplete fault models
@@ -889,24 +921,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Safety validation
 - **Problem:** Fault injection (FI) is strongly recommended by ISO 26262 but standard provides limited guidance on design/implementation/execution; FI often manual and expertise-dependent; standard fault models (bit flips) don't represent timing/software faults; simulation-based FI can't assess real-time properties; random fault injection misses safety-relevant combos; test pattern generation for fault excitation is the bottleneck; FI tools not ready-to-use; no open AUTOSAR FI framework; FI underused in design stage.
 - **Scenario:** Safety mechanism claimed effective; FI campaign uses bit flips only; timing faults escape; FMEDA numbers rely on assumed detection.
-- **Who:** Safety engineers, V&V engineers.
+- **Who experiences:** Safety engineers, V&V engineers.
 - **Root cause:** Standard vagueness; lack of AUTOSAR-specific fault models; tool gaps; manual process.
 - **Contributing factors:** Domain knowledge not public; timing representation hard.
-- **Technical limits:** Simulation real-time; fault model representativeness.
-- **Human/skill limits:** FI expertise; safety analysis.
-- **Tool limits:** FI frameworks (GRINDER); tool qualification.
-- **Process limits:** FI as late verification only.
+- **Technical limitations:** Simulation real-time; fault model representativeness.
+- **Human skill limitations:** FI expertise; safety analysis.
+- **Tool limitations:** FI frameworks (GRINDER); tool qualification.
+- **Process limitations:** FI as late verification only.
 - **Frequency/severity:** Pervasive for ASIL B+; severity high.
 - **Time/cost impact:** Manual effort; incomplete coverage; safety-case gaps.
 - **Downstream effects:** Undetected safety gaps; recalls.
 - **Existing solutions:** AUTOSAR FI frameworks; formal-assisted fault campaigns; NLP+HIL FI automation; ASFIT.
 - **Why insufficient:** Research-stage; not standardized; tool qualification.
-- **Improvement areas:** AUTOSAR-specific fault models; automated FI test generation (NLP); formal methods for untestable faults; FI in design stage.
+- **Potential improvements:** AUTOSAR-specific fault models; automated FI test generation (NLP); formal methods for untestable faults; FI in design stage.
 - **Automation feasibility:** Medium-High.
 - **AI applicability:** Medium-High — NLP-based fault scenario generation.
 - **Human approval:** Required for safety claims.
 - **Evidence:** Lancs AUTOSAR FI paper; DVCon formal fault campaign; beefed.ai; PMC NLP+HIL FI; ASFIT MDPI; Koopman 2018.
 - **Confidence:** High.
+- **Unanswered questions:** What fault models (timing/software/AUTOSAR-specific, beyond bit flips) and coverage criteria credibly represent safety-relevant faults, and how are faults that simulation cannot assess handled in the safety case?
 
 <a id="w3-034" name="w3-034"></a>
 #### W3-034 — Safety validation: statistical evidence and testing effort manageability
@@ -914,24 +947,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Safety validation
 - **Problem:** Major challenge in ISO 26262 compliance is providing statistical evidence that safety goals won't be violated during operation within reasonable testing effort; safety testing accounts for >50% of cost for safety-critical software; defect inflow profiles show late detection.
 - **Scenario:** Safety case requires unmanageable test volume; effort/cost overrun.
-- **Who:** Safety managers, OEMs.
+- **Who experiences:** Safety managers, OEMs.
 - **Root cause:** Combinatorial safety state space; late detection; standards stringent.
 - **Contributing factors:** Lack of early defect classification (safety-relevant vs not).
-- **Technical limits:** State space.
-- **Human/skill limits:** Safety engineering.
-- **Tool limits:** Safety analysis tools.
-- **Process limits:** Late V&V.
+- **Technical limitations:** State space.
+- **Human skill limitations:** Safety engineering.
+- **Tool limitations:** Safety analysis tools.
+- **Process limitations:** Late V&V.
 - **Frequency/severity:** Pervasive for ASIL C/D; severity high.
 - **Time/cost impact:** >50% of dev cost for safety-critical.
 - **Downstream effects:** Release/certification delays.
 - **Existing solutions:** Early defect classification; fault injection; MBT; shift-left.
 - **Why insufficient:** Not integrated; standards vague.
-- **Improvement areas:** Safety-relevant defect triage early; probabilistic safety arguments; virtual safety validation.
+- **Potential improvements:** Safety-relevant defect triage early; probabilistic safety arguments; virtual safety validation.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium — risk prediction.
 - **Human approval:** Required (safety case).
 - **Evidence:** Scitepress 2013 (50% cost); ISO 26262 context.
 - **Confidence:** Medium-High.
+- **Unanswered questions:** What statistical/probabilistic safety argument within a reasonable testing effort demonstrates that safety goals will not be violated, and how early are safety-relevant defects classified?
 
 <a id="w3-035" name="w3-035"></a>
 #### W3-035 — Mixed discrete-continuous (hybrid) system testing intractability
@@ -939,24 +973,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** System verification
 - **Problem:** Automotive systems exhibit hybrid (discrete+continuous) behavior; state space explosion makes automated test generation intractable; continuous imprecision requires fuzziness in time/values; test case generation difficult.
 - **Scenario:** MBT tool cannot generate tests for hybrid powertrain controller; manual fallback.
-- **Who:** Test engineers, modelers.
+- **Who experiences:** Test engineers, modelers.
 - **Root cause:** Hybrid state space explosion; numerical precision.
 - **Contributing factors:** Lack of hybrid test methods; tool limitations.
-- **Technical limits:** State space; computation.
-- **Human/skill limits:** Hybrid systems expertise.
-- **Tool limits:** MBT tools.
-- **Process limits:** No hybrid test strategy.
+- **Technical limitations:** State space; computation.
+- **Human skill limitations:** Hybrid systems expertise.
+- **Tool limitations:** MBT tools.
+- **Process limitations:** No hybrid test strategy.
 - **Frequency/severity:** Common in powertrain/chassis; severity medium-high.
 - **Time/cost impact:** Manual test creation; coverage gaps.
 - **Downstream effects:** Late defects.
 - **Existing solutions:** Separate discrete/continuous models; tolerance-based oracles.
 - **Why insufficient:** Manual split; not integrated.
-- **Improvement areas:** Hybrid-aware test generation; surrogate models.
+- **Potential improvements:** Hybrid-aware test generation; surrogate models.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium-High — surrogate models.
 - **Human approval:** Required.
 - **Evidence:** TUM hybrid testing paper; MBT review.
 - **Confidence:** Medium-High.
+- **Unanswered questions:** What tolerance/fuzziness bounds and hybrid test-generation coverage are achievable for discrete-continuous systems, and when must generation fall back to manual testing?
 
 <a id="w3-036" name="w3-036"></a>
 #### W3-036 — Test tool interoperability and fragmented toolchain
@@ -964,24 +999,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** All
 - **Problem:** Fragmented automotive engineering tools; poor interoperability; manual data transformation; proprietary formats; legacy tool dependencies; gaps between tools; no seamless chain from requirements to integration/testing.
 - **Scenario:** Test results cannot flow from HIL tool to ALM; manual re-entry; errors.
-- **Who:** All engineers.
+- **Who experiences:** All engineers.
 - **Root cause:** Vendor silos; proprietary formats; historical tool evolution.
 - **Contributing factors:** Standards lag; IP.
-- **Technical limits:** Format heterogeneity.
-- **Human/skill limits:** Toolchain expertise.
-- **Tool limits:** Most tools.
-- **Process limits:** No integration architecture.
+- **Technical limitations:** Format heterogeneity.
+- **Human skill limitations:** Toolchain expertise.
+- **Tool limitations:** Most tools.
+- **Process limitations:** No integration architecture.
 - **Frequency/severity:** Pervasive; severity high.
 - **Time/cost impact:** Manual effort; errors; delays.
 - **Downstream effects:** Reduced automation; data silos.
 - **Existing solutions:** Standards (ASAM, AUTOSAR, FMI, OSLC); middleware; integrations (SYNECT).
 - **Why insufficient:** Partial adoption; vendor resistance.
-- **Improvement areas:** Open standards mandates; API-first tooling; data fabric.
+- **Potential improvements:** Open standards mandates; API-first tooling; data fabric.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium — data transformation.
 - **Human approval:** Procurement/governance.
 - **Evidence:** Task.md cross-industry; arXiv review; tool docs.
 - **Confidence:** High.
+- **Unanswered questions:** What open standards, interfaces, and integration architecture are required for a seamless requirements-to-test toolchain, and how is interoperability measured across vendor tools?
 
 <a id="w3-037" name="w3-037"></a>
 #### W3-037 — Test prioritization and risk-based testing underdeveloped
@@ -989,24 +1025,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** Test planning
 - **Problem:** Lack of systematic risk-based test prioritization; test decisions often ad hoc; no unified KPIs for test quality; no consolidated quality indicators across XiL levels.
 - **Scenario:** Teams run all tests every cycle; no prioritization; wasted effort.
-- **Who:** Test managers.
+- **Who experiences:** Test managers.
 - **Root cause:** No standard KPIs; lack of data; organizational inertia.
 - **Contributing factors:** Immature metrics.
-- **Technical limits:** Measurement.
-- **Human/skill limits:** Test management expertise.
-- **Tool limits:** Test management tools.
-- **Process limits:** No KPI framework.
+- **Technical limitations:** Measurement.
+- **Human skill limitations:** Test management expertise.
+- **Tool limitations:** Test management tools.
+- **Process limitations:** No KPI framework.
 - **Frequency/severity:** Pervasive; severity medium.
 - **Time/cost impact:** Inefficient allocation.
 - **Downstream effects:** Missed high-risk areas.
 - **Existing solutions:** KPI frameworks (PulseMo metrics); risk-based testing research.
 - **Why insufficient:** Not standardized.
-- **Improvement areas:** Industry-wide test KPI standard; risk-based prioritization.
+- **Potential improvements:** Industry-wide test KPI standard; risk-based prioritization.
 - **Automation feasibility:** Medium-High.
 - **AI applicability:** High — predictive prioritization.
 - **Human approval:** For risk acceptance.
 - **Evidence:** SIMEA 2026 (lack of unified KPIs); PulseMo metrics.
 - **Confidence:** Medium-High.
+- **Unanswered questions:** What standardised test-quality KPIs and risk/prioritisation data are required across XiL levels, and how are such KPIs validated before use for risk acceptance?
 
 <a id="w3-038" name="w3-038"></a>
 #### W3-038 — Knowledge and skill gaps in testing/validation
@@ -1014,24 +1051,25 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 - **Lifecycle stage:** All
 - **Problem:** Shortage of testing/validation expertise (HIL, simulation, ML, cloud, functional safety, cybersecurity); onboarding time; knowledge silos; single-person expertise; training gaps; communication between software/hardware/system teams.
 - **Scenario:** HIL bench down; only one engineer can fix; weeks delay.
-- **Who:** All.
+- **Who experiences:** All.
 - **Root cause:** Rapid tech evolution; education lag; specialization.
 - **Contributing factors:** Turnover; silos.
-- **Technical limits:** n/a.
-- **Human/skill limits:** As above.
-- **Tool limits:** Complexity.
-- **Process limits:** Poor knowledge transfer.
+- **Technical limitations:** n/a.
+- **Human skill limitations:** As above.
+- **Tool limitations:** Complexity.
+- **Process limitations:** Poor knowledge transfer.
 - **Frequency/severity:** Pervasive; severity high.
 - **Time/cost impact:** Delays; quality gaps.
 - **Downstream effects:** Automation failures.
 - **Existing solutions:** Training; documentation; knowledge bases; AI assistants.
 - **Why insufficient:** Slow; not scaled.
-- **Improvement areas:** Standardized training; AI-assisted knowledge capture; pair engineering.
+- **Potential improvements:** Standardized training; AI-assisted knowledge capture; pair engineering.
 - **Automation feasibility:** Low (human).
 - **AI applicability:** High — knowledge retrieval; risk of hallucination.
 - **Human approval:** Required.
 - **Evidence:** Tier-2 (talent shortage); HIL challenges (specialized skill); Tier-2.
 - **Confidence:** High.
+- **Unanswered questions:** Which testing/validation roles and skills are scarcest per domain, and what training and knowledge-transfer measures measurably reduce onboarding time and single-point-expertise risk?
 
 ---
 

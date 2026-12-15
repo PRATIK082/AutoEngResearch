@@ -24,12 +24,12 @@ last_reviewed: "2026-12-15"
 
 5. [Requirements Engineering](./part2_ch5_requirements.md) (complete)
 6. [System Engineering and Architecture](./part2_ch6_system_engineering.md) (complete)
-7. [Software Design and Development](./part2_ch7_software_design.md) (catalogue-style (see source records))
+7. [Software Design and Development](./part2_ch7_software_design.md) (complete)
 8. [AUTOSAR and Middleware Engineering](./part2_ch8_autosar_middleware.md) (complete)
-9. [Configuration and Engineering Data](./part2_ch9_configuration_data.md) (catalogue-style (see source records))
+9. [Configuration and Engineering Data](./part2_ch9_configuration_data.md) (complete)
 10. [Software Integration](./part2_ch10_integration.md) (complete)
 11. [Testing and Validation](./part2_ch11_testing_validation.md) (complete)
-12. [HIL, Vehicle Testing and Certification](./part2_ch12_hil_vehicle_certification.md) (catalogue-style (see source records))
+12. [HIL, Vehicle Testing and Certification](./part2_ch12_hil_vehicle_certification.md) (complete)
 13. [Release, Manufacturing and Maintenance](./part2_ch13_release_manufacturing.md) (complete)
 
 ## Part III — Industry Problem Investigation
@@ -54,17 +54,17 @@ last_reviewed: "2026-12-15"
 
 ## Part V — Future Automotive Engineering
 
-28. [Software-Defined Vehicles (SDV)](./part5_ch28_sdv.md) (catalogue-style (see source records))
-29. [Zonal and Centralised Computing](./part5_ch29_zonal_centralised.md) (catalogue-style (see source records))
+28. [Software-Defined Vehicles (SDV)](./part5_ch28_sdv.md) (complete)
+29. [Zonal and Centralised Computing](./part5_ch29_zonal_centralised.md) (complete)
 30. [AI-Native Automotive Engineering](./part5_ch30_ai_native.md) (complete)
-31. [Agentic Engineering Systems](./part5_ch31_agentic_systems.md) (catalogue-style (see source records))
+31. [Agentic Engineering Systems](./part5_ch31_agentic_systems.md) (complete)
 32. [Physical AI and Intelligent Vehicles](./part5_ch32_physical_ai.md) (complete)
-33. [Autonomous Engineering Workflows](./part5_ch33_autonomous_workflows.md) (catalogue-style (see source records))
+33. [Autonomous Engineering Workflows](./part5_ch33_autonomous_workflows.md) (complete)
 34. [Future Workforce and Engineering Skills](./part5_ch34_future_workforce.md) (complete)
 
 ## Part VI — Consolidated Problem Discovery
 
-35. [Complete Automotive Engineering Problem Catalogue](./part6_ch35_problem_catalogue.md) (catalogue-style (see source records))
+35. [Complete Automotive Engineering Problem Catalogue](./part6_ch35_problem_catalogue.md) (complete)
 36. [Root-Cause Analysis](./part6_ch36_root_cause_analysis.md) (complete)
 37. [Cross-Domain Dependency Mapping](./part6_ch37_cross_domain_dependency.md) (complete)
 38. [Unsolved and Underserved Problems](./part6_ch38_unsolved_underserved.md) (complete)
@@ -81,7 +81,7 @@ last_reviewed: "2026-12-15"
 
 ## Status note (updated 2026-12-15)
 
-Status is marked per chapter above, not book-wide. `(complete)` marks a full, rewritten, or de-staled chapter; `(catalogue-style (see source records))` marks a still-thin chapter whose substantive detail lives in the source records. Waves 2–3 rewrote chapters 17–21 and de-staled chapters 26, 30, 32, 34 and 39 (all marked `(complete)`); chapters 7, 9, 12, 28, 29, 31, 33 and 35 remain catalogue-style — for chapter 35 this reflects its pointer-table scope as the master catalogue of the standalone workstream records. This replaces the earlier blanket completion note dated 2026-12-14.
+Status is marked per chapter above, not book-wide. `(complete)` marks a full, rewritten, or de-staled chapter. Update 2026-12-15 (wave-4 completion): chapters 7, 9, 12, 28, 29, 31, 33 and 35 were deepened from catalogue-style to full narrative chapters (chapter 35 remains the pointer-table master catalogue by design, now with per-workstream synthesis and a 412 standalone / 93 view / 505 distinct reconciliation), so all 45 chapters are now marked `(complete)`; per-chapter `TODO(author)` evidence gaps recorded inside the chapters still apply. This replaces the earlier blanket completion note dated 2026-12-14 and the waves 2–3 marker note.
 
 ## Artefacts
 

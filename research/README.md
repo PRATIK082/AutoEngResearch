@@ -9,7 +9,7 @@ platform: []
 status: draft
 confidence: needs-verification
 related: []
-last_reviewed: "2026-12-14"
+last_reviewed: "2026-12-15"
 ---
 # Automotive Software Research (multi-agent)
 
@@ -54,7 +54,10 @@ The research brief requires inspecting `SKILL.md` and selecting the most suitabl
 | G3 | Cloud and fleet | [G3_cloud_fleet.md](./G3_cloud_fleet.md) |
 | G4 | Energy and thermal | [G4_energy_thermal.md](./G4_energy_thermal.md) |
 | G5 | Domain deep-dive | [G5_domain_deep_dive.md](./G5_domain_deep_dive.md) |
-| G6–G11 | CDI waves and domain/toolchain/skills records — **index entries only**; source report files are not present in this repository | [KNOWLEDGE_INDEX.md](./KNOWLEDGE_INDEX.md) |
+| G6 | CDI/bootloader waves — mapping/view file -> W6 canonical records | [G6_cdi_bootloader.md](./G6_cdi_bootloader.md) |
+| G7 | ASIL/mixed-criticality views -> W7 canonical records | [G7_asil_mixed_criticality.md](./G7_asil_mixed_criticality.md) |
+| G8 | Chip-level semiconductor problems (15 new full records + 9 view entries -> G1) | [G8_semiconductor_chip.md](./G8_semiconductor_chip.md) |
+| G9–G11 | Domain views -> G5 canonical records (Body/Powertrain, Middleware/Body/Powertrain/AD-ADAS subsets) | [G9_domain_views.md](./G9_domain_views.md), [G10_domain_views.md](./G10_domain_views.md), [G11_domain_views.md](./G11_domain_views.md) |
 
 ## Research book
 
@@ -101,11 +104,11 @@ Required artefacts live in [artefacts/](./artefacts/) (13 files) plus the indust
 
 ## Current status and known gaps
 
-- **Book**: all 45 chapters are complete, including chapters 8, 15, 16 and 22, whose narrative sections were completed from the existing workstream records (verified 2026-12-14).
-- **G6–G11**: records appear as one-line entries in [KNOWLEDGE_INDEX.md](./KNOWLEDGE_INDEX.md) only; the referenced `G6_…`–`G11_…` source report files are not in the repository, and some book chapters still cite outdated G6–G11 filenames or labels.
+- **Book**: all 45 chapters are complete, including chapters 8, 15, 16 and 22 (verified 2026-12-14) and chapters 7, 9, 12, 28, 29, 31, 33 and 35 deepened to full narrative chapters 2026-12-15; per-chapter TODO(author) evidence gaps still apply.
+- **Records**: 412 standalone full 24-field records (397 W1–G5 field-completed 2026-12-15, audit incomplete = 0, plus 15 G8-new) and 93 view/restated IDs (G6/G7/G8-view/G9/G10/G11 materialized as mapping files linked from [KNOWLEDGE_INDEX.md](./KNOWLEDGE_INDEX.md); canonical evidence in W6/W7/G1/G5); 505 distinct IDs overall.
 - **Glossary**: `artefacts/glossary.md` is an older truncated copy; [\_meta/glossary.md](./_meta/glossary.md) is the canonical glossary.
 - **Historical records**: [TASK_COVERAGE.md](./TASK_COVERAGE.md) and [QUALITY_REVIEW.md](./QUALITY_REVIEW.md) capture earlier review snapshots and cite some files that are no longer present; treat them as review history, not current inventory.
-- **Open items**: some record IDs cited in [CROSS_QUESTIONS.md](./CROSS_QUESTIONS.md) have no definition in the current corpus; see [CROSS_QUESTIONS.md](./CROSS_QUESTIONS.md) and [QUALITY_REVIEW.md](./QUALITY_REVIEW.md).
+- **Open items**: TODO(author) quantification gaps remain inside field-completed records (frequency/time-cost and several dimension fields explicitly unquantified in-record) and in the ai_governance docs; see [TASK_COVERAGE.md](./TASK_COVERAGE.md) and [DATA_VERIFY.md](./DATA_VERIFY.md).
 
 ---
 

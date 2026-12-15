@@ -9,7 +9,7 @@ platform: [AUTOSAR Classic, AUTOSAR Adaptive]
 status: draft
 confidence: needs-verification
 related: []
-last_reviewed: "2026-12-14"
+last_reviewed: "2026-12-15"
 ---
 # W2 — AUTOSAR Classic/Adaptive and Middleware: Problem Discovery Report
 
@@ -56,12 +56,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Late integration failures; rework; vendor lock-in.
 - **Existing solutions:** Specialized configurators (DaVinci, EB tresos), web editors (AutoSAR.io), Tier-2 AUTOSAR Blockset, automated rule-based correction.
 - **Why insufficient:** Tools are vendor-specific; round-trip between tools lossy; semantic errors surface late.
+- **Potential improvements:** semantic validation of ARXML beyond schema checking; diff normalisation for tag reordering; generation from higher-level models as an abstraction between intent and serialized XML; round-trip fidelity checking between tools.
 - **Automation feasibility:** High — validation, diff normalization, config generation from higher-level models.
 - **AI applicability:** Medium-High — schema-aware assistants, ARXML intelligence, change-impact analysis.
 - **Human approval:** Required for safety-relevant config changes.
 - **Evidence:** autosar.io ARXML guide (2026); Tier-2 config article (2014); Tier-2 AUTOSAR guide; ESOL blog (2025); AUTOSAR RTE SWS variant handling.
 - **Confidence:** High.
-- **Open questions:** How much config can be derived vs authored? What is the minimal human-authored subset?
+- **Unanswered questions:** How much config can be derived vs authored? What is the minimal human-authored subset?
 
 <a id="w2-002" name="w2-002"></a>
 ### W2-002 — Classic vs Adaptive Interoperability & Gateway Translation
@@ -82,11 +83,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Integration failures; timing violations; safety gaps.
 - **Existing solutions:** SOME/IP gateways, signal-to-service mapping, unified data models, Tier-2 CANoe CO communication objects for unified testing.
 - **Why insufficient:** Gateways add latency and complexity; no standardized end-to-end timing verification; tooling partial.
+- **Potential improvements:** gateway configuration generation; signal-to-service mapping consistency checking; end-to-end timing verification for mixed Classic/Adaptive communication paths.
 - **Automation feasibility:** Medium — gateway config generation, consistency checking.
 - **AI applicability:** Medium — impact analysis, config validation.
 - **Human approval:** Required for safety-critical signal routing.
 - **Evidence:** Cyient migration whitepaper (2022); Tier-2 SOA article (2019); AUTOSAR AP methodology R24-11/R25-11; Tier-2 (2026); AUTOSAR gateway SRS.
 - **Confidence:** High.
+- **Unanswered questions:** Is there a standardised end-to-end timing verification approach for a Classic-to-Adaptive gateway path, and how is gateway latency budgeted against the signal timing it replaces? Which mixed-view tooling gaps remain for signal-to-service modelling?
 
 <a id="w2-003" name="w2-003"></a>
 ### W2-003 — Adaptive Platform Immaturity & Stabilization Churn
@@ -107,11 +110,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Vendor fragmentation; proprietary extensions; platform debt.
 - **Existing solutions:** Stabilization release, CAPI (Common Adaptive Platform Implementation), vendor platforms (EB corbos, Tier-2 MICROSAR Adaptive).
 - **Why insufficient:** Known limitations remain; vendor implementations diverge.
+- **Potential improvements:** known-limitation and specification-gap tracking per release; conformance-testing support for Adaptive implementations; upgrade-impact analysis estimating the effort of moving to a newer release.
 - **Automation feasibility:** Low for spec gaps; medium for conformance testing.
 - **AI applicability:** Low-Medium.
 - **Human approval:** Required.
 - **Evidence:** AUTOSAR AP Release Overview R24-11/R25-11; AP methodology R24-11 known limitations; Cyient whitepaper; Tier-2 (2026); SystemWeaver (2025).
 - **Confidence:** High.
+- **Unanswered questions:** Which known limitations block a given production application rather than being tolerable workarounds? How is the effort of upgrading to a newer Adaptive release estimated before adoption?
 
 <a id="w2-004" name="w2-004"></a>
 ### W2-004 — Freedom from Interference on Adaptive: Unsolved Real-Time Safety
@@ -132,11 +137,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Limits Adaptive to non-safety or ASIL-B domains; Classic retained for ASIL-D.
 - **Existing solutions:** ASIL-compliant hypervisors, memory partitioning, Platform Health Management, resource limits, deterministic allocators.
 - **Why insufficient:** Open real-time problems remain (SAE 2025); hypervisor certification uncertain.
+- **Potential improvements:** interference-freedom analysis for shared-SoC Adaptive deployments; resource-limitation configuration checking; safety-case evidence support for deterministic allocation and scheduling under contention.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low (safety-critical).
 - **Human approval:** Mandatory.
 - **Evidence:** SAE 2025-01-8074; AUTOSAR AP Platform Design (resource limitation); Safety Overview R24-11; arxiv 2607.05227 industry study.
 - **Confidence:** High.
+- **Unanswered questions:** Which of the open real-time problems raised for live Adaptive projects remain unresolved by current mechanisms? What hypervisor certification path is accepted for freedom-from-interference evidence on a shared SoC?
 
 <a id="w2-005" name="w2-005"></a>
 ### W2-005 — Vendor Lock-in and BSW Toolchain Interoperability
@@ -157,11 +164,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Duplicate effort; late errors; supplier friction.
 - **Existing solutions:** Interoperability standard, profile compatibility checker concept, ARXML.
 - **Why insufficient:** Standard is advisory; vendors still diverge; profiles often mismatch.
+- **Potential improvements:** automated interoperability-profile checking between producing and consuming tools; configuration-consistency checking across multi-tool import/export; automated import/transformation checks for vendor-specific formats.
 - **Automation feasibility:** Medium-High (profile checker, automated import).
 - **AI applicability:** Medium.
 - **Human approval:** Required for toolchain changes.
 - **Evidence:** AUTOSAR TR_InteroperabilityOfAutosarTools; TI MCAL integration guide (2025); AutosarToday BSW naming; Tier-2/PREEvision.
 - **Confidence:** High.
+- **Unanswered questions:** Do tools automatically check interoperability profiles at import, or is profile mismatch still detected manually? Which profile mismatches cause the most repeated configuration work in practice?
 
 <a id="w2-006" name="w2-006"></a>
 ### W2-006 — Multicore Distribution Complexity in Classic
@@ -182,11 +191,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Missed deadlines; safety timing violations.
 - **Existing solutions:** Tier-2 RTA-CAR multicore, lock editors, master/satellite, schedule tables per core.
 - **Why insufficient:** Manual; Amdahl limits; requires expert tuning.
+- **Potential improvements:** automated multicore distribution and load-balancing search support; scheduling/configuration checking for OS-Applications, IOC and master/satellite patterns; earlier runtime validation before late integration.
 - **Automation feasibility:** Medium — automated distribution/search is research area.
 - **AI applicability:** Medium.
 - **Human approval:** Required for safety timing.
 - **Evidence:** Tier-2 white paper (2025); Tier-2 case studies; MDH many-core paper (2015); AUTOSAR OS SWS multicore assumptions.
 - **Confidence:** High.
+- **Unanswered questions:** How early in development can a multicore distribution be validated against measured runtime, rather than after integration? What evidence shows a split of periodic BSW functions preserves timing?
 
 <a id="w2-007" name="w2-007"></a>
 ### W2-007 — SOME/IP Service Discovery Latency & Jitter
@@ -207,11 +218,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Safety timing; ADAS misalignment.
 - **Existing solutions:** TSN + SOME/IP (jitter 17.12 µs lab), CANoe CO, QoS negotiation research, hybrid CAN+Ethernet.
 - **Why insufficient:** TSN deployment not universal; lab results not field; discovery failures in dev envs.
+- **Potential improvements:** automated SOME/IP-SD latency and jitter measurement in network integration tests; configuration checking for multicast, switch and TSN settings; service-discovery configuration guidance for containerised development environments.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low-Medium.
 - **Human approval:** Required for safety timing.
 - **Evidence:** SAE 2015-01-0197; SOME/IP SOME/IP blog; Gengini troubleshooting; Sungkyunkwan 2025; LHPES blog.
 - **Confidence:** Medium-High.
+- **Unanswered questions:** Do laboratory TSN jitter results transfer to vehicle Ethernet networks under congestion? How are discovery failures in containerised or unmanaged-switch environments diagnosed and prevented?
 
 <a id="w2-008" name="w2-008"></a>
 ### W2-008 — DDS Real-Time Determinism & Threading Complexity
@@ -232,11 +245,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Missed deadlines; safety.
 - **Existing solutions:** Real-time DDS profiles, SCHED_DEADLINE, QNX adaptive partitioning, ECRTS latency bounding methods.
 - **Why insufficient:** Academic methods not mainstream; config complexity.
+- **Potential improvements:** DDS QoS configuration checking; real-time thread-scheduling and latency-bound analysis made usable in integration workflows; memory-footprint assessment for low-end ECUs.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low-Medium.
 - **Human approval:** Required.
 - **Evidence:** ECRTS 2023 paper; DATE 2021 paper; Mizutani 2018 comparison; MDPI bridge 2025; Tier-2 middleware article 2020.
 - **Confidence:** Medium-High.
+- **Unanswered questions:** Which DDS implementations or real-time profiles provide provable latency bounds on target embedded platforms? How are QoS misconfiguration and threading-related latency detected before late real-time verification?
 
 <a id="w2-009" name="w2-009"></a>
 ### W2-009 — Hypervisor/Mixed-Criticality Consolidation Challenges
@@ -257,11 +272,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Limits consolidation; keeps ECU count high.
 - **Existing solutions:** Partitioning hypervisors (Jailhouse), QNX Hypervisor, EB corbos, timing analysis tools.
 - **Why insufficient:** Certification gaps; overhead; cost.
+- **Potential improvements:** SEooC evidence and certification-path support for hypervisors in mixed-criticality consolidation; timing and interference analysis for I/O virtualisation; shared-resource safety analysis for consolidated SoCs.
 - **Automation feasibility:** Low-Medium.
 - **AI applicability:** Low.
 - **Human approval:** Mandatory.
 - **Evidence:** SAE 2017-01-1621; arxiv 2205.12596; ACM survey 2025; Biondi 2018; HyFAR 2024.
 - **Confidence:** Medium-High.
+- **Unanswered questions:** What certification evidence is accepted for a hypervisor used as a safety element out of context? Under what circumstances, beyond laboratory timing studies, does virtualised timing match a non-virtualised baseline?
 
 <a id="w2-010" name="w2-010"></a>
 ### W2-010 — OTA/FOTA Background Install, Safe-State Activation, Rollback Complexity
@@ -282,11 +299,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Limits OTA scope; delays features.
 - **Existing solutions:** AUTOSAR FOTA requirements, UCM (Adaptive), dual-bank flash, secure boot, HSM.
 - **Why insufficient:** Bootloader not standardized; safety-critical OTA rare; complexity.
+- **Potential improvements:** cross-ECU campaign consistency checking for OTA updates; rollback-coordination automation across affected ECUs; safe-state activation and interrupted-update recovery checking.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low-Medium (risk prediction).
 - **Human approval:** Mandatory.
 - **Evidence:** AUTOSAR FOTA EXP R19–R22; NHTSA cybersecurity of firmware updates (2020); Tier-2 OTA webinar; AUTOSAR UCM requirements R20/R24.
 - **Confidence:** High.
+- **Unanswered questions:** How standardised are bootloaders and their upgradability across the heterogeneous ECU landscape? How is coordinated rollback verified when one ECU in a campaign fails mid-install?
 
 <a id="w2-011" name="w2-011"></a>
 ### W2-011 — Variant Management Complexity and Binding-Time Confusion
@@ -307,11 +326,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Integration failures; test explosion.
 - **Existing solutions:** Variant blocks (Simulink), system constants, postbuild conditions.
 - **Why insufficient:** Tool-specific; complex; late errors.
+- **Potential improvements:** single-source-of-truth management and cross-tool consistency checking for variant conditions; binding-time impact analysis across SystemDesign, CodeGen, PreCompile, Link and PostBuild; earlier detection of variant-condition mismatches.
 - **Automation feasibility:** Medium-High.
 - **AI applicability:** Medium.
 - **Human approval:** Required for variant binding changes.
 - **Evidence:** AUTOSAR RTE SWS variant handling; Tier-2 AUTOSAR variants docs; AUTOSAR ARXML serialization variability.
 - **Confidence:** Medium-High.
+- **Unanswered questions:** How do different tools differ in the subsets of variant binding times they handle? At which binding time do variant errors most often surface, and how is combinatorial variant testing scoped?
 
 <a id="w2-012" name="w2-012"></a>
 ### W2-012 — RTE Generation Contract Phase & Consistency Validation Gaps
@@ -332,11 +353,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Integration delays.
 - **Existing solutions:** RTE contract phase, rejection of invalid configs, tracing.
 - **Why insufficient:** Still batch; errors late.
+- **Potential improvements:** continuous RTE contract-phase consistency checking across tool vendors; regeneration-impact analysis when a component mapping changes; semantic mapping and timing validation before compile-time rejection points.
 - **Automation feasibility:** High.
 - **AI applicability:** Medium.
 - **Human approval:** Required.
 - **Evidence:** AUTOSAR RTE SWS R21-11/R22-11/R24-11; RTE requirements R19–R24.
 - **Confidence:** Medium-High.
+- **Unanswered questions:** Is incremental RTE regeneration standardised, or must the contract phase always be repeated in batch? How are semantic mapping and timing errors detected before integration?
 
 <a id="w2-013" name="w2-013"></a>
 ### W2-013 — Classic OS (OSEK) Scheduling Limitations
@@ -357,11 +380,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Forces hypervisor/multi-OS; complexity.
 - **Existing solutions:** OSAL, schedule tables, OS-Applications, memory protection.
 - **Why insufficient:** No dynamic capability; scope limits.
+- **Potential improvements:** schedule-table design and checking support for Classic OS configurations; consistency checking where AUTOSAR OS coexists with other operating systems on one ECU; cross-core resource and locking analysis.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low-Medium.
 - **Human approval:** Required.
 - **Evidence:** AUTOSAR OS SWS R20-24; OS requirements R20-22; many-core paper; Tier-2 multicore paper.
 - **Confidence:** High.
+- **Unanswered questions:** Which feature sets routinely force a multi-OS or hypervisor design alongside Classic OS? How are schedule tables validated against the assumptions of the co-resident operating system?
 
 <a id="w2-014" name="w2-014"></a>
 ### W2-014 — Adaptive Dynamic Memory Allocation Non-Determinism
@@ -382,11 +407,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Limits Adaptive safety use.
 - **Existing solutions:** Deterministic allocators, phase-limited allocation, MISRA C++.
 - **Why insufficient:** Optional; vendor-dependent.
+- **Potential improvements:** deterministic-allocator conformance checking for safety-rated Adaptive applications; phase-limited allocation checking so runtime allocation is detected statically; long-running fragmentation and allocation-latency verification support.
 - **Automation feasibility:** Low-Medium.
 - **AI applicability:** Low.
 - **Human approval:** Mandatory.
 - **Evidence:** AUTOSAR AP SWArchitecturalDecisions (R21-11/R24-11) dynamic memory section; AP Platform Design; SAE 2025-01-8074.
 - **Confidence:** High.
+- **Unanswered questions:** Which vendor allocators actually provide deterministic guarantees suitable for a safety case? How is heap fragmentation over vehicle lifetime measured rather than only at start-up?
 
 <a id="w2-015" name="w2-015"></a>
 ### W2-015 — ARXML Round-Trip & Version-Control Friction
@@ -407,11 +434,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Knowledge silos; errors.
 - **Existing solutions:** Normalization tools; AutoSAR.io; profile checkers.
 - **Why insufficient:** Not standard; tool-specific.
+- **Potential improvements:** canonical ARXML serialisation and diff normalisation across tools; semantic merge and review support instead of line-based diffs; schema-version compatibility checking on import.
 - **Automation feasibility:** High.
 - **AI applicability:** Medium-High.
 - **Human approval:** Required for merges.
 - **Evidence:** autosar.io guide (2026); Audi BUSNET case (Ascendro 2024); AUTOSAR IOAT; ARXML serialization rules.
 - **Confidence:** High.
+- **Unanswered questions:** Do authoring tools offer a canonical serialisation that makes diffs reviewable, or is normalisation still tool-specific? How are semantic merge conflicts detected when the same file is edited in different tools?
 
 <a id="w2-016" name="w2-016"></a>
 ### W2-016 — Classic-to-Adaptive Migration Requires Full Communication Redesign
@@ -432,11 +461,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Hybrid complexity; platform debt.
 - **Existing solutions:** Hybrid architectures, gateways, unified data models, vendor migration services.
 - **Why insufficient:** Manual; costly; risky.
+- **Potential improvements:** signal-to-service conversion assistance and migration-impact analysis for Classic-to-Adaptive moves; incremental hybrid-migration planning instead of big-bang redesign; safety-revalidation scoping support after a communication-model change.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium (code understanding, reverse engineering).
 - **Human approval:** Mandatory.
 - **Evidence:** Cyient whitepaper (2022); Tier-2 (2025/2026); SystemWeaver (2025).
 - **Confidence:** High.
+- **Unanswered questions:** Which parts of a signal-based Classic application convert cleanly to services, and which require redesign? How is safety revalidation scoped after migration to a dynamic service-oriented model?
 
 <a id="w2-017" name="w2-017"></a>
 ### W2-017 — Adaptive Platform Diagnostics, Health Management & Network Management Maturity
@@ -457,11 +488,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Platform debt; interoperability gaps.
 - **Existing solutions:** Vendor extensions; R25-11 improvements.
 - **Why insufficient:** Gaps remain; vendor-specific.
+- **Potential improvements:** capability-gap tracking for Adaptive functional clusters per release; configuration checking for Network, Execution and Health Management settings; workaround and vendor-extension inventory to control platform debt.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Low.
 - **Human approval:** Required.
 - **Evidence:** AUTOSAR AP Release Overview R24-11/R25-11 known deficiencies; AP methodology R24-11.
 - **Confidence:** High.
+- **Unanswered questions:** Which documented deficiencies block the target production functions, and which remain tolerable? How do vendor workarounds for the same gap differ across implementations?
 
 <a id="w2-018" name="w2-018"></a>
 ### W2-018 — Safety Integrity Level Gap: Adaptive Targets ASIL-B (Target D)
@@ -482,11 +515,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Hybrid architectures; gateway complexity.
 - **Existing solutions:** Classic for ASIL-D, hypervisors, PHM, resource limits.
 - **Why insufficient:** Does not close gap.
+- **Potential improvements:** interference-freedom evidence support for higher-ASIL Adaptive deployments; memory and timing interference analysis on shared platforms; partitioning guidance between Classic, hypervisor and Adaptive options.
 - **Automation feasibility:** Low.
 - **AI applicability:** Low.
 - **Human approval:** Mandatory.
 - **Evidence:** AP vs CP comparison (China Day 2024); Safety Overview R24-11; SAE 2025-01-8074.
 - **Confidence:** High.
+- **Unanswered questions:** What measurable freedom-from-interference evidence would close the gap between an ASIL-B target and higher-ASIL use? TODO(author): verify current accepted safety-case evidence expectations against primary sources.
 
 <a id="w2-019" name="w2-019"></a>
 ### W2-019 — Skill/Knowledge Gaps in AUTOSAR Methodology and Tooling
@@ -507,11 +542,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Quality; delays.
 - **Existing solutions:** Training courses, vendor docs, methodology docs.
 - **Why insufficient:** Attachment-level insufficient (ESOL); gaps persist.
+- **Potential improvements:** methodology-centric guidance and standards-aware assistance for compliance-boundary questions; knowledge-graph or search support over the Methodology and Template; tooling that assumes non-expert users rather than only specialists.
 - **Automation feasibility:** Medium (AI assistants, knowledge graphs).
 - **AI applicability:** High (standards-aware assistants).
 - **Human approval:** N/A.
 - **Evidence:** ESOL blog (2025); Task.md §5; vendor training.
 - **Confidence:** Medium-High.
+- **Unanswered questions:** What level of AUTOSAR compliance is enough for a given project, and where is that stated pragmatically? TODO(author): verify the single-blog training-Q&A figure cited in this record before relying on it.
 
 <a id="w2-020" name="w2-020"></a>
 ### W2-020 — Adaptive Application Portability vs. Vendor Implementation Divergence
@@ -532,11 +569,13 @@ Key quantitative anchors (all attributed):
 - **Downstream effects:** Limits multi-sourcing.
 - **Existing solutions:** Conformance testing, CAPI, platform extension review.
 - **Why insufficient:** Gaps remain.
+- **Potential improvements:** portability conformance checking for Adaptive applications, including platform-extension usage and C++ version; cross-vendor smoke and regression testing support; platform-extension governance and usage inventories.
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium.
 - **Human approval:** Required.
 - **Evidence:** AUTOSAR AP general requirements R24-11; AP release overview R25-11; Tier-2 (2025); arxiv 2607.05227 (architectural rigidity, vendor coupling).
 - **Confidence:** Medium.
+- **Unanswered questions:** Is there a strict public conformance test suite enforcing source-code portability across implementations? How widely are proprietary platform extensions used in production Adaptive applications, and is that usage measured?
 
 <a id="w2-021" name="w2-021"></a>
 ### W2-021 — AUTOSAR Foundation Dependency and Interoperability Churn

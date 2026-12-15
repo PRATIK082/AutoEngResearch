@@ -13,11 +13,11 @@ last_reviewed: "2026-12-15"
 ---
 # Knowledge Index — Automotive Software Engineering Problem Catalogue
 
-**Source reports:** `research/W1_requirements_system.md`, `W2_autosar_middleware.md`, `W3_testing_validation.md`, `W4_toolchain_standards.md`, `W5_skills_ai.md`, `W6_bootloader_flash.md`, `W7_asil_mixed_criticality_multicore.md`, `G1_semiconductor_hardware.md`, `G2_vehicle_domains.md`, `G5_domain_deep_dive.md`
-**Compiled:** 2026-11-07
-**Total problem records (standalone):** 397 (W1: 20, W2: 32, W3: 46, W4: 35, W5: 29, W6: 30, W7: 30, G1: 44, G2: 39, G3: 28, G4: 32, G5: 32). Before wave-2 integration the standalone total was 350 (W1: 18, W2: 20, W3: 38, W4: 30, W5: 25, W6: 30, W7: 30, G1: 35, G2: 32, G3: 28, G4: 32, G5: 32); wave-2 adds 47 (W1 +2, W2 +12, W3 +8, W4 +5, W5 +4, G1 +9, G2 +7).
-**Index-listed records:** 369 (W1: 20, W2: 32, W3: 46, W4: 35, W5: 29, W6: 30, W7: 30, G5: 32, G6: 45, G7: 10, G8: 24, G9: 6, G10: 15, G11: 8, G2 wave-2 addendum rows: 7). This count covers W1-W7, G5 and G6-G11 plus the G2 addendum rows, and excludes the G1 addendum section below; 378 rows are present in this file in total (369 + 9 G1-addendum rows).
-**Distinct IDs overall:** 505 (397 standalone + 108 index-only G6-G11).
+**Source reports:** `research/W1_requirements_system.md`, `W2_autosar_middleware.md`, `W3_testing_validation.md`, `W4_toolchain_standards.md`, `W5_skills_ai.md`, `W6_bootloader_flash.md`, `W7_asil_mixed_criticality_multicore.md`, `G1_semiconductor_hardware.md`, `G2_vehicle_domains.md`, `G3_cloud_fleet.md`, `G4_energy_thermal.md`, `G5_domain_deep_dive.md`, `G8_semiconductor_chip.md` (15 new full records; 9 view entries). G6/G7/G9/G10/G11 are materialized as mapping/view files (`G6_cdi_bootloader.md`, `G7_asil_mixed_criticality.md`, `G9_domain_views.md`, `G10_domain_views.md`, `G11_domain_views.md`) whose canonical evidence lives in W6/W7/G5 respectively.
+**Compiled:** 2026-11-07 (reconciled 2026-12-15)
+**Total problem records (standalone, full 24-field):** 412 (W1: 20, W2: 32, W3: 46, W4: 35, W5: 29, W6: 30, W7: 30, G1: 44, G2: 39, G3: 28, G4: 32, G5: 32, G8-new: 15). The 397 W1-G5 records all carry all 24 Task.md section 11 fields as of 2026-12-15 (audit: incomplete = 0 in every workstream file; many inserted fields carry TODO(author) where quantification is absent — field present does not mean evidence complete). Before this reconciliation the standalone total was 397; G8-new adds 15 (G8-006, 007, 008, 009, 010, 013, 014, 015, 016, 017, 018, 019, 022, 023, 024).
+**View/restated IDs:** 93 (G6: 45 -> W6, G7: 10 -> W7, G8-view: 9 -> G1, G9: 6, G10: 15, G11: 8 -> G5 subsets). These IDs are listed in this index and materialized as anchored stubs/mappings in their G-files; no separate evidence set is claimed for them. This replaces the earlier '369 index-listed' counting convention (wave-2 editor note in section 6 kept as dated history).
+**Distinct IDs overall:** 505 (412 standalone + 93 view/restated).
 
 ---
 
@@ -33,10 +33,10 @@ last_reviewed: "2026-12-15"
 | W6 Bootloader & Flash Programming | 30 | Bootloader architecture, flash programming, integration, security, testing, manufacturing |
 | G6 CDI Waves | 45 | CDI/CDD problem catalogue, bootloader, flash, OTA, toolchain, standards |
 | G7 CDI Waves | 10 | CDI mixed-criticality, FFI, SWC partitioning, multicore |
-| G8 CDI Waves | 24 | CDI semiconductor/hardware, memory, chip packaging |
-| G9 CDI Waves | 6 | CDI chassis/domain bridging, body electrification |
-| G10 CDI Waves | 15 | CDI toolchain, standards, coding, verification |
-| G11 CDI Waves | 8 | CDI skills, AI/automation, human approval |
+| G8 Chip-Level Semiconductor | 24 | 15 new full chip-level records + 9 view entries -> G1 (ESD, clock skew, PDN, DAC/ADC, ECC, JTAG security, OTP, 3D IC, test coverage) |
+| G9 Domain Views | 6 | Body + Powertrain subset views of G5-005..G5-010 |
+| G10 Domain Views | 15 | Middleware/Body/Powertrain/AD-ADAS subset views of G5-001..G5-015 |
+| G11 Domain Views | 8 | Middleware/Body/Powertrain subset views of G5-001..G5-010 |
 | W7 ASIL & Mixed-Criticality / Multicore | 30 | ASIL-A/B/C/D implications, FFI, SWC partitioning, multicore, multi-partition, SWC-BSW-MCAL integration |
 | G5 Vehicle Domain Deep-Dive | 32 | Middleware, Body, Powertrain, AD/ADAS, IVI, Cockpit, Zonal, HPC (4 records each) |
 | G2 Vehicle Domains (wave-2 addendum only) | 7 | Autonomous driving vs ADAS, transmission, suspension, commercial vehicles, two/three-wheelers, aerospace reuse, digital key |
@@ -284,129 +284,130 @@ G2-001..G2-032 are standalone records listed in `G2_vehicle_domains.md` itself a
 
 ### G6 — CDI Waves
 <a id="g6-001" name="g6-001"></a>
-### G6-001 | No standardized CDI bootloader (AUTOSAR out of scope) | CDI bootloader architecture |
-| <a id="g6-002" name="g6-002"></a>G6-002 | CDI memory layout and partitioning complexity | CDI / memory |
-| <a id="g6-003" name="g6-003"></a>G6-003 | Secure boot chain-of-trust implementation gaps | CDI security |
-| <a id="g6-004" name="g6-004"></a>G6-004 | CDI startup time and fast-boot constraints | CDI / timing |
-| <a id="g6-005" name="g6-005"></a>G6-005 | Anti-rollback and version monotonicity enforcement gaps | CDI security / update |
-| <a id="g6-006" name="g6-006"></a>G6-006 | Dual-bank / A-B update scheme complexity and flash cost | CDI / update strategy |
-| <a id="g6-007" name="g6-007"></a>G6-007 | UDS flash programming protocol complexity | Diagnostics / flash programming |
-| <a id="g6-008" name="g6-008"></a>G6-008 | Flash programming reliability under power transients | Flash programming / power |
-| <a id="g6-009" name="g6-009"></a>G6-009 | Bootloader recovery and brick prevention | CDI reliability |
-| <a id="g6-010" name="g6-010"></a>G6-010 | Application/bootloader interface contract gaps | Integration |
-| <a id="g6-011" name="g6-011"></a>G6-011 | Calibration data and flash interaction | Calibration / flash |
-| <a id="g6-012" name="g6-012"></a>G6-012 | Bootloader testing coverage gaps | Testing / bootloader |
-| <a id="g6-013" name="g6-013"></a>G6-013 | Flash endurance and wear-leveling validation | Flash memory / reliability |
-| <a id="g6-014" name="g6-014"></a>G6-014 | Power-loss and interrupted programming recovery testing | Testing / robustness |
-| <a id="g6-015" name="g6-015"></a>G6-015 | Manufacturing/EOL flashing and production programming traceability | Manufacturing / EOL |
-| <a id="g6-016" name="g6-016"></a>G6-016 | Diagnostic session transitions to bootloader | Diagnostics / bootloader |
-| <a id="g6-017" name="g6-017"></a>G6-017 | Flash driver (MCAL) portability and abstraction gaps | Flash driver / MCAL |
-| <a id="g6-018" name="g6-018"></a>G6-018 | Bootloader security vs. upgradability conflict | CDI security |
-| <a id="g6-019" name="g6-019"></a>G6-019 | Key and certificate management lifecycle | Security / provisioning |
-| <a id="g6-020" name="g6-020"></a>G6-020 | Bootloader size constraints and feature creep | CDI / resources |
-| <a id="g6-021" name="g6-021"></a>G6-021 | Bootloader integration with AUTOSAR BSW | Integration / AUTOSAR |
-| <a id="g6-022" name="g6-022"></a>G6-022 | Reprogramming throughput (CAN vs. DoIP/Ethernet) | Flash programming / performance |
-| <a id="g6-023" name="g6-023"></a>G6-023 | Flash toolchain fragmentation | Toolchain |
-| <a id="g6-024" name="g6-024"></a>G6-024 | Bootloader V&V evidence and ISO 26262 compliance | Functional safety / CDI |
-| <a id="g6-025" name="g6-025"></a>G6-025 | OTA and bootloader orchestration | OTA / CDI |
-| <a id="g6-026" name="g6-026"></a>G6-026 | Multi-ECU campaign consistency and partial-failure recovery | OTA / integration |
-| <a id="g6-027" name="g6-027"></a>G6-027 | Bootloader self-update complexity | CDI / update |
-| <a id="g6-028" name="g6-028"></a>G6-028 | Flash image integrity verification | Security / reliability |
-| <a id="g6-029" name="g6-029"></a>G6-029 | Human skill gaps in CDI/flash/security expertise | Human skills |
-| <a id="g6-030" name="g6-030"></a>G6-030 | Late bootloader rework cost | Process / lifecycle |
-| <a id="g6-031" name="g6-031"></a>G6-031 | OTA success rate for CDI bootloader updates | OTA / CDI |
-| <a id="g6-032" name="g6-032"></a>G6-032 | Multi-ECU campaign consistency for CDI | OTA / integration |
-| <a id="g6-033" name="g6-033"></a>G6-033 | CDI bootloader V&V evidence gaps | Functional safety / CDI |
-| <a id="g6-034" name="g6-034"></a>G6-034 | CDI toolchain fragmentation | Toolchain |
-| <a id="g6-035" name="g6-035"></a>G6-035 | CDI OTA orchestration consistency | OTA / CDI |
-| <a id="g6-036" name="g6-036"></a>G6-036 | CDI flash image integrity verification | Security / reliability |
-| <a id="g6-037" name="g6-037"></a>G6-037 | CDI human skill gaps in bootloader expertise | Human skills |
-| <a id="g6-038" name="g6-038"></a>G6-038 | CDI late rework cost | Process / lifecycle |
-| <a id="g6-039" name="g6-039"></a>G6-039 | CDI secure boot chain-of-trust | CDI security |
-| <a id="g6-040" name="g6-040"></a>G6-040 | CDI memory partitioning complexity | CDI / memory |
-| <a id="g6-041" name="g6-041"></a>G6-041 | CDI calibration data interaction | Calibration / flash |
-| <a id="g6-042" name="g6-042"></a>G6-042 | CDI bootloader testing coverage | Testing / bootloader |
-| <a id="g6-043" name="g6-043"></a>G6-043 | CDI flash endurance and wear leveling | Flash memory / reliability |
-| <a id="g6-044" name="g6-044"></a>G6-044 | CDI power-loss recovery testing | Testing / robustness |
-| <a id="g6-045" name="g6-045"></a>G6-045 | CDI manufacturing/EOL flashing traceability | Manufacturing / EOL |
+| [G6-001](G6_cdi_bootloader.md#g6-001) | No standardized CDI bootloader (AUTOSAR out of scope) | CDI bootloader architecture |
+| <a id="g6-002" name="g6-002"></a>[G6-002](G6_cdi_bootloader.md#g6-002) | CDI memory layout and partitioning complexity | CDI / memory |
+| <a id="g6-003" name="g6-003"></a>[G6-003](G6_cdi_bootloader.md#g6-003) | Secure boot chain-of-trust implementation gaps | CDI security |
+| <a id="g6-004" name="g6-004"></a>[G6-004](G6_cdi_bootloader.md#g6-004) | CDI startup time and fast-boot constraints | CDI / timing |
+| <a id="g6-005" name="g6-005"></a>[G6-005](G6_cdi_bootloader.md#g6-005) | Anti-rollback and version monotonicity enforcement gaps | CDI security / update |
+| <a id="g6-006" name="g6-006"></a>[G6-006](G6_cdi_bootloader.md#g6-006) | Dual-bank / A-B update scheme complexity and flash cost | CDI / update strategy |
+| <a id="g6-007" name="g6-007"></a>[G6-007](G6_cdi_bootloader.md#g6-007) | UDS flash programming protocol complexity | Diagnostics / flash programming |
+| <a id="g6-008" name="g6-008"></a>[G6-008](G6_cdi_bootloader.md#g6-008) | Flash programming reliability under power transients | Flash programming / power |
+| <a id="g6-009" name="g6-009"></a>[G6-009](G6_cdi_bootloader.md#g6-009) | Bootloader recovery and brick prevention | CDI reliability |
+| <a id="g6-010" name="g6-010"></a>[G6-010](G6_cdi_bootloader.md#g6-010) | Application/bootloader interface contract gaps | Integration |
+| <a id="g6-011" name="g6-011"></a>[G6-011](G6_cdi_bootloader.md#g6-011) | Calibration data and flash interaction | Calibration / flash |
+| <a id="g6-012" name="g6-012"></a>[G6-012](G6_cdi_bootloader.md#g6-012) | Bootloader testing coverage gaps | Testing / bootloader |
+| <a id="g6-013" name="g6-013"></a>[G6-013](G6_cdi_bootloader.md#g6-013) | Flash endurance and wear-leveling validation | Flash memory / reliability |
+| <a id="g6-014" name="g6-014"></a>[G6-014](G6_cdi_bootloader.md#g6-014) | Power-loss and interrupted programming recovery testing | Testing / robustness |
+| <a id="g6-015" name="g6-015"></a>[G6-015](G6_cdi_bootloader.md#g6-015) | Manufacturing/EOL flashing and production programming traceability | Manufacturing / EOL |
+| <a id="g6-016" name="g6-016"></a>[G6-016](G6_cdi_bootloader.md#g6-016) | Diagnostic session transitions to bootloader | Diagnostics / bootloader |
+| <a id="g6-017" name="g6-017"></a>[G6-017](G6_cdi_bootloader.md#g6-017) | Flash driver (MCAL) portability and abstraction gaps | Flash driver / MCAL |
+| <a id="g6-018" name="g6-018"></a>[G6-018](G6_cdi_bootloader.md#g6-018) | Bootloader security vs. upgradability conflict | CDI security |
+| <a id="g6-019" name="g6-019"></a>[G6-019](G6_cdi_bootloader.md#g6-019) | Key and certificate management lifecycle | Security / provisioning |
+| <a id="g6-020" name="g6-020"></a>[G6-020](G6_cdi_bootloader.md#g6-020) | Bootloader size constraints and feature creep | CDI / resources |
+| <a id="g6-021" name="g6-021"></a>[G6-021](G6_cdi_bootloader.md#g6-021) | Bootloader integration with AUTOSAR BSW | Integration / AUTOSAR |
+| <a id="g6-022" name="g6-022"></a>[G6-022](G6_cdi_bootloader.md#g6-022) | Reprogramming throughput (CAN vs. DoIP/Ethernet) | Flash programming / performance |
+| <a id="g6-023" name="g6-023"></a>[G6-023](G6_cdi_bootloader.md#g6-023) | Flash toolchain fragmentation | Toolchain |
+| <a id="g6-024" name="g6-024"></a>[G6-024](G6_cdi_bootloader.md#g6-024) | Bootloader V&V evidence and ISO 26262 compliance | Functional safety / CDI |
+| <a id="g6-025" name="g6-025"></a>[G6-025](G6_cdi_bootloader.md#g6-025) | OTA and bootloader orchestration | OTA / CDI |
+| <a id="g6-026" name="g6-026"></a>[G6-026](G6_cdi_bootloader.md#g6-026) | Multi-ECU campaign consistency and partial-failure recovery | OTA / integration |
+| <a id="g6-027" name="g6-027"></a>[G6-027](G6_cdi_bootloader.md#g6-027) | Bootloader self-update complexity | CDI / update |
+| <a id="g6-028" name="g6-028"></a>[G6-028](G6_cdi_bootloader.md#g6-028) | Flash image integrity verification | Security / reliability |
+| <a id="g6-029" name="g6-029"></a>[G6-029](G6_cdi_bootloader.md#g6-029) | Human skill gaps in CDI/flash/security expertise | Human skills |
+| <a id="g6-030" name="g6-030"></a>[G6-030](G6_cdi_bootloader.md#g6-030) | Late bootloader rework cost | Process / lifecycle |
+| <a id="g6-031" name="g6-031"></a>[G6-031](G6_cdi_bootloader.md#g6-031) | OTA success rate for CDI bootloader updates | OTA / CDI |
+| <a id="g6-032" name="g6-032"></a>[G6-032](G6_cdi_bootloader.md#g6-032) | Multi-ECU campaign consistency for CDI | OTA / integration |
+| <a id="g6-033" name="g6-033"></a>[G6-033](G6_cdi_bootloader.md#g6-033) | CDI bootloader V&V evidence gaps | Functional safety / CDI |
+| <a id="g6-034" name="g6-034"></a>[G6-034](G6_cdi_bootloader.md#g6-034) | CDI toolchain fragmentation | Toolchain |
+| <a id="g6-035" name="g6-035"></a>[G6-035](G6_cdi_bootloader.md#g6-035) | CDI OTA orchestration consistency | OTA / CDI |
+| <a id="g6-036" name="g6-036"></a>[G6-036](G6_cdi_bootloader.md#g6-036) | CDI flash image integrity verification | Security / reliability |
+| <a id="g6-037" name="g6-037"></a>[G6-037](G6_cdi_bootloader.md#g6-037) | CDI human skill gaps in bootloader expertise | Human skills |
+| <a id="g6-038" name="g6-038"></a>[G6-038](G6_cdi_bootloader.md#g6-038) | CDI late rework cost | Process / lifecycle |
+| <a id="g6-039" name="g6-039"></a>[G6-039](G6_cdi_bootloader.md#g6-039) | CDI secure boot chain-of-trust | CDI security |
+| <a id="g6-040" name="g6-040"></a>[G6-040](G6_cdi_bootloader.md#g6-040) | CDI memory partitioning complexity | CDI / memory |
+| <a id="g6-041" name="g6-041"></a>[G6-041](G6_cdi_bootloader.md#g6-041) | CDI calibration data interaction | Calibration / flash |
+| <a id="g6-042" name="g6-042"></a>[G6-042](G6_cdi_bootloader.md#g6-042) | CDI bootloader testing coverage | Testing / bootloader |
+| <a id="g6-043" name="g6-043"></a>[G6-043](G6_cdi_bootloader.md#g6-043) | CDI flash endurance and wear leveling | Flash memory / reliability |
+| <a id="g6-044" name="g6-044"></a>[G6-044](G6_cdi_bootloader.md#g6-044) | CDI power-loss recovery testing | Testing / robustness |
+| <a id="g6-045" name="g6-045"></a>[G6-045](G6_cdi_bootloader.md#g6-045) | CDI manufacturing/EOL flashing traceability | Manufacturing / EOL |
 | G6 Domain | CDI bootloader, flash, OTA, toolchain, standards | — |
 ### G7 — CDI Waves
 <a id="g7-001" name="g7-001"></a>
-### G7-001 | ASIL-A implication set (design, process, testing, evidence) | Functional safety / ASIL-A |
-| <a id="g7-002" name="g7-002"></a>G7-002 | ASIL-B implication set (design, process, testing, evidence) | Functional safety / ASIL-B |
-| <a id="g7-003" name="g7-003"></a>G7-003 | ASIL-C implication set (design, process, testing, evidence) | Functional safety / ASIL-C |
-| <a id="g7-004" name="g7-004"></a>G7-004 | ASIL-D implication set (design, process, testing, evidence) | Functional safety / ASIL-D |
-| <a id="g7-005" name="g7-005"></a>G7-005 | QM components: obligations, limits, and misuse | Functional safety / QM |
-| <a id="g7-006" name="g7-006"></a>G7-006 | Freedom from interference: memory interference | Mixed-criticality / FFI |
-| <a id="g7-007" name="g7-007"></a>G7-007 | Freedom from interference: timing interference | Mixed-criticality / FFI |
-| <a id="g7-008" name="g7-008"></a>G7-008 | Freedom from interference: execution / control-flow interference | Mixed-criticality |
-| <a id="g7-009" name="g7-009"></a>G7-009 | QM-ASIL coupling through shared libraries and common-cause paths | Mixed-criticality / dependent failure |
-| <a id="g7-010" name="g7-010"></a>G7-010 | SWC partitioning by ASIL (granularity, allocation, interface discipline) | SW component design / mixed-criticality |
+| [G7-001](G7_asil_mixed_criticality.md#g7-001) | ASIL-A implication set (design, process, testing, evidence) | Functional safety / ASIL-A |
+| <a id="g7-002" name="g7-002"></a>[G7-002](G7_asil_mixed_criticality.md#g7-002) | ASIL-B implication set (design, process, testing, evidence) | Functional safety / ASIL-B |
+| <a id="g7-003" name="g7-003"></a>[G7-003](G7_asil_mixed_criticality.md#g7-003) | ASIL-C implication set (design, process, testing, evidence) | Functional safety / ASIL-C |
+| <a id="g7-004" name="g7-004"></a>[G7-004](G7_asil_mixed_criticality.md#g7-004) | ASIL-D implication set (design, process, testing, evidence) | Functional safety / ASIL-D |
+| <a id="g7-005" name="g7-005"></a>[G7-005](G7_asil_mixed_criticality.md#g7-005) | QM components: obligations, limits, and misuse | Functional safety / QM |
+| <a id="g7-006" name="g7-006"></a>[G7-006](G7_asil_mixed_criticality.md#g7-006) | Freedom from interference: memory interference | Mixed-criticality / FFI |
+| <a id="g7-007" name="g7-007"></a>[G7-007](G7_asil_mixed_criticality.md#g7-007) | Freedom from interference: timing interference | Mixed-criticality / FFI |
+| <a id="g7-008" name="g7-008"></a>[G7-008](G7_asil_mixed_criticality.md#g7-008) | Freedom from interference: execution / control-flow interference | Mixed-criticality |
+| <a id="g7-009" name="g7-009"></a>[G7-009](G7_asil_mixed_criticality.md#g7-009) | QM-ASIL coupling through shared libraries and common-cause paths | Mixed-criticality / dependent failure |
+| <a id="g7-010" name="g7-010"></a>[G7-010](G7_asil_mixed_criticality.md#g7-010) | SWC partitioning by ASIL (granularity, allocation, interface discipline) | SW component design / mixed-criticality |
 | G7 Domain | CDI mixed-criticality, FFI, SWC partitioning, multicore | — |
 ### G8 — CDI Waves
+Materialized in `G8_semiconductor_chip.md`: 15 new full records (G8-006..010, 013..019, 022..024) and 9 view entries whose canonical evidence is in G1 (G8-001..005, 011, 012, 020, 021).
 <a id="g8-001" name="g8-001"></a>
-### G8-001 | Semiconductor content growth outpaces design and manufacturing capacity | Semiconductor architecture / chip design |
-| <a id="g8-002" name="g8-002"></a>G8-002 | Automotive SoCs compete with AI/datacenter for advanced nodes and memory | Semiconductor supply chain / advanced nodes |
-| <a id="g8-003" name="g8-003"></a>G8-003 | Memory hierarchy and bandwidth constraints for zonal E/E architectures | Semiconductor memory / bandwidth |
-| <a id="g8-004" name="g8-004"></a>G8-004 | Chiplet integration and interconnect standardization gaps | Chiplet integration / interconnect |
-| <a id="g8-005" name="g8-005"></a>G8-005 | Advanced-node fabrication capacity limits for automotive-grade silicon | Foundry capacity / automotive-grade |
-| <a id="g8-006" name="g8-006"></a>G8-006 | ESD and Latch-up protection in mixed-signal chip domains | ESD / latch-up protection |
-| <a id="g8-007" name="g8-007"></a>G8-007 | Clock distribution and timing skew in high-speed chip domains | Clock distribution / timing skew |
-| <a id="g8-008" name="g8-008"></a>G8-008 | Power distribution network (PDN) integrity for ASIL-D domains | PDN integrity / ASIL-D |
-| <a id="g8-009" name="g8-009"></a>G8-009 | Thermal management and hot-spot mitigation in dense chip domains | Thermal management / hot-spot |
-| <a id="g8-010" name="g8-010"></a>G8-010 | Verification and validation coverage for chip-level safety | Chip-level V&V / coverage |
-| <a id="g8-011" name="g8-011"></a>G8-011 | Qualification pipeline latency and regulatory compliance gaps | Qualification / regulatory |
-| <a id="g8-012" name="g8-012"></a>G8-012 | Silicon bring-up and bring-up debug methodology gaps | Silicon bring-up / debug |
-| <a id="g8-013" name="g8-013"></a>G8-013 | DAC/ADC calibration and validation accuracy gaps | DAC/ADC / calibration |
-| <a id="g8-014" name="g8-014"></a>G8-014 | Memory controller and ECC configuration errors in automotive MCUs | Memory controller / ECC |
-| <a id="g8-015" name="g8-015"></a>G8-015 | Power sequencing and reset timing marginality issues | Power sequencing / reset timing |
-| <a id="g8-016" name="g8-016"></a>G8-016 | JTAG/SWD debug port security and exploitation risks | Debug port / security |
-| <a id="g8-017" name="g8-017"></a>G8-017 | OTP/One-Time-Programmability fuse programming yield issues | OTP / yield |
-| <a id="g8-018" name="g8-018"></a>G8-018 | Package-on-Package (PoP) and 3D IC integration risks | 3D IC / integration |
-| <a id="g8-019" name="g8-019"></a>G8-019 | IP block integration and interface compliance gaps | IP block / integration |
-| <a id="g8-020" name="g8-020"></a>G8-020 | Silicon lifecycle management and end-of-life tracking | Silicon lifecycle / EOL |
-| <a id="g8-021" name="g8-021"></a>G8-021 | Package thermal resistance and board-level co-design | Package thermal / co-design |
-| <a id="g8-022" name="g8-022"></a>G8-022 | Silicon test vector generation and exhaustiveness | Silicon test / vector generation |
-| <a id="g8-023" name="g8-023"></a>G8-023 | Analog/mixed-signal test coverage gaps | Analog test / coverage |
-| <a id="g8-024" name="g8-024"></a>G8-024 | Silicon manufacturing defect classification | Manufacturing defect / classification |
+| [G8-001](G8_semiconductor_chip.md#g8-001) | Semiconductor content growth outpaces design and manufacturing capacity | Semiconductor architecture / chip design |
+| <a id="g8-002" name="g8-002"></a>[G8-002](G8_semiconductor_chip.md#g8-002) | Automotive SoCs compete with AI/datacenter for advanced nodes and memory | Semiconductor supply chain / advanced nodes |
+| <a id="g8-003" name="g8-003"></a>[G8-003](G8_semiconductor_chip.md#g8-003) | Memory hierarchy and bandwidth constraints for zonal E/E architectures | Semiconductor memory / bandwidth |
+| <a id="g8-004" name="g8-004"></a>[G8-004](G8_semiconductor_chip.md#g8-004) | Chiplet integration and interconnect standardization gaps | Chiplet integration / interconnect |
+| <a id="g8-005" name="g8-005"></a>[G8-005](G8_semiconductor_chip.md#g8-005) | Advanced-node fabrication capacity limits for automotive-grade silicon | Foundry capacity / automotive-grade |
+| <a id="g8-006" name="g8-006"></a>[G8-006](G8_semiconductor_chip.md#g8-006) | ESD and Latch-up protection in mixed-signal chip domains | ESD / latch-up protection |
+| <a id="g8-007" name="g8-007"></a>[G8-007](G8_semiconductor_chip.md#g8-007) | Clock distribution and timing skew in high-speed chip domains | Clock distribution / timing skew |
+| <a id="g8-008" name="g8-008"></a>[G8-008](G8_semiconductor_chip.md#g8-008) | Power distribution network (PDN) integrity for ASIL-D domains | PDN integrity / ASIL-D |
+| <a id="g8-009" name="g8-009"></a>[G8-009](G8_semiconductor_chip.md#g8-009) | Thermal management and hot-spot mitigation in dense chip domains | Thermal management / hot-spot |
+| <a id="g8-010" name="g8-010"></a>[G8-010](G8_semiconductor_chip.md#g8-010) | Verification and validation coverage for chip-level safety | Chip-level V&V / coverage |
+| <a id="g8-011" name="g8-011"></a>[G8-011](G8_semiconductor_chip.md#g8-011) | Qualification pipeline latency and regulatory compliance gaps | Qualification / regulatory |
+| <a id="g8-012" name="g8-012"></a>[G8-012](G8_semiconductor_chip.md#g8-012) | Silicon bring-up and bring-up debug methodology gaps | Silicon bring-up / debug |
+| <a id="g8-013" name="g8-013"></a>[G8-013](G8_semiconductor_chip.md#g8-013) | DAC/ADC calibration and validation accuracy gaps | DAC/ADC / calibration |
+| <a id="g8-014" name="g8-014"></a>[G8-014](G8_semiconductor_chip.md#g8-014) | Memory controller and ECC configuration errors in automotive MCUs | Memory controller / ECC |
+| <a id="g8-015" name="g8-015"></a>[G8-015](G8_semiconductor_chip.md#g8-015) | Power sequencing and reset timing marginality issues | Power sequencing / reset timing |
+| <a id="g8-016" name="g8-016"></a>[G8-016](G8_semiconductor_chip.md#g8-016) | JTAG/SWD debug port security and exploitation risks | Debug port / security |
+| <a id="g8-017" name="g8-017"></a>[G8-017](G8_semiconductor_chip.md#g8-017) | OTP/One-Time-Programmability fuse programming yield issues | OTP / yield |
+| <a id="g8-018" name="g8-018"></a>[G8-018](G8_semiconductor_chip.md#g8-018) | Package-on-Package (PoP) and 3D IC integration risks | 3D IC / integration |
+| <a id="g8-019" name="g8-019"></a>[G8-019](G8_semiconductor_chip.md#g8-019) | IP block integration and interface compliance gaps | IP block / integration |
+| <a id="g8-020" name="g8-020"></a>[G8-020](G8_semiconductor_chip.md#g8-020) | Silicon lifecycle management and end-of-life tracking | Silicon lifecycle / EOL |
+| <a id="g8-021" name="g8-021"></a>[G8-021](G8_semiconductor_chip.md#g8-021) | Package thermal resistance and board-level co-design | Package thermal / co-design |
+| <a id="g8-022" name="g8-022"></a>[G8-022](G8_semiconductor_chip.md#g8-022) | Silicon test vector generation and exhaustiveness | Silicon test / vector generation |
+| <a id="g8-023" name="g8-023"></a>[G8-023](G8_semiconductor_chip.md#g8-023) | Analog/mixed-signal test coverage gaps | Analog test / coverage |
+| <a id="g8-024" name="g8-024"></a>[G8-024](G8_semiconductor_chip.md#g8-024) | Silicon manufacturing defect classification | Manufacturing defect / classification |
 | G8 Domain | CDI semiconductor/hardware, memory, chip packaging | — |
 ### G9 — CDI Waves
 <a id="g9-001" name="g9-001"></a>
-### G9-001 | Body controller BCM consolidation, I/O abstraction and load control | Body |
-| <a id="g9-002" name="g9-002"></a>G9-002 | Body: access/security vs safety and power-state timing | Body |
-| <a id="g9-003" name="g9-003"></a>G9-003 | Body: variant explosion across trims and personalization data | Body (cross-domain) |
-| <a id="g9-004" name="g9-004"></a>G9-004 | Body: cross-domain lesson - the quiet domain that stalls the vehicle | Body (cross-domain) |
-| <a id="g9-005" name="g9-005"></a>G9-005 | Powertrain: EMS/TCM/aftertreatment coordination and the torque path | Powertrain |
-| <a id="g9-006" name="g9-006"></a>G9-006 | Powertrain: ASIL-C/D torque monitoring and OBD interplay | Powertrain |
+| [G9-001](G9_domain_views.md#g9-001) | Body controller BCM consolidation, I/O abstraction and load control | Body |
+| <a id="g9-002" name="g9-002"></a>[G9-002](G9_domain_views.md#g9-002) | Body: access/security vs safety and power-state timing | Body |
+| <a id="g9-003" name="g9-003"></a>[G9-003](G9_domain_views.md#g9-003) | Body: variant explosion across trims and personalization data | Body (cross-domain) |
+| <a id="g9-004" name="g9-004"></a>[G9-004](G9_domain_views.md#g9-004) | Body: cross-domain lesson - the quiet domain that stalls the vehicle | Body (cross-domain) |
+| <a id="g9-005" name="g9-005"></a>[G9-005](G9_domain_views.md#g9-005) | Powertrain: EMS/TCM/aftertreatment coordination and the torque path | Powertrain |
+| <a id="g9-006" name="g9-006"></a>[G9-006](G9_domain_views.md#g9-006) | Powertrain: ASIL-C/D torque monitoring and OBD interplay | Powertrain |
 | G9 Domain | CDI chassis/domain deep-dive (6 records) | — |
 ### G10 — CDI Waves
 <a id="g10-001" name="g10-001"></a>
-### G10-001 | Middleware: signal-service gateway correctness and timing | Middleware |
-| <a id="g10-002" name="g10-002"></a>G10-002 | Middleware: time synchronisation and deterministic communication | Middleware |
-| <a id="g10-003" name="g10-003"></a>G10-003 | Middleware: service versioning and mixed-version fleet coexistence | Middleware |
-| <a id="g10-004" name="g10-004"></a>G10-004 | Middleware: cross-domain lesson - middleware as the integration contract | Middleware (cross-domain) |
-| <a id="g10-005" name="g10-005"></a>G10-005 | Body: BCM consolidation, I/O abstraction and load control | Body |
-| <a id="g10-006" name="g10-006"></a>G10-006 | Body: access/security vs safety and power-state timing | Body |
-| <a id="g10-007" name="g10-007"></a>G10-007 | Body: variant explosion across trims and personalization data | Body (cross-domain) |
-| <a id="g10-008" name="g10-008"></a>G10-008 | Body: cross-domain lesson - the quiet domain that stalls the vehicle | Body (cross-domain) |
-| <a id="g10-009" name="g10-009"></a>G10-009 | Powertrain: EMS/TCM/aftertreatment coordination and the torque path | Powertrain |
-| <a id="g10-010" name="g10-010"></a>G10-010 | Powertrain: ASIL-C/D torque monitoring and OBD interplay | Powertrain |
-| <a id="g10-011" name="g10-011"></a>G10-011 | Powertrain: emission-relevant calibration protection and field updates under regulation | Powertrain |
-| <a id="g10-012" name="g10-012"></a>G10-012 | Powertrain: cross-domain lesson - torque and calibration as vehicle contracts | Powertrain (cross-domain) |
-| <a id="g10-013" name="g10-013"></a>G10-013 | AD/ADAS: perception/fusion/planning pipeline and sensor integration | AD/ADAS |
-| <a id="g10-014" name="g10-014"></a>G10-014 | AD/ADAS: SOTIF + ASIL-D motion control, ODD exits, and latency budgets | AD/ADAS |
-| <a id="g10-015" name="g10-015"></a>G10-015 | AD/ADAS: ML model, map-data, and calibration updates vs homologation | AD/ADAS |
+| [G10-001](G10_domain_views.md#g10-001) | Middleware: signal-service gateway correctness and timing | Middleware |
+| <a id="g10-002" name="g10-002"></a>[G10-002](G10_domain_views.md#g10-002) | Middleware: time synchronisation and deterministic communication | Middleware |
+| <a id="g10-003" name="g10-003"></a>[G10-003](G10_domain_views.md#g10-003) | Middleware: service versioning and mixed-version fleet coexistence | Middleware |
+| <a id="g10-004" name="g10-004"></a>[G10-004](G10_domain_views.md#g10-004) | Middleware: cross-domain lesson - middleware as the integration contract | Middleware (cross-domain) |
+| <a id="g10-005" name="g10-005"></a>[G10-005](G10_domain_views.md#g10-005) | Body: BCM consolidation, I/O abstraction and load control | Body |
+| <a id="g10-006" name="g10-006"></a>[G10-006](G10_domain_views.md#g10-006) | Body: access/security vs safety and power-state timing | Body |
+| <a id="g10-007" name="g10-007"></a>[G10-007](G10_domain_views.md#g10-007) | Body: variant explosion across trims and personalization data | Body (cross-domain) |
+| <a id="g10-008" name="g10-008"></a>[G10-008](G10_domain_views.md#g10-008) | Body: cross-domain lesson - the quiet domain that stalls the vehicle | Body (cross-domain) |
+| <a id="g10-009" name="g10-009"></a>[G10-009](G10_domain_views.md#g10-009) | Powertrain: EMS/TCM/aftertreatment coordination and the torque path | Powertrain |
+| <a id="g10-010" name="g10-010"></a>[G10-010](G10_domain_views.md#g10-010) | Powertrain: ASIL-C/D torque monitoring and OBD interplay | Powertrain |
+| <a id="g10-011" name="g10-011"></a>[G10-011](G10_domain_views.md#g10-011) | Powertrain: emission-relevant calibration protection and field updates under regulation | Powertrain |
+| <a id="g10-012" name="g10-012"></a>[G10-012](G10_domain_views.md#g10-012) | Powertrain: cross-domain lesson - torque and calibration as vehicle contracts | Powertrain (cross-domain) |
+| <a id="g10-013" name="g10-013"></a>[G10-013](G10_domain_views.md#g10-013) | AD/ADAS: perception/fusion/planning pipeline and sensor integration | AD/ADAS |
+| <a id="g10-014" name="g10-014"></a>[G10-014](G10_domain_views.md#g10-014) | AD/ADAS: SOTIF + ASIL-D motion control, ODD exits, and latency budgets | AD/ADAS |
+| <a id="g10-015" name="g10-015"></a>[G10-015](G10_domain_views.md#g10-015) | AD/ADAS: ML model, map-data, and calibration updates vs homologation | AD/ADAS |
 | G10 Domain | CDI middleware, body, powertrain, AD/ADAS (15 records) | — |
 ### G11 — CDI Waves
 <a id="g11-001" name="g11-001"></a>
-### G11-001 | Middleware: signal↔service gateway correctness and timing | Middleware |
-| <a id="g11-002" name="g11-002"></a>G11-002 | Middleware: time synchronisation and deterministic communication | Middleware |
-| <a id="g11-003" name="g11-003"></a>G11-003 | Middleware: service versioning and mixed-version fleet coexistence | Middleware |
-| <a id="g11-004" name="g11-004"></a>G11-004 | Body: BCM consolidation, I/O abstraction and load control | Body |
-| <a id="g11-005" name="g11-005"></a>G11-005 | Body: access/security vs safety and power-state timing | Body |
-| <a id="g11-006" name="g11-006"></a>G11-006 | Body: variant explosion across trims and personalization data | Body (cross-domain) |
-| <a id="g11-007" name="g11-007"></a>G11-007 | Powertrain: EMS/TCM/aftertreatment coordination and the torque path | Powertrain |
-| <a id="g11-008" name="g11-008"></a>G11-008 | Powertrain: ASIL-C/D torque monitoring and OBD interplay | Powertrain |
+| [G11-001](G11_domain_views.md#g11-001) | Middleware: signal↔service gateway correctness and timing | Middleware |
+| <a id="g11-002" name="g11-002"></a>[G11-002](G11_domain_views.md#g11-002) | Middleware: time synchronisation and deterministic communication | Middleware |
+| <a id="g11-003" name="g11-003"></a>[G11-003](G11_domain_views.md#g11-003) | Middleware: service versioning and mixed-version fleet coexistence | Middleware |
+| <a id="g11-004" name="g11-004"></a>[G11-004](G11_domain_views.md#g11-004) | Body: BCM consolidation, I/O abstraction and load control | Body |
+| <a id="g11-005" name="g11-005"></a>[G11-005](G11_domain_views.md#g11-005) | Body: access/security vs safety and power-state timing | Body |
+| <a id="g11-006" name="g11-006"></a>[G11-006](G11_domain_views.md#g11-006) | Body: variant explosion across trims and personalization data | Body (cross-domain) |
+| <a id="g11-007" name="g11-007"></a>[G11-007](G11_domain_views.md#g11-007) | Powertrain: EMS/TCM/aftertreatment coordination and the torque path | Powertrain |
+| <a id="g11-008" name="g11-008"></a>[G11-008](G11_domain_views.md#g11-008) | Powertrain: ASIL-C/D torque monitoring and OBD interplay | Powertrain |
 | G11 Domain | CDI middleware, body, powertrain (8 records) | — |
 
 ### W7 — ASIL & Mixed-Criticality / Multicore
@@ -673,6 +674,8 @@ G1-001..G1-035 predate this index and are listed in `G1_semiconductor_hardware.m
 
 ## 6. Notes
 
+- **Editor note (2026-12-15) - G8/G6-G11 reconciliation:** Standalone total updated 397 -> 412 (+15 G8-new full records in `G8_semiconductor_chip.md`); 93 view/restated IDs (G6 45, G7 10, G8-view 9, G9 6, G10 15, G11 8) now materialized as mapping/view files linked from their rows above; distinct IDs overall unchanged at 505 (412 + 93). The earlier 369 index-listed convention is superseded by the header definitions; the wave-2 note below is kept as dated history. All 397 W1-G5 legacy records were field-completed 2026-12-15 (audit incomplete = 0; TODO(author) remains where quantification is absent).
+
 - **Editor note (2026-12-15) — wave-2 integration:** Added 47 wave-2 records to this index, with titles verified against the source headings: W1-019..W1-020 (+2), W2-021..W2-032 (+12), W3-039..W3-046 (+8), W4-031..W4-035 (+5), W5-026..W5-029 (+4), G2-033..G2-039 (+7, new G2 addendum section) and G1-036..G1-044 (+9, new G1 addendum section). Standalone records now total 397 and index-listed records 369 (see header for both breakdowns; distinct IDs overall 505). G1 addendum scope: G1-001..G1-035 predate this index and remain listed in `G1_semiconductor_hardware.md` itself, so only G1-036..G1-044 appear above; likewise only G2-033..G2-039 appear in the G2 section, with G2-001..G2-032 listed in `G2_vehicle_domains.md` itself.
 - Problem records follow the structured format in each W*.md (Domain, Lifecycle stage, Problem, Root cause, Evidence, Automation feasibility, AI applicability, Human approval, Confidence, Unanswered questions).
 - Numerical claims are sourced; treat market/workforce stats as estimates (see each report's limitations).
@@ -680,4 +683,3 @@ G1-001..G1-035 predate this index and are listed in `G1_semiconductor_hardware.m
 
 ---
 See also: [CROSS_REFERENCE_INDEX.md](./CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](./KNOWLEDGE_INDEX.md)
-
