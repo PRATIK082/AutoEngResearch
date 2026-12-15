@@ -1,3 +1,16 @@
+---
+id: CROSS_QUESTIONS
+title: "CROSS_QUESTIONS — Cross-Domain Research Questions"
+type: report
+summary: "These are findings that conflict or need reconciliation before the book can make consistent claims."
+layer: process-tooling
+tags: [documentation, debugging, process/supplier]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 ﻿# CROSS_QUESTIONS — Cross-Domain Research Questions
 
 **Purpose:** A comprehensive set of questions whose answers require evidence from **two or more** of the five research workstreams (W1 Requirements/System Engineering, W2 AUTOSAR/Middleware, W3 Testing/Validation, W4 Toolchain/Standards, W5 Skills/AI). Answering these is necessary to complete the research book "THE STATE OF AUTOMOTIVE SOFTWARE ENGINEERING" and to build the cross-domain dependency maps, problem-to-root-cause matrices, and consolidated findings (Parts III, VI, VII).
@@ -172,7 +185,7 @@
 **CQ-020 — Under zonal/centralised compute ([W1-016](W1_requirements_system.md#w1-016)), does the "thinking vs acting" separation (W1-016) create new timing failure modes not covered by current SOTIF ([W4-017](W4_toolchain_standards.md#w4-017))?**  
 - Domains: W1, W4, W2 ([W2-018](W2_autosar_middleware.md#w2-018) ASIL gap).  
 - Why it matters: Emerging failure mode; safety case may be incomplete.  
-- Existing evidence: W1-016 (Promwad 2025, redundancy/heat); W4-017 (SOTIF unknown scenarios).  
+- Existing evidence: W1-016 (Tier-2 2025, redundancy/heat); W4-017 (SOTIF unknown scenarios).  
 - Gap: No analysis of zonal-specific timing hazards.  
 - Priority: P2.
 
@@ -521,10 +534,10 @@ These are findings that conflict or need reconciliation before the book can make
 - Gap: No AUTOSAR-specific fault model standard.  
 - Priority: P2.
 
-**CQ-062 — Does the 43.6% simulation flakiness ([W3-019](W3_testing_validation.md#w3-019)) in CARLA invalidate simulation-based safety evidence (W4-017), and what determinism level is required?**  
+**CQ-062 — Does the 31.3% (40/128 scenarios, corrected per DATA_VERIFY.md) simulation flakiness ([W3-019](W3_testing_validation.md#w3-019)) in CARLA invalidate simulation-based safety evidence (W4-017), and what determinism level is required?**  
 - Domains: W3, W4, W5 ([W5-019](W5_skills_ai.md#w5-019)).  
 - Why it matters: If simulation evidence is unreliable, HIL/vehicle testing burden increases.  
-- Existing evidence: W3-019 (43.6% flaky); W4-017 (SOTIF).  
+- Existing evidence: W3-019 (31.3% (40/128 scenarios, corrected per DATA_VERIFY.md) flaky); W4-017 (SOTIF).  
 - Gap: No determinism requirement standard.  
 - Priority: P2.
 
@@ -656,6 +669,8 @@ Total: 18+31+23 = 72. Good.
 ---
 See also: [CROSS_REFERENCE_INDEX.md](./CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](./KNOWLEDGE_INDEX.md)
 
+> Editor note (2026-12-14): KNOWLEDGE_INDEX titles are canonical for G6–G11 (valid maxima: G6-045, G7-010, G8-024, G9-006, G10-015, G11-008). Per the canonical-semantics decision, CQ ranges in the G6–G11 sections below that referenced nonexistent Gx records have been retargeted to existing W/G records; no new Gx records were minted, CQ question text is preserved, and only ID references were changed. Where a range was truncated to its valid maximum instead, this is noted inline.
+
 ## G6 Semiconductor-to-Vehicle — cross-domain questions (added 2026-11-22, Phase D3)
 
 - CQ-G6-01 — How does semiconductor component specification and availability interact with vehicle-level integration timelines ([G6-001](KNOWLEDGE_INDEX.md#g6-001)..G6-005)? What is the quantified risk of semiconductor single-source dependency across vehicle domains?
@@ -668,10 +683,10 @@ See also: [CROSS_REFERENCE_INDEX.md](./CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_IN
 ## G7 Mixed-Criticality/Compliance — cross-domain questions (added 2026-11-22, Phase D3)
 
 - CQ-G7-01 — How is ASIL decomposition evidence structured when multiple criticality levels share a single SoC ([G7-001](KNOWLEDGE_INDEX.md#g7-001)..G7-005, [W7-006](W7_asil_mixed_criticality_multicore.md#w7-006)..009)? What FFI suffices for independent ASIL assessment across partitions?
-- CQ-G7-02 — How do scheduling and allocation decisions interact with OTA certification and safety-case maintenance (G7-011..G7-015, [W6-025](W6_bootloader_flash.md#w6-025))? What evidence survives OTA across criticality boundaries?
-- CQ-G7-03 — What interference quantification methods validate freedom-from-interference on consolidated multicore platforms (G7-016..G7-020, [W7-014](W7_asil_mixed_criticality_multicore.md#w7-014)..017)? Which measured interference rates suffices for ASIL-D certification?
-- CQ-G7-04 — How do mixed-criticality integration choices interact with bootloader and safety evidence (G7-021..G7-025, [W6-003](W6_bootloader_flash.md#w6-003), [W6-009](W6_bootloader_flash.md#w6-009), [W6-017](W6_bootloader_flash.md#w6-017))? What joint safe-state plus safe-update argument covers ASIL software and its bootloader?
-- CQ-G7-05 — What validation framework validates ASIL-D on shared SoC with QM Linux/Android guests (G7-026..G7-030, [W7-019](W7_asil_mixed_criticality_multicore.md#w7-019))? What fault-injection testing still has to prove?
+- CQ-G7-02 — How do scheduling and allocation decisions interact with OTA certification and safety-case maintenance ([W7-011](W7_asil_mixed_criticality_multicore.md#w7-011), [W7-014](W7_asil_mixed_criticality_multicore.md#w7-014)..[W7-015](W7_asil_mixed_criticality_multicore.md#w7-015), [W7-017](W7_asil_mixed_criticality_multicore.md#w7-017), [W6-025](W6_bootloader_flash.md#w6-025))? What evidence survives OTA across criticality boundaries?
+- CQ-G7-03 — What interference quantification methods validate freedom-from-interference on consolidated multicore platforms ([W7-006](W7_asil_mixed_criticality_multicore.md#w7-006)..[W7-008](W7_asil_mixed_criticality_multicore.md#w7-008), [W7-014](W7_asil_mixed_criticality_multicore.md#w7-014)..017)? Which measured interference rates suffices for ASIL-D certification?
+- CQ-G7-04 — How do mixed-criticality integration choices interact with bootloader and safety evidence ([W7-021](W7_asil_mixed_criticality_multicore.md#w7-021)..[W7-025](W7_asil_mixed_criticality_multicore.md#w7-025), [W6-003](W6_bootloader_flash.md#w6-003), [W6-009](W6_bootloader_flash.md#w6-009), [W6-017](W6_bootloader_flash.md#w6-017))? What joint safe-state plus safe-update argument covers ASIL software and its bootloader?
+- CQ-G7-05 — What validation framework validates ASIL-D on shared SoC with QM Linux/Android guests ([W7-019](W7_asil_mixed_criticality_multicore.md#w7-019) + [W7-026](W7_asil_mixed_criticality_multicore.md#w7-026)..[W7-030](W7_asil_mixed_criticality_multicore.md#w7-030) cluster)? What fault-injection testing still has to prove?
 - CQ-G7-06 — How does the skill gap in mixed-criticality SW development bind across domains from silicon through cockpit (binding-constraint-G7)? What training and mentorship pathways close the gap?
 
 ## G8 BCM/PMIC Integration — cross-domain questions (added 2026-11-22, Phase D3)
@@ -680,35 +695,35 @@ See also: [CROSS_REFERENCE_INDEX.md](./CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_IN
 - CQ-G8-02 — What is the access-security vs safety/power-state timing trade-off for BCM-controlled vehicle functions (G8-006..G8-010, [W7-021](W7_asil_mixed_criticality_multicore.md#w7-021))? How are security checks ordered relative to safety checks?
 - CQ-G8-03 — How do trim variant and personalization data bindings interact with BCM calibration across vehicle configurations (G8-011..G8-015, [G5-007](G5_domain_deep_dive.md#g5-007))? What is the variant explosion binding constraint?
 - CQ-G8-04 — What quiet-domain lesson applies to BCM/PMIC integration when stalls occur during vehicle integration (G8-016..G8-020, [G5-008](G5_domain_deep_dive.md#g5-008))? How is early integration slot mapping maintained?
-- CQ-G8-05 — How does PMIC power-sequence validation interact with secure boot and key lifecycle (G8-021..G8-025, [W6-003](W6_bootloader_flash.md#w6-003), [G1-032](G1_semiconductor_hardware.md#g1-032))? What power-seq evidence suffices for safety case?
-- CQ-G8-06 — What is the BCM/PMIC integration lesson for zonal architecture consolidation (G8-026..G8-030, [G5-025](G5_domain_deep_dive.md#g5-025))? How does single-controller risk manifest in BCM/PMIC domains?
+- CQ-G8-05 — How does PMIC power-sequence validation interact with secure boot and key lifecycle ([G8-021](KNOWLEDGE_INDEX.md#g8-021)..[G8-024](KNOWLEDGE_INDEX.md#g8-024) (truncated to valid max G8-024), [W6-003](W6_bootloader_flash.md#w6-003), [G1-032](G1_semiconductor_hardware.md#g1-032))? What power-seq evidence suffices for safety case?
+- CQ-G8-06 — What is the BCM/PMIC integration lesson for zonal architecture consolidation ([G5-025](G5_domain_deep_dive.md#g5-025)..[G5-032](G5_domain_deep_dive.md#g5-032))? How does single-controller risk manifest in BCM/PMIC domains?
 
 ## G9 Domain Controller — cross-domain questions (added 2026-11-22, Phase D3)
 
 - CQ-G9-01 — How does single-domain controller architecture affect safety-case independence across AD/ADAS, Body, and Infotainment functions ([G9-001](KNOWLEDGE_INDEX.md#g9-001)..G9-005)? What is the independence boundary per domain?
-- CQ-G9-02 — What is the domain controller SW virtualization strategy for consolidating multiple workloads on one controller (G9-006..G9-010, [G5-029](G5_domain_deep_dive.md#g5-029))? What hypervisor qualification suffices?
-- CQ-G9-03 — How does OTA update coordination work across domain controllers with partitioned safety domains (G9-011..G9-015, [G3-018](G3_cloud_fleet.md#g3-018))? What is the fleet-wide update consistency argument?
-- CQ-G9-04 — What is the domain controller fault-injection and HiL validation framework (G9-016..G9-020, W3)? What test coverage suffices for safety-case claims?
-- CQ-G9-05 — How does domain controller power management interact with safety-task deadlines and ASIL timing requirements (G9-021..G9-025, [W7-011](W7_asil_mixed_criticality_multicore.md#w7-011))? What is the power-management vs deadline trade-off?
-- CQ-G9-06 — What is the domain controller SW update rollback and rollforward strategy across fleet (G9-026..G9-030, G3-018)? How is atomic fleet rollout maintained across partitioned domains?
+- CQ-G9-02 — What is the domain controller SW virtualization strategy for consolidating multiple workloads on one controller ([G9-006](KNOWLEDGE_INDEX.md#g9-006) (truncated to valid max G9-006), [G5-029](G5_domain_deep_dive.md#g5-029))? What hypervisor qualification suffices?
+- CQ-G9-03 — How does OTA update coordination work across domain controllers with partitioned safety domains ([W6-025](W6_bootloader_flash.md#w6-025)..[W6-026](W6_bootloader_flash.md#w6-026), [G3-018](G3_cloud_fleet.md#g3-018))? What is the fleet-wide update consistency argument?
+- CQ-G9-04 — What is the domain controller fault-injection and HiL validation framework ([W3-033](W3_testing_validation.md#w3-033)/[W3-010](W3_testing_validation.md#w3-010)..[W3-016](W3_testing_validation.md#w3-016)/[G5-030](G5_domain_deep_dive.md#g5-030))? What test coverage suffices for safety-case claims?
+- CQ-G9-05 — How does domain controller power management interact with safety-task deadlines and ASIL timing requirements ([W7-007](W7_asil_mixed_criticality_multicore.md#w7-007)/[W7-011](W7_asil_mixed_criticality_multicore.md#w7-011)/[W7-015](W7_asil_mixed_criticality_multicore.md#w7-015))? What is the power-management vs deadline trade-off?
+- CQ-G9-06 — What is the domain controller SW update rollback and rollforward strategy across fleet ([G3-018](G3_cloud_fleet.md#g3-018)/[W6-025](W6_bootloader_flash.md#w6-025)..[W6-026](W6_bootloader_flash.md#w6-026)/[G5-027](G5_domain_deep_dive.md#g5-027)/[G5-031](G5_domain_deep_dive.md#g5-031))? How is atomic fleet rollout maintained across partitioned domains?
 
 ## G10 AD/ADAS Integration — cross-domain questions (added 2026-11-22, Phase D3)
 
 - CQ-G10-01 — How does AD/ADAS sensor fusion pipeline integrate with vehicle controller area network and Ethernet bandwidth constraints ([G10-001](KNOWLEDGE_INDEX.md#g10-001)..G10-005)? What is the bandwidth-binding constraint?
 - CQ-G10-02 — What is the SOTIF compliance argument for AD/ADAS perception latency budgets ODD exit verification (G10-006..G10-010, [W4-017](W4_toolchain_standards.md#w4-017), [W1-010](W1_requirements_system.md#w1-010))? How is latency budget sufficiency proven?
 - CQ-G10-03 — How do ML model updates versus homologation requirements interact for AD/ADAS field updates (G10-011..G10-015, [G5-015](G5_domain_deep_dive.md#g5-015), [W5-016](W5_skills_ai.md#w5-016))? What is the update-vs-homologation tension resolution?
-- CQ-G10-04 — What is the end-to-end timing verification flow from sensor to actuator for ASIL-D motion control (G10-016..G10-020, [W7-003](W7_asil_mixed_criticality_multicore.md#w7-003)/004)? What is the critical path from perception to actuation?
-- CQ-G10-05 — How do AD/ADAS safety constraints interact with real-time Ethernet TSN and time-sync requirements (G10-021..G10-025, [G5-002](G5_domain_deep_dive.md#g5-002))? What is the time-sync binding constraint?
-- CQ-G10-06 — What is the cross-domain integration lesson when AD/ADAS shares SoC with IVI or cockpit functions (G10-026..G10-030, [G5-017](G5_domain_deep_dive.md#g5-017)/[G5-018](G5_domain_deep_dive.md#g5-018))? How is safety-case integrity maintained under SoC sharing?
+- CQ-G10-04 — What is the end-to-end timing verification flow from sensor to actuator for ASIL-D motion control ([G5-013](G5_domain_deep_dive.md#g5-013)..[G5-016](G5_domain_deep_dive.md#g5-016), [W7-003](W7_asil_mixed_criticality_multicore.md#w7-003)/004)? What is the critical path from perception to actuation?
+- CQ-G10-05 — How do AD/ADAS safety constraints interact with real-time Ethernet TSN and time-sync requirements ([G5-001](G5_domain_deep_dive.md#g5-001)..[G5-004](G5_domain_deep_dive.md#g5-004))? What is the time-sync binding constraint?
+- CQ-G10-06 — What is the cross-domain integration lesson when AD/ADAS shares SoC with IVI or cockpit functions ([G5-017](G5_domain_deep_dive.md#g5-017)/[G5-018](G5_domain_deep_dive.md#g5-018)/[G5-030](G5_domain_deep_dive.md#g5-030) + [W7-019](W7_asil_mixed_criticality_multicore.md#w7-019))? How is safety-case integrity maintained under SoC sharing?
 
 ## G11 Infotainment/Cockpit — cross-domain questions (added 2026-11-22, Phase D3)
 
 - CQ-G11-01 — How does cockpit human-machine interface integration interact with safety telltale and pipeline deadline requirements ([G11-001](KNOWLEDGE_INDEX.md#g11-001)..G11-005, [W7-005](W7_asil_mixed_criticality_multicore.md#w7-005)/008)? What is the telltale-deadline binding constraint?
-- CQ-G11-02 — What is the QM-ASIL coexistence evidence strategy when cockpit and safety functions share an SoC (G11-006..G11-010, [G5-018](G5_domain_deep_dive.md#g5-018), W7-005)? How is QM-ASIL boundary maintained?
-- CQ-G11-03 — How is display pipeline integrity evidenced when QM graphics share hardware with ASIL-B telltales (G11-011..G11-015, [G5-022](G5_domain_deep_dive.md#g5-022)/024)? What is the pipeline-integrity binding constraint?
-- CQ-G11-04 — What is the cockpit personalization vs safety configuration fence strategy for variant data (G11-016..G11-020, [G5-023](G5_domain_deep_dive.md#g5-023), [W7-024](W7_asil_mixed_criticality_multicore.md#w7-024))? How is personalization fenced from safety?
-- CQ-G11-05 — How does infotainment app-store cadence clash with vehicle release discipline and homologation (G11-021..G11-025, [G5-019](G5_domain_deep_dive.md#g5-019), [W4-016](W4_toolchain_standards.md#w4-016))? What is the cadence-binding constraint?
-- CQ-G11-06 — What is the cockpit UI convergence lesson for zonal-domain architecture with centralized compute (G11-026..G11-030, [G5-032](G5_domain_deep_dive.md#g5-032))? How does zonal consolidation affect cockpit UI?
+- CQ-G11-02 — What is the QM-ASIL coexistence evidence strategy when cockpit and safety functions share an SoC ([G11-006](KNOWLEDGE_INDEX.md#g11-006)..[G11-008](KNOWLEDGE_INDEX.md#g11-008) (truncated to valid max G11-008), [G5-018](G5_domain_deep_dive.md#g5-018), W7-005)? How is QM-ASIL boundary maintained?
+- CQ-G11-03 — How is display pipeline integrity evidenced when QM graphics share hardware with ASIL-B telltales ([G5-021](G5_domain_deep_dive.md#g5-021)..[G5-025](G5_domain_deep_dive.md#g5-025))? What is the pipeline-integrity binding constraint?
+- CQ-G11-04 — What is the cockpit personalization vs safety configuration fence strategy for variant data ([G5-023](G5_domain_deep_dive.md#g5-023)/[W7-024](W7_asil_mixed_criticality_multicore.md#w7-024))? How is personalization fenced from safety?
+- CQ-G11-05 — How does infotainment app-store cadence clash with vehicle release discipline and homologation ([G5-019](G5_domain_deep_dive.md#g5-019)/[W4-016](W4_toolchain_standards.md#w4-016))? What is the cadence-binding constraint?
+- CQ-G11-06 — What is the cockpit UI convergence lesson for zonal-domain architecture with centralized compute ([G5-021](G5_domain_deep_dive.md#g5-021)..[G5-025](G5_domain_deep_dive.md#g5-025)/[G5-032](G5_domain_deep_dive.md#g5-032))? How does zonal consolidation affect cockpit UI?
 
 ## G6-G11 Cross-Workstream Binding Constraints — cross-domain questions (added 2026-11-22, Phase D3)
 

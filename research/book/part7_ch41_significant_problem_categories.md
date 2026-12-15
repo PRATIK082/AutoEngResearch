@@ -1,3 +1,16 @@
+---
+id: part7_ch41_significant_problem_categories
+title: "Part VII — Research Conclusions — Chapter 41 — The Most Significant Industry-Wide Problem Categories"
+type: concept
+summary: "Across the research corpus (workstreams W1–W5 and G1–G4, 258 problem records, cross-checked in CROSS_CHECK.md and consolidated in KNOWLEDGE_INDEX.md), the same root causes."
+layer: process-tooling
+tags: [debugging, safety/iso26262]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # Part VII — Research Conclusions
 
 ## Chapter 41 — The Most Significant Industry-Wide Problem Categories
@@ -30,6 +43,8 @@ Each category satisfies all three of:
 3. **Not solvable by one tool or vendor.** Part IV (Chapter 27) shows that no existing solution category closes it.
 
 Ranking reflects (a) recurrence count, (b) downstream blast radius, (c) evidence of cost/time impact, and (d) whether the problem worsens under SDV/zonal/centralised and AI adoption (Task.md §12).
+
+> **Editorial reconciliation note (2026-12-15) — ranking method:** This chapter ranks by **cross-cutting leverage / root-cause centrality** (Chapter 36) — recurrence and downstream blast radius. Chapter 40 (§40.3) ranks by a different criterion — frequency/cost impact across the records — so toolchain fragmentation is #1 here while testing/validation is #1 there. Both orderings are retained as published, with this explicit method line, and neither is renumbered. **Neither ordering is scoring-derived:** the Chapter 36 FMEA scores are qualitative analytical constructs, not computed scores, so no arithmetic ranking is claimed in either chapter.
 
 ---
 
@@ -109,7 +124,7 @@ Ranking reflects (a) recurrence count, (b) downstream blast radius, (c) evidence
 
 **Problem IDs:** [G1-001](../G1_semiconductor_hardware.md#g1-001), [G1-002](../G1_semiconductor_hardware.md#g1-002), [G1-003](../G1_semiconductor_hardware.md#g1-003), [G1-004](../G1_semiconductor_hardware.md#g1-004), [G1-005](../G1_semiconductor_hardware.md#g1-005), [G1-006](../G1_semiconductor_hardware.md#g1-006), [G1-007](../G1_semiconductor_hardware.md#g1-007), [G1-008](../G1_semiconductor_hardware.md#g1-008), [G1-009](../G1_semiconductor_hardware.md#g1-009), [G1-010](../G1_semiconductor_hardware.md#g1-010), [G1-011](../G1_semiconductor_hardware.md#g1-011), [G1-012](../G1_semiconductor_hardware.md#g1-012), [G1-013](../G1_semiconductor_hardware.md#g1-013), [G1-014](../G1_semiconductor_hardware.md#g1-014), [G1-018](../G1_semiconductor_hardware.md#g1-018), [G1-019](../G1_semiconductor_hardware.md#g1-019), [G1-034](../G1_semiconductor_hardware.md#g1-034).
 
-**Why it is industry-wide.** Vehicle service life (15+ years) exceeds semiconductor EOL (<7 years), forcing last-time buys, ECU redesign, and requalification (G1-007, G1-008, G1-009). Supply-chain opacity beyond Tier-1 caused 15M vehicles cancelled and $210B loss (G1-004, G1-005). Mature-node underinvestment and geopolitical concentration are structural (G1-003, G1-006). Qualification burden (AEC-Q100) and advanced-node reliability challenge adoption (G1-010, G1-011, G1-013). Memory wall and embedded-flash scalability limit feature growth ([G1-017](../G1_semiconductor_hardware.md#g1-017), G1-018, G1-019). Chip shortages recur (Nexperia 2025).
+**Why it is industry-wide.** Vehicle service life (15+ years) exceeds semiconductor EOL (<7 years), forcing last-time buys, ECU redesign, and requalification (G1-007, G1-008, G1-009). Supply-chain opacity beyond Tier-1 caused 15M vehicles cancelled and $210B loss (G1-004, G1-005; qualifier: $210B/7.7M = Tier-2 consultancy 2021 forecast; ~15M figure without located primary source). Mature-node underinvestment and geopolitical concentration are structural (G1-003, G1-006). Qualification burden (AEC-Q100) and advanced-node reliability challenge adoption (G1-010, G1-011, G1-013). Memory wall and embedded-flash scalability limit feature growth ([G1-017](../G1_semiconductor_hardware.md#g1-017), G1-018, G1-019). Chip shortages recur (Nexperia 2025).
 
 **Impact.** Obsolescence propagates for decades and freezes hardware baselines that constrain software evolution.
 
@@ -129,7 +144,7 @@ Ranking reflects (a) recurrence count, (b) downstream blast radius, (c) evidence
 
 **Problem IDs:** [W5-012](../W5_skills_ai.md#w5-012), [W5-014](../W5_skills_ai.md#w5-014), [W5-023](../W5_skills_ai.md#w5-023), [W4-022](../W4_toolchain_standards.md#w4-022), [W1-015](../W1_requirements_system.md#w1-015), [W2-019](../W2_autosar_middleware.md#w2-019), [W3-038](../W3_testing_validation.md#w3-038).
 
-**Why it is industry-wide.** Critical engineering knowledge resides in individuals; turnover causes loss; tacit knowledge (rationale for safety decisions, integration quirks) is rarely documented; replacement cost ranges 16–213% of annual salary (W5-012). AI knowledge capture can reduce training time by up to 40% (W5-012) but depends on document quality, which is poor. Single-person expertise creates bus-factor risk across AUTOSAR config, CANoe, and HIL (CQ-037).
+**Why it is industry-wide.** Critical engineering knowledge resides in individuals; turnover causes loss; tacit knowledge (rationale for safety decisions, integration quirks) is rarely documented; replacement cost ranges 16–213% of annual salary (unverified - see DATA_VERIFY.md) (W5-012). AI knowledge capture can reduce training time by up to 40% (unverified - see DATA_VERIFY.md) (W5-012) but depends on document quality, which is poor. Single-person expertise creates bus-factor risk across AUTOSAR config, CANoe, and HIL (CQ-037).
 
 **Impact.** Knowledge loss is a hidden cost that no tool currently captures at scale.
 
@@ -165,7 +180,7 @@ Categories 3 (requirements/traceability), 6 (validation infrastructure), and 8 (
 
 - **Chapter 14–22 (Part III):** problem investigation by domain.
 - **Chapter 27 (Part IV):** why existing solutions do not close these categories.
-- **Chapter 35–40 (Part VI):** consolidated catalogue, root-cause analysis, dependency mapping, unsolved problems, emerging challenges, consolidated findings (referenced; Part VI chapters to be written).
+- **Chapter 35–40 (Part VI):** consolidated catalogue, root-cause analysis, dependency mapping, unsolved problems, emerging challenges, consolidated findings (complete).
 - **Chapter 42 (this Part):** areas with insufficient existing solutions.
 - **Chapter 43 (this Part):** technology and process gaps.
 - **Chapter 44 (this Part):** opportunities for further investigation.

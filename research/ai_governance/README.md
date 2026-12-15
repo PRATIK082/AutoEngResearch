@@ -1,3 +1,17 @@
+---
+id: README
+title: "AI governance, regulations, copyright & automotive compliance"
+type: index
+summary: "Author: Pratik Patil — pratik.patil082@gmail.com Copyright (c) 2026 Pratik Patil. All rights reserved. Permission required to use or reproduce."
+layer: safety
+tags: [ai/governance, documentation, regulation/eu-ai-act]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
+
 # AI governance, regulations, copyright & automotive compliance
 
 Author: Pratik Patil — pratik.patil082@gmail.com  

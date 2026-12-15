@@ -1,3 +1,16 @@
+---
+id: part4_ch27_limitations_existing_solutions
+title: "Part IV — Existing Industry Solutions — Chapter 27 — Limitations of Existing Solutions"
+type: concept
+summary: "Existing solutions—commercial tools, open-source tooling, automation, and AI—each address real problems and deliver genuine value, but none of them closes the industry's."
+layer: build-toolchain
+tags: [process/toolchain, ai/automation]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # Part IV — Existing Industry Solutions
 
 ## Chapter 27 — Limitations of Existing Solutions
@@ -139,7 +152,11 @@ These twelve items are the input to Part VI (consolidated problem discovery) and
 
 [W1-001](../W1_requirements_system.md#w1-001), [W1-003](../W1_requirements_system.md#w1-003), [W1-007](../W1_requirements_system.md#w1-007), [W1-008](../W1_requirements_system.md#w1-008), [W1-009](../W1_requirements_system.md#w1-009), [W1-010](../W1_requirements_system.md#w1-010), [W1-011](../W1_requirements_system.md#w1-011), [W1-017](../W1_requirements_system.md#w1-017); [W2-001](../W2_autosar_middleware.md#w2-001), [W2-002](../W2_autosar_middleware.md#w2-002), [W2-007](../W2_autosar_middleware.md#w2-007), [W2-008](../W2_autosar_middleware.md#w2-008), [W2-015](../W2_autosar_middleware.md#w2-015), [W2-018](../W2_autosar_middleware.md#w2-018); [W3-004](../W3_testing_validation.md#w3-004), [W3-010](../W3_testing_validation.md#w3-010), [W3-011](../W3_testing_validation.md#w3-011), [W3-012](../W3_testing_validation.md#w3-012), [W3-015](../W3_testing_validation.md#w3-015), [W3-018](../W3_testing_validation.md#w3-018), [W3-024](../W3_testing_validation.md#w3-024), [W3-027](../W3_testing_validation.md#w3-027), [W3-028](../W3_testing_validation.md#w3-028), [W3-031](../W3_testing_validation.md#w3-031), [W3-032](../W3_testing_validation.md#w3-032); [W4-001](../W4_toolchain_standards.md#w4-001), [W4-002](../W4_toolchain_standards.md#w4-002), [W4-003](../W4_toolchain_standards.md#w4-003), [W4-004](../W4_toolchain_standards.md#w4-004), [W4-005](../W4_toolchain_standards.md#w4-005), [W4-006](../W4_toolchain_standards.md#w4-006), [W4-007](../W4_toolchain_standards.md#w4-007), [W4-008](../W4_toolchain_standards.md#w4-008), [W4-009](../W4_toolchain_standards.md#w4-009), [W4-010](../W4_toolchain_standards.md#w4-010), [W4-011](../W4_toolchain_standards.md#w4-011), [W4-012](../W4_toolchain_standards.md#w4-012), [W4-013](../W4_toolchain_standards.md#w4-013), [W4-014](../W4_toolchain_standards.md#w4-014), [W4-015](../W4_toolchain_standards.md#w4-015), [W4-016](../W4_toolchain_standards.md#w4-016), [W4-017](../W4_toolchain_standards.md#w4-017), [W4-018](../W4_toolchain_standards.md#w4-018), [W4-019](../W4_toolchain_standards.md#w4-019), [W4-020](../W4_toolchain_standards.md#w4-020), [W4-021](../W4_toolchain_standards.md#w4-021), [W4-023](../W4_toolchain_standards.md#w4-023), [W4-024](../W4_toolchain_standards.md#w4-024), [W4-025](../W4_toolchain_standards.md#w4-025), [W4-027](../W4_toolchain_standards.md#w4-027), [W4-028](../W4_toolchain_standards.md#w4-028), [W4-029](../W4_toolchain_standards.md#w4-029), [W4-030](../W4_toolchain_standards.md#w4-030); [W5-001](../W5_skills_ai.md#w5-001), [W5-002](../W5_skills_ai.md#w5-002), [W5-004](../W5_skills_ai.md#w5-004), [W5-006](../W5_skills_ai.md#w5-006), [W5-007](../W5_skills_ai.md#w5-007), [W5-009](../W5_skills_ai.md#w5-009), [W5-012](../W5_skills_ai.md#w5-012), [W5-013](../W5_skills_ai.md#w5-013), [W5-016](../W5_skills_ai.md#w5-016), [W5-017](../W5_skills_ai.md#w5-017), [W5-018](../W5_skills_ai.md#w5-018), [W5-019](../W5_skills_ai.md#w5-019), [W5-020](../W5_skills_ai.md#w5-020), [W5-025](../W5_skills_ai.md#w5-025); CQ-005, CQ-021, CQ-026, CQ-034, CQ-041, CQ-042, CQ-043, CQ-054.
 
-### 27.9 Sources
+### 27.9 Bootloader and flash programming (W6)
+
+Existing solutions for bootloader/flash (production programmers, UDS flash tools, dual-bank schemes, secure boot/HSM, OTA platforms) remain fragmented: no standardized bootloader ([W6-001](../W6_bootloader_flash.md#w6-001)), toolchain fragmentation ([W6-023](../W6_bootloader_flash.md#w6-023)), testing coverage gaps ([W6-012](../W6_bootloader_flash.md#w6-012)), and manufacturing/EOL traceability gaps ([W6-015](../W6_bootloader_flash.md#w6-015)). Solution concepts are outlined in `research/SOLUTIONS_BOOTLOADER_FLASH.md` (SC-1..SC-8).
+
+### 27.10 Sources
 
 - research/W4_toolchain_standards.md ([W4-001](../W4_toolchain_standards.md#w4-001)..[W4-030](../W4_toolchain_standards.md#w4-030))
 - research/W5_skills_ai.md ([W5-001](../W5_skills_ai.md#w5-001)..[W5-025](../W5_skills_ai.md#w5-025))
@@ -149,10 +166,6 @@ These twelve items are the input to Part VI (consolidated problem discovery) and
 - Chapters 23–26 of this Part.
 
 ---
-
-## 27.x Bootloader and flash programming (W6)
-
-Existing solutions for bootloader/flash (production programmers, UDS flash tools, dual-bank schemes, secure boot/HSM, OTA platforms) remain fragmented: no standardized bootloader ([W6-001](../W6_bootloader_flash.md#w6-001)), toolchain fragmentation ([W6-023](../W6_bootloader_flash.md#w6-023)), testing coverage gaps ([W6-012](../W6_bootloader_flash.md#w6-012)), and manufacturing/EOL traceability gaps ([W6-015](../W6_bootloader_flash.md#w6-015)). Solution concepts are outlined in `research/SOLUTIONS_BOOTLOADER_FLASH.md` (SC-1..SC-8).
 
 *End of Chapter 27. End of Part IV.*
 

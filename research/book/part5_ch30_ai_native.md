@@ -1,3 +1,16 @@
+---
+id: part5_ch30_ai_native
+title: "Part V — Future Automotive Engineering — Chapter 30 — AI-Native Automotive Engineering"
+type: concept
+summary: "'AI-native' automotive engineering means AI is not an add-on feature but a foundational capability across the engineering lifecycle and the vehicle itself."
+layer: adaptive-platform
+tags: [architecture/sdv, ai/automation, autosar/adaptive]
+platform: [AUTOSAR Classic, AUTOSAR Adaptive]
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part V — Future Automotive Engineering
 
 ## Chapter 30 — AI-Native Automotive Engineering
@@ -63,9 +76,14 @@ Mitigations exist (RAG grounding, multi-agent debate, self-consistency, formal m
 
 ### 30.5 Certification and functional safety (W5-019, W4-030)
 
-ISO 26262 is deterministic and evidence-based; ML is probabilistic and data-driven. The framework has gaps for the ML lifecycle; published enhancements cover only ASIL A/B ([W5-019](../W5_skills_ai.md#w5-019), S13). Certification of AI-assisted or AI-implemented safety functions is unresolved (W5-019, S12). SOTIF (ISO 21448) and ISO/PAS 8800 (AI safety) are still maturing ([W1-004](../W1_requirements_system.md#w1-004), [W4-017](../W4_toolchain_standards.md#w4-017), [G2-001](../G2_vehicle_domains.md#g2-001)).
+ISO 26262 is deterministic and evidence-based; ML is probabilistic and data-driven. Updated 2026-12-14: the earlier literature-scoped ML-enhancement claim and the earlier "PAS still maturing" claim are superseded. ISO/PAS 8800:2024, *Road vehicles — Safety and artificial intelligence*, was published 2024-12-13 (Edition 1; ISO lifecycle stage 60.60) as a Publicly Available Specification — i.e. a PAS, not a full International Standard (source: ISO standard 83303 page, https://www.iso.org/standard/83303.html, accessed 2026-12-14; TODO(author): direct fetch of that page returned 403 on 2026-12-14, so confirm against the live page before publication). Its scope is safety-related systems including E/E systems that use AI technology installed in series-production road vehicles (excluding mopeds). A follow-on ISO 8800 series is under development as Approved Work Items (e.g. ISO/AWI 8800-1, https://www.iso.org/standard/94070.html; ISO/AWI 8800-2, https://www.iso.org/standard/94071.html; both accessed 2026-12-14). Certification precedent — in particular for higher ASILs — nevertheless remains unresolved on the research record ([W5-019](../W5_skills_ai.md#w5-019), [W1-004](../W1_requirements_system.md#w1-004), [W4-017](../W4_toolchain_standards.md#w4-017), [G2-001](../G2_vehicle_domains.md#g2-001)).
 
 The consequence: AI can assist analysis (HARA artifact generation, test case generation) but cannot certify. Safety case ownership must remain human ([W5-003](../W5_skills_ai.md#w5-003), W5-019). Any "AI-native" claim that implies autonomous safety sign-off is not supported by the research record.
+
+Updated 2026-12-14 — two assurance objects must not be conflated:
+
+- **(a) AI IN the vehicle** (perception/planning/control and other on-vehicle AI elements): ISO/PAS 8800:2024 applies. Its AI safety assurance lifecycle complements ISO 26262 and ISO 21448 (SOTIF) for safety-related AI elements in series-production road vehicles. It is a PAS, not a full International Standard, and the follow-on ISO 8800 series is still under development (AWIs; see citations above).
+- **(b) AI-ASSISTED ENGINEERING** (requirements analysis, code/config/test generation and other software tools that use AI methods): ISO/PAS 8800:2024 explicitly "does not provide specific guidelines for software tools that use AI methods" (ISO abstract for standard 83303, https://www.iso.org/standard/83303.html, accessed 2026-12-14; TODO(author): direct fetch returned 403 on 2026-12-14 — confirm against the live page), so PAS 8800 does not apply here. Governance for (b) is instead via general AI management/risk frameworks — ISO/IEC 42001 and the NIST AI Risk Management Framework — plus tool-confidence/tool-qualification evidence proportionate to the engineering use, with human safety-case ownership retained; see [automotive_ai_regulation.md](../ai_governance/automotive_ai_regulation.md) and [ai_engineering_accountability.md](../ai_governance/ai_engineering_accountability.md).
 
 ---
 
@@ -81,7 +99,7 @@ AI-native engineering therefore needs an expanded notion of traceability — one
 
 There is no established governance for AI use in safety-critical engineering: which tasks may use AI, required verification, approval gates, IP handling, audit trails ([W5-025](../W5_skills_ai.md#w5-025)). Different teams use GenAI inconsistently; no audit trail; auditors cannot verify AI-assisted artifacts (W5-025, S9). AI outputs lack explainability and accountability ([W5-020](../W5_skills_ai.md#w5-020)).
 
-AI-native engineering cannot scale without governance. The research record calls for: an AI usage policy, verification gates, provenance tracking, confidence calibration, and training (W5-020, W5-025). None of these are standardised today.
+AI-native engineering cannot scale without governance. The research record calls for: an AI usage policy, verification gates, provenance tracking, confidence calibration, and training (W5-020, W5-025). Updated 2026-12-14: general AI governance frameworks do exist for case (b) AI-assisted engineering — ISO/IEC 42001 and the NIST AI Risk Management Framework, applied with tool-confidence evidence (see §30.5 split) — but none of them certifies an AI engineering tool for automotive safety use, and ISO/PAS 8800:2024 explicitly does not provide guidelines for such tools.
 
 ---
 

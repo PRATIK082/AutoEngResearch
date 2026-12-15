@@ -1,3 +1,16 @@
+---
+id: part2_ch5_requirements
+title: "Part II — Chapter 5: Requirements Engineering"
+type: concept
+summary: "This chapter examines requirements engineering (RE) as the first and most consequential stage of the automotive software lifecycle. The research record shows."
+layer: process-tooling
+tags: [process/requirements, process/traceability]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part II — Chapter 5: Requirements Engineering
 
 **Book:** *The State of Automotive Software Engineering*  
@@ -38,7 +51,7 @@ Automotive requirements are not a single list. They are a layered, multi-organis
 3. **Software requirements (SWRQ)** — ECU/application-level behaviour, often decomposed by supplier.
 4. **Hardware requirements (HWRQ)** — silicon, board, sensor, and actuator constraints.
 
-In practice these layers are owned by different organisations (OEM, Tier-1, Tier-2, silicon vendors) and stored in different tools. Wang et al. (ASE 2026 Industry Showcase) report empirical decomposition ratios of up to 67 product requirements per stakeholder requirement in extreme cases across 8,082 stakeholder and 5,870 product requirements at Infineon. The abstraction gap is therefore not a paperwork issue; it is a structural feature of the supply chain ([W1-002](../W1_requirements_system.md#w1-002), [W1-006](../W1_requirements_system.md#w1-006)).
+In practice these layers are owned by different organisations (OEM, Tier-1, Tier-2, silicon vendors) and stored in different tools. Wang et al. (ASE 2026 Industry Showcase) report empirical decomposition ratios of up to 67 product requirements per stakeholder requirement in extreme cases across 8,082 stakeholder and 5,870 product requirements at Tier-1. The abstraction gap is therefore not a paperwork issue; it is a structural feature of the supply chain ([W1-002](../W1_requirements_system.md#w1-002), [W1-006](../W1_requirements_system.md#w1-006)).
 
 A recurring pattern is that OEMs deliver high-level specifications and suppliers fill gaps with assumptions. When interactions between functions are not specified, integration becomes discovery (W1-006). This is the single most cited root cause of late integration surprises in the research record.
 

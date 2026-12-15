@@ -1,38 +1,95 @@
+---
+id: part6_ch35_problem_catalogue
+title: "Part VI — Consolidated Problem Discovery — Chapter 35 — Automotive Engineering Problem Catalogue (W1–W5, G1–G4 rows; pointers to W6, W7 and G5)"
+type: concept
+summary: "This chapter lists row by row the original W1–W5 and G1–G4 problem records (258 rows in §§35.1–35.9), synthesises every workstream (W1–W7, G1–G5 and the fifteen G8-new full records), and points via the §35.0 pointer table to the remaining standalone records and to the 93 view/restated IDs (G6, G7, G8-view, G9, G10, G11). The reconciled catalogue (2026-12-15) holds 412 standalone full 24-field records and 93 view/restated IDs — 505 distinct IDs in total."
+layer: process-tooling
+tags: [debugging, documentation]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # Part VI — Consolidated Problem Discovery
 
-## Chapter 35 — Complete Automotive Engineering Problem Catalogue
+## Chapter 35 — Automotive Engineering Problem Catalogue (W1–W5, G1–G4 rows; pointers to W6, W7 and G5)
 
 **Book:** *The State of Automotive Software Engineering*  
 **Part:** VI — Consolidated Problem Discovery  
-**Chapter:** 35 — Complete Automotive Engineering Problem Catalogue  
-**Sources:** research/W1..W5, G1..G4; KNOWLEDGE_INDEX.md; Part III Chapters 14–22  
-**Total problem records:** ~258 (W1: 18, W2: 20, W3: 38, W4: 30, W5: 25, G1: 35, G2: 32, G3: 28, G4: 32)
+**Chapter:** 35 — Automotive Engineering Problem Catalogue (W1–W5, G1–G4 rows; pointers to W6, W7 and G5)  
+**Sources:** research/W1..W7, G1..G5; KNOWLEDGE_INDEX.md; Part III Chapters 14–22  
+**Scope:** §§35.1–35.9 list row by row only the original 258 W1–W5 + G1–G4 records. Every other record is covered by the §35.0 pointer table and the §35.10 per-workstream synthesis: the remaining standalone records (W6 30, W7 30, G5 32, the 47 later W1–W5/G1–G4 records, and the 15 G8-new full records) and the 93 view/restated IDs (G6 45, G7 10, G8-view 9, G9 6, G10 15, G11 8). Reconciled totals (2026-12-15): **412 standalone full records + 93 view/restated IDs = 505 distinct IDs** (see the reconciliation table in §35.0).
+
+> **Editor note — superseded totals (history, not current counts):** Earlier versions of this chapter stated “258 records”, then “305 in W1–W5 + G1–G4” and “397 across the twelve source files”, counting successively the original row-listed records (W1: 18, W2: 20, W3: 38, W4: 30, W5: 25, G1: 35, G2: 32, G3: 28, G4: 32 = 258), the wave-2 additions in those nine files (305), and W6/W7/G5 (397). Those totals are superseded, not deleted: they remain the correct description of narrower scopes, but the full catalogue scope established 2026-12-15 is 412 standalone records (the 397 above plus the 15 G8-new chip-level records in `research/G8_semiconductor_chip.md`) and 505 distinct IDs once the 93 view/restated IDs are included. KNOWLEDGE_INDEX.md is being reconciled separately to the same basis; where its header still shows the older composition, the counts in this chapter govern.
 
 ---
 
 ## 35.0 How to read this catalogue
 
-This chapter is the **master problem catalogue** for the entire research. Every significant problem discovered across the nine workstreams is listed here with a stable **Problem ID**. IDs are of the form `<workstream>-<number>` (e.g. `W3-018`, `G1-007`). They are the canonical keys used throughout the book: Part III chapters group them by theme, Part IV maps them to existing solutions, and Part VI (this part) consolidates them.
+This chapter is the consolidated problem catalogue for the whole research corpus. §§35.1–35.9 list the **original 258 records** (W1–W5, G1–G4) row by row with a stable **Problem ID**; the pointer table below and the §35.10 synthesis cover everything else — the later W1–W5/G1–G4 records, W6, W7, G5, the G8-new full records, and the view/restated IDs — which are catalogued in their source files rather than row by row here. Section headings in §§35.1–35.9 retain the original ranges of the rows printed beneath them. IDs are of the form `<workstream>-<number>` (e.g. `W3-018`, `G1-007`, `W6-011`). They are the canonical keys used throughout the book: Part III chapters group them by theme, Part IV maps them to existing solutions, and Part VI (this part) consolidates them.
+
+**Purpose and how to use this chapter.** Find the canonical record before citing: (1) locate the workstream/ID via the table below or §35.13; (2) follow the link into the source file for the full 24-field record (rows here carry ID + short title only); (3) use §35.10 for workstream shape, §35.11 for themes, Chapters 36–37 for causes/propagation. Never cite a view/restated ID as independent evidence — follow it to its canonical record (scope box below).
+
+> **Scope semantics — standalone full records vs view/restated IDs (read before counting).**
+> - **Standalone full record (412):** carries its own complete 24 §11 fields in exactly one source file (W1–W7, G1–G5, G8-new); evidence counted once. Cite the standalone ID itself.
+> - **View/restated ID (93):** mapping entry restating a topic already recorded in full elsewhere; no separate evidence — follow the link to the canonical record. G6 (45 → W6), G7 (10 → W7), G8-view (9 → G1), G9 (6 → G5), G10 (15 → G5), G11 (8 → G5), materialised in `research/G6_cdi_bootloader.md`, `G7_asil_mixed_criticality.md`, the view section of `G8_semiconductor_chip.md`, and `G9/10/11_domain_views.md`. Cite the canonical record; name the view ID only for the lens applied.
+> - **Distinct IDs = 505** (412 + 93) is the union of ID strings, not independent evidence; adding both counts would double-count restatements. **Row-listed here = 258** (original W1–W5/G1–G4 ranges only); the other 247 distinct IDs are pointer/synthesis-covered.
 
 **Evidence tiers (see KNOWLEDGE_INDEX §6 and each source report):**
-- Problem records follow the structured format: Domain, Lifecycle stage, Problem, Root cause, Evidence, Automation feasibility, AI applicability, Human approval, Confidence, Unanswered questions.
+- Records follow the 24-field §11 format (Domain, Lifecycle, Problem, Root cause, Evidence, feasibility/applicability, approval, Confidence, open questions, etc.).
 - Numerical claims are sourced estimates, not audited facts.
 - Confidence is stated per record (Medium/Medium-High/High); no value is invented.
+- Field presence is not evidence completeness: many fields inserted to complete the 24-field set carry `TODO(author)` where quantification was absent. See §35.12.
 
-**Counts by workstream:**
+**Reconciliation table (2026-12-15)** — standalone full records vs view/restated IDs; “row-listed” means printed as a row in §§35.1–35.9.
 
-| Workstream | Count | Focus |
+| Workstream / set | Standalone full records | Of which row-listed here (original ranges) | View/restated IDs | Focus |
+|---|---|---|---|---|
+| W1 Requirements & System Engineering | 20 | 18 | — | Requirements, architecture, timing, variants |
+| W2 AUTOSAR Classic/Adaptive & Middleware | 32 | 20 | — | ARXML, interop, Adaptive, OTA, middleware |
+| W3 Testing & Validation | 46 | 38 | — | MIL–HIL/vehicle, coverage, traceability |
+| W4 Toolchain & Standards | 35 | 30 | — | Fragmentation, ARXML, compliance, CI/CD |
+| W5 Human Skills & AI/Automation | 29 | 25 | — | Talent, knowledge loss, AI governance |
+| W6 Bootloader & Flash Programming | 30 | — (pointer only) | — | Bootloader, secure boot, flash, OTA |
+| W7 ASIL, Mixed Criticality & Multicore | 30 | — (pointer only) | — | ASIL, mixed criticality, multicore |
+| G1 Semiconductor & Hardware | 44 | 35 | — | Silicon, MCAL/BSP, memory, power, obsolescence |
+| G2 Vehicle Domains | 39 | 32 | — | ADAS–HPC domains, zonal |
+| G3 Cloud, Backend & Fleet | 28 | 28 | — | OTA, data, latency, privacy, fleet |
+| G4 Energy & Thermal | 32 | 32 | — | SoC/SoH, charging, thermal |
+| G5 Vehicle Domain Deep-Dive | 32 | — (pointer only) | — | Eight domain deep-dives (×4) |
+| G8-new (in `research/G8_semiconductor_chip.md`) | 15 | — (pointer only) | — | Chip-level detail, silicon test |
+| **Subtotal — W1–W7 + G1–G5** | **397** | **258** | — | All 397 now carry all 24 §11 fields (audit 2026-12-15: incomplete = 0) |
+| **Standalone full records, total** | **412** | **258** | — | 397 + 15 G8-new |
+| G6 CDI bootloader waves (→ W6) | — | — | 45 | Restates W6 |
+| G7 ASIL / mixed-criticality waves (→ W7) | — | — | 10 | Restates W7-001…010 |
+| G8-view (→ G1) | — | — | 9 | Restates G1 topics |
+| G9 (6) + G10 (15) + G11 (8) domain views (→ G5 subsets) | — | — | 29 | Overlapping G5 subset views |
+| **View/restated IDs, total** | — | — | **93** | 45+10+9+29 |
+| **Distinct IDs overall** | **412** | **258 row-listed** | **93** | **505** (= 412 + 93) |
+
+**Pointer table — records catalogued in their source files, not row by row in §§35.1–35.9** (247 distinct IDs = 154 standalone records [47 later W1–W5/G1–G4 records + 30 W6 + 30 W7 + 32 G5 + 15 G8-new] + 93 view/restated IDs):
+
+| Record set | Count | Records (source-file links) |
 |---|---|---|
-| W1 Requirements & System Engineering | 18 | Requirements, architecture, timing, variants, compliance, skills |
-| W2 AUTOSAR Classic/Adaptive & Middleware | 20 | ARXML, interop, Adaptive maturity, safety, OTA, middleware, skills |
-| W3 Testing & Validation | 38 | MIL/SIL/PIL/HIL/vehicle, scenario coverage, traceability, compliance |
-| W4 Toolchain & Standards | 30 | Fragmentation, ARXML, compliance overhead, HIL, CI/CD, cost |
-| W5 Human Skills & AI/Automation | 25 | Talent gaps, knowledge loss, AI barriers, governance |
-| G1 Semiconductor & Hardware | 35 | Silicon, MCAL, BSP, memory, power, sensors, obsolescence |
-| G2 Vehicle Domains | 32 | ADAS, powertrain, EV, chassis, cockpit, networking, zonal, HPC |
-| G3 Cloud, Backend & Fleet | 28 | OTA orchestration, data volume, latency, privacy, security, fleet |
-| G4 Energy & Thermal | 32 | SoC/SoH, charging, thermal runaway, energy management |
-| **Total** | **~258** | |
+| W6 Bootloader & Flash Programming | 30 | [W6-001](../W6_bootloader_flash.md#w6-001) … [W6-011](../W6_bootloader_flash.md#w6-011) … [W6-030](../W6_bootloader_flash.md#w6-030) in [W6_bootloader_flash.md](../W6_bootloader_flash.md) |
+| W7 ASIL, Mixed Criticality & Multicore | 30 | [W7-001](../W7_asil_mixed_criticality_multicore.md#w7-001) … [W7-030](../W7_asil_mixed_criticality_multicore.md#w7-030) in [W7_asil_mixed_criticality_multicore.md](../W7_asil_mixed_criticality_multicore.md) |
+| G5 Vehicle Domain Deep-Dive | 32 | [G5-001](../G5_domain_deep_dive.md#g5-001) … [G5-032](../G5_domain_deep_dive.md#g5-032) in [G5_domain_deep_dive.md](../G5_domain_deep_dive.md) |
+| Later W1 records | 2 | [W1-019](../W1_requirements_system.md#w1-019) … [W1-020](../W1_requirements_system.md#w1-020) |
+| Later W2 records | 12 | [W2-021](../W2_autosar_middleware.md#w2-021) … [W2-032](../W2_autosar_middleware.md#w2-032) |
+| Later W3 records | 8 | [W3-039](../W3_testing_validation.md#w3-039) … [W3-046](../W3_testing_validation.md#w3-046) |
+| Later W4 records | 5 | [W4-031](../W4_toolchain_standards.md#w4-031) … [W4-035](../W4_toolchain_standards.md#w4-035) |
+| Later W5 records | 4 | [W5-026](../W5_skills_ai.md#w5-026) … [W5-029](../W5_skills_ai.md#w5-029) |
+| Later G1 records | 9 | [G1-036](../G1_semiconductor_hardware.md#g1-036) … [G1-044](../G1_semiconductor_hardware.md#g1-044) |
+| Later G2 records | 7 | [G2-033](../G2_vehicle_domains.md#g2-033) … [G2-039](../G2_vehicle_domains.md#g2-039) |
+| Later G3 / G4 records | 0 | None — G3 (28) and G4 (32) are unchanged from the row-listed ranges |
+| G8-new full records (no G1 duplicate) | 15 | [G8-006](../G8_semiconductor_chip.md#g8-006) … [G8-024](../G8_semiconductor_chip.md#g8-024) in [G8_semiconductor_chip.md](../G8_semiconductor_chip.md) |
+| G6 view (→ W6) | 45 | [G6-001](../G6_cdi_bootloader.md#g6-001) … [G6-045](../G6_cdi_bootloader.md#g6-045) in [G6_cdi_bootloader.md](../G6_cdi_bootloader.md) — restates W6 |
+| G7 view (→ W7) | 10 | [G7-001](../G7_asil_mixed_criticality.md#g7-001) … [G7-010](../G7_asil_mixed_criticality.md#g7-010) in [G7_asil_mixed_criticality.md](../G7_asil_mixed_criticality.md) — restates W7-001…W7-010 |
+| G8-view (→ G1) | 9 | [G8-001](../G8_semiconductor_chip.md#g8-001) … [G8-021](../G8_semiconductor_chip.md#g8-021) in [G8_semiconductor_chip.md](../G8_semiconductor_chip.md) (canonical evidence in G1) |
+| G9 domain views (→ G5 subsets) | 6 | [G9-001](../G9_domain_views.md#g9-001) … [G9-006](../G9_domain_views.md#g9-006) in [G9_domain_views.md](../G9_domain_views.md) |
+| G10 domain views (→ G5 subsets) | 15 | [G10-001](../G10_domain_views.md#g10-001) … [G10-015](../G10_domain_views.md#g10-015) in [G10_domain_views.md](../G10_domain_views.md) |
+| G11 domain views (→ G5 subsets) | 8 | [G11-001](../G11_domain_views.md#g11-001) … [G11-008](../G11_domain_views.md#g11-008) in [G11_domain_views.md](../G11_domain_views.md) |
 
 ---
 
@@ -359,7 +416,65 @@ This chapter is the **master problem catalogue** for the entire research. Every 
 
 ---
 
-## 35.10 Cross-cutting themes (from KNOWLEDGE_INDEX)
+## 35.10 Per-workstream synthesis
+
+Scope, lifecycle/domain coverage, signature themes (from each file's introduction and records), and where detail lives. Counts are the reconciled 2026-12-15 standalone counts (§35.0).
+
+### W1 — Requirements & System Engineering (20; 18 row-listed in §35.5)
+
+**Scope:** requirements/system engineering, OEM→Tier-2→silicon flows. **Themes** ([W1_requirements_system.md](../W1_requirements_system.md)): ambiguous NL requirements; unconnected abstraction levels; fragmented RE tooling/manual traceability; slow MBSE (culture/skills/governance); unsolved timing; variant explosion; unclear compliance boundary. Later records add safety∩cybersecurity requirement duplication ([W1-019](../W1_requirements_system.md#w1-019)) and unresolved fail-safe/fail-secure conflicts ([W1-020](../W1_requirements_system.md#w1-020)). **Detail:** §35.5 rows; full records in source file.
+
+### W2 — AUTOSAR Classic/Adaptive & Middleware (32; 20 row-listed in §35.6)
+
+**Scope:** Classic/Adaptive/Foundation; RTE/BSW/MCAL/OS; SOME/IP, DDS; hypervisors, ARXML. **Themes** ([W2_autosar_middleware.md](../W2_autosar_middleware.md)): Classic↔Adaptive mismatch; Adaptive immaturity ([W2-003](../W2_autosar_middleware.md#w2-003)), unsolved FFI ([W2-004](../W2_autosar_middleware.md#w2-004)); BSW lock-in ([W2-005](../W2_autosar_middleware.md#w2-005)); ARXML friction. Later records (W2-021…032): Foundation churn, CAN FD/FlexRay→TSN, NM, comms/diagnostic/memory/security stacks, ECUAL, containers, scheduling, separation leaks. **Detail:** §35.6 rows; full records in source file.
+
+### W3 — Testing & Validation (46; 38 row-listed in §35.7)
+
+**Scope:** MIL/SIL/PIL/HIL/vehicle V&V, ICE/EV/ADAS/ADS. **Themes** ([W3_testing_validation.md](../W3_testing_validation.md)): V&V dominant cost/schedule driver; invalid failures (scoped, §35.12); HIL scarcity vs SiL fidelity; nondeterminism; unprovable ADAS completeness; weak traceability; shift-left gap. Later records (W3-039…046): stress/boundary/negative testing, system-testing gap, diagnostic/network and adverse-weather perception validation. **Detail:** §35.7 rows; full records in source file.
+
+### W4 — Toolchain & Standards (35; 30 row-listed in §35.8)
+
+**Scope:** tool ecosystem + compliance regimes, dev→maintenance. **Themes** ([W4_toolchain_standards.md](../W4_toolchain_standards.md)): fragmentation/lossy exchange, no digital thread; config-tool lock-in under standard ARXML; manual compliance evidence outscaling value; HIL scarcity; generic CI/CD unsuited to embedded safety. Later records (W4-031…035) cover CAN/DoCAN/DoIP standards, UNECE R10 EMC, and CERT C/C++. **Detail:** §35.8 rows; full records in source file.
+
+### W5 — Human Skills & AI/Automation (29; 25 row-listed in §35.9)
+
+**Scope:** workforce limits lifecycle-wide, knowledge management, automation-vs-judgement-vs-authority. **Themes** ([W5_skills_ai.md](../W5_skills_ai.md)): structural shortage; silos/single-person expertise; communication gaps; AI blocked by confidentiality/IP, hallucination, datasets, certification. Later records (W5-026…029): semiconductor shortage, domain-knowledge gap, SDV collaboration breakdown, documentation debt. **Detail:** §35.9 rows; full records in source file.
+
+### W6 — Bootloader & Flash Programming (30; pointer-only)
+
+**Scope:** bootloader/flash gateway, dev→manufacturing/EOL: startup, secure boot, UDS flash, handover, production programming, validation. **Themes** ([W6_bootloader_flash.md](../W6_bootloader_flash.md)): all releases/OTA/builds depend on it; bootloader↔application contract; chain-of-trust/anti-rollback vs upgradability; power-transient reliability; fault-injection validation. **Detail:** full records in [W6_bootloader_flash.md](../W6_bootloader_flash.md) ([W6-001](../W6_bootloader_flash.md#w6-001)…[W6-030](../W6_bootloader_flash.md#w6-030)); G6's 45 view IDs restate them.
+
+### W7 — ASIL, Mixed Criticality & Multicore (30; pointer-only)
+
+**Scope:** ASIL A–D/QM for SWC design, multicore allocation, BSW/MCAL integration. **Themes** ([W7_asil_mixed_criticality_multicore.md](../W7_asil_mixed_criticality_multicore.md)): ASIL propagating into partitioning, granularity, mapping, BSW/MCAL, interference analysis, test/tool qualification; QM as interference obligation; rigour-vs-reuse, consolidation-vs-isolation, performance-vs-determinism tensions. **Detail:** full records in [W7_asil_mixed_criticality_multicore.md](../W7_asil_mixed_criticality_multicore.md) ([W7-001](../W7_asil_mixed_criticality_multicore.md#w7-001)…[W7-030](../W7_asil_mixed_criticality_multicore.md#w7-030)); G7-001…010 restate W7-001…010.
+
+### G1 — Semiconductor & Hardware (44; 35 row-listed in §35.1)
+
+**Scope:** silicon supply/qualification, chip/ECU architecture, MCAL/BSP, memory/power, validation hardware. **Themes** ([G1_semiconductor_hardware.md](../G1_semiconductor_hardware.md)): 15-yr vehicle vs <7-yr chip-life mismatch; AEC-Q burden; supply opacity/shortage legacy; HW/SW silos, MCAL/BSP coupling; memory wall; HIL hardware-gated. Wave-2 addendum (G1-036…044): EEPROM emulation, GPU/NPU, errata, LPDDR, traction power semiconductors, FPGA safety, PCN requalification, package/board faults presenting as software faults, managed NAND. **Detail:** §35.1 rows; full records in source file.
+
+### G2 — Vehicle Domains (39; 32 row-listed in §35.2)
+
+**Scope:** broad survey — ADAS, body, powertrain, chassis, EV, cockpit, networking, zonal/HPC. **Themes** ([G2_vehicle_domains.md](../G2_vehicle_domains.md)): physics-coupled control; fixed hardware vs software-defined ambition; ASIL-D gradient + mixed-criticality HPC modes; unbounded ADAS validation vs scarce HIL; integration surfacing interaction bugs; variants; zonal/HPC transition. Later records (G2-033…039): ADAS-vs-autonomous fallback, transmission/suspension, commercial/off-highway, 2/3-wheeler, aerospace reuse, digital key. **Detail:** §35.2 rows; full records in source file.
+
+### G3 — Cloud, Backend & Fleet (28; all row-listed in §35.3)
+
+**Scope:** fleet-scale cloud above the vehicle: OTA, data, latency, privacy/security, field monitoring. **Themes** ([G3_cloud_fleet.md](../G3_cloud_fleet.md)): OTA vs bandwidth/dead zones; data volume vs silos; cloud latency; egress/lock-in; consent/residency fragmentation; SUMS identity, rollback, safe-state at fleet scale. **Detail:** §35.3 rows (complete); full records in source file.
+
+### G4 — Energy & Thermal (32; all row-listed in §35.4)
+
+**Scope:** BMS, charging (ISO 15118/OCPP/regional), thermal, energy management, HV safety. **Themes** ([G4_energy_thermal.md](../G4_energy_thermal.md)): SoC/SoH uncertainty on small ASIL compute; safety-range-longevity tension; protocol fragmentation; variant-multiplied calibration. **Detail:** §35.4 rows (complete); full records in source file.
+
+### G5 — Vehicle Domain Deep-Dive (32; pointer-only)
+
+**Scope:** 8 domains × 4 records (architecture, safety/timing, update/data, lesson). **Themes** ([G5_domain_deep_dive.md](../G5_domain_deep_dive.md)): shared actuators/compute/networks: integration turns domain problems into vehicle problems; ASIL/W7 framing per domain. **Detail:** full records in [G5_domain_deep_dive.md](../G5_domain_deep_dive.md) ([G5-001](../G5_domain_deep_dive.md#g5-001)…[G5-032](../G5_domain_deep_dive.md#g5-032)); G9/G10/G11 are overlapping subset views — cite G5.
+
+### G8-new — Chip-level records (15; pointer-only)
+
+**Scope:** chip-level, no G1 duplicate (other nine G8 IDs are G1 views). **Themes** in [G8_semiconductor_chip.md](../G8_semiconductor_chip.md): ESD/latch-up ([G8-006](../G8_semiconductor_chip.md#g8-006)), clock skew ([G8-007](../G8_semiconductor_chip.md#g8-007)), PDN integrity for ASIL-D ([G8-008](../G8_semiconductor_chip.md#g8-008)), thermal hot-spots ([G8-009](../G8_semiconductor_chip.md#g8-009)), chip safety V&V ([G8-010](../G8_semiconductor_chip.md#g8-010)), DAC/ADC calibration ([G8-013](../G8_semiconductor_chip.md#g8-013)), memory-controller/ECC configuration ([G8-014](../G8_semiconductor_chip.md#g8-014)), power-sequencing/reset marginality ([G8-015](../G8_semiconductor_chip.md#g8-015)), JTAG/SWD security ([G8-016](../G8_semiconductor_chip.md#g8-016)), OTP yield ([G8-017](../G8_semiconductor_chip.md#g8-017)), PoP/3D-IC ([G8-018](../G8_semiconductor_chip.md#g8-018)), IP integration ([G8-019](../G8_semiconductor_chip.md#g8-019)), test vectors ([G8-022](../G8_semiconductor_chip.md#g8-022)), analog/mixed-signal test ([G8-023](../G8_semiconductor_chip.md#g8-023)), defect classification ([G8-024](../G8_semiconductor_chip.md#g8-024)). Unverified quantification is `TODO(author)`. **Detail:** source file only.
+
+---
+
+## 35.11 Cross-cutting themes (from KNOWLEDGE_INDEX)
 
 1. Requirements & architecture are coupled — incomplete requirements + no system-level architecture + no interface governance = integration as discovery (W1).
 2. Tool fragmentation is a root cause, not just symptom — ALM tools store artifacts but don't enforce semantic consistency; ARXML serialization not canonical (W1, W2, W4).
@@ -373,25 +488,49 @@ This chapter is the **master problem catalogue** for the entire research. Every 
 10. Talent shortage is structural — embedded, AUTOSAR, safety, cybersecurity, AI/ML, systems (W5).
 11. AI adoption blocked by confidentiality, IP, hallucination, certification gaps (W5, [W4-030](../W4_toolchain_standards.md#w4-030)).
 
+**Cross-workstream theme map — where each theme is explained.** Chapter 36 ([part6_ch36_root_cause_analysis.md](part6_ch36_root_cause_analysis.md)) explains *why* problems arise (root causes); Chapter 37 ([part6_ch37_cross_domain_dependency.md](part6_ch37_cross_domain_dependency.md)) explains *how* they propagate across workstreams. Record-level evidence stays in the source files (§35.10).
+
+| # | Theme | Workstreams / IDs | Ch. 36 (root cause) | Ch. 37 (propagation) |
+|---|---|---|---|---|
+| 1 | Requirements/architecture coupling; integration as discovery | W1 ([W1-001](../W1_requirements_system.md#w1-001), [W1-006](../W1_requirements_system.md#w1-006)); G2-032; G5 | Underspecification, unconnected abstraction levels | Requirements → architecture → implementation → late integration discovery |
+| 2 | Tool fragmentation; ARXML non-canonicity | W1-013; W2 ([W2-001](../W2_autosar_middleware.md#w2-001), [W2-015](../W2_autosar_middleware.md#w2-015)); W4 ([W4-001](../W4_toolchain_standards.md#w4-001)) | Lossy file exchange, vendor dialects | Config defect → generated code/RTE → integration/variant faults |
+| 3 | Compliance: genuine safety vs avoidable overhead | W1-014; W4; W7; G3-017 | Evidence burden outscaling safety value | Evidence demand → documentation load → capacity/change cost |
+| 4 | Timing, determinism, freedom from interference | W1-010, W1-018; W2 ([W2-004](../W2_autosar_middleware.md#w2-004)); W7; G5 | Analysis/platform guarantees lag multicore consolidation | Timing assumption → allocation → FFI failure on shared SoC |
+| 5 | Silicon lifecycle: obsolescence, qualification, supply | G1 ([G1-007](../G1_semiconductor_hardware.md#g1-007)…009); G8-new; W3 | 15-yr vehicle vs <7-yr chip life; fab concentration | EOL → redesign/requalification → BSP breakage → validation delay (Ch. 37 example) |
+| 6 | Mixed-criticality consolidation (zonal/HPC) | W2-009; W7; G1-016, G1-024; G2-019…022; G5 | Consolidation pressure vs isolation evidence | Shared compute/network → interference, contention across domains |
+| 7 | Validation scalability, coverage, flakiness | W3; G2-031; G4-031/032; W4 | Physical-test economics; simulation nondeterminism | Uncertain evidence → SOP risk; flaky results → ignored failures |
+| 8 | Update chain: bootloader → flash → OTA → fleet | W6; W2-010; G3 ([G3-001](../G3_cloud_fleet.md#g3-001), [G3-018](../G3_cloud_fleet.md#g3-018)); G4-023 | Contract/security/rollback gaps, vehicle+cloud | Bootloader defect → failed campaign → fleet heterogeneity, SUMS gaps |
+| 9 | Energy/thermal coupling | G4; G2-011…013, G2-025; G1 | Coupled electro-thermal limits; fragmented charging protocols | Charge/thermal limits → range, degradation, safety margins |
+| 10 | Skills, knowledge loss, collaboration | W5; W1-015; G1-034; G3-026; W5-029 | Structural shortage; silo/single-person knowledge | Expertise gaps → weak review/integration → late discovery (amplifies 1–9) |
+| 11 | ML/AI requirements, assurance, governance | W1-004; W3; W4-030; W5 ([W5-017](../W5_skills_ai.md#w5-017)…020, W5-025) | Classic RE/certification lacking data/ODD/monitor categories | Model/data change → requirement/safety-case invalidation → re-verification |
+
+Reading note: themes 1–4 are principally process-originated (Ch. 36), 5–9 propagation-prone (Ch. 37), 10–11 multipliers across both. This table routes; it does not re-analyse — causal argument lives in Chapters 36–37, evidence in the source records.
+
 ---
 
-## 35.11 Coverage and completeness notes
+## 35.12 Coverage, completeness and evidence limitations
 
+- **Scope (2026-12-15):** this chapter row-lists only the original 258 W1–W5 + G1–G4 records in §§35.1–35.9. It is **not** a row-by-row listing of the full catalogue: the other 247 distinct IDs — 154 standalone records (W6 30, W7 30, G5 32, 47 later W1–W5/G1–G4 records, 15 G8-new) and 93 view/restated IDs — are covered by the §35.0 pointer table and the §35.10 synthesis and are catalogued in their source files. See the editor note at the head of the chapter for the superseded totals and the reconciled counts (412 standalone + 93 view = 505 distinct IDs).
 - The catalogue is **not** a complete enumeration of every sub-issue; each problem record in the source reports contains contributing factors and unanswered questions that expand the scope.
 - Problem IDs are stable; new problems discovered in future research should be appended with new IDs rather than renumbering.
-- Cross-references in Part III (Chapters 14–22) group these IDs by theme; Part IV (Chapters 23–27) maps them to existing solutions; Part VII concludes.
-- **Evidence limitations:** no OEM-internal data; market/workforce statistics are estimates; see each source report's limitations section and DATA_VERIFY.md.
+- Cross-references in Part III (Chapters 14–22) group these IDs by theme; Part IV (Chapters 23–27) maps them to existing solutions; Part VI Chapters 36–37 analyse root causes and dependencies; Part VII concludes.
+- **Field completion is not evidence completion (stated honestly):** the audit of 2026-12-15 found **incomplete = 0** — all 397 W1–G5 standalone records now carry all 24 §11 fields. However, many inserted fields carry `TODO(author)` where quantification was absent (G8-new likewise). “Field present” = *structurally complete*, not *evidentially complete* — never cite TODO-marked quantification as evidence.
+- **Evidence limitations:** no OEM-internal data; statistics are estimates (source limitations + [DATA_VERIFY.md](../DATA_VERIFY.md)). Cited figures must carry their scope: “up to 91% invalid failures” = 4 projects, 1 company (ICSE-SEIP 2022), not industry-wide; CARLA flakiness is **31.3% (40/128)**, not 43.6%; “80% of integration issues ~6 months before SOP” / “SOP delays >2 years” are unverified; W1 MBSE “22%” is partially verified (2015 thesis, secondary); W4 “10–30% effort on data transformation” ([W4-001](../W4_toolchain_standards.md#w4-001)) is a labelled hypothesis; “>4 billion ECUs on RTA-CAR” (W2) is vendor-reported.
 
 ---
 
-## 35.12 Problem ID index for this chapter
+## 35.13 Problem ID index for this chapter
 
-All IDs listed in §§35.1–35.9: [G1-001](../G1_semiconductor_hardware.md#g1-001)…[G1-035](../G1_semiconductor_hardware.md#g1-035), [G2-001](../G2_vehicle_domains.md#g2-001)…[G2-032](../G2_vehicle_domains.md#g2-032), [G3-001](../G3_cloud_fleet.md#g3-001)…[G3-028](../G3_cloud_fleet.md#g3-028), [G4-001](../G4_energy_thermal.md#g4-001)…[G4-032](../G4_energy_thermal.md#g4-032), [W1-001](../W1_requirements_system.md#w1-001)…[W1-018](../W1_requirements_system.md#w1-018), [W2-001](../W2_autosar_middleware.md#w2-001)…[W2-020](../W2_autosar_middleware.md#w2-020), [W3-001](../W3_testing_validation.md#w3-001)…[W3-038](../W3_testing_validation.md#w3-038), [W4-001](../W4_toolchain_standards.md#w4-001)…[W4-030](../W4_toolchain_standards.md#w4-030), [W5-001](../W5_skills_ai.md#w5-001)…[W5-025](../W5_skills_ai.md#w5-025).
+All IDs row-listed in §§35.1–35.9 (original ranges): [G1-001](../G1_semiconductor_hardware.md#g1-001)…[G1-035](../G1_semiconductor_hardware.md#g1-035), [G2-001](../G2_vehicle_domains.md#g2-001)…[G2-032](../G2_vehicle_domains.md#g2-032), [G3-001](../G3_cloud_fleet.md#g3-001)…[G3-028](../G3_cloud_fleet.md#g3-028), [G4-001](../G4_energy_thermal.md#g4-001)…[G4-032](../G4_energy_thermal.md#g4-032), [W1-001](../W1_requirements_system.md#w1-001)…[W1-018](../W1_requirements_system.md#w1-018), [W2-001](../W2_autosar_middleware.md#w2-001)…[W2-020](../W2_autosar_middleware.md#w2-020), [W3-001](../W3_testing_validation.md#w3-001)…[W3-038](../W3_testing_validation.md#w3-038), [W4-001](../W4_toolchain_standards.md#w4-001)…[W4-030](../W4_toolchain_standards.md#w4-030), [W5-001](../W5_skills_ai.md#w5-001)…[W5-025](../W5_skills_ai.md#w5-025).
+
+Pointer-only standalone IDs (see §35.0 pointer table; catalogued in source files, not row-listed here): [W6-001](../W6_bootloader_flash.md#w6-001)…[W6-011](../W6_bootloader_flash.md#w6-011)…[W6-030](../W6_bootloader_flash.md#w6-030), [W7-001](../W7_asil_mixed_criticality_multicore.md#w7-001)…[W7-030](../W7_asil_mixed_criticality_multicore.md#w7-030), [G5-001](../G5_domain_deep_dive.md#g5-001)…[G5-032](../G5_domain_deep_dive.md#g5-032), [W1-019](../W1_requirements_system.md#w1-019)…[W1-020](../W1_requirements_system.md#w1-020), [W2-021](../W2_autosar_middleware.md#w2-021)…[W2-032](../W2_autosar_middleware.md#w2-032), [W3-039](../W3_testing_validation.md#w3-039)…[W3-046](../W3_testing_validation.md#w3-046), [W4-031](../W4_toolchain_standards.md#w4-031)…[W4-035](../W4_toolchain_standards.md#w4-035), [W5-026](../W5_skills_ai.md#w5-026)…[W5-029](../W5_skills_ai.md#w5-029), [G1-036](../G1_semiconductor_hardware.md#g1-036)…[G1-044](../G1_semiconductor_hardware.md#g1-044), [G2-033](../G2_vehicle_domains.md#g2-033)…[G2-039](../G2_vehicle_domains.md#g2-039), and the fifteen G8-new records [G8-006](../G8_semiconductor_chip.md#g8-006), [G8-007](../G8_semiconductor_chip.md#g8-007), [G8-008](../G8_semiconductor_chip.md#g8-008), [G8-009](../G8_semiconductor_chip.md#g8-009), [G8-010](../G8_semiconductor_chip.md#g8-010), [G8-013](../G8_semiconductor_chip.md#g8-013), [G8-014](../G8_semiconductor_chip.md#g8-014), [G8-015](../G8_semiconductor_chip.md#g8-015), [G8-016](../G8_semiconductor_chip.md#g8-016), [G8-017](../G8_semiconductor_chip.md#g8-017), [G8-018](../G8_semiconductor_chip.md#g8-018), [G8-019](../G8_semiconductor_chip.md#g8-019), [G8-022](../G8_semiconductor_chip.md#g8-022), [G8-023](../G8_semiconductor_chip.md#g8-023), [G8-024](../G8_semiconductor_chip.md#g8-024).
+
+View/restated IDs (canonical evidence in the linked standalone records; see §35.0 scope box): [G6-001](../G6_cdi_bootloader.md#g6-001)…[G6-045](../G6_cdi_bootloader.md#g6-045) (→ W6), [G7-001](../G7_asil_mixed_criticality.md#g7-001)…[G7-010](../G7_asil_mixed_criticality.md#g7-010) (→ W7), [G8-001](../G8_semiconductor_chip.md#g8-001), [G8-002](../G8_semiconductor_chip.md#g8-002), [G8-003](../G8_semiconductor_chip.md#g8-003), [G8-004](../G8_semiconductor_chip.md#g8-004), [G8-005](../G8_semiconductor_chip.md#g8-005), [G8-011](../G8_semiconductor_chip.md#g8-011), [G8-012](../G8_semiconductor_chip.md#g8-012), [G8-020](../G8_semiconductor_chip.md#g8-020), [G8-021](../G8_semiconductor_chip.md#g8-021) (→ G1), [G9-001](../G9_domain_views.md#g9-001)…[G9-006](../G9_domain_views.md#g9-006) (→ G5), [G10-001](../G10_domain_views.md#g10-001)…[G10-015](../G10_domain_views.md#g10-015) (→ G5), [G11-001](../G11_domain_views.md#g11-001)…[G11-008](../G11_domain_views.md#g11-008) (→ G5).
 
 ---
 
 *End of Chapter 35.*
 
 ---
-See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md)
+See also: [Chapter 36 — Root-Cause Analysis](part6_ch36_root_cause_analysis.md) | [Chapter 37 — Cross-Domain Dependency Mapping](part6_ch37_cross_domain_dependency.md) | [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md)
 

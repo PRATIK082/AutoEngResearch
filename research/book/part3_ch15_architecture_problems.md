@@ -1,3 +1,16 @@
+---
+id: part3_ch15_architecture_problems
+title: "Part III — Chapter 15: Architecture Problems"
+type: concept
+summary: "Architecture problems are the structural problems of how automotive software is organised: layered stacks, Classic vs Adaptive, zonal/centralised computing, mixed-criticality consolidation, middleware."
+layer: adaptive-platform
+tags: [architecture/mixed-criticality, architecture/zonal, autosar/adaptive]
+platform: [AUTOSAR Classic, AUTOSAR Adaptive]
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part III — Chapter 15: Architecture Problems
 
 **Book:** *The State of Automotive Software Engineering*

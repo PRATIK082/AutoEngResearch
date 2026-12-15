@@ -1,3 +1,16 @@
+---
+id: QUALITY_REVIEW
+title: "Quality Review — AutoEngResearch (Phase 5.4)"
+type: report
+summary: "1. Evidence-tier column — add explicit Scout/Verify/Auditor tier to workstream records (cross-cutting; applies to W1–W6). 2. Schema harmonisation — unify field names."
+layer: process-tooling
+tags: [documentation, safety/iso26262, process/toolchain]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Quality Review — AutoEngResearch (Phase 5.4)
 
 **Purpose:** Final review against the quality rules tracked in TASK_COVERAGE.md §16 (workstream coverage, evidence discipline, cross-references, link integrity, schema consistency, book/artefact integration).
@@ -149,3 +162,13 @@ This is a dated addendum; the review sections above are left unchanged as histor
 - The standalone G6–G11 research files cited in §5.4 are not present in the current repository tree. The surviving G6–G11 listing is in `KNOWLEDGE_INDEX.md` (G6 45 records, G7 10, G8 24, G9 6, G10 15, G11 8).
 - The G6–G11 scope lines in `part2_ch7`, `part2_ch8`, `part3_ch15`, `part3_ch16` and `part3_ch22` have been corrected to link to the `KNOWLEDGE_INDEX.md` record anchors and to state that no standalone G6–G11 source files are present. `TASK_COVERAGE.md` was updated the same way.
 - Labels for G9–G11 in earlier documents do not match the `KNOWLEDGE_INDEX.md` domain lines (see `TASK_COVERAGE.md` note, 2026-12-14); reconciliation is pending owner review.
+
+## Addendum (2026-12-14) — record totals correction
+
+This is a dated addendum; the review sections above are left unchanged as historical records.
+
+- The historical total "289 problem records" (this file, §5.4; also `KNOWLEDGE_INDEX.md` header) is arithmetically inconsistent with its own listed components: 18+20+38+30+25+30+30+32+45+10+24+6+15+8 = 331, a difference of 42.
+- The same error underlies the historical "66 new G6–G11 rows": the G6–G11 components (45+10+24+6+15+8) sum to 108.
+- The 289/331 figure excludes G1–G4 (127 standalone records). Distinct problem-record IDs present in the corpus = 350 standalone records + 108 index-only G6–G11 records = 458.
+- The §5.4 range ending "G11-018" does not exist: the G11 range ends at G11-008.
+- The §5.4 PASS verdicts describe the `research/cdd-cdi-training` tree at the time of that review, not the current tree (see the addendum above on G6–G11 source-file availability).

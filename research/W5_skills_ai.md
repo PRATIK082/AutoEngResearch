@@ -1,3 +1,16 @@
+---
+id: W5_skills_ai
+title: "W5 — Human Skills/Knowledge Gaps and AI/Automation"
+type: report
+summary: "This report isolates workstream W5. It covers:"
+layer: process-tooling
+tags: [process/skills, ai/automation, ai/agentic, safety/iso26262]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # W5 — Human Skills/Knowledge Gaps and AI/Automation
 
 **Workstream:** W5 (Human skills/knowledge gaps and AI/automation)
@@ -110,7 +123,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Contributing factors:** ASIL scaling with E/E content; AI/ML non-determinism complicating safety case (S12).
 - **Technical limitations:** ISO 26262 does not natively cover ML lifecycle (S13).
 - **Human skill limitations:** Safety process knowledge more available than analytical/implementation depth (S8).
-- **Tool limitations:** Safety toolchains (LDRA, QAC, etc.) require expert operation.
+- **Tool limitations:** Safety toolchains (Tier-2, QAC, etc.) require expert operation.
 - **Process limitations:** Late-stage safety effort expensive and incomplete (S8).
 - **Frequency/severity:** Chronic for ASIL C/D programs.
 - **Time/cost impact:** Safety case delays; rework; certification risk (qualitative).
@@ -169,7 +182,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Frequency/severity:** Acute globally (S7).
 - **Time/cost impact:** Program delays; compensation inflation.
 - **Downstream effects:** ADAS/AD feature delays; safety risk.
-- **Existing solutions:** Partnerships (Google Gemini, Nvidia Drive Thor) (S7); global sourcing.
+- **Existing solutions:** Partnerships (Tier-2 Gemini, Nvidia Drive Thor) (S7); global sourcing.
 - **Why insufficient:** Partnerships do not build internal capability; global sourcing hits compensation wall.
 - **Potential improvements:** Internal ML safety training; safety-aware MLOps.
 - **Automation feasibility:** Low for model safety; medium for data pipelines.
@@ -268,7 +281,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Description:** Shortage of HIL/SIL/MIL, scenario-based ADAS validation, fault injection, safety/cybersecurity testing expertise (Task.md §5).
 - **Actual scenario:** ADAS scenario coverage gaps because test engineers lack scenario-generation and HIL automation skills; edge cases missed (Task.md).
 - **Who experiences:** OEMs, Tier-1s, test service providers.
-- **Root cause:** Validation is highly specialized; toolchains (dSPACE, Vector) vendor-specific; safety/cyber testing requires domain expertise.
+- **Root cause:** Validation is highly specialized; toolchains (Tier-2, Tier-2) vendor-specific; safety/cyber testing requires domain expertise.
 - **Contributing factors:** Exploding scenario space for ADAS/AD.
 - **Technical limitations:** Simulation fidelity limits; HIL availability.
 - **Human skill limitations:** Test strategy, coverage analysis, evidence generation (S8).
@@ -319,8 +332,8 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 
 - **Domain:** Human skills / Toolchain
 - **Lifecycle stage:** All
-- **Description:** Engineers lack proficiency in specific commercial tools (Vector, dSPACE, ETAS, EB, MATLAB/Simulink, DOORS, etc.); vendor-specific knowledge not portable (Task.md §5, §6).
-- **Actual scenario:** New hire needs 6–12 months to become productive in a site's specific toolchain; onboarding cost high (inferred).
+- **Description:** Engineers lack proficiency in specific commercial tools (Tier-2, Tier-2, Tier-2, EB, MATLAB/Simulink, DOORS, etc.); vendor-specific knowledge not portable (Task.md §5, §6).
+- **Actual scenario:** New hire needs 6–12 months (hypothesis - inferred, no primary data) to become productive in a site's specific toolchain; onboarding cost high (inferred).
 - **Who experiences:** All engineering organizations.
 - **Root cause:** Fragmented tool landscape; proprietary formats; vendor lock-in (Task.md §4).
 - **Contributing factors:** Licensing constraints; legacy tool dependencies.
@@ -356,7 +369,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Tool limitations:** PLM/requirements tools store artifacts but not rationale.
 - **Process limitations:** No knowledge-capture process; weak onboarding.
 - **Frequency/severity:** Chronic; turnover high (S2).
-- **Time/cost impact:** Knowledge-loss costs; replacement cost 16–213% of annual salary by role (S11 secondary); up to 40% training-time reduction possible with AI capture (S11).
+- **Time/cost impact:** Knowledge-loss costs; replacement cost 16–213% of annual salary by role (S11 secondary; unverified - see DATA_VERIFY.md); up to 40% training-time reduction possible with AI capture (S11; unverified - see DATA_VERIFY.md).
 - **Downstream effects:** Repeated mistakes, quality risk, safety evidence gaps.
 - **Existing solutions:** Documentation, mentorship, wikis, AI knowledge capture (S11).
 - **Why insufficient:** Documentation lags; mentorship depends on availability.
@@ -374,7 +387,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Domain:** Human skills / Training
 - **Lifecycle stage:** All
 - **Description:** Long onboarding (months to years) to reach productivity in automotive embedded/safety/toolchain; training cost high (Task.md §5, §8).
-- **Actual scenario:** A new graduate needs 12–24 months to independently own an ASIL B software component; program capacity constrained (inferred from S1, S8).
+- **Actual scenario:** A new graduate needs 12–24 months (hypothesis - inferred, no primary data) to independently own an ASIL B software component; program capacity constrained (inferred from S1, S8).
 - **Who experiences:** All organizations.
 - **Root cause:** Steep learning curve combining embedded, AUTOSAR, safety, tools, domain; limited university preparation (S1, S8).
 - **Contributing factors:** Aging workforce; retirement cliff.
@@ -387,7 +400,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Downstream effects:** Capacity constraints, program delays.
 - **Existing solutions:** Bootcamps, ed-tech partnerships, internal mobility, AI-assisted tools (S1).
 - **Why insufficient:** Bootcamps rarely reach safety-critical depth.
-- **Potential improvements:** Structured apprenticeships; AI-assisted onboarding (S11 claims up to 40% training-time reduction).
+- **Potential improvements:** Structured apprenticeships; AI-assisted onboarding (S11 claims up to 40% training-time reduction; unverified - see DATA_VERIFY.md).
 - **Automation feasibility:** Medium.
 - **AI applicability:** Medium-High.
 - **Human approval:** Low.
@@ -427,7 +440,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 
 - **Domain:** Human skills / Compensation & retention
 - **Lifecycle stage:** All
-- **Description:** Traditional OEMs pay automotive software engineers ~$100K–$158K (median ~$125K), below tech-native EV rivals; Big Three cut 20,000+ salaried roles while posting 2,000+ open roles (nearly 400 AI-specific) — a skills swap; manufacturing employment fell 16,200 YoY (S7, S10).
+- **Description:** Traditional OEMs pay automotive software engineers ~$100K–$158K (median ~$125K), below tech-native EV rivals; Big Three cut 20,000+ salaried roles while posting 2,000+ open roles (nearly 400 AI-specific) — a skills swap; manufacturing employment corrected per DATA_VERIFY.md: BLS projects +16,200 openings 2024-34, not a YoY fall (S7, S10).
 - **Actual scenario:** An OEM loses a senior ADAS engineer to a tech rival for 30–50% pay increase; program slips; replacement takes months (S7).
 - **Who experiences:** Traditional OEMs, Tier-1s.
 - **Root cause:** Legacy cost structures and pay bands; industry transformation (EV/SDV) requires software skills priced by tech market (S7).
@@ -697,7 +710,7 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 
 - **Domain:** AI/automation / Governance
 - **Lifecycle stage:** All
-- **Description:** No established governance for AI use in safety-critical engineering: which tasks may use AI, required verification, approval gates, IP handling, audit trails (S9, S20).
+- **Description:** No established governance for AI use in safety-critical engineering: which tasks may use AI, required verification, approval gates, IP handling, audit trails (S9, S20) (S20 not in evidence base - TODO(author)).
 - **Actual scenario:** Different teams use GenAI inconsistently; no audit trail; auditor cannot verify AI-assisted artifacts (S9).
 - **Who experiences:** OEMs, assessors, safety managers.
 - **Root cause:** AI adoption outpacing process definition; standards silent (S9).
@@ -718,6 +731,114 @@ Evidence tiers: published statistics are cited with source; practitioner observa
 - **Evidence:** S9.
 - **Confidence:** Medium.
 - **Unanswered:** Industry consensus on AI in safety-critical engineering.
+
+<a id="w5-026" name="w5-026"></a>
+### W5-026 — Semiconductor expertise shortage
+
+- **Domain:** Human skills / Semiconductor workforce (Tier-1 semiconductor firms)
+- **Lifecycle stage:** All (semiconductor design, manufacturing, test; dependent vehicle ECU/platform programmes)
+- **Description:** US semiconductor industry workforce is projected to grow by nearly 115,000 jobs by 2030 (from ~345,000 to ~460,000), of which roughly 67,000 risk going unfilled at current degree-completion rates (58% of projected new jobs; ~80% of projected new technical jobs). Scope is the **US semiconductor industry direct workforce** modelled for technicians, engineers and computer scientists, with economy-wide US context also estimated in the same report (3.85 million additional technical jobs economy-wide by 2030, of which 1.4 million at risk). These figures are **not automotive-specific and must not be transferred directly to automotive** OEM/Tier-1 vehicle programmes; no automotive share is stated in the source. See [G1-034](G1_semiconductor_hardware.md#g1-034), [W5-001](W5_skills_ai.md#w5-001), [W5-010](W5_skills_ai.md#w5-010).
+- **Actual scenario:** A Tier-1 semiconductor firm cannot staff device, SoC/MCU design, process or test engineers needed for an automotive-grade programme on schedule; dependent OEM/Tier-1 ECU work is exposed to late or constrained silicon (illustrative scenario; automotive impact not quantified by the source).
+- **Who experiences:** Tier-1 semiconductor firms (ECU/HW companies); OEMs and Tier-1s dependent on their silicon; automotive HW/SW teams needing silicon expertise ([W5-003](W5_skills_ai.md#w5-003), [W5-010](W5_skills_ai.md#w5-010)).
+- **Root cause:** Degree completions in relevant technician/engineering/computer-science fields lag projected demand, and the same technical pool is competed for across the wider US economy; the report frames the gap as economy-wide as well as semiconductor-specific.
+- **Contributing factors:** Expected US capacity/R&D expansion raising demand through 2030; replacement hiring for exits/transfers on top of growth jobs; departures of international advanced-degree graduates noted in the report; technician roles typically requiring certificates/two-year degrees and engineering roles bachelor’s to PhD level.
+- **Technical limitations:** Specialised design, process, manufacturing-equipment and test knowledge; safety/security-relevant silicon cannot be treated as generic software labour.
+- **Human skill limitations:** Shortage projected across technicians (~39% of the 67,000 gap in the executive summary breakdown), engineers and computer scientists, including master’s/PhD engineers; cross-domain HW/SW fluency remains scarce ([W5-010](W5_skills_ai.md#w5-010)).
+- **Tool limitations:** Design/verification tooling workflows (including the design-software segment counted in the report’s design workforce) still require expert operators; tools do not remove the specialist shortage.
+- **Process limitations:** Education-to-industry pipeline, retention of international graduates, and regional technician pipelines identified by the report as constraints.
+- **Frequency/severity:** Projected structural gap to 2030 for the US semiconductor industry (modelled forecast, mid-growth scenario in the report); severity for automotive programmes unquantified.
+- **Time/cost impact:** No automotive-specific time/cost figure is given in the source and none is transferred here; risk is delayed design capacity and hiring competition (qualitative for automotive).
+- **Downstream effects:** Constrained semiconductor design/manufacturing capacity can propagate to vehicle computing platforms, ECU availability and SDV schedules ([G1-034](G1_semiconductor_hardware.md#g1-034), [W5-024](W5_skills_ai.md#w5-024)) — direction of risk only, not a quantified automotive effect.
+- **Existing solutions:** Report recommendations: strengthen regional partnerships/programmes for skilled technicians; grow domestic STEM pipeline for engineers/computer scientists; retain and attract international advanced-degree students.
+- **Why insufficient:** Pipeline measures take years to produce experienced specialists; competition for the same pool is economy-wide, not only within automotive.
+- **Potential improvements:** Long-horizon apprenticeships and university/industry co-designed curricula for device, process, test and embedded HW/SW roles (proposal; effectiveness for automotive not evidenced by the source) ([W5-022](W5_skills_ai.md#w5-022)).
+- **Automation feasibility:** Low for tacit process/test judgement; Medium for routine design/verification tasks (assessment, not a source claim).
+- **AI applicability:** Medium experimental for design assistance/optimisation; no source evidence that AI closes the projected workforce gap, and safety-relevant outputs still need verification.
+- **Human approval:** Required for safety- and security-relevant silicon design decisions and release.
+- **Evidence:** Industry-association-commissioned economics-consultancy report, “Chipping Away: Assessing and Addressing the Labor Market Gap Facing the U.S. Semiconductor Industry”, July 2023; press release 2023-07-25; accessed 2026-12-14. Report PDF: https://www.semiconductors.org/wp-content/uploads/2023/07/SIA_July2023_ChippingAway_website.pdf Press release: https://www.semiconductors.org/america-faces-significant-shortage-of-tech-workers-in-semiconductor-industry-and-throughout-u-s-economy/ Cross-links: [G1-034](G1_semiconductor_hardware.md#g1-034), [W5-001](W5_skills_ai.md#w5-001), [W5-003](W5_skills_ai.md#w5-003), [W5-010](W5_skills_ai.md#w5-010).
+- **Confidence:** Medium-High for the modelled US semiconductor-industry projection as published; Low for any automotive-specific transfer (explicitly not made).
+- **Unanswered:** Automotive-specific semiconductor talent gap by occupation/region; EU/Asia equivalents; how much of the US gap affects automotive-grade MCU/SoC design, process and test roles.
+
+<a id="w5-027" name="w5-027"></a>
+### W5-027 — Domain-specific vehicle engineering knowledge gap
+
+- **Domain:** Human skills / Domain knowledge (vehicle software, data, architecture, platforms)
+- **Lifecycle stage:** All (strategy/sourcing, architecture, development, integration)
+- **Description:** German automotive interviewees describe a “knowledge deficit” after years of outsourcing IT/software: deficits in software development, data analytics, software architecture, cybersecurity/IT governance, sourcing management, and cloud/platforms/ecosystems. Dependency is described as a knowledge monopoly held outside the company, tying OEMs to partners/suppliers. **Scope:** Felser & Wynn 2023, 19 semi-structured interviews in 2021 with middle/top technology decision-makers from German-industry OEMs, suppliers and IT consultancies (Tier-2 consultancies); authors caution against generalising beyond Germany. A frequently quoted “10%” figure is a **single interviewee’s claim** (P16: OEM manufacturers write “perhaps only 10% of the necessary code”) — it is **not a measured industry share**. Li et al. 2021 is a US manufacturing-wide job-posting/profile gap analysis (2017–2020 data) and is **non-automotive**: its domain-knowledge gaps (e.g. big data/machine learning for data-science jobs; algorithms/embedded software/machine learning in the sensor cluster) are flagged here as **non-automotive transfer only**, not vehicle-engineering evidence. See [W5-001](W5_skills_ai.md#w5-001), [W5-006](W5_skills_ai.md#w5-006), [W5-010](W5_skills_ai.md#w5-010), [W5-024](W5_skills_ai.md#w5-024).
+- **Actual scenario:** An OEM seeks to own the car operating system, service-oriented architecture and data platforms for an SDV programme, but lacks in-house software architecture, AI/data and platform expertise; Tier-1/supplier and external-partner dependency persists and integration/sourcing decisions cannot be judged confidently in-house (illustrative synthesis of interview themes).
+- **Who experiences:** OEMs (especially those reversing historic IT outsourcing), Tier-1s, and Tier-2 engineering/IT service providers; systems, software and data teams ([W5-014](W5_skills_ai.md#w5-014)).
+- **Root cause:** Long-term outsourcing of IT/software left a thin residual in-house base, so new digital competencies have little foundation to build on; historic sourcing models emphasised cost/price over capability and partnership.
+- **Contributing factors:** CASE/digital megatrends raising demand for AI, cloud, data science and cybersecurity; scaling from many distributed control units/software from many suppliers to centralised, platform-based architectures; education/curriculum lag ([W5-022](W5_skills_ai.md#w5-022)).
+- **Technical limitations:** Integral software/vehicle architecture, platform and ecosystem design; cross-domain data flows across in-vehicle, mobile and cloud.
+- **Human skill limitations:** Domain-specific vehicle knowledge combined with modern software/data/architecture expertise; interviewees report such combined profiles are missing, not merely generic coding capacity ([W5-001](W5_skills_ai.md#w5-001), [W5-006](W5_skills_ai.md#w5-006)).
+- **Tool limitations:** Platforms/toolchains assume architecture and API competence that is itself scarce; vendor/platform choices lock in knowledge needs.
+- **Process limitations:** Sourcing-management and partnering competencies lag the technology shift; OEM–Tier-1 knowledge exchange is uneven ([W5-014](W5_skills_ai.md#w5-014)).
+- **Frequency/severity:** Chronic in the studied German context (2021 interviews, published 2023); prevalence elsewhere not established by these sources.
+- **Time/cost impact:** No automotive programme cost is quantified by Felser & Wynn; Li et al. measure posting-vs-profile frequency gaps in US manufacturing, **not** automotive cost, delay or hiring outcomes, and note postings do not equal hires.
+- **Downstream effects:** Supplier dependency, weak make-vs-buy judgement, architecture fragmentation and slower SDV platform reuse (systems-engineering risk; see [W5-024](W5_skills_ai.md#w5-024), [W5-028](W5_skills_ai.md#w5-028)).
+- **Existing solutions:** Interviewees report in-house retraining/recruitment, OEM–Tier-1 knowledge exchange/shared development platforms, and partnerships with external technology companies.
+- **Why insufficient:** Building core software/architecture capability takes years; partnerships can recreate dependency if in-house knowledge is not rebuilt; sourcing resets are difficult ([W5-012](W5_skills_ai.md#w5-012), [W5-013](W5_skills_ai.md#w5-013)).
+- **Potential improvements:** Competency matrices for vehicle-domain + software/data/architecture roles; structured OEM–Tier-1 co-development with explicit knowledge-transfer goals; targeted upskilling tied to platform programmes (proposals consistent with interview themes, not proven interventions).
+- **Automation feasibility:** Low for architecture/domain judgement; Medium for routine coding/data tasks (assessment).
+- **AI applicability:** Medium for assistance (code, data, documentation) but cannot substitute for missing domain/architecture knowledge; outputs require domain-expert verification ([W5-006](W5_skills_ai.md#w5-006)).
+- **Human approval:** Required for architecture, sourcing and safety-relevant domain decisions.
+- **Evidence:** Felser & Wynn (2023), “Managing the Knowledge Deficit in the German Automotive Industry”, *Knowledge* 3(2), published 2023-04-11; n=19 interviews (2021), German OEM/supplier/Tier-2 consultancy managers; accessed 2026-12-14. https://www.mdpi.com/2673-9585/3/2/13 https://doi.org/10.3390/knowledge3020013 Li et al. (2021), “Data science skills and domain knowledge requirements in the manufacturing industry: A gap analysis”, *Journal of Manufacturing Systems* 60:692–706, July 2021; US manufacturing job-posting/profile data 2017–2020 — **non-automotive transfer flagged**; accessed 2026-12-14. https://doi.org/10.1016/j.jmsy.2021.07.007 Cross-links: [W5-001](W5_skills_ai.md#w5-001), [W5-006](W5_skills_ai.md#w5-006), [W5-010](W5_skills_ai.md#w5-010), [W5-012](W5_skills_ai.md#w5-012), [W5-014](W5_skills_ai.md#w5-014), [W5-022](W5_skills_ai.md#w5-022), [W5-024](W5_skills_ai.md#w5-024).
+- **Confidence:** Medium for the German qualitative finding (n=19 managers, single-country case; authors caution on generalisation); Low for Li et al. as automotive evidence (transfer hypothesis only).
+- **Unanswered:** Quantified vehicle-specific domain-knowledge gap (posting/profile or assessed-competency basis outside manufacturing-wide data); whether the German outsourcing legacy applies in other regions; validated effect of OEM–Tier-1 knowledge exchange on capability.
+
+<a id="w5-028" name="w5-028"></a>
+### W5-028 — OEM/Tier-1/semiconductor collaboration breakdown in SDV programmes
+
+- **Domain:** Human skills / Collaboration across OEM–Tier-1–Tier-1 (semiconductor) boundaries
+- **Lifecycle stage:** Architecture, sourcing, platform/software development, integration, delivery
+- **Description:** Multiple non-peer-reviewed and panel/vendor sources converge on misalignment rather than a single measured “breakdown” rate: (1) a Tier-2 consultancy survey article (2024-11-14) reports suppliers fall shortest in **seven areas OEMs rank most important** of 11 capabilities — continuously updating solutions; software enabling OEM differentiation; high-performing tech (e.g. AI processing); cost-efficient solutions; plug-and-play solutions with limited/no integration; highly customisable software; and software compatible across vehicle models/architectures. **Survey label:** global SDV executive/expert panel (Americas/Europe/Asia; supplier, tech-player, OEM and integrator representatives); total panel n is not stated in the accessed article, with more than 100 executives/experts interviewed separately. (2) A COVESA SDV USA 2024 panel report (2024-09-25; Ann Arbor panel of OEM, Tier-1 and Tier-1 semiconductor representatives, COVESA named as alliance) stresses standardised data formats/APIs so parties do not reinvent the wheel, shifting make-vs-buy (OEMs focus ownership on differentiating applications, not commodity enablers), semiconductor firms building software/systems expertise and offering reference/pre-integrated environments, and clean-sheet vs evolutionary architecture trade-offs. (3) A Tier-1 vendor software-factory white paper (**labelled vendor document**, not an independent survey) argues unconnected contributor pipelines/environments create integration bottlenecks across the semiconductor-to-vehicle chain and proposes interconnected CI/CT/CD, standard artefact interfaces and traceability across organisational boundaries for OEM/Tier-1 engineers. (4) A Tier-2 consultancy nexus article (2026-11-12, **consultancy perspective, not a survey; no survey n**) argues OEMs are taking a direct role in semiconductor/architecture decisions previously dominated by Tier-1s, classic Tier-1 coverage is insufficient for architecture-critical chip decisions, earlier OEM engagement/roadmap alignment before platform lock-in is needed, and OEM–semiconductor relationships must become strategic (shared roadmaps, co-design, demand visibility) rather than purely transactional. See [W5-014](W5_skills_ai.md#w5-014), [W5-010](W5_skills_ai.md#w5-010), [W5-024](W5_skills_ai.md#w5-024).
+- **Actual scenario:** An OEM defines a centralised SDV platform, a Tier-1 supplies middleware/integration, and a Tier-1 semiconductor firm supplies compute silicon/software; each optimises locally, interfaces/data formats differ, software updates and cross-model compatibility are negotiated late, and architecture-critical silicon choices are locked before joint OEM–semiconductor alignment (illustrative synthesis; no single source case is claimed).
+- **Who experiences:** OEMs, Tier-1s, Tier-1 semiconductor firms (ECU/HW companies), and Tier-2 software/tool/integration partners ([W5-014](W5_skills_ai.md#w5-014)).
+- **Root cause:** Shifting value-chain roles in SDVs (OEMs moving down the stack, Tier-2/tech entrants moving in, semiconductor firms moving into software/systems) outpace agreed interfaces, responsibilities and collaboration models; traditional tiered, transactional supply relationships fit platform software poorly.
+- **Contributing factors:** Lack of standardised data formats/APIs and shared artefacts; disconnected CI/CD and validation environments across organisations; late architecture/chip lock-in; differing priorities for customisation vs plug-and-play/cost (survey above); IP/confidentiality boundaries on shared pipelines ([W5-006](W5_skills_ai.md#w5-006)).
+- **Technical limitations:** Cross-ECU/domain integration, variant/configuration management, continuous update/OTA safety and security, and hardware/software co-design across organisational boundaries ([W5-010](W5_skills_ai.md#w5-010)).
+- **Human skill limitations:** Cross-domain fluency and partnering/sourcing competence at OEM–Tier-1–semiconductor interfaces; architecture and make-vs-buy judgement ([W5-001](W5_skills_ai.md#w5-001), [W5-024](W5_skills_ai.md#w5-024)).
+- **Tool limitations:** Fragmented toolchains, non-interconnected pipelines, and inconsistent artefact/traceability standards between contributors.
+- **Process limitations:** No single end-to-end governance for joint architecture, interface, release and change decisions across the three roles; roadmap/demand sharing often transactional rather than strategic.
+- **Frequency/severity:** Recurring theme across 2024–2026 consultancy, panel and vendor sources; **no independent frequency or failure rate for SDV programmes is given** in these sources.
+- **Time/cost impact:** Integration friction, rework and delayed delivery are described qualitatively by the vendor/panel sources; the Tier-2 consultancy survey reports capability gaps (exhibit-based) without a programme-level cost in the accessed text. No figure is transferred here.
+- **Downstream effects:** Late integration failures, reduced software reuse across models/architectures, update incompatibility, and architecture lock-in that is hard to reverse (integration risk via [W5-014](W5_skills_ai.md#w5-014)).
+- **Existing solutions:** Standardisation/alliance work (COVESA, including Vehicle Signal Specification cited by the panel); reference designs/pre-integrated software environments from semiconductor Tier-1s; end-to-end software-factory CI/CT/CD with standard artefact interfaces and cross-boundary traceability (vendor-proposed); ecosystem/platform/integrated-solution/specialist collaboration models (consultancy-proposed).
+- **Why insufficient:** Standards adoption is uneven; vendor factories/interconnected pipelines require counterpart investment, IP/privacy handling and governance; consultancy archetypes describe options/trade-offs, not proven outcomes; direct OEM–semiconductor engagement can bypass/conflict with Tier-1 roles if not governed.
+- **Potential improvements:** Joint OEM–Tier-1–semiconductor architecture/interface governance before lock-in; shared data/API standards and measurable plug-in/update compatibility criteria; interconnected but IP-protected pipelines with bidirectional defect feedback; strategic roadmap/demand-sharing agreements (proposals from the labelled sources above).
+- **Automation feasibility:** Medium-High for pipeline/artefact interchange and regression automation once interfaces are agreed; Low for trust, sourcing and architecture decisions.
+- **AI applicability:** Medium for forecasting, triage, change-impact and integration assistance (consultancy/vendor claims); not evidenced as resolving role/interface misalignment, and safety/security evidence still needs human review.
+- **Human approval:** Required for architecture lock-in, make-vs-buy, sourcing/contractual commitments and release decisions.
+- **Evidence:** Tier-2 consultancy survey article, 2024-11-14 (global panel; n not stated in accessed article; >100 separate interviews); accessed 2026-12-14. https://www.bcg.com/publications/2024/auto-software-revs-up-suppliers-switch-gears COVESA SDV USA 2024 panel report, 2024-09-25, SDV USA 2024, Ann Arbor; accessed 2026-12-14. https://covesa.global/software-defined-vehicles-the-hype-and-the-hurdles/ Tier-1 vendor (semiconductor firm) software-factory white paper, “From Code to Road: Building an End-to-End Software Factory for Software-Defined Vehicles”, ©2026 REV1 (exact publication month/day not stated in accessed copy — TODO(author)); **vendor document labelled**; accessed 2026-12-14. https://www.nxp.com/docs/en/white-paper/FROM-CODE-TO-ROAD-SDV-SOFTWARE-FACTORY.pdf Tier-2 consultancy semiconductor–auto nexus article, 2026-11-12 (**consultancy perspective, not a survey**); accessed 2026-12-14. https://www.alixpartners.com/insights/102n5w9/navigating-the-semiconductor-auto-nexus-in-the-age-of-ai/ Cross-links: [W5-001](W5_skills_ai.md#w5-001), [W5-006](W5_skills_ai.md#w5-006), [W5-010](W5_skills_ai.md#w5-010), [W5-014](W5_skills_ai.md#w5-014), [W5-024](W5_skills_ai.md#w5-024).
+- **Confidence:** Medium for the existence of role/interface/capability misalignment in SDV programmes (converging panel, survey and vendor/consultancy perspectives with commercial interests); Low for any quantified prevalence or cost (none established here).
+- **Unanswered:** Measured frequency/cost of OEM–Tier-1–semiconductor collaboration failures in SDV programmes; effectiveness and adoption of standard APIs/data models and interconnected software factories; outcomes of direct OEM–semiconductor co-design vs Tier-1-mediated models.
+
+<a id="w5-029" name="w5-029"></a>
+### W5-029 — Documentation debt & knowledge-transfer failure
+
+- **Domain:** Human skills / Knowledge management & documentation
+- **Lifecycle stage:** All (requirements, design rationale, integration know-how, maintenance/evolution)
+- **Description:** Tacit knowledge and documentation debt transfer risk is evidenced from three differently-scoped studies — do not merge their scopes: (1) Schmidt/Bell/Warren (2021) study one multinational automotive manufacturer (OEM) product-development department using sequential mixed methods (internal job-description content analysis, then semi-structured interviews; the related repository thesis reports 84 sampled job advertisements and 22 interviews): tacit knowledge was most requested as skills/experience, and in practice relied on socially-focused skills (aligning people, networks, supporting development/integration) and personal experience (anticipating issues/efficiency) — i.e. critical know-how held by people/networks in that single OEM department. (2) Silva et al. (TechDebt 2023; arXiv:2402.11048 submitted 2024-02-16) analyse **one non-automotive industrial software system** (System A, customer-facing documentation): of 1,663 resolved bug reports (Mar 2019–Sep 2022), 318 targeted purely documentation defects across 67 documents, and a classified sample of 101 was dominated by “what” content defects (missing/outdated/erroneous instructions and examples); **non-automotive transfer to automotive is flagged, not asserted**. (3) Mendes et al. (ACM SAC 2016) retrospectively study **one non-automotive software project** (course-management system): 65 of 132 maintenance/evolution tasks related to documentation debt, with project-local extra effort/cost reported by the authors, who explicitly caution that a single project cannot be generalised and needs replication — **do not generalise those percentages to automotive**. See [W5-012](W5_skills_ai.md#w5-012), [W5-006](W5_skills_ai.md#w5-006), [W5-014](W5_skills_ai.md#w5-014), [W4-022](W4_toolchain_standards.md#w4-022).
+- **Actual scenario:** A senior engineer leaves an OEM/Tier-1 programme; integration quirks, design rationale and warning signs were held tacitly or in stale/incomplete documents, so successors reconstruct knowledge by asking networks and re-discovering issues in maintenance (illustrative synthesis; Schmidt et al. evidence is tacit-knowledge use, not a documentation-defect count).
+- **Who experiences:** OEMs, Tier-1s, Tier-2 service/tool partners and maintenance teams across all disciplines ([W5-012](W5_skills_ai.md#w5-012), [W5-013](W5_skills_ai.md#w5-013)).
+- **Root cause:** Delivery pressure deprioritises documentation/capture; much engineering knowledge is tacit, contextual and socially held; customer-facing and internal docs drift from code/configuration as systems evolve (Silva scope: step-by-step/config/compatibility content).
+- **Contributing factors:** Turnover/retirement of knowledge holders ([W5-012](W5_skills_ai.md#w5-012)); lightweight requirements practices reducing specification focus (ACM 2016 scope: agile-requirements user stories in one project); variant/configuration churn; weak single-source generation/testing of documentation.
+- **Technical limitations:** Docs must stay consistent with code, configuration, hardware variants and release versions; rationale and negative knowledge (what failed and why) are rarely captured.
+- **Human skill limitations:** Documentation discipline and knowledge-transfer/mentoring skill; ability to externalise tacit experience without losing context ([W5-022](W5_skills_ai.md#w5-022)).
+- **Tool limitations:** Requirements/PLM tools store artefacts but not rationale/tacit know-how; documentation often manually maintained apart from a single robust source (Silva et al. propose dynamic generation/automated doc testing from one source — tested only in their non-automotive system scope).
+- **Process limitations:** No routine knowledge-capture, handover or doc-drift defect process tied to change/maintenance; doc defects discovered via downstream bug/maintenance reports rather than review.
+- **Frequency/severity:** Chronic risk; automotive prevalence unquantified. Non-automotive counts (318 doc-defect reports in Silva System A; 65/132 tasks in the single ACM project) are **scope-bound and not automotive rates**.
+- **Time/cost impact:** Automotive cost/delay not quantified by these sources. Project-local ACM 2016 effort/cost impact and Silva et al. assignment/resolution-time indicators are explicitly **not generalised** here beyond their single-project/system scopes ([W5-013](W5_skills_ai.md#w5-013)).
+- **Downstream effects:** Repeated mistakes, slow onboarding/integration, maintenance rework, safety/evidence gaps, and loss of rationale when experts leave ([W5-012](W5_skills_ai.md#w5-012), [W4-022](W4_toolchain_standards.md#w4-022)).
+- **Existing solutions:** Mentoring/networks and communities of practice (implicit in Schmidt et al. findings); documentation standards/reviews; Silva et al. proposals: Dynamic Documentation Generation and Automated Documentation Testing from a single robust information source; ACM 2016 implication: pay attention to business-rule/non-functional specification completeness in lightweight requirements (single-project scope).
+- **Why insufficient:** Tacit/social knowledge does not transfer by document existence alone; manually kept docs drift; generation/testing proposals are unproven in safety-regulated automotive contexts in these sources; capture competes with delivery pressure.
+- **Potential improvements:** Prioritised knowledge-transfer for high-tacit-knowledge roles (Schmidt thesis prioritisation logic); doc-as-code/single-source generation with automated consistency tests where safety/IP allows; handover/rationale capture linked to changes and maintenance tasks (proposals; automotive effectiveness unanswered).
+- **Automation feasibility:** Medium-High for doc generation/consistency checks from a single source (Silva proposal); Low-Medium for capturing tacit rationale/judgement.
+- **AI applicability:** Medium-High for summarisation/search/RAG over existing docs and draft documentation; hallucination and confidentiality/IP constraints apply, and safety rationale needs expert approval ([W5-006](W5_skills_ai.md#w5-006)).
+- **Human approval:** Required for safety rationale, release/maintenance documentation and externally released customer documentation.
+- **Evidence:** Schmidt, Bell & Warren (2021), “Keeping the wheels of the automotive industry turning…”, *Journal of Intellectual Capital* 22(6):1106–1125, published 2021-01-25; single multinational automotive manufacturer (OEM) product-development department; accessed 2026-12-14. https://doi.org/10.1108/JIC-07-2020-0257 Repository record: https://eprints.worc.ac.uk/10179/ Silva, Unterkalmsteiner & Wnuk (TechDebt 2023; arXiv:2402.11048, submitted 2024-02-16), “Towards identifying and minimizing customer-facing documentation debt”; one non-automotive industrial system (System A), 318 pure documentation-defect reports analysed, classified sample n=101; accessed 2026-12-14. https://arxiv.org/abs/2402.11048 https://doi.org/10.1109/TechDebt59074.2023.00015 Mendes et al. (ACM SAC 2016), “Impacts of agile requirements documentation debt on software projects”; one non-automotive project, 132 maintenance/evolution tasks (65 documentation-debt-related) — authors caution single-project results cannot be generalised; accessed 2026-12-14. https://doi.org/10.1145/2851613.2851761 Cross-links: [W5-006](W5_skills_ai.md#w5-006), [W5-012](W5_skills_ai.md#w5-012), [W5-013](W5_skills_ai.md#w5-013), [W5-014](W5_skills_ai.md#w5-014), [W5-022](W5_skills_ai.md#w5-022), [W4-022](W4_toolchain_standards.md#w4-022).
+- **Confidence:** Medium that tacit-knowledge dependence (single OEM department) and documentation-defect mechanisms (single non-automotive system/project) occur as described in their scopes; Low for automotive prevalence/cost generalisation from the non-automotive studies.
+- **Unanswered:** Documentation-defect rate and cost in automotive OEM/Tier-1 programmes by artefact type; effectiveness of dynamic doc generation/automated doc testing under safety/IP constraints; how to capture Schmidt-type tacit/social knowledge without creating stale or misleading documentation.
 
 ---
 

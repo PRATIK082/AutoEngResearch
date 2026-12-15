@@ -1,3 +1,16 @@
+---
+id: part2_ch13_release_manufacturing
+title: "Part II — Chapter 13: Release, Manufacturing and Maintenance"
+type: concept
+summary: "This chapter covers the release, manufacturing and maintenance stage of the automotive lifecycle (Task.md §3.D.8): software release management, configuration baselines, software versioning."
+layer: bootloader-flash
+tags: [flash, ota, process/release]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part II — Chapter 13: Release, Manufacturing and Maintenance
 
 ## 13.1 Purpose and scope
@@ -25,6 +38,8 @@ It is the stage where engineering decisions meet the fleet: a release is not com
 - **[G3-019](../G3_cloud_fleet.md#g3-019)** — OTA campaign targeting and dependency management (per-vehicle eligibility based on hardware/software bill-of-materials; wrong targeting bricks vehicles).
 - **[W4-016](../W4_toolchain_standards.md#w4-016)** — UNECE R156 / ISO 24089 software update engineering complexity (versioning, compatibility, rollback, state management, documentation).
 - **[W3-030](../W3_testing_validation.md#w3-030)** — test data management and artefact versioning across XiL (reproducibility of release evidence).
+
+**Updated 2026-12-14 (UNECE R156 01 series — adopted, not only proposed):** The 01-series text (ECE/TRANS/WP.29/GRVA/2025/28, adopted by GRVA at its twenty-second session and carried forward as ECE/TRANS/WP.29/2025/142 for WP.29/AC.1) adds new ¶7.1.1.3 requiring a SUMS process whereby the manufacturer assigns a dedicated RXSWIN for every Regulation No. X type approval to which it executes software updates to type-approval-relevant software of the Electronic Control System contributing to that Regulation's relevant characteristics; new ¶7.1.4 bars software updates to vehicles already registered under the 01 series unless an RXSWIN has been assigned for every Regulation No. X assessed under ¶7.1.1.9. RXSWIN is therefore mandatory *for each Regulation actually touched/assessed* — the GRVA justification states it does not apply where Regulation No. X is not among those checked as potentially affected — and the RXSWIN need not be held on the vehicle if the relevant software version(s) are readable/accessible via the auditable register (new Annex 1 §§9.5.1–9.5.2). Transitional ¶13 is narrower than the shorthand "new approvals from 2028 / all approvals from 2030": from 1 September 2028 Contracting Parties are not obliged to accept original-version approvals *first issued after* 1 September 2028 (¶13.2); original-version approvals first issued before that date must be accepted until 1 September 2030 (¶13.3); and from 1 September 2030 original-version approvals need not be accepted (¶13.4) — subject to ¶13.5 (approvals for vehicles unaffected by the 01-series changes continue to be accepted) and ¶13.6 (extensions of existing original-version approvals continue to be granted). Status check (accessed 2026-12-14): UN depositary notification C.N.237.2026.TREATIES-XI.B.16.156 records that no Contracting Party applying UN R156 disagreed within six months of the 4 December 2025 notification of ECE/TRANS/WP.29/2025/142 (as amended by WP.29 session report ¶78(c)), so the amendments are deemed adopted and binding on applying Contracting Parties from 4 June 2026.
 
 **Impact:** OEMs cannot reliably answer "which software version is on VIN X" without manual cross-system queries; SUMS evidence incomplete; type-approval risk (G3-017).
 
@@ -66,6 +81,8 @@ It is the stage where engineering decisions meet the fleet: a release is not com
 - **[G3-008](../G3_cloud_fleet.md#g3-008)** — data privacy, consent and regulatory compliance (GDPR, CCPA, EU Data Act) (update telemetry and consent).
 - **[G3-016](../G3_cloud_fleet.md#g3-016)** — vehicle-to-cloud connectivity reliability (dead zones, intermittent links).
 - **[G3-007](../G3_cloud_fleet.md#g3-007)** — cloud cost, egress fees and vendor lock-in (OTA delivery cost at scale).
+
+**Updated 2026-12-14 (NHTSA OTA-remedied recalls, 2025 series):** NHTSA's *2025 Annual Report: Safety Recalls* (published March 2026), table "Number of Recalled Vehicles Remedied by Over-the-Air (OTA) Updates, by Recall Year and Light Vehicle Manufacturer (2021–2025)", reports grand totals of 6,789,628 vehicles for recall year 2024 and 4,404,887 for 2025. For 2025, OEM accounts for 2,365,332 vehicles (~2.37M) and OEM for 679,242 (~0.68M) — i.e. OEM > OEM that year (OEM, at 837,771, was second). Counting method (NHTSA note): the table "represents recalls that are partially or fully remedied using OTA updates" — it counts recalled vehicles associated with such recalls by recall year and manufacturer, not confirmed successful on-vehicle OTA installations, and does not state which ECUs/functions were updated. It therefore evidences OTA as a recall-remedy channel at fleet scale, but not by itself the prevalence of safety-critical (vs. infotainment/other) OTA.
 
 **Impact:** OTA remains largely infotainment-only; safety-critical OTA rare; field updates slow and risky; SDV revenue delayed.
 
@@ -135,11 +152,16 @@ It is the stage where engineering decisions meet the fleet: a release is not com
 - **UNECE R10, GSR, Euro NCAP:** homologation (Chapter 12).
 - **IATF 16949:** automotive QMS (manufacturing).
 
+**Updated 2026-12-14 (China regional requirement):** GB 44496-2024 《汽车软件升级通用技术要求》 (*General technical requirements for software update of vehicles*) is listed by China's National Standard Open System (SAMR/SAC) as current (现行), issued 2024-08-23 by the State Administration for Market Regulation and the Standardization Administration of China, with the Ministry of Industry and Information Technology as competent/coordination department and implementation date 2026-01-01. Filing nuance: a Ministry of Industry and Information Technology Equipment Industry Development Centre notice dated 2026-06-22 states that vehicle models newly applying for type approval from 1 July 2026 shall execute GB 44496-2024 (item 9) — so 1 January 2026 is the standard's implementation date, while 1 July 2026 is the cited new-type-approval filing rule. Track alongside UNECE R156 for China-market programmes.
+
 ## 13.11 Quantitative evidence
 
 | Metric | Value | Source |
 |---|---|---|
 | Cost of inadequate OTA (physical visits) | ~$900M/year US+Europe (trade-group estimate) | S1/S21 ([G3-001](../G3_cloud_fleet.md#g3-001)) |
+| Recalled vehicles in recalls partially/fully remedied by OTA — 2024 (all light-vehicle manufacturers) | 6,789,628 | NHTSA, *2025 Annual Report: Safety Recalls* (Mar 2026), OTA table — Updated 2026-12-14 (see §13.5 counting note) |
+| Recalled vehicles in recalls partially/fully remedied by OTA — 2025 (all light-vehicle manufacturers) | 4,404,887 | NHTSA, *2025 Annual Report: Safety Recalls* (Mar 2026), OTA table — Updated 2026-12-14 (see §13.5 counting note) |
+| Vehicles in OTA-remedied recalls, 2025 — OEM / OEM | 2,365,332 (~2.37M) / 679,242 (~0.68M) | NHTSA, *2025 Annual Report: Safety Recalls* (Mar 2026), OTA table — Updated 2026-12-14 |
 | Vehicle service life | 15+ years | [G1-007](../G1_semiconductor_hardware.md#g1-007) |
 | Semiconductor EOL | <7 years | G1-007 |
 | Connected-vehicle data volume | up to ~25 GB/hour; ~100 PB/month by 2025 | [G3-003](../G3_cloud_fleet.md#g3-003) |
@@ -173,6 +195,10 @@ It is the stage where engineering decisions meet the fleet: a release is not com
 ---
 
 *Sources: research/W2_autosar_middleware.md, W3_testing_validation.md, W4_toolchain_standards.md, W5_skills_ai.md, W6_bootloader_flash.md, G1_semiconductor_hardware.md, G2_vehicle_domains.md, G3_cloud_fleet.md, CROSS_QUESTIONS.md, DATA_VERIFY.md, KNOWLEDGE_INDEX.md.*
+
+*Updated 2026-12-14 sources (accessed 2026-12-14): UNECE ECE/TRANS/WP.29/GRVA/2025/28, https://unece.org/sites/default/files/2025-05/ECE-TRANS-WP.29-GRVA-2025-28e.pdf ; ECE/TRANS/WP.29/2025/142, https://unece.org/sites/default/files/2025-10/ECE-TRANS-WP.29-2025-142e.pdf ; UN depositary notification C.N.237.2026.TREATIES-XI.B.16.156, https://treaties.un.org/doc/Publication/CN/2026/CN.237.2026-Eng.pdf ; SAMR/SAC National Standard listing for GB 44496-2024, https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=8BC0D8B44DD4E71F9557BADE5175565A ; MIIT Equipment Industry Development Centre notice (2026-06-22), https://www.miit-eidc.org.cn/art/2026/6/22/art_1657_12509.html ; NHTSA, 2025 Annual Report: Safety Recalls (Mar 2026), https://www.nhtsa.gov/sites/nhtsa.gov/files/2026-03/2025-annual-recalls-report.pdf .*
+
+*End of Chapter 13.*
 
 ---
 See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md)

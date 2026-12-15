@@ -1,3 +1,16 @@
+---
+id: part7_ch42_insufficient_solutions
+title: "Part VII — Research Conclusions — Chapter 42 — Areas with Insufficient Existing Solutions"
+type: concept
+summary: "Part IV (Chapters 23–27) established that the industry is not short of tools, standards, or methods, but that none of them composes."
+layer: build-toolchain
+tags: [process/toolchain, ai/automation]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part VII — Research Conclusions
 
 ## Chapter 42 — Areas with Insufficient Existing Solutions
@@ -37,7 +50,7 @@ No area in this chapter is classified S; the research record contains no problem
 | 11 | Variant management across lifecycle | P | Config tools, binding-time mechanisms | System/AUTOSAR/test variant models not unified; combinatorial explosion | [W1-011](../W1_requirements_system.md#w1-011), [W2-011](../W2_autosar_middleware.md#w2-011), [W3-011](../W3_testing_validation.md#w3-011), W4-005, CQ-015, CQ-030, CQ-032 |
 | 12 | HIL scarcity and scheduling | P | HIL farms, Rapid HIL, cloud HIL | Cost/scarcity; setup weeks; cloud HIL latency/cyber/compliance; vECU not trusted | [W3-010](../W3_testing_validation.md#w3-010), W3-011, [W3-015](../W3_testing_validation.md#w3-015), [W3-016](../W3_testing_validation.md#w3-016), [W4-018](../W4_toolchain_standards.md#w4-018), CQ-035 |
 | 13 | ARXML/configuration automation | P | Config tools, scripts, open parsers | Lock-in; cost; friction; semantic reconciliation manual; no canonical form | [W2-001](../W2_autosar_middleware.md#w2-001), [W2-015](../W2_autosar_middleware.md#w2-015), W4-002, [W4-003](../W4_toolchain_standards.md#w4-003), [W4-004](../W4_toolchain_standards.md#w4-004), W4-005, [W4-025](../W4_toolchain_standards.md#w4-025), CQ-013, CQ-014 |
-| 14 | Static analysis and code quality evidence | P | QAC/PRQA, LDRA, Parasoft, Tessy | False positives; undecidable rules; version churn; deviation effort; evidence aggregation | [W4-008](../W4_toolchain_standards.md#w4-008), [W4-009](../W4_toolchain_standards.md#w4-009), [W4-010](../W4_toolchain_standards.md#w4-010), W4-029 |
+| 14 | Static analysis and code quality evidence | P | QAC/PRQA, Tier-2, Tier-2, Tessy | False positives; undecidable rules; version churn; deviation effort; evidence aggregation | [W4-008](../W4_toolchain_standards.md#w4-008), [W4-009](../W4_toolchain_standards.md#w4-009), [W4-010](../W4_toolchain_standards.md#w4-010), W4-029 |
 | 15 | MBSE adoption | P | SysML/Rhapsody, Enterprise Architect | Culture/skill/tool/governance blockers; definitional confusion; partial/ad-hoc use | [W1-009](../W1_requirements_system.md#w1-009), [W5-007](../W5_skills_ai.md#w5-007), CQ-055 |
 | 16 | ML safety certification (ASIL C/D) | I | SOTIF, ISO/PAS 8800 (emerging) | No ASIL C/D ML safety-case precedent; monitors and ODD not standardised | W1-004, W5-019, W3-029, [W5-005](../W5_skills_ai.md#w5-005), CQ-021, CQ-051 |
 | 17 | Semiconductor obsolescence management | P | LTB, redesign, continuation supply, predictive analytics | LTB capital/risk; redesign months; no standard obsolescence risk process; immature analytics | [G1-007](../G1_semiconductor_hardware.md#g1-007), [G1-008](../G1_semiconductor_hardware.md#g1-008), [G1-009](../G1_semiconductor_hardware.md#g1-009), [G1-003](../G1_semiconductor_hardware.md#g1-003), [G1-004](../G1_semiconductor_hardware.md#g1-004), CQ-064 |

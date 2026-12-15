@@ -1,3 +1,16 @@
+---
+id: part3_ch22_quality_safety_cybersecurity
+title: "Part III — Chapter 22: Quality, Safety, and Cybersecurity Challenges"
+type: concept
+summary: "This chapter collects problems of software quality, functional safety (ISO 26262), SOTIF (ISO 21448), and cybersecurity (ISO/SAE 21434, UNECE R155/R156)."
+layer: safety
+tags: [safety/iso26262, safety/asil, cybersecurity/iso21434, cybersecurity/unece-r155]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part III — Chapter 22: Quality, Safety, and Cybersecurity Challenges
 
 **Book:** *The State of Automotive Software Engineering*
@@ -38,7 +51,7 @@ Quality, functional safety, SOTIF and cybersecurity are treated together in this
 
 ## 22.2 Functional safety on Classic versus Adaptive AUTOSAR
 
-[W2-004](../W2_autosar_middleware.md#w2-004) describes freedom from interference on Adaptive as an unsolved real-time safety problem. Classic provides memory, timing and execution isolation suited to ASIL-D; Adaptive, with dynamic memory allocation, POSIX-based multi-process scheduling and shared SoC resources, makes the same argument harder, and a 2025 SAE paper (2025-01-8074, Bosch) cited in the record raises open real-time questions from live projects. Hypervisor partitioning helps but adds overhead and its own certification uncertainty.
+[W2-004](../W2_autosar_middleware.md#w2-004) describes freedom from interference on Adaptive as an unsolved real-time safety problem. Classic provides memory, timing and execution isolation suited to ASIL-D; Adaptive, with dynamic memory allocation, POSIX-based multi-process scheduling and shared SoC resources, makes the same argument harder, and a 2025 SAE paper (2025-01-8074, Tier-1) cited in the record raises open real-time questions from live projects. Hypervisor partitioning helps but adds overhead and its own certification uncertainty.
 
 [W2-018](../W2_autosar_middleware.md#w2-018) states the resulting gap plainly: Adaptive historically targets ASIL-B with ASIL-D as a long-term goal, so ASIL-D braking or steering stays on Classic or depends on a certified hypervisor partition. The consequence is hybrid architectures: Classic ECUs remain for hard-safety functions while Adaptive handles service-oriented, higher-compute workloads, preserving gateway complexity and ECU count (see [Chapter 8](part2_ch8_autosar_middleware.md) and [Chapter 15](part3_ch15_architecture_problems.md)).
 
@@ -91,7 +104,7 @@ Two [W3_testing_validation.md](../W3_testing_validation.md) records show how tes
 
 ## 22.11 Compliance documentation, assessment and regulatory fragmentation
 
-[W1-014](../W1_requirements_system.md#w1-014) surveys the overlapping standards stack (ISO 26262, ASPICE, ISO/SAE 21434, ISO 21448, ISO 24089, ISO/PAS 8800, UNECE R155/R156, MISRA) and notes that ISO 26262 Edition 3 adds cross-references to SOTIF and AI guidance. [W3-025](../W3_testing_validation.md#w3-025) provides testing-specific figures from a Perforce 2024 source cited in the record: 20% cite documentation as a top testing concern, 41% rank documentation as the second most time-consuming activity, and 50% find ensuring ISO 26262 requirements challenging and time-consuming. [W4-013](../W4_toolchain_standards.md#w4-013) describes Automotive SPICE assessment preparation as months of assembling artefacts, with incentives that can favour passing an assessment over improving engineering. [W4-026](../W4_toolchain_standards.md#w4-026) adds regional fragmentation: a feature compliant in one market may require changes and re-homologation for another, multiplying variants. The records repeatedly ask a question they cannot answer with current evidence: how much compliance effort is genuine safety work and how much is avoidable overhead (see [Chapter 18](part3_ch18_toolchain_interop_problems.md) and [Chapter 21](part3_ch21_time_cost_productivity.md)).
+[W1-014](../W1_requirements_system.md#w1-014) surveys the overlapping standards stack (ISO 26262, ASPICE, ISO/SAE 21434, ISO 21448, ISO 24089, ISO/PAS 8800, UNECE R155/R156, MISRA) and notes that ISO 26262 Edition 3 adds cross-references to SOTIF and AI guidance. [W3-025](../W3_testing_validation.md#w3-025) provides testing-specific figures from a Tier-2 2024 source cited in the record: 20% cite documentation as a top testing concern, 41% rank documentation as the second most time-consuming activity, and 50% find ensuring ISO 26262 requirements challenging and time-consuming. [W4-013](../W4_toolchain_standards.md#w4-013) describes Automotive SPICE assessment preparation as months of assembling artefacts, with incentives that can favour passing an assessment over improving engineering. [W4-026](../W4_toolchain_standards.md#w4-026) adds regional fragmentation: a feature compliant in one market may require changes and re-homologation for another, multiplying variants. The records repeatedly ask a question they cannot answer with current evidence: how much compliance effort is genuine safety work and how much is avoidable overhead (see [Chapter 18](part3_ch18_toolchain_interop_problems.md) and [Chapter 21](part3_ch21_time_cost_productivity.md)).
 
 ## 22.12 AI safety, hallucination and accountability
 
@@ -114,7 +127,7 @@ Two [W3_testing_validation.md](../W3_testing_validation.md) records show how tes
 ## 22.15 Evidence limitations
 
 - Confidence varies by record: High for [W4-008](../W4_toolchain_standards.md#w4-008), [W3-003](../W3_testing_validation.md#w3-003), [W3-025](../W3_testing_validation.md#w3-025), [W3-027](../W3_testing_validation.md#w3-027), [W5-017](../W5_skills_ai.md#w5-017), [G4-024](../G4_energy_thermal.md#g4-024) and [W2-018](../W2_autosar_middleware.md#w2-018); Low–Medium for [W4-012](../W4_toolchain_standards.md#w4-012) because it is inferred from process descriptions rather than measured cases; Medium for several compliance and cybersecurity records. Records mark cost figures as hypotheses where no measurement exists.
-- Several quantitative anchors come from single or secondary sources (the 2013 Scitepress safety-testing cost figure in [W3-034](../W3_testing_validation.md#w3-034); the Perforce 2024 survey in [W3-025](../W3_testing_validation.md#w3-025); the 2023 remote-attack share in [G3-009](../G3_cloud_fleet.md#g3-009); the ~25% vacancy rate in [W5-004](../W5_skills_ai.md#w5-004)) and are reported here as attributed claims, not independently verified statistics.
+- Several quantitative anchors come from single or secondary sources (the 2013 Scitepress safety-testing cost figure in [W3-034](../W3_testing_validation.md#w3-034); the Tier-2 2024 survey in [W3-025](../W3_testing_validation.md#w3-025); the 2023 remote-attack share in [G3-009](../G3_cloud_fleet.md#g3-009); the ~25% vacancy rate in [W5-004](../W5_skills_ai.md#w5-004)) and are reported here as attributed claims, not independently verified statistics.
 - The chapter metadata lists W6 among source workstreams, but no W6 record appears in this chapter's problem map; bootloader and flash safety evidence is covered in [Chapter 13](part2_ch13_release_manufacturing.md) and [W6_bootloader_flash.md](../W6_bootloader_flash.md).
 - The G9–G11 records referenced in the scope line exist only in [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md); no standalone source files are present. The G9–G11 domain labels remain inconsistent with their record titles and are flagged in [TASK_COVERAGE.md](../TASK_COVERAGE.md) for reconciliation.
 - Standards status and regulatory interpretations change; reference dates should be rechecked before publication or reuse. This chapter summarises the research records and is not legal or certification advice; items requiring professional interpretation are flagged in the [AI governance methodology](../ai_governance/regulatory_research_methodology.md).

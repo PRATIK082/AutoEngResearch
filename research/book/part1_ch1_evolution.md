@@ -1,3 +1,16 @@
+---
+id: part1_ch1_evolution
+title: "Part I — Automotive Industry Fundamentals — Chapter 1 — Evolution of Automotive Software Engineering"
+type: concept
+summary: "Automotive software engineering evolved from a handful of hard-wired engine-management controllers in the 1970s into a distributed, multi-domain, safety-critical software industry that."
+layer: process-tooling
+tags: [process/toolchain, architecture/sdv]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # Part I — Automotive Industry Fundamentals
 
 ## Chapter 1 — Evolution of Automotive Software Engineering
@@ -12,6 +25,8 @@ Automotive software engineering evolved from a handful of hard-wired engine-mana
 
 Software is now the primary differentiator in modern vehicles. Estimates of software content vary by source, but the directional trend is uncontested: a contemporary premium vehicle can contain 100+ million lines of code spread across 80–100+ electronic control units (ECUs), communicating over heterogeneous networks (CAN, LIN, FlexRay, Automotive Ethernet) and governed by a stack of standards (ISO 26262, AUTOSAR, ISO/SAE 21434, UNECE R155/R156). This was not always the case. For most of automotive history, vehicle behaviour was determined by mechanical linkages and analogue electronics. The shift to software control has been incremental, domain by domain, and each step left behind technical debt that the industry is still paying down.
 
+**Updated 2026-12-15 — audit of the “100+ million lines of code” figure above.** That figure is retained here only as an unsourced directional claim: this chapter gives it no primary source and no counting scope (single vehicle variant, platform codebase, or programme total; hand-written versus generated or supplier code), so it should not be read as a verified per-vehicle or industry-average measurement. For comparison, an OEM has reported (OEM-reported, accessed 2026-12-15) for a single named platform programme, *Neue Klasse*, that its development teams were working on “well over 1,000 software modules, around 40 GB of software, and over 500 million lines of code” to be integrated into the vehicle electronics ([OEM press release, 11 March 2025](https://newsroom.bmwgroup.com/global/four-superbrains-for-the-neue-klasse-more-intelligent-more-efficient-more-powerful/)). This is a single-programme, OEM-reported development figure published before series production — not an independently audited count, not a fleet or industry average, and with no disclosed lines-of-code counting method. It therefore shows that the unsourced “100+ million” claim is plausible in magnitude for one large programme under OEM counting, but it does not verify that claim. TODO(author): replace or retire the unsourced “100+ million” claim with a scoped, sourced estimate.
+
 This chapter traces that evolution, links each phase to the problems it created, and sets the stage for the rest of Part I.
 
 ### 1.2 Phase 1 — Mechanical and Analogue Control (pre-1970s)
@@ -25,7 +40,7 @@ The first electronic aids (transistorised ignition, early fuel injection) appear
 The 1970s oil crisis and tightening emissions regulations (US Clean Air Act, later Euro standards) forced precise control of air/fuel ratio and ignition timing that mechanical systems could not deliver. This drove the introduction of microprocessor-based engine control.
 
 Key milestones:
-- **Bosch D-Jetronic (1967)** and later **Motronic (1979)**: the first digital engine-management systems combining fuel injection and ignition control in one ECU.
+- **Tier-1 D-Jetronic (1967)** and later **Motronic (1979)**: the first digital engine-management systems combining fuel injection and ignition control in one ECU.
 - **OBD (On-Board Diagnostics)**: early diagnostic capabilities (later standardised as OBD-II/EOBD) to verify emissions compliance ([G2-023](../G2_vehicle_domains.md#g2-023)).
 - The first 8/16-bit microcontrollers in automotive, with ROM-based firmware and minimal RAM.
 

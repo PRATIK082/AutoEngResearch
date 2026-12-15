@@ -1,3 +1,16 @@
+---
+id: part1_ch3_vehicle_domains
+title: "Part I — Automotive Industry Fundamentals — Chapter 3 — Vehicle Domains and Engineering Disciplines"
+type: concept
+summary: "Vehicle software is not one discipline but many. Each functional domain—powertrain, chassis, braking, steering, EV/BMS, ADAS, body, cockpit/IVI, connectivity, diagnostics, security, energy—has."
+layer: swc-application
+tags: [domain/adas, domain/powertrain, domain/body-comfort, domain/infotainment]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part I — Automotive Industry Fundamentals
 
 ## Chapter 3 — Vehicle Domains and Engineering Disciplines
@@ -77,7 +90,7 @@ This chapter groups domains into: (A) propulsion and energy, (B) chassis and mot
 
 ### 3.5 ADAS and Automated Driving Domains
 
-**ADAS Perception ([G2-001](../G2_vehicle_domains.md#g2-001)):** Fuses heterogeneous sensors (camera, radar, lidar, ultrasonic) into a consistent world model; manages ML model training/data/ODD; validates against an effectively unbounded scenario space. ML components are data-driven and opaque; requirements on data, ODD, and monitors are not handled by classic RE ([W1-004](../W1_requirements_system.md#w1-004)). ALM tools do not trace models/datasets/ODDs; simulation platforms (CARLA, dSPACE, IPG) have fidelity limits.
+**ADAS Perception ([G2-001](../G2_vehicle_domains.md#g2-001)):** Fuses heterogeneous sensors (camera, radar, lidar, ultrasonic) into a consistent world model; manages ML model training/data/ODD; validates against an effectively unbounded scenario space. ML components are data-driven and opaque; requirements on data, ODD, and monitors are not handled by classic RE ([W1-004](../W1_requirements_system.md#w1-004)). ALM tools do not trace models/datasets/ODDs; simulation platforms (CARLA, Tier-2, IPG) have fidelity limits.
 
 **ADAS Real-Time Scheduling ([G2-002](../G2_vehicle_domains.md#g2-002)):** ADAS are real-time systems reacting to multiple inputs; incorrect assignment of preemptive priorities can cause more harm than good (Wikipedia ADAS). Timing predictability on consolidated compute unsolved ([W1-010](../W1_requirements_system.md#w1-010)).
 

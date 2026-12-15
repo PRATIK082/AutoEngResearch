@@ -1,3 +1,16 @@
+---
+id: part6_ch39_emerging_challenges
+title: "Part VI — Consolidated Problem Discovery — Chapter 39 — Emerging Industry Challenges (Next 5–10 Years)"
+type: concept
+summary: "This chapter distinguishes existing problems (Chapters 35–38) from emerging problems that will become more serious over the next 5–10 years. It is."
+layer: process-tooling
+tags: [architecture/sdv, domain/adas]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part VI — Consolidated Problem Discovery
 
 ## Chapter 39 — Emerging Industry Challenges (Next 5–10 Years)
@@ -121,13 +134,15 @@ EV systems add coupled control loops across inverter, BMS, charging, thermal, an
 The workforce problem is structural, not cyclical ([W5-001](../W5_skills_ai.md#w5-001)…[W5-005](../W5_skills_ai.md#w5-005), [W5-021](../W5_skills_ai.md#w5-021)…[W5-025](../W5_skills_ai.md#w5-025)).
 
 **Emerging challenges:**
-- **Retirement cliff.** Aging workforce and knowledge loss from turnover ([W5-012](../W5_skills_ai.md#w5-012), [W5-023](../W5_skills_ai.md#w5-023)). Replacement cost 16–213% of annual salary by role (W5-012, S11).
+- **Retirement cliff.** Aging workforce and knowledge loss from turnover ([W5-012](../W5_skills_ai.md#w5-012), [W5-023](../W5_skills_ai.md#w5-023)). Replacement cost 16–213% of annual salary by role (unverified - see DATA_VERIFY.md) (W5-012, S11).
 - **Skills swap.** Big Three cut 20,000+ salaried roles while posting 2,000+ open roles (nearly 400 AI-specific) — a skills swap, not a net reduction ([W5-015](../W5_skills_ai.md#w5-015)).
 - **Education pipeline mismatch.** Graduate supply projected to fall short by 30% in EV/smart-manufacturing fields ([W5-022](../W5_skills_ai.md#w5-022), S2).
 - **Compensation disadvantage.** Traditional OEMs pay ~$100K–$158K (median ~$125K), below tech-native rivals (W5-015).
 - **AI literacy gap.** AI enters engineering without governance (W5-025); engineers need critical evaluation, verification discipline, provenance awareness.
 - **Knowledge capture at scale.** AI knowledge capture (RAG, knowledge graphs) can reduce training time by up to 40% (W5-012, S11), but RAG quality depends on document quality, which is poor (W5-012, [W4-006](../W4_toolchain_standards.md#w4-006)).
-- **45% of current automotive roles could be automated by 2030** (W5-021, S2), requiring reskilling.
+- **45% of current automotive roles could be automated by 2030** (unverified; see replacement figures below) (W5-021, S2), requiring reskilling.
+
+**Updated 2026-12-14:** Verified replacement figures (primary/official sources accessed 2026-12-14; survey/vendor figures labelled as such) should be preferred to the unverified 45%-automated-by-2030 claim above (and the ~40%-surge claim in Chapter 34), which this paragraph does not verify: (1) European Chips Skills Academy (ECSA) *Skills Strategy 2025* (EU-funded, Nov 2025) revised the EU semiconductor talent gap from 75,400 to ~65,000 by 2030; its 2025 industry survey (102 respondents, 75 organisations) reports ~114,000 expected retirements in 2024–2030 (~30% of the workforce), software engineers tied as hardest to fill (27% of respondents), and system architecture overtaking AI as the scarcest skill ([ECSA](https://chipsacademy.eu/news/ecsa-skills-strategy-2025/)). (2) Korea SPRi, Jan 2025, sample survey of 360 of 2,485 future-auto firms: SDV software shortage 21.1% (~7,000 people) vs 6.8% for future-auto overall ([SPRi IS-195](https://spri.kr/download/23603)). (3) QNX/Tier-2 *Under the Hood* 2025 (vendor-commissioned survey, n=1,100 embedded developers; perception): skills shortage cited by 44% as a delivery-disconnect cause; most critical skills — cybersecurity 58%, functional safety 53%, AI/ML 51% ([QNX PDF](https://qnx.software/content/dam/qnx-xwalk/pdf/reports/under-the-hood-sdv-developer-report-oct-2025.pdf)). (4) Tier-2 2025 Talent Shortage survey (employer survey, n=40,413, 42 countries): 74% in Transport, Logistics & Automotive report difficulty finding skilled talent ([Tier-2 report](https://www.manpowerthailand.com/-/media/project/superlight/manpower/sl-manpower-thailand/blogs/pdf/mpg-talent-shortage-2025.pdf)). TODO(author): retain the original 45% claim only with a traceable primary source, or remove it.
 
 **Problem IDs:** W5-001…W5-025, [G1-034](../G1_semiconductor_hardware.md#g1-034), [G3-026](../G3_cloud_fleet.md#g3-026).
 

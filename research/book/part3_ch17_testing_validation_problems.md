@@ -1,3 +1,16 @@
+---
+id: part3_ch17_testing_validation_problems
+title: "Part III — Chapter 17: Testing and Validation Problems"
+type: concept
+summary: "Testing and validation is the dominant cost and schedule driver: up to ~50% of software development cost; V&V is the most time-consuming."
+layer: test-validation
+tags: [testing/hil, testing/vehicle, safety/sotif]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # Part III — Chapter 17: Testing and Validation Problems
 
 **Book:** *The State of Automotive Software Engineering*  
@@ -9,181 +22,199 @@
 
 ## 17.0 Chapter purpose and problem map
 
-Testing and validation is the dominant cost and schedule driver: up to ~50% of software development cost; V&V is the most time-consuming activity (47% of ~600 professionals, Perforce 2024); up to 91% of failed test executions invalid (ACM ICSE-SEIP 2022). This chapter catalogues the V&V problems.
+Testing and validation is persistently described in the source records not as a final check but as the activity that determines whether a programme can ship: the Tier-2 2024 survey reports verifying and validating software as the most time-consuming activity, and older structural estimates put software testing at up to ~50% of total software development cost. The mechanism behind those figures is visible throughout this chapter. Each earlier test level (MIL, SIL, PIL) is cheaper and faster than the next, but each abstraction leaves out effects — thermal behaviour, interrupt timing, bus loading, sensor degradation — that only appear later, on scarcer and more expensive environments. Work therefore migrates downstream instead of disappearing, and late discovery on HIL benches, proving grounds, or vehicles is what converts a modelling or test-design shortcut into weeks of rework.
+
+**Reading the survey percentages in this chapter.** All Tier-2 2024 percentages cited below (for example 47%, 26%, 24%, 20%, 41%) are **percentages of respondents citing or selecting that item** — the share of surveyed professionals who gave that answer. They are *not* shares of effort, time budgets, cost, or defects, and must not be read as "47% of effort goes to V&V." The separate "up to ~50% of development cost" figure is a cost-share estimate from older structural literature (Boehm/Basili 2001; Jones 2001, cited in the ISO 26262 context in [W3-034](../W3_testing_validation.md#w3-034)), not a survey-citation rate; the two kinds of percentage are never interchangeable in what follows.
 
 | Group | Problem IDs | Count |
 |---|---|---|
-| MIL/SIL/PIL/vECU | [W3-001](../W3_testing_validation.md#w3-001) … [W3-009](../W3_testing_validation.md#w3-009) | 9 |
+| MIL | [W3-001](../W3_testing_validation.md#w3-001) … [W3-003](../W3_testing_validation.md#w3-003) | 3 |
+| SIL / vECU | [W3-004](../W3_testing_validation.md#w3-004) … [W3-007](../W3_testing_validation.md#w3-007) | 4 |
+| PIL | [W3-008](../W3_testing_validation.md#w3-008), [W3-009](../W3_testing_validation.md#w3-009) | 2 |
 | HIL | [W3-010](../W3_testing_validation.md#w3-010) … [W3-016](../W3_testing_validation.md#w3-016) | 7 |
 | Vehicle/ADAS/environmental | [W3-017](../W3_testing_validation.md#w3-017) … [W3-022](../W3_testing_validation.md#w3-022) | 6 |
 | Traceability/spec/coverage | [W3-023](../W3_testing_validation.md#w3-023) … [W3-027](../W3_testing_validation.md#w3-027) | 5 |
-| Regression/flakiness/TDM | [W3-028](../W3_testing_validation.md#w3-028) … [W3-031](../W3_testing_validation.md#w3-031) | 4 |
+| Regression/flakiness/TDM/shift-left | [W3-028](../W3_testing_validation.md#w3-028) … [W3-031](../W3_testing_validation.md#w3-031) | 4 |
 | Unit/fault injection/safety | [W3-032](../W3_testing_validation.md#w3-032) … [W3-034](../W3_testing_validation.md#w3-034) | 3 |
 | Hybrid system testing | [W3-035](../W3_testing_validation.md#w3-035) | 1 |
-| Test toolchain | [W3-036](../W3_testing_validation.md#w3-036), [W4-029](../W4_toolchain_standards.md#w4-029) | 2 |
-| Test prioritisation | [W3-037](../W3_testing_validation.md#w3-037) | 1 |
-| Testing skills | [W3-038](../W3_testing_validation.md#w3-038) | 1 |
+| Test toolchain / prioritisation / skills | [W3-036](../W3_testing_validation.md#w3-036) … [W3-038](../W3_testing_validation.md#w3-038) | 3 |
+| Performance/stress/boundary/negative | [W3-039](../W3_testing_validation.md#w3-039) … [W3-042](../W3_testing_validation.md#w3-042) | 4 |
+| System/diagnostic/network/sensor | [W3-043](../W3_testing_validation.md#w3-043) … [W3-046](../W3_testing_validation.md#w3-046) | 4 |
 | Hardware HIL deps | [G1-032](../G1_semiconductor_hardware.md#g1-032), [G1-035](../G1_semiconductor_hardware.md#g1-035) | 2 |
-| Cloud HIL | [G3-014](../G3_cloud_fleet.md#g3-014), [G3-015](../G3_cloud_fleet.md#g3-015) | 2 |
+| Cloud HIL / fleet | [G3-014](../G3_cloud_fleet.md#g3-014), [G3-015](../G3_cloud_fleet.md#g3-015), [W3-015](../W3_testing_validation.md#w3-015) | 3 |
 | Energy/thermal V&V | [G4-031](../G4_energy_thermal.md#g4-031), [G4-032](../G4_energy_thermal.md#g4-032) | 2 |
-| ADAS scenario validation | [G2-031](../G2_vehicle_domains.md#g2-031) | 1 |
-| SOTIF validation | [W4-017](../W4_toolchain_standards.md#w4-017) | 1 |
+| ADAS scenario / SOTIF | [G2-031](../G2_vehicle_domains.md#g2-031), [W4-017](../W4_toolchain_standards.md#w4-017) | 2 |
+
+This chapter covers 46 W3 problem records (the original 38 plus eight newer records, [W3-039](../W3_testing_validation.md#w3-039) … [W3-046](../W3_testing_validation.md#w3-046)) and the related records above from other workstreams. For each group it states the mechanism that produces the problem, the evidence in the source record, and why existing solutions remain insufficient — because in most groups a solution exists on paper and still does not close the gap in practice.
 
 ---
 
-## 17.1 MIL/SIL/PIL/vECU problems (W3-001 … W3-009)
+## 17.1 MIL problems: simplified models and tests that do not carry over (W3-001 … W3-003)
 
-- **[W3-001](../W3_testing_validation.md#w3-001)** MIL plant/control models simplified and validated late.
-- **[W3-002](../W3_testing_validation.md#w3-002)** MIL test cases not reused for code verification.
-- **[W3-003](../W3_testing_validation.md#w3-003)** MIL/SIL model instability prevents deterministic CI.
-- **[W3-004](../W3_testing_validation.md#w3-004)** SiL cannot test all HiL functionalities; vECU fidelity.
-- **[W3-005](../W3_testing_validation.md#w3-005)** Temporal synchronisation in hybrid SiL/HiL.
-- **[W3-006](../W3_testing_validation.md#w3-006)** SiL simulation inputs limited; realistic stimuli.
-- **[W3-007](../W3_testing_validation.md#w3-007)** vECU standardisation gap (FMI vs AUTOSAR).
-- **[W3-008](../W3_testing_validation.md#w3-008)** PIL limitations (unsupported modelling features).
-- **[W3-009](../W3_testing_validation.md#w3-009)** PIL reveals compiler faults but is slow/hardware-dependent.
+MIL is where the fidelity-versus-cost trade-off first bites. Plant and control models must run fast enough for development iteration, so they are reduced: nonlinearities are trimmed, thermal effects and wear are omitted, and higher-order dynamics are dropped ([W3-001](../W3_testing_validation.md#w3-001)). The mechanism is not carelessness but arithmetic — a model that reproduces every second- and third-order effect cannot execute in the loop at development speed — compounded by the fact that validating the model itself is treated as secondary work with no standard "model V-cycle," no fidelity tracking as a key performance indicator, and no gate in continuous integration. A control algorithm can therefore pass MIL with margin and still oscillate in the vehicle when unmodelled thermal or ageing effects appear, and the defect surfaces at HIL or vehicle stage where rework is most expensive. Digital twins and model-credibility frameworks exist, but regulators still mandate physical testing and credible models need a continuous feed of real-world data, which is why they remain insufficient as a standalone answer ([W3-001](../W3_testing_validation.md#w3-001)).
 
-**Root cause:** model fidelity and computational cost are in tension; vECU interfaces are not standardised (W3-007), so simulation assets do not compose across vendors; MIL tests are not reused (W3-002), duplicating effort.
+The second MIL mechanism is a failure of reuse rather than of modelling ([W3-002](../W3_testing_validation.md#w3-002)). Random test cases generated against the model are not reused to verify the generated production code; different cases are written for model and code, so no back-to-back equivalence check ever runs. The root cause is a workflow gap — test-case portability between model and code environments was never designed in, harnesses are set up manually, and modellers and test engineers hold different skills — and some signals (continuous sample times, multiword fixed-point across boundaries) are not even supported downstream. Equivalence-testing features in modelling tools exist but are tool-specific and support only part of the feature space, so duplicated test effort and missing equivalence evidence persist.
+
+Finally, MIL/SIL/HIL models can be *unstable at start-up*: complex plant models behave unpredictably during initialisation depending on initial conditions and real-time delays, sometimes needing several restarts before a stable state is reached ([W3-003](../W3_testing_validation.md#w3-003)). In a continuous-integration setting this is fatal to determinism — an overnight regression fails because the simulated ECU never became operational after a flash, and engineers cannot tell a genuine regression from an initialisation transient. Warm-up procedures, health checks, and retry policies are vendor-specific workarounds rather than a standardised "ECU ready" contract, which is why they do not restore trust in automated execution.
 
 ---
 
-## 17.2 HIL problems (W3-010 … W3-016, G1-032, G1-035)
+## 17.2 SIL and vECU problems: the abstraction gap (W3-004 … W3-007)
 
-- **[W3-010](../W3_testing_validation.md#w3-010)** HIL cost and scalability (~$50k+ per bench; ~100–200 tests/day).
-- **[W3-011](../W3_testing_validation.md#w3-011)** HIL setup latency, reconfiguration, variant explosion.
-- **[W3-012](../W3_testing_validation.md#w3-012)** HIL model fidelity (simplified plant models).
-- **[W3-013](../W3_testing_validation.md#w3-013)** HIL sensor/actuator physical constraints and latency.
-- **[W3-014](../W3_testing_validation.md#w3-014)** HIL fixture/test-bench verification difficulty.
-- **[W3-015](../W3_testing_validation.md#w3-015)** Cloud-based HIL challenges (latency, cyber, compliance).
-- **[W3-016](../W3_testing_validation.md#w3-016)** HIL test environment management (idle benches, scheduling).
-- **[G1-032](../G1_semiconductor_hardware.md#g1-032)** HIL hardware dependencies: availability, fidelity, sensor/actuator interfaces.
-- **[G1-035](../G1_semiconductor_hardware.md#g1-035)** Hardware-in-the-loop dependency on ECU/hardware availability.
+Software-in-the-loop testing promises cheap, scalable execution on virtual ECUs, but the source records are consistent that SiL cannot test everything HiL can ([W3-004](../W3_testing_validation.md#w3-004)). Hardware-coupled behaviour — interrupt timing, electrical effects, bus latency, multi-core parallelism, sub-millisecond analogue response — is abstracted away or executed on a host processor whose timing bears little relation to a microcontroller's microsecond-scale real-time behaviour. Building a vECU faithful enough to matter requires considerable effort precisely where the software is hardware-coupled, and creating one is a scarce skill. Host-compiled vECUs are fast but inaccurate; target-compiled ones are slower but closer to reality; commercial offerings reach roughly Level 3 of the usual maturity scale, while Level 4 (custom peripheral models, whole-chip emulation) must be built per microcontroller. Even at high parallelism, level-4 experiments report false positives, so scaling SiL does not scale trust.
 
-**Root cause:** HIL benches are scarce, expensive, and non-parallelisable; setup and reconfiguration dominate; hardware availability gates testing.
+Two compounding mechanisms follow. In hybrid SiL/HiL setups, simulators run on different time bases — virtual time versus real time — so mixed real-time/virtual multi-ECU co-simulation suffers communication delays, message loss, and intermittent false failures with no unified time-synchronisation standard across tools ([W3-005](../W3_testing_validation.md#w3-005)). And the *inputs* to SiL are themselves impoverished: stimulating a virtual system with realistic, varied sensor signals and bus traffic is hard, generative approaches to stimulus synthesis remain research-stage, and there are no standard coverage criteria for component-level inputs, so defects that realistic noise and latency would expose escape to HiL ([W3-006](../W3_testing_validation.md#w3-006)).
+
+Behind all of this sits a standardisation failure ([W3-007](../W3_testing_validation.md#w3-007)). vECU work is split between simulation-side initiatives (FMI, too simple to represent bus communication) and AUTOSAR-side requirements (too complex for non-AUTOSAR contexts), with proprietary containers (multiple commercial vECU formats) filling the gap. A Tier-1 supplier that delivers a vECU in a proprietary format may find the OEM cannot run it in its own SiL farm at all, forcing re-creation. Because no single standard covers vECU levels, bus/network simulation, intellectual-property protection, and multi-simulator execution together — and procurement rarely mandates one — the assets that shift-left depends on do not compose across organisational boundaries.
 
 ---
 
-## 17.3 Vehicle-level and ADAS validation (W3-017 … W3-022, G2-031, W4-017)
+## 17.3 PIL problems: closer to the metal, slower to scale (W3-008, W3-009)
 
-- **[W3-017](../W3_testing_validation.md#w3-017)** Physical proving-ground testing scope explosion and cost.
-- **[W3-018](../W3_testing_validation.md#w3-018)** ADAS/ADS scenario coverage and completeness unknown.
-- **[W3-019](../W3_testing_validation.md#w3-019)** Simulation nondeterminism/flakiness in ADS testing (43.6% flaky scenarios in CARLA).
-- **[W3-020](../W3_testing_validation.md#w3-020)** Test scenario reuse unsafe for ADAS/ADS.
-- **[W3-021](../W3_testing_validation.md#w3-021)** Environmental/EMC/durability validation physical and slow.
-- **[W3-022](../W3_testing_validation.md#w3-022)** Test fleet management and real-world data collection.
-- **[G2-031](../G2_vehicle_domains.md#g2-031)** ADAS scenario validation and real-world coverage gap.
-- **[W4-017](../W4_toolchain_standards.md#w4-017)** SOTIF validation of unknown unsafe scenarios doesn't scale.
+Processor-in-the-loop testing runs object code on the production target, which is exactly its value: it exposes compiler, processor, and architecture faults that MIL and SIL cannot see ([W3-009](../W3_testing_validation.md#w3-009)). The same physical target dependence is its limit. Execution is serial, slower than SIL, dependent on scarce target boards and debug-probe bandwidth, and difficult to parallelise or fold into CI, so a PIL campaign can take days on a single target and regression coverage stays thin. Instruction-set simulators and cloud emulation soften this only partially, because their fidelity gaps reintroduce the abstraction problem PIL was meant to escape.
 
-**Root cause:** the scenario space is effectively unbounded; simulation is nondeterministic; SOTIF requires enumerating unknown unsafe scenarios, which does not scale.
+Compounding this, PIL (and SIL) silently lose coverage to tool restrictions ([W3-008](../W3_testing_validation.md#w3-008)): unsupported modelling features (local data stores, multiword fixed-point signals across boundaries, continuous sample times at the top-model boundary, tunable dialog parameters), conditional-execution restrictions, and target-connectivity-dependent block coverage mean a PIL run can fail — or, worse, quietly skip coverage — for reasons unrelated to the software. Engineers frequently do not know which features their toolchain quietly does not support, there is no tool-limitation checklist in test planning, and the result is false coverage claims and compliance-evidence gaps. Documentation and workarounds exist per tool, but they are manual adaptations, not a standard feature matrix teams can plan against.
 
 ---
 
-## 17.4 Traceability, specification, and coverage (W3-023 … W3-027, W4-007)
+## 17.4 HIL problems: scarce, expensive, and hard to reconfigure (W3-010 … W3-016, G1-032, G1-035)
 
-- **[W3-023](../W3_testing_validation.md#w3-023)** Lack of traceability across MIL–SIL–HIL (horizontal).
-- **[W3-024](../W3_testing_validation.md#w3-024)** Test case specification quality problems.
-- **[W3-025](../W3_testing_validation.md#w3-025)** Compliance documentation burden for testing.
-- **[W3-026](../W3_testing_validation.md#w3-026)** Incomplete test coverage and time pressure.
-- **[W3-027](../W3_testing_validation.md#w3-027)** Invalid test failures and unreliable test infrastructure (up to 91% invalid failures).
-- **[W4-007](../W4_toolchain_standards.md#w4-007)** End-to-end traceability gaps (req → code → tests → safety).
+HIL is the first test level that exercises real ECU hardware against a simulated plant, and the records treat its economics as a first-order constraint rather than an inconvenience. An enterprise bench costs roughly $50k or more, handles on the order of 100–200 tests per day, and executes against a single device under test that cannot be parallelised on one bench ([W3-010](../W3_testing_validation.md#w3-010)). The arithmetic is brutal: a 10,000-test campaign is measured in weeks on one bench, and scaling means roughly tenfold benches, engineers, and capital, plus lab space and maintenance. Rapid-HIL concepts (real device under test, the rest virtual), HIL farms, and shared scalable platforms reduce reconfiguration and scheduling pain but remain hardware-bound; cloud HIL substitutes latency, cybersecurity, and compliance problems for capital problems (see §17.11). Hardware availability gates everything upstream of it: availability, fidelity, and sensor/actuator interfaces of the bench hardware, and the ECU hardware itself, are prerequisites that arrive on hardware schedules, not software schedules ([G1-032](../G1_semiconductor_hardware.md#g1-032), [G1-035](../G1_semiconductor_hardware.md#g1-035)).
 
-**Root cause:** vertical (requirement-to-test) traceability exists but horizontal (XiL-level) traceability does not (W3-023); test specs are weak (W3-024); infrastructure unreliability dominates failure triage (W3-027).
+Reconfiguration is the second mechanism. Benches must be rebuilt for new hardware, scenarios, and variants — drive/gearbox/vehicle combinations multiply configurations — and manual signal mapping and environment creation can take weeks per change ([W3-011](../W3_testing_validation.md#w3-011)). Data-driven environment-management approaches at some OEMs and Tier-1 suppliers, and "reconfigure in a day" rapid-HIL offerings, show the pain is solvable, but only with significant upfront toolchain investment and attendant vendor lock-in. Inside the bench, fidelity is again reduced by real-time constraints: HIL models are only as good as the hardware they mimic, second- and third-order effects are commonly missing, and inaccurate models produce misleading passes that later fail on the vehicle ([W3-012](../W3_testing_validation.md#w3-012)). Sensors and actuators add physical signal constraints and latency/desynchronisation that even small timing errors can skew, masking faults while giving false confidence ([W3-013](../W3_testing_validation.md#w3-013)).
+
+Least visible is that the test fixture itself needs verification ([W3-014](../W3_testing_validation.md#w3-014)). As benches grow complex, establishing the quality and limits of the fixture — its "veracity" — takes nontrivial effort, there is no standard fixture-qualification gate and no golden fixture data, and a wiring fault can produce a false pass with no fixture-level evidence to audit. Operationally, labs compound the problem: idle benches alongside queues, fragmented scheduling across teams, manual regression, and little visibility of bench health ([W3-016](../W3_testing_validation.md#w3-016)). Centralised orchestration and scheduling tools exist, but adoption requires investment and integration, so under-utilisation of already-scarce capital equipment persists.
 
 ---
 
-## 17.5 Regression, flakiness, and test data (W3-028 … W3-031)
+## 17.5 Vehicle-level and ADAS validation: unbounded spaces, physical proof (W3-017 … W3-022, G2-031, W4-017)
 
-- **[W3-028](../W3_testing_validation.md#w3-028)** Regression testing scalability and overhead.
-- **[W3-029](../W3_testing_validation.md#w3-029)** Non-determinism and flaky tests in ML systems.
-- **[W3-030](../W3_testing_validation.md#w3-030)** Test data management and artifact versioning across XiL.
-- **[W3-031](../W3_testing_validation.md#w3-031)** Shift-left adoption incomplete; testing still late (only ~33% implemented).
+At vehicle level the governing mechanism is combinatorics meeting regulation. Regulatory tightening (the EU General Safety Regulation, Euro NCAP assessment, and UNECE regulations) has pushed proving-ground scope upward — more than 60 dynamic test-case variations per regulation set, doubling if all cases are included — while physical testing remains indispensable for type approval ([W3-017](../W3_testing_validation.md#w3-017)). Track capacity, weather, and season bound how much physical testing can be done, scenario-reduction methodology is unsystematic, and virtual testing still needs credibility analysis that regulators have not standardised. The result is weeks of expensive track time and homologation risk concentrated near start of production.
 
-**Root cause:** regression suites grow faster than execution capacity; flakiness erodes trust; test data is not versioned alongside code; shift-left is aspirational.
+For ADAS/ADS the deeper problem is that completeness is *unknown in principle* ([W3-018](../W3_testing_validation.md#w3-018), [G2-031](../G2_vehicle_domains.md#g2-031), [W4-017](../W4_toolchain_standards.md#w4-017)). It is impossible to cover all real-world situations; scenario-based testing covers only parameters anticipated in the operational design domain (ODD) specification, many critical scenarios (including fault-injection cases) are not in ODD specifications at all, and coverage metrics for scenario databases remain research-stage with no agreed completeness criterion. A system can pass every prescribed assessment test and still fail an untested edge case in service. SOTIF (ISO 21448) sharpens this: it requires addressing *unknown* unsafe scenarios from functional insufficiencies, which by definition cannot be enumerated, so scenario generation cannot bound the space it is meant to evidence ([W4-017](../W4_toolchain_standards.md#w4-017)).
 
----
+Simulation was supposed to absorb this explosion, but simulator nondeterminism undermines it. In the corrected figure flagged in the repository's verification notes, **31.3% (40/128) of benchmark scenarios were potentially flaky in CARLA** due to nondeterministic physics, rendering, threading, and event randomness — the earlier 43.6% figure is not supported by the published study and is not used here ([W3-019](../W3_testing_validation.md#w3-019)). The same scenario passing or failing across reruns breaks reproducibility and makes CI gating meaningless; a different simulator shows high repeatability, confirming the effect is simulator-dependent rather than inherent. Deterministic modes and test-extraction techniques exist but are neither standardised nor free.
 
-## 17.6 Unit testing, fault injection, and safety validation (W3-032 … W3-034)
-
-- **[W3-032](../W3_testing_validation.md#w3-032)** Unit testing informal, weak strategies, poor evidence.
-- **[W3-033](../W3_testing_validation.md#w3-033)** Fault injection manual, expertise-dependent, incomplete models.
-- **[W3-034](../W3_testing_validation.md#w3-034)** Safety validation statistical evidence and testing effort (ISO 26262).
-
-**Root cause:** unit testing is not standardised; fault injection requires expert modelling; safety validation requires statistical evidence that is expensive to generate.
+Reuse does not rescue the situation either. Concrete test scenarios are system-dependent: a scenario that exposes a fault in version A may not trigger relevant behaviour in version B, so naively replaying catalogued scenarios gives false regression confidence ([W3-020](../W3_testing_validation.md#w3-020)). Environmental, EMC, and durability validation meanwhile remains largely physical — chambers spanning −40 °C to +85 °C, thousand-hour climate runs, destructive durability dissection — because validated virtual replacements are emerging rather than established, and test-to-pass qualification yields little engineering information ([W3-021](../W3_testing_validation.md#w3-021)). Real-world data collection that might close these gaps is itself inefficiently managed: fragmented fleets, data silos, health problems discovered only after a wasted campaign, and no standard data pipeline ([W3-022](../W3_testing_validation.md#w3-022)).
 
 ---
 
-## 17.7 Hybrid system testing (W3-035)
+## 17.6 Traceability, specification, coverage, and invalid failures (W3-023 … W3-027, W4-007)
 
-- **[W3-035](../W3_testing_validation.md#w3-035)** Mixed discrete-continuous (hybrid) system testing intractability.
+Compliance regimes demand *vertical* traceability — requirements linked to tests — and that largely exists. What does not exist is *horizontal* traceability across MIL–SIL–HIL levels ([W3-023](../W3_testing_validation.md#w3-023)). When a test fails on HIL, there is no established way to determine whether the equivalent MIL test passed, because each level uses different tools, models, time bases, and test-case identities. Fault origin becomes a manual investigation measured in weeks, result comparison and cross-level reuse stall, and the same gap reappears at tool level as the end-to-end traceability problem between requirements, design, code, tests, and safety artefacts ([W4-007](../W4_toolchain_standards.md#w4-007)). ALM tooling supports vertical links; horizontal identity across XiL levels has no standard test-case format to attach to, which is why it is insufficient.
 
-**Root cause:** hybrid systems (discrete control + continuous physics) have no tractable general testing method; coverage criteria are undefined.
+Upstream of execution, test-case *specifications* are weak ([W3-024](../W3_testing_validation.md#w3-024)). Studies of automotive test specification report nine challenge categories across 36 assessors: missing or poor input artefacts, ambiguity in natural-language descriptions, knowledge gaps between specifiers and implementers, and absent quality gates. A faulty or ambiguous specification produces tests that are too slow, too expensive, or — worst — detect nothing, with clarification effort burning engineering time. Templates, reviews, and machine-readable specification schemas exist, but adoption is manual and inconsistent.
 
----
+Coverage pressure then collides with the clock. "Testing efforts are not exhaustive — and we do not have time to test more" is the top quality concern, cited by 24% of Tier-2 2024 respondents (44% of respondents with 5–10 years' experience) ([W3-026](../W3_testing_validation.md#w3-026)). Structural coverage metrics dominate practice while requirements coverage and corner cases lag, and there is no coverage gating or systematic risk-based prioritisation; coverage, in any case, is not correctness. Documenting all of this for compliance is itself a burden: documenting automated and manual tests was the third-ranked testing concern (20% of respondents citing it), documentation was cited by 41% of respondents as the second most time-consuming activity, and 50% of respondents found ensuring ISO 26262 requirements challenging and time-consuming ([W3-025](../W3_testing_validation.md#w3-025)). Automated reporting and tool qualification help, but evidence is still assembled manually across fragmented tools, so documentation lags as an afterthought and audit findings follow.
 
-## 17.8 Test toolchain (W3-036, W4-029, W4-018, W4-019)
-
-- **[W3-036](../W3_testing_validation.md#w3-036)** Test tool interoperability and fragmented toolchain.
-- **[W4-029](../W4_toolchain_standards.md#w4-029)** Test tool interoperability and coverage evidence management.
-- **[W4-018](../W4_toolchain_standards.md#w4-018)** HIL test bench scarcity and scheduling bottlenecks.
-- **[W4-019](../W4_toolchain_standards.md#w4-019)** vECU fidelity gaps and integration friction with simulation.
-
-**Root cause:** test tools do not share evidence formats; HIL bench scarcity is an infrastructure problem; vECU fidelity is a standardisation problem ([W3-007](../W3_testing_validation.md#w3-007)).
+Underneath all of it, the test infrastructure itself fails noisily. In four automotive system-testing projects at one company, **up to 91% of failed test executions were invalid** — non-responding components, faulty simulation models, faulty test-case implementations, misconfigurations — and **27–53% of failed executions were linked to unreliable test infrastructure** ([W3-027](../W3_testing_validation.md#w3-027)). This figure is explicitly scope-limited: four projects, single company, authors note it is not industry-representative (see §17.15). Even within that scope the mechanism matters everywhere: without automated failure classification or quarantine policy, engineers spend days triaging infrastructure failures while real defects hide behind them, trust in automation collapses, and teams fall back to manual testing — which then cannot scale. Failure-classification research and infra-health monitoring exist but are not productised mainstream practice.
 
 ---
 
-## 17.9 Cloud HIL and fleet validation (G3-014, G3-015, W3-015)
+## 17.7 Regression, flakiness, test data, and late testing (W3-028 … W3-031)
 
-- **[G3-014](../G3_cloud_fleet.md#g3-014)** Cloud HIL latency, security and compliance.
-- **[G3-015](../G3_cloud_fleet.md#g3-015)** Test fleet management and real-world data collection inefficiency.
-- **[W3-015](../W3_testing_validation.md#w3-015)** Cloud-based HIL challenges (latency, cyber, compliance).
+Regression suites grow with the codebase while execution capacity does not, so every change triggers days of repeated regression across ECUs, targets, and environments ([W3-028](../W3_testing_validation.md#w3-028)). The root causes are suite growth without impact-based selection, duplicated tests, and environment constraints; one reported automated unit-testing framework reduced effort by 20%, showing headroom, but predictive test selection needs test metadata that most suites do not maintain and human approval wherever tests are skipped. ML-based systems add a distinct flakiness mechanism: nondeterminism, enormous input spaces, and non-explainable behaviour make pass/fail unstable and oracles tolerant at best, so teams cannot reliably distinguish system-under-test flakiness from test flakiness, and no ML-specific test strategy is standardised ([W3-029](../W3_testing_validation.md#w3-029)).
 
-**Root cause:** cloud HIL promises scale but introduces latency, cybersecurity, and compliance (data residency) barriers.
+Reproducibility fails at the data layer as well. Test data, models, parameters, software versions, and results must be correlated across MIL/SIL/HIL/VIL and proving ground, but storage is fragmented into tool-specific formats with no unified test-data-management standard; ASAM has recommended a deep dive precisely because traceability of test data is insufficiently considered ([W3-030](../W3_testing_validation.md#w3-030)). A six-month-old HIL result frequently cannot be reproduced because nobody recorded which model and software versions produced it. And the whole structure remains late: only 33% of Tier-2 2024 respondents reported shift-left implemented (26% in process, 26% aware, 15% with no plan, up six points year on year), while "not testing early enough" was cited by 24% of respondents as the second testing concern ([W3-031](../W3_testing_validation.md#w3-031)). The barriers are cultural and economic as much as technical — legacy V-model practice, real-ECU dependency, talent shortage, upfront investment, and physical-testing mandates — which is why virtual-first pilots and incremental adoption, though sound, move slowly.
 
 ---
 
-## 17.10 Energy/thermal validation (G4-031, G4-032)
+## 17.8 Unit testing, fault injection, and safety evidence (W3-032 … W3-034)
 
-- **[G4-031](../G4_energy_thermal.md#g4-031)** Energy/thermal HIL and vECU validation gaps.
-- **[G4-032](../G4_energy_thermal.md#g4-032)** Charging interoperability testing coverage.
+At the smallest scale, unit verification (ASPICE SWE.4) and integration verification (SWE.5) are frequently informal: no explicit scope, plan, or method, little retained evidence, and heavy reliance on individual verifier experience ([W3-032](../W3_testing_validation.md#w3-032)). Standards require the activity without prescribing concrete methods, so ad-hoc execution and audit findings are endemic; automated frameworks and coverage tooling demonstrably cut effort (the 20% reduction above) but adoption, integration, and maintenance remain the binding constraints.
 
-**Root cause:** energy/thermal models are hard to validate in HIL; charging interoperability requires testing against many charger variants.
+Fault injection illustrates a standards-guidance gap. ISO 26262 strongly recommends fault injection but offers limited guidance on designing, implementing, and executing it, and the field defaults to manual, expertise-dependent campaigns built on impoverished fault models — bit flips that do not represent timing or software faults, random injection that misses safety-relevant combinations, simulation-based injection that cannot assess real-time properties ([W3-033](../W3_testing_validation.md#w3-033)). There is no open AUTOSAR fault-injection framework of record and tools are not ready-to-use, so safety mechanisms are claimed effective on assumed detection rates — FMEDA numbers resting on untested assumptions — and timing faults escape. Formal-assisted campaigns and NLP-generated fault scenarios are research-stage, and tool qualification is unresolved.
 
----
-
-## 17.11 Testing skills (W3-038, W5-009)
-
-- **[W3-038](../W3_testing_validation.md#w3-038)** Knowledge and skill gaps in testing/validation.
-- **[W5-009](../W5_skills_ai.md#w5-009)** Testing and validation expertise gaps.
-
-**Root cause:** testing is undervalued as a career path; expertise is concentrated in few individuals ([W5-012](../W5_skills_ai.md#w5-012)).
+Safety validation aggregates these problems statistically. Providing statistical evidence that safety goals will not be violated in operation, within manageable testing effort, is a major ISO 26262 compliance challenge when the safety state space is combinatorial and defect detection is late; safety testing is reported to account for more than 50% of the cost of safety-critical software development in the cited context ([W3-034](../W3_testing_validation.md#w3-034)). Early classification of defects as safety-relevant or not, fault injection, and shift-left all help in principle, but they are not integrated into a practical evidence strategy, and the standards leave the statistical argument largely to the applicant.
 
 ---
 
-## 17.12 Cross-cutting testing root causes
+## 17.9 Hybrid system testing (W3-035)
 
-1. **Testing is the last bottleneck** ([W3-031](../W3_testing_validation.md#w3-031)): shift-left is incomplete.
-2. **Invalid failures dominate triage** ([W3-027](../W3_testing_validation.md#w3-027)): infrastructure reliability is a first-order problem.
-3. **Horizontal traceability is missing** ([W3-023](../W3_testing_validation.md#w3-023)): XiL levels are not linked.
-4. **Scenario coverage is unmeasurable** ([W3-018](../W3_testing_validation.md#w3-018), [W4-017](../W4_toolchain_standards.md#w4-017)): no completeness metric.
-5. **HIL is scarce and slow** ([W3-010](../W3_testing_validation.md#w3-010), [W4-018](../W4_toolchain_standards.md#w4-018)): capacity, not methodology, is the constraint.
+Automotive systems are hybrid: discrete control logic wrapped around continuous physics. Test generation for such systems explodes combinatorially — discrete state transitions multiply against continuous state spaces, and continuous imprecision forces fuzziness in time and values into any oracle ([W3-035](../W3_testing_validation.md#w3-035)). Model-based testing tools therefore fail or fall back to manual test creation for exactly the systems (powertrain, chassis controllers) where integration risk concentrates. Splitting discrete and continuous models and using tolerance-based oracles is the current workaround; it is manual, unintegrated, and leaves hybrid coverage criteria undefined. The insufficiency is fundamental rather than incremental: there is no tractable general method, so coverage gaps are structural.
 
 ---
 
-## 17.13 Evidence limitations
+## 17.10 Test toolchain, prioritisation, and skills (W3-036 … W3-038, W4-029, W5-009)
 
-- Perforce 2024 survey figures reflect respondent self-report; sample not independently audited.
-- 91% invalid-failure figure derives from four automotive system-testing projects (ACM ICSE-SEIP 2022); generalisability unverified.
-- ADAS flakiness figure (43.6%) from a CARLA study; may not transfer to other simulators.
+The tooling underneath all of the above is fragmented ([W3-036](../W3_testing_validation.md#w3-036)). Test tools from different vendors use proprietary formats, results cannot flow from a HIL tool into an ALM system without manual re-entry, and there is no seamless chain from requirements to integration testing; standards (ASAM, AUTOSAR, FMI, OSLC) exist but adoption is partial and resisted. The same fragmentation at evidence level means unit, component, and integration test tools emit coverage in incompatible formats, so aggregating MC/DC coverage into a safety case is manual curation across tools ([W4-029](../W4_toolchain_standards.md#w4-029)). Without a systematic risk-based prioritisation method or unified test-quality KPIs across XiL levels, teams run everything every cycle or prioritise by habit, wasting scarce bench time on low-risk tests while high-risk areas go under-tested ([W3-037](../W3_testing_validation.md#w3-037)).
+
+People close the loop. Testing/validation expertise — HIL, simulation, ML, cloud, functional safety, cybersecurity — is in shortage, knowledge sits in silos and single individuals, and onboarding is slow ([W3-038](../W3_testing_validation.md#w3-038), [W5-009](../W5_skills_ai.md#w5-009)). When the one engineer who can repair a bench is unavailable, validation stalls for weeks regardless of tooling. Training and knowledge bases help but do not scale against the rate of technological change, and AI assistants for knowledge retrieval carry hallucination risk in exactly the safety-relevant contexts where they would be most valuable.
 
 ---
 
-## 17.14 Cross-references
+## 17.11 Cloud HIL, fleets, and energy/thermal validation (W3-015, G3-014, G3-015, G4-031, G4-032)
 
-- **Chapter 14 (Technical):** model fidelity ([W3-001](../W3_testing_validation.md#w3-001), [W3-012](../W3_testing_validation.md#w3-012)) is a technical problem.
-- **Chapter 16 (Integration):** integration testing is the validation counterpart.
-- **Chapter 18 (Toolchain):** test tool interoperability ([W3-036](../W3_testing_validation.md#w3-036), [W4-029](../W4_toolchain_standards.md#w4-029)).
-- **Chapter 19 (Human Skills):** testing skills ([W3-038](../W3_testing_validation.md#w3-038), [W5-009](../W5_skills_ai.md#w5-009)).
-- **Chapter 22 (Quality/Safety):** safety validation ([W3-034](../W3_testing_validation.md#w3-034)) and SOTIF ([W4-017](../W4_toolchain_standards.md#w4-017)).
+Cloud-based HIL promises to dissolve the bench-economics problem of §17.4, and the records explain why it has not yet done so ([W3-015](../W3_testing_validation.md#w3-015), [G3-014](../G3_cloud_fleet.md#g3-014)). Real-time control loops tolerate cloud latency poorly; cybersecurity and data-residency compliance constrain where test data and models may reside; safety certification still expects physical evidence; and legacy benches integrate badly with cloud orchestration. Hybrid edge-real-time plus cloud-orchestration architectures are the emerging compromise, but they are not production-ready for safety-critical real-time testing. Fleet-scale validation faces the organisational mirror image: test fleets and real-world data collection are managed across fragmented tooling with late disruption detection and data silos, so the data that should close coverage gaps arrives incomplete ([W3-022](../W3_testing_validation.md#w3-022), [G3-015](../G3_cloud_fleet.md#g3-015)).
+
+Energy and thermal validation inherits every fidelity problem above plus its own: energy/thermal behaviour in HIL and vECU models is gapped precisely where second-order effects (temperature-dependent losses, ageing) were simplified away in §17.1, and charging interoperability must be proven against a large matrix of charger variants ([G4-031](../G4_energy_thermal.md#g4-031), [G4-032](../G4_energy_thermal.md#g4-032)). Virtual models again need physical correlation before they can carry evidence, so validation cost stays concentrated on scarce physical environments.
+
+---
+
+## 17.12 Performance, stress, boundary, and negative validation (W3-039 … W3-042)
+
+The eight newest records document validation *types* that standard functional regression systematically under-covers. Each follows the same pattern: nominal-path testing is specified and gated, the adversarial or extreme variant is not, and the defect class escapes to the vehicle or the fleet.
+
+**Performance under load ([W3-039](../W3_testing_validation.md#w3-039)).** Distributed ECU functions are validated mostly at nominal load. End-to-end response time as bus load rises, gateways queue, and concurrent functions compete is tested late if at all, because response-time-under-load budgets are often missing or nominal-only, load generation is not part of standard regression, and the effect is only visible at system level — the same abstraction and observability limits as [W3-004](../W3_testing_validation.md#w3-004) and [W3-013](../W3_testing_validation.md#w3-013). A function can meet its budget on a lightly loaded bench and miss deadlines in the vehicle at peak load. A Tier-2 tool vendor's network testing product (CANoe, https://www.vector.com/int/en/products/products-a-z/software/canoe/) claims simulation and testing of distributed systems and entire networks in SIL and HIL (vendor claim, Tier-2), but tool capability does not supply a programme's load budgets or standard load profiles, and bench load rarely reproduces vehicle peak load. TODO(author): programme-specific bus-load/response-time budgets are not asserted here.
+
+**Stress and resource exhaustion ([W3-040](../W3_testing_validation.md#w3-040)).** Behaviour under sustained overload — CPU/RAM saturation, queue and bus saturation, error floods, diagnostic-request floods — is rarely specified at all, so graceful degradation versus hang, reset, or uncontrolled failure is undefined and untested until late. Requirements specify nominal and fault behaviour, not sustained-overload degradation, and no standard stress profiles or pass criteria exist across OEM/Tier-1 boundaries; invalid-failure triage ([W3-027](../W3_testing_validation.md#w3-027)) further masks genuine stress failures by making them indistinguishable from infrastructure failures. Vendor error-situation simulation and generated software-download abort/interruption tests (CANoe, CANoe.DiVa — vendor claims, Tier-2) cover discrete events, not sustained resource-exhaustion profiles, and fault injection ([W3-033](../W3_testing_validation.md#w3-033)) is related but not a substitute. TODO(author): sustained-overload durations and limits are not asserted here.
+
+**Boundary values ([W3-041](../W3_testing_validation.md#w3-041)).** Value-limit and edge cases at interfaces — minima and maxima, just-below/just-above limits, type and scaling boundaries, length limits — and diagnostic boundary values are systematically under-tested because boundary sets are derived manually if at all, specifications omit limit behaviour, and coverage metrics reward nominal paths ([W3-026](../W3_testing_validation.md#w3-026), [W3-032](../W3_testing_validation.md#w3-032)). Off-by-one, saturation, wrap-around, and out-of-range-acceptance defects escape. Generated protocol validation in CANoe.DiVa explicitly covers data types and value limits (vendor claim, Tier-2, https://www.vector.com/en/product/canoediva/), but only for *described* diagnostic parameters; application interfaces generally, and boundary completeness as a measurable quantity, remain manual. TODO(author): per-interface boundary sets are programme-specific and not asserted here.
+
+**Negative testing ([W3-042](../W3_testing_validation.md#w3-042)).** Invalid-request handling — malformed, out-of-sequence, wrong-session, or insufficient-security-level requests — is under-tested because suites favour valid sequences and expected rejection behaviour (negative response, no state change, no side effect) is rarely specified machine-readably. The danger is asymmetric: an ECU that *accepts* a service at the wrong session or security level is a security defect, yet valid-only regression gives false confidence ([W3-026](../W3_testing_validation.md#w3-026)). CANoe.DiVa claims generated good/bad cases including execution-or-rejection checks at various session and security levels (vendor claim, Tier-2), but generation quality is bounded by diagnostic-description completeness and configured test depth, and application-level negative semantics remain manual. TODO(author): programme-specific session/security matrices are not asserted here.
+
+---
+
+## 17.13 System, diagnostic, network, and sensor validation (W3-043 … W3-046)
+
+**The missing system-test stage ([W3-043](../W3_testing_validation.md#w3-043)).** Between component/ECU testing and full-vehicle/proving-ground stages there is no scaled, gated whole-vehicle system-testing stage: multi-ECU, network, power, environment, and usage interactions are discovered late at vehicle stage precisely because component and HIL stages cannot reproduce them ([W3-004](../W3_testing_validation.md#w3-004), [W3-010](../W3_testing_validation.md#w3-010), [W3-017](../W3_testing_validation.md#w3-017)). All ECUs pass on the bench; start-up sequences, bus interactions, and degraded modes fail on the vehicle. The V-cycle is component- and vehicle-centric, vehicle-representative test objects are expensive and unstandardised, and there are no entry/exit criteria for a system stage, so system defects are reclassified as vehicle defects. A Tier-2 vendor claim that a network test tool covers "the software component to the entire real system" in SIL/HIL (CANoe, vendor claim, Tier-2) does not close this organisational gap — test objects, environments, and gates are programme commitments, not tool features. TODO(author): programme system-test stage definitions vary and are not asserted here.
+
+**Diagnostic conformance ([W3-044](../W3_testing_validation.md#w3-044)).** UDS/OBD conformance remains largely manual and late despite machine-readable diagnostic descriptions, because descriptions (CANdela/ODX), implementation, and tests are maintained separately and OEM-specific interpretations diverge. An ECU passes functional tests and fails vehicle acceptance on protocol details — addressing, timing, session/security rejection, value limits ([W3-041](../W3_testing_validation.md#w3-041), [W3-042](../W3_testing_validation.md#w3-042)) — which is late and expensive because correction means reworking the diagnostic implementation under regulatory (OBD) scrutiny. Description-driven tooling exists: CANdelaStudio authors formal diagnostic specifications with consistency checks, and CANoe.DiVa automatically generates reproducible test cases from CANdela/ODX descriptions across protocol and application scope (both vendor claims, Tier-2; https://www.vector.com/en/product/canoediva/, https://www.vector.com/int/en/products/products-a-z/software/candelastudio/). Generation does not guarantee the description is correct or complete, OEM extensions still need expert review, and regeneration must be triggered by description change — hence conformance is still gated at end-of-line/vehicle acceptance. TODO(author): generation coverage for a specific programme/description version must be verified per project; no coverage figure is asserted here.
+
+**Network validation under load ([W3-045](../W3_testing_validation.md#w3-045)).** OEM serial-data validation under high bus load — network-management (NM) supervision behaviour and restbus (remaining-bus) completeness — is fragmented across single-ECU benches. Wake/sleep, supervision-timeout, and degraded-communication behaviour emerge only with representative restbus peers under load ([W3-011](../W3_testing_validation.md#w3-011), [W3-012](../W3_testing_validation.md#w3-012)); an ECU that passes alone can time out or fail to wake correctly in the network. Restbus/NM models are incomplete or late, OEM serial-data requirements exist as programme documents rather than testable specifications, and NM-plus-load cases are not gated together. AUTOSAR CAN Network Management (CanNm) standardises the *behaviour* (https://www.autosar.org/fileadmin/standards/R24-11/CP/AUTOSAR_CP_SWS_CANNetworkManagement.pdf) and Tier-2 network tools offer restbus simulation and OEM-specific extensions (vendor claims, Tier-2), but neither supplies a programme's serial-data requirements or proves restbus completeness. UNECE R10 appears in this context only as EMC-adjacent approval context, not as a network-validation method. TODO(author): which OEM serial-data requirements, load profiles, and NM parameters apply per programme is not asserted here; the specific OEM document behind the composite source is not verified here.
+
+**Perception sensors in adverse weather ([W3-046](../W3_testing_validation.md#w3-046)).** Camera, radar, and lidar are validated mainly in clear, nominal weather and lighting, while adverse-weather degradation is modality-specific and rarely gated. The WeatherSafe project's D2.2 deliverable scores impact on a 1 (severe) to 3 (negligible) scale as: fog — radar 3, camera 1, lidar 1; heavy rain — radar 2, camera 1, lidar 1; spray/splash — radar 3, camera 1, lidar 1; lighting effects — radar 3, camera 1, lidar 2. In words: radar is little affected apart from heavy rain; cameras are very affected by precipitation and lighting; lidar is strongly affected by rain, fog, and snow and requires a clean surface (https://www.utac.com/fileadmin/Deliverable_2.2_SensorsVsWeather_V1.0_20260616.pdf). The same deliverable notes Euro NCAP tests were not conducted under adverse-weather conditions, so assessment evidence does not cover the degraded regime, and loss of visibility and loss of grip co-occur outdoors in ways bench tests do not reproduce ([W3-017](../W3_testing_validation.md#w3-017), [W3-018](../W3_testing_validation.md#w3-018), [W4-017](../W4_toolchain_standards.md#w4-017)). Virtual sensor modelling plus laboratory and open-road testing is the reported enabler, but assessment protocols and per-modality pass thresholds are still in development; the scores above are impact ratings, not universal thresholds. TODO(author): do not assert per-modality numeric degradation curves or gating thresholds beyond these sourced scores without extracting and verifying them from the D2.1/D2.2 deliverables.
+
+---
+
+## 17.14 Cross-cutting root causes
+
+1. **Testing is the last bottleneck** ([W3-031](../W3_testing_validation.md#w3-031)): shift-left is incomplete (33% of survey respondents reporting implementation), so defects found "early" are still found at the latest, most expensive stage.
+2. **Invalid failures dominate triage** ([W3-027](../W3_testing_validation.md#w3-027)): infrastructure reliability — up to 91% invalid failures in four projects at one company — is a first-order problem, and it poisons every automation claim built on top of it.
+3. **Horizontal traceability is missing** ([W3-023](../W3_testing_validation.md#w3-023), [W4-007](../W4_toolchain_standards.md#w4-007)): XiL levels are not linked by test-case identity, so comparison, reuse, and fault localisation across levels default to manual archaeology.
+4. **Scenario coverage is unmeasurable** ([W3-018](../W3_testing_validation.md#w3-018), [W4-017](../W4_toolchain_standards.md#w4-017), [W3-046](../W3_testing_validation.md#w3-046)): no completeness metric exists for ADAS/ADS, SOTIF unknowns, or weather/lighting degradation, so "enough testing" cannot be demonstrated.
+5. **HIL is scarce and slow** ([W3-010](../W3_testing_validation.md#w3-010), [W4-018](../W4_toolchain_standards.md#w4-018)): capacity, not methodology, is the constraint, and reconfiguration, fidelity, and fixture-verification gaps compound it.
+6. **Fidelity and scalability trade off at every level** ([W3-001](../W3_testing_validation.md#w3-001), [W3-004](../W3_testing_validation.md#w3-004), [W3-012](../W3_testing_validation.md#w3-012)): cheaper levels abstract away exactly the effects that fail vehicles; expensive levels cannot scale to the test volumes modern software generates.
+7. **Adversarial validation is unspecified** ([W3-039](../W3_testing_validation.md#w3-039) … [W3-042](../W3_testing_validation.md#w3-042)): performance-under-load, stress, boundary, and negative behaviour have budgets, profiles, and oracles only exceptionally, while nominal-path testing is gated — so the defects that escape are systematically the extreme-case ones.
+8. **A whole stage is missing** ([W3-043](../W3_testing_validation.md#w3-043)): between component sign-off and vehicle campaign there is no gated system-test stage, so system-interaction defects are discovered at the most expensive possible moment.
+9. **Standards lag the assets** ([W3-007](../W3_testing_validation.md#w3-007), [W3-030](../W3_testing_validation.md#w3-030), [W3-033](../W3_testing_validation.md#w3-033)): vECU exchange, test-data management, test specification, and fault models lack consolidated standards, so every organisation rebuilds incompatible local solutions.
+
+---
+
+## 17.15 Evidence limitations
+
+- Tier-2 2024 survey figures reflect respondent self-report; the sample is not independently audited. Percentages are shares of respondents citing an item (see §17.0), never effort or cost shares.
+- The "up to ~50% of development cost" testing figure derives from Boehm/Basili (2001) and Jones (2001) structural estimates, not from recent automotive measurement; treat as indicative context.
+- The 91% invalid-failure figure (and 27–53% infrastructure-linked) derives from four automotive system-testing projects at a single company (ACM ICSE-SEIP 2022); the authors note it is not industry-representative, and it must not be cited as an industry-wide rate.
+- ADAS flakiness is **31.3% (40/128 scenarios potentially flaky in CARLA)** per the corrected published figure; the earlier 43.6% figure is not supported and is not used. Results are simulator-dependent and may not transfer.
+- HIL cost/throughput figures (~$50k+ per bench, ~100–200 tests/day) come from a single industry cost analysis; enterprise benches vary widely.
+- Shift-left timing claims in the underlying record (integration issues surfacing ~6 months before SOP; 4–6 week feedback; >2-year SOP delays) are flagged in the repository as unverified (no URL located) and are not relied on as measured facts in this chapter.
+- New-record tooling evidence for CANoe / CANoe.DiVa / CANdelaStudio is vendor-claim evidence (Tier-2 tool vendor documentation), not independent measurement; AUTOSAR CanNm and UNECE R10 citations evidence standardised behaviour/approval context, not programme validation.
+- WeatherSafe sensor scores are project-deliverable impact ratings (1 severe – 3 negligible) from one research programme, not pass/fail thresholds; quantitative degradation curves per modality remain TODO(author) verification work against D2.1/D2.2.
+- Several records are marked TODO(author) for programme-specific budgets, profiles, matrices, and description-version coverage ([W3-039](../W3_testing_validation.md#w3-039) … [W3-046](../W3_testing_validation.md#w3-046)); this chapter asserts none of them.
+
+---
+
+## 17.16 Cross-references
+
+- [Chapter 11: Testing and Validation](part2_ch11_testing_validation.md) — the lifecycle view this chapter's problem catalogue complements.
+- [Chapter 12: HIL, Vehicle Testing and Certification](part2_ch12_hil_vehicle_certification.md) — HIL economics ([W3-010](../W3_testing_validation.md#w3-010)), vehicle campaigns ([W3-017](../W3_testing_validation.md#w3-017)), and certification contexts.
+- [Chapter 18: Toolchain and Interoperability Problems](part3_ch18_toolchain_interop_problems.md) — test-tool interoperability ([W3-036](../W3_testing_validation.md#w3-036), [W4-029](../W4_toolchain_standards.md#w4-029)) and bench/CI infrastructure.
+- [Chapter 19: Human Skill Gaps](part3_ch19_human_skill_gaps.md) — testing skills ([W3-038](../W3_testing_validation.md#w3-038), [W5-009](../W5_skills_ai.md#w5-009)).
+- [Chapter 22: Quality, Safety, and Cybersecurity Challenges](part3_ch22_quality_safety_cybersecurity.md) — safety validation ([W3-034](../W3_testing_validation.md#w3-034)), fault injection ([W3-033](../W3_testing_validation.md#w3-033)), SOTIF ([W4-017](../W4_toolchain_standards.md#w4-017)), and negative/security-level testing ([W3-042](../W3_testing_validation.md#w3-042)).
+- [Chapter 23: Commercial Automotive Tools](part4_ch23_commercial_tools.md) — commercial test and network tooling behind the vendor claims cited in §17.12–§17.13.
+- [Chapter 24: Open-Source Engineering Tools](part4_ch24_opensource_tools.md) — open test tooling alternatives relevant to [W3-036](../W3_testing_validation.md#w3-036).
+- Indexes: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md) | [book INDEX.md](INDEX.md)
 
 ---
 
@@ -191,4 +222,3 @@ Testing and validation is the dominant cost and schedule driver: up to ~50% of s
 
 ---
 See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md)
-

@@ -1,3 +1,16 @@
+---
+id: ai_governance
+title: "AI governance and regulations in automotive software"
+type: concept
+summary: "Author: Pratik Patil — pratik.patil082@gmail.com Copyright (c) 2026 Pratik Patil. All rights reserved. Permission required to use or reproduce."
+layer: safety
+tags: [ai/governance, regulation/eu-ai-act, safety/iso26262, standards/iso8800]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # AI governance and regulations in automotive software
 
 Author: Pratik Patil — pratik.patil082@gmail.com  

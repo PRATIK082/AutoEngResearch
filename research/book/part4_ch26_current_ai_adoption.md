@@ -1,3 +1,16 @@
+---
+id: part4_ch26_current_ai_adoption
+title: "Part IV — Existing Industry Solutions — Chapter 26 — Current AI Adoption in Automotive Engineering"
+type: concept
+summary: "AI adoption in automotive software engineering is real but narrow: it is delivering value in assistive, low-risk, non-safety-critical tasks (code generation for."
+layer: build-toolchain
+tags: [ai/automation, ai/agentic]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part IV — Existing Industry Solutions
 
 ## Chapter 26 — Current AI Adoption in Automotive Engineering
@@ -43,11 +56,16 @@ Per W5/S9:
 ### 26.5 Where AI is not yet reliable
 
 1. **Safety-critical code without verification.** Probabilistic generation cannot be trusted for safety logic ([W5-019](../W5_skills_ai.md#w5-019)).
-2. **Certification evidence generation.** No certified AI tooling; assessors cannot accept AI-generated safety evidence ([W4-030](../W4_toolchain_standards.md#w4-030), W5-019).
-3. **ML-based safety functions under ISO 26262.** Only ASIL A/B covered in literature; ASIL C/D unresolved (W5-019, CQ-021).
+2. **Certification evidence generation.** No certified AI tooling; assessors cannot accept AI-generated safety evidence ([W4-030](../W4_toolchain_standards.md#w4-030), W5-019) — see the (a)/(b) distinction below.
+3. **ML-based safety functions under ISO 26262.** Updated 2026-12-14: the earlier literature-scoped framing of ML certification coverage is superseded as a description of the standards landscape and must not be read as "no standard exists". ISO/PAS 8800:2024, *Road vehicles — Safety and artificial intelligence*, was published 2024-12-13 (Edition 1; ISO lifecycle stage 60.60) as a Publicly Available Specification — i.e. a PAS, not a full International Standard (source: ISO standard 83303 page, https://www.iso.org/standard/83303.html, accessed 2026-12-14; TODO(author): direct fetch of that page returned 403 on 2026-12-14, so confirm against the live page before publication). Its scope is safety-related systems including E/E systems that use AI technology installed in series-production road vehicles (excluding mopeds). A follow-on ISO 8800 series is under development as Approved Work Items (e.g. ISO/AWI 8800-1, https://www.iso.org/standard/94070.html; ISO/AWI 8800-2, https://www.iso.org/standard/94071.html; both accessed 2026-12-14). This published PAS status does **not** by itself establish an ASIL C/D certification precedent; that evidentiary gap remains open in the research record (W5-019, CQ-021).
 4. **Architecture decisions.** Require human judgement and accountability ([W5-007](../W5_skills_ai.md#w5-007), [W5-020](../W5_skills_ai.md#w5-020)).
 5. **Cybersecurity architecture.** Human authority required ([W5-004](../W5_skills_ai.md#w5-004)).
 6. **Undecidable MISRA rule decisions.** Human judgement required ([W4-010](../W4_toolchain_standards.md#w4-010)).
+
+Updated 2026-12-14 — two assurance objects must not be conflated:
+
+- **(a) AI IN the vehicle** (perception/planning/control and other on-vehicle AI elements): ISO/PAS 8800:2024 applies. Its AI safety assurance lifecycle complements ISO 26262 and ISO 21448 (SOTIF) for safety-related AI elements in series-production road vehicles. It is a PAS, not a full International Standard, and the follow-on ISO 8800 series is still under development (AWIs; see item 3 above).
+- **(b) AI-ASSISTED ENGINEERING** (code/config/test generation and other software tools that use AI methods): ISO/PAS 8800:2024 explicitly "does not provide specific guidelines for software tools that use AI methods" (ISO abstract for standard 83303, https://www.iso.org/standard/83303.html, accessed 2026-12-14; TODO(author): direct fetch returned 403 on 2026-12-14 — confirm against the live page), so PAS 8800 does not apply here. Governance for (b) is instead via general AI management/risk frameworks — ISO/IEC 42001 and the NIST AI Risk Management Framework — plus tool-confidence/tool-qualification evidence proportionate to the engineering use; see [automotive_ai_regulation.md](../ai_governance/automotive_ai_regulation.md) and [ai_engineering_accountability.md](../ai_governance/ai_engineering_accountability.md). That does not establish a safety-certified AI engineering assistant either ([W4-030](../W4_toolchain_standards.md#w4-030)).
 
 ### 26.6 Techniques and tools in use
 
@@ -75,13 +93,13 @@ The main bottleneck for local LLM adoption is the lack of publicly available spe
 
 #### 26.7.4 Probabilistic vs. deterministic safety (W5-019)
 
-ISO 26262 is deterministic and evidence-based; ML is probabilistic and data-driven. The standard has gaps for the ML lifecycle (ASIL A/B focus in literature; ASIL C/D unresolved). Certification of AI-assisted or AI-implemented safety functions is unresolved. SOTIF (ISO 21448) partially addresses unknown unsafe scenarios but does not close the gap ([W4-017](../W4_toolchain_standards.md#w4-017), CQ-021).
+ISO 26262 is deterministic and evidence-based; ML is probabilistic and data-driven. Updated 2026-12-14: ISO/PAS 8800:2024 (published 2024-12-13; PAS, not a full International Standard; follow-on ISO 8800 series under development as AWIs) now provides an AI safety assurance lifecycle for case (a) AI in the vehicle, complementing ISO 26262 and ISO 21448; it explicitly does not provide guidelines for software tools that use AI methods, so case (b) AI-assisted engineering falls outside it (see §26.5 split and its ISO citations). Certification precedent — in particular for higher ASILs — remains unresolved on the evidence here, and SOTIF (ISO 21448) partially addresses unknown unsafe scenarios but does not close the gap ([W4-017](../W4_toolchain_standards.md#w4-017), CQ-021).
 
 ### 26.8 Additional AI barriers
 
 - **Explainability and accountability** ([W5-020](../W5_skills_ai.md#w5-020)): AI outputs lack provenance; confidence is poorly calibrated; standards require traceable evidence; no uncertainty quantification in most tools.
 - **AI governance absence** ([W5-025](../W5_skills_ai.md#w5-025)): no established policy on which tasks may use AI, required verification, approval gates, IP handling, audit trails; adoption outpaces process definition.
-- **Trust and certification** ([W4-030](../W4_toolchain_standards.md#w4-030)): no safety-certified AI assistants; on-prem options limited; standards silent on AI in engineering.
+- **Trust and certification** ([W4-030](../W4_toolchain_standards.md#w4-030)): no safety-certified AI assistants; on-prem options limited. Updated 2026-12-14: for AI-assisted engineering tools specifically (case (b) in §26.5), ISO/PAS 8800:2024 explicitly provides no guidelines, so governance there rests on general frameworks (ISO/IEC 42001, NIST AI RMF) and tool-confidence evidence rather than on PAS 8800 — see [automotive_ai_regulation.md](../ai_governance/automotive_ai_regulation.md) and [ai_engineering_accountability.md](../ai_governance/ai_engineering_accountability.md).
 - **Skill gaps** ([W5-005](../W5_skills_ai.md#w5-005)): few engineers bridge ML and functional safety; ML education focuses on generic data science.
 - **Cost** ([W4-027](../W4_toolchain_standards.md#w4-027), CQ-044): on-prem LLM deployment cost and quality gap vs. cloud models are unquantified.
 

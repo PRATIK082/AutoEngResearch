@@ -1,3 +1,16 @@
+---
+id: part7_ch43_technology_process_gaps
+title: "Part VII — Research Conclusions — Chapter 43 — Technology and Process Gaps"
+type: concept
+summary: "This chapter separates the industry's gaps into technology gaps (capabilities that do not exist or are not mature enough) and process gaps."
+layer: process-tooling
+tags: [process/toolchain, process/skills]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part VII — Research Conclusions
 
 ## Chapter 43 — Technology and Process Gaps
@@ -142,7 +155,7 @@ CROSS_CHECK §3.1 notes topics not covered or only superficially covered. These 
 ### 43.7 Evidence limitations
 
 - Technology gaps are identified from problem records and cross-check; no independent technology-readiness assessment was conducted.
-- Process gaps rely on survey data (Perforce, electronica, S9 n=9) that are single-source and untriangulated.
+- Process gaps rely on survey data (Tier-2, electronica, S9 n=9) that are single-source and untriangulated.
 - "Still manual" claims are based on problem-record descriptions, not time-motion studies.
 - Emerging-risk claims (§43.4) are hypotheses, not forecasts.
 

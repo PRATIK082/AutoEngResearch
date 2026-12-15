@@ -1,3 +1,16 @@
+---
+id: PROMPT_W7_G5_ASIL_DOMAINS
+title: "Master Prompt — W7 (ASIL / Mixed-Criticality / Multicore) + G5 (Domain Deep-Dive)"
+type: report
+summary: "1. Current corpus state: 161 records (W1:18, W2:20, W3:38, W4:30, W5:25, W6:30) + G1–G4 + 45-chapter book + 14 artefacts, all integrated."
+layer: safety
+tags: [safety/iso26262, documentation]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Master Prompt — W7 (ASIL / Mixed-Criticality / Multicore) + G5 (Domain Deep-Dive)
 
 **Purpose:** Single detailed execution prompt for the next research wave, acting as project architect. Produces lesson-learnt + AI-ready guideline data in existing repo formats.

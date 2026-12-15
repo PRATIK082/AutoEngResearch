@@ -1,3 +1,16 @@
+---
+id: part3_ch16_integration_problems
+title: "Part III — Chapter 16: Integration Problems"
+type: concept
+summary: "Integration is where automotive programs fail late and expensively. This chapter collects problems of component, ECU, network, supplier, and fleet integration. It."
+layer: rte
+tags: [process/integration, autosar/arxml, autosar/classic/rte]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part III — Chapter 16: Integration Problems
 
 **Book:** *The State of Automotive Software Engineering*
@@ -46,15 +59,15 @@ This chapter complements Chapter 14 (technical problems), Chapter 15 (architectu
 
 Suppliers often receive high-level specifications that leave details to be filled in by assumption. In the scenario recorded in [W1-006](../W1_requirements_system.md#w1-006), an OEM specified individual functions but not their interactions; the supplier implemented to the written requirements, and integration revealed interactions nobody had considered. The result is that integration becomes a discovery exercise, followed by redesign, rework and retest, with schedule slip and warranty exposure. Interface control documents (ICDs) and model-based systems engineering (MBSE) exist, but ICDs are static and drift and MBSE adoption is low.
 
-[W1-007](../W1_requirements_system.md#w1-007) adds the interface-governance dimension: interface definitions are ambiguous enough to allow different interpretations, requirements and interfaces change mid-development, suppliers may not receive updates, and there is no single source of truth for interfaces. Evidence cited in the record includes a BMW DATE paper describing precise interface description as a prerequisite for integration, and SemiEngineering coverage of E/E architecture complexity. AUTOSAR standardises BSW interfaces, not application interfaces; ARXML and ICDs can drift and are not enforced. Both records rate human approval as required; automation and AI applicability are Medium.
+[W1-007](../W1_requirements_system.md#w1-007) adds the interface-governance dimension: interface definitions are ambiguous enough to allow different interpretations, requirements and interfaces change mid-development, suppliers may not receive updates, and there is no single source of truth for interfaces. Evidence cited in the record includes a OEM DATE paper describing precise interface description as a prerequisite for integration, and SemiEngineering coverage of E/E architecture complexity. AUTOSAR standardises BSW interfaces, not application interfaces; ARXML and ICDs can drift and are not enforced. Both records rate human approval as required; automation and AI applicability are Medium.
 
 ## 16.3 Variant, configuration and binding-time integration
 
 Variant explosion is a system-engineering problem that becomes an integration problem when hardware, software, region and regulatory variants combine ([W1-011](../W1_requirements_system.md#w1-011)). ARXML variation points and variant binding are complex, configuration consistency across tools is fragile, and existing solutions (ARXML EvaluatedVariantSet/VariationPoint, Simulink AUTOSAR export, PLM variant management) are tool-specific. There is no cross-tool variant consistency checking, and noisy diffs impede review. Evidence cited includes Holsten et al. (2023) on the lack of concepts for integrated systems-platform engineering and the AUTOSAR ARXML Serialization Rules.
 
-[W2-011](../W2_autosar_middleware.md#w2-011) records variant-management complexity and binding-time confusion in the AUTOSAR context, and [G1-033](../G1_semiconductor_hardware.md#g1-033) extends the problem to hardware/software co-configuration: hardware and software configurations are interdependent but managed separately, variant binding (design-time versus run-time) is complex, and configuration systems remain hardware-centric. Jost & Sinz (2024, Mercedes-Benz) is cited for hardware/software co-configuration challenges. The consequence is misconfiguration, invalid variants and release delays.
+[W2-011](../W2_autosar_middleware.md#w2-011) records variant-management complexity and binding-time confusion in the AUTOSAR context, and [G1-033](../G1_semiconductor_hardware.md#g1-033) extends the problem to hardware/software co-configuration: hardware and software configurations are interdependent but managed separately, variant binding (design-time versus run-time) is complex, and configuration systems remain hardware-centric. Jost & Sinz (2024, OEM) is cited for hardware/software co-configuration challenges. The consequence is misconfiguration, invalid variants and release delays.
 
-Where two organisations exchange configurations, the merge problem compounds. [W4-005](../W4_toolchain_standards.md#w4-005) describes merging a supplier's updated BSW configuration into an OEM baseline as manual reconciliation of hundreds of ARXML elements, with regressions introduced by human error. Generic diff tools produce noise; dSPACE AUTOSAR Compare detects differences but merge workflows are limited; Git handles text but not AUTOSAR semantics; variant management often lives in spreadsheets. The record classifies automation feasibility as Medium and calls for semantic three-way merge and a variant-aware configuration model.
+Where two organisations exchange configurations, the merge problem compounds. [W4-005](../W4_toolchain_standards.md#w4-005) describes merging a supplier's updated BSW configuration into an OEM baseline as manual reconciliation of hundreds of ARXML elements, with regressions introduced by human error. Generic diff tools produce noise; Tier-2 AUTOSAR Compare detects differences but merge workflows are limited; Git handles text but not AUTOSAR semantics; variant management often lives in spreadsheets. The record classifies automation feasibility as Medium and calls for semantic three-way merge and a variant-aware configuration model.
 
 ## 16.4 ARXML and engineering-data interoperability
 
@@ -78,7 +91,7 @@ OEMs and suppliers use different tool stacks and tool versions, so exchanging AR
 
 [G1-023](../G1_semiconductor_hardware.md#g1-023) focuses on bring-up: pinout, timing, power-sequence and memory-map issues appear late, early software validation is limited by hardware availability, and virtual platforms have fidelity gaps (see [W3-004](../W3_testing_validation.md#w3-004) and [W4-019](../W4_toolchain_standards.md#w4-019)). The record cites an AVIN case study claiming 40% acceleration of BSP development and bring-up, which is a vendor claim and should not be generalised.
 
-Hardware revisions add another failure mode. [G1-031](../G1_semiconductor_hardware.md#g1-031) records that changes to pin mapping, peripherals or power sequencing break BSP patches and toolchains; software must track hardware revision and field hardware varies. The cited Promwad (2025) example is a hardware pin-mapping change that broke a BSP patch after three weeks. Lack of revision-aware CI and BSP portability are the stated process and technical limitations.
+Hardware revisions add another failure mode. [G1-031](../G1_semiconductor_hardware.md#g1-031) records that changes to pin mapping, peripherals or power sequencing break BSP patches and toolchains; software must track hardware revision and field hardware varies. The cited Tier-2 (2025) example is a hardware pin-mapping change that broke a BSP patch after three weeks. Lack of revision-aware CI and BSP portability are the stated process and technical limitations.
 
 ## 16.8 Network integration and timing
 
@@ -96,7 +109,7 @@ Cockpit consolidation produces a different mixed-criticality seam. [G2-015](../G
 
 ## 16.11 Test-tool integration and evidence assembly
 
-[W3-036](../W3_testing_validation.md#w3-036) records that test results cannot flow from HIL tools to ALM systems; manual re-entry introduces errors. Existing standards (ASAM, AUTOSAR, FMI and OSLC) and integrations such as SYNECT address parts of the chain, but adoption is partial and vendor resistance persists. [W4-029](../W4_toolchain_standards.md#w4-029) adds coverage-evidence assembly: unit, component and integration test tools (Tessy, VectorCAST, Parasoft, GoogleTest) produce evidence in disparate formats, coverage (including MC/DC) must be aggregated manually and linked to requirements and safety cases, and tool-qualification evidence is kept separately. Automation feasibility is Medium-High; human approval is High.
+[W3-036](../W3_testing_validation.md#w3-036) records that test results cannot flow from HIL tools to ALM systems; manual re-entry introduces errors. Existing standards (ASAM, AUTOSAR, FMI and OSLC) and integrations such as SYNECT address parts of the chain, but adoption is partial and vendor resistance persists. [W4-029](../W4_toolchain_standards.md#w4-029) adds coverage-evidence assembly: unit, component and integration test tools (Tessy, VectorCAST, Tier-2, GoogleTest) produce evidence in disparate formats, coverage (including MC/DC) must be aggregated manually and linked to requirements and safety cases, and tool-qualification evidence is kept separately. Automation feasibility is Medium-High; human approval is High.
 
 ## 16.12 Cloud, OTA and fleet integration
 

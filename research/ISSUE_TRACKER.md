@@ -1,3 +1,16 @@
+---
+id: ISSUE_TRACKER
+title: "Issue Tracker — Old vs. Current vs. Future"
+type: report
+summary: "Agents: populate rows for W1–W5 and G1–G4 using the same schema. Mark overlaps/duplicates against W6 (see CROSS_CHECK.md)."
+layer: process-tooling
+tags: [documentation, debugging, process/toolchain]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Issue Tracker — Old vs. Current vs. Future
 
 **Purpose:** Single tracker for issues across the research corpus, distinguishing **old** (legacy/long-standing), **current** (active in programs), and **future** (emerging/SDV/AI-era) issues. Supports the multi-agent, multi-mode team workflow.

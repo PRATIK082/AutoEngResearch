@@ -1,3 +1,16 @@
+---
+id: ai_automation_opportunity_map
+title: "AI and Automation Opportunity Map"
+type: reference
+summary: "See also: CROSS_REFERENCE_INDEX.md | KNOWLEDGE_INDEX.md"
+layer: build-toolchain
+tags: [ai/automation, ai/agentic, process/toolchain]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # AI and Automation Opportunity Map
 
 **Artefact:** #10 (Task.md §15)  
@@ -15,6 +28,7 @@
 - **Type:** Automation (deterministic) / AI-assisted (LLM/ML) / Agentic (multi-step) / Hybrid.
 - **Feasibility:** Low / Medium / High (research estimate; includes data, tooling, certification constraints).
 - **Human approval:** whether safety-critical or compliance sign-off must remain human.
+- **Evidence tags (from OPP-73):** [Measurable] directly measured evidence; [Experimental] preliminary/transfer evidence only; [Cannot yet] not yet reliably achievable; VENDOR vendor-claimed specifications only. Tags appear in the Opportunity cell (no separate Evidence column).
 - **Key risks:** hallucination, certification, IP/confidentiality, data availability, explainability.
 
 **Boundary rule (Task.md §7):** AI must not be assumed to solve every problem. Safety-critical sign-off, hazard analysis, safety case approval, and certification evidence remain human responsibilities. AI is a tool, not an authority ([W5-017](../W5_skills_ai.md#w5-017), [W5-019](../W5_skills_ai.md#w5-019), [W5-020](../W5_skills_ai.md#w5-020), [W5-025](../W5_skills_ai.md#w5-025)).
@@ -48,6 +62,7 @@
 | OPP-14 | [W1-016](../W1_requirements_system.md#w1-016), [W2-009](../W2_autosar_middleware.md#w2-009), [W5-024](../W5_skills_ai.md#w5-024) | Architecture impact analysis for zonal/centralised consolidation | AI-assisted | Medium | Required | New failure modes; judgement-heavy |
 | OPP-15 | [W1-017](../W1_requirements_system.md#w1-017) | Engineering knowledge graph / dependency graph across artefacts | Automation + AI | Medium–High | Required | Data silos; governance |
 | OPP-16 | W1-008, [W5-017](../W5_skills_ai.md#w5-017) | Architecture review support (consistency checks, debt detection) | AI-assisted | Medium | Required | Hallucination; authority |
+| OPP-76 | [G2-022](../G2_vehicle_domains.md#g2-022), [W1-010](../W1_requirements_system.md#w1-010), [W5-019](../W5_skills_ai.md#w5-019) | Edge AI on-vehicle inference on Tier-1 silicon platforms Thor and Ride Pilot — vendor-claimed compute only, Thor up to 2,000 teraflops FP8 (Tier-1 press release 2022, https://nvidianews.nvidia.com/news/nvidia-unveils-drive-thor-centralized-car-computer-unifying-cluster-infotainment-automated-driving-and-parking-in-a-single-cost-saving-system); Ride Pilot TOPS TODO(author); VENDOR | Automation (on-vehicle inference) | Low (Experimental) | Required (safety sign-off) | VENDOR claims only; no independent real-time/thermal/freedom-from-interference (FFI) evidence found; thermal/scheduling limits |
 
 ---
 
@@ -76,6 +91,7 @@
 | OPP-28 | [W4-020](../W4_toolchain_standards.md#w4-020) | Safety-critical CI/CD gating and evidence collection | Automation | Medium | Required | Pipelines lack safety gating |
 | OPP-29 | [W5-019](../W5_skills_ai.md#w5-019), [W4-030](../W4_toolchain_standards.md#w4-030) | AI-generated code safety screening and certification support | AI-assisted | Low–Medium | Mandatory | Certification gap; hallucination |
 | OPP-30 | [G1-020](../G1_semiconductor_hardware.md#g1-020), [G1-021](../G1_semiconductor_hardware.md#g1-021) | MCAL configuration validation and portability checks | Automation | Medium | Required | Vendor lock-in |
+| OPP-73 | [W4-008](../W4_toolchain_standards.md#w4-008), [W4-009](../W4_toolchain_standards.md#w4-009), [W5-019](../W5_skills_ai.md#w5-019) | Predictive defect detection — code-level just-in-time software-defect prediction (JIT-SDP) flagging risky commits/changes before merge; explicitly NOT production-vehicle quality prediction (manufacturing/warranty vehicle defects) — two referents split. Sources: Information and Software Technology SLR 2023 (DOI 10.1016/j.infsof.2023.107192); ACM Computing Surveys JIT survey 2023 (DOI 10.1145/3567550) [Experimental] | AI-assisted | Low (Experimental) | Required | Transfer to automotive codebases unproven; label noise; concept drift |
 
 ---
 
@@ -113,6 +129,7 @@
 | OPP-51 | [W3-034](../W3_testing_validation.md#w3-034), [W4-012](../W4_toolchain_standards.md#w4-012) | Safety validation test volume optimization (statistical methods) | Automation | Low–Medium | Required | Statistical maturity |
 | OPP-52 | W3-036, [W4-029](../W4_toolchain_standards.md#w4-029) | Test tool interoperability adapters and result normalization | Automation | Medium | Not safety-critical | Vendor formats |
 | OPP-53 | [W3-038](../W3_testing_validation.md#w3-038), [W5-009](../W5_skills_ai.md#w5-009) | Testing knowledge capture and skill support assistants | AI-assisted | Medium | Required | Expertise gaps |
+| OPP-75 | [W4-020](../W4_toolchain_standards.md#w4-020), [W3-019](../W3_testing_validation.md#w3-019), [W3-034](../W3_testing_validation.md#w3-034) | CI/CD intelligence — flaky/failure prediction and pipeline-aware test selection/prioritisation (ICST 2025 pipeline-aware reinforcement-learning regression-test optimisation, DOI 10.1109/ICST62969.2025.10989002); DORA 2025 caution — labelled survey evidence only (https://dora.dev/research/2025/dora-report/) [Experimental] | Automation + AI | Low–Medium (Experimental) | Required for safety-relevant gating | Pipeline specificity; survey (self-reported) limits; missed-failure risk |
 
 ---
 
@@ -139,6 +156,7 @@
 | OPP-63 | [G3-013](../G3_cloud_fleet.md#g3-013) | Digital twin synchronization and fidelity monitoring | Automation + AI | Medium | Required | Twin drift |
 | OPP-64 | [G3-015](../G3_cloud_fleet.md#g3-015), [W3-022](../W3_testing_validation.md#w3-022) | Test fleet management and real-world data collection optimization | Automation | Medium | Required | Privacy/consent |
 | OPP-65 | [G4-026](../G4_energy_thermal.md#g4-026), [G4-001](../G4_energy_thermal.md#g4-001), [G4-002](../G4_energy_thermal.md#g4-002) | Fleet energy management and predictive analytics | AI-assisted | Medium | Required | Model accuracy |
+| OPP-74 | [W2-010](../W2_autosar_middleware.md#w2-010), [W4-016](../W4_toolchain_standards.md#w4-016), [G3-017](../G3_cloud_fleet.md#g3-017) | Release risk prediction — diff/change risk scoring to gate or prioritise release candidates (large-scale non-automotive diff-risk model, arXiv:2410.06351, 2024); automotive transfer not established [Measurable non-automotive; Experimental automotive] | AI-assisted | Low (Experimental in automotive) | Required — human release authority unchanged | Non-automotive evidence only; false gating; threshold calibration |
 
 ---
 
@@ -178,15 +196,15 @@
 | Lifecycle area | OPP-IDs | Count |
 |---|---|---|
 | Requirements engineering | OPP-01 … OPP-09 | 9 |
-| System engineering & architecture | OPP-10 … OPP-16 | 7 |
+| System engineering & architecture | OPP-10 … OPP-16, OPP-76 | 8 |
 | AUTOSAR & middleware | OPP-17 … OPP-24 | 8 |
-| Software development & code quality | OPP-25 … OPP-30 | 6 |
+| Software development & code quality | OPP-25 … OPP-30, OPP-73 | 7 |
 | Integration | OPP-31 … OPP-36 | 6 |
-| Testing & validation | OPP-37 … OPP-53 | 17 |
+| Testing & validation | OPP-37 … OPP-53, OPP-75 | 18 |
 | Compliance, safety & cybersecurity | OPP-54 … OPP-59 | 6 |
-| Release, OTA & fleet | OPP-60 … OPP-65 | 6 |
+| Release, OTA & fleet | OPP-60 … OPP-65, OPP-74 | 7 |
 | Human skills, knowledge & AI governance | OPP-66 … OPP-72 | 7 |
-| **Total** | OPP-01 … OPP-72 | **72** |
+| **Total** | OPP-01 … OPP-76 | **76** |
 
 ---
 
@@ -201,6 +219,10 @@
 - research/part7_ch44_opportunities.md
 - research/KNOWLEDGE_INDEX.md (cross-cutting themes 6, 9, 11)
 - research/DATA_VERIFY.md
+- Code-level defect prediction (OPP-73): Information and Software Technology SLR 2023, DOI 10.1016/j.infsof.2023.107192; ACM Computing Surveys JIT survey 2023, DOI 10.1145/3567550
+- Diff/release risk, non-automotive (OPP-74): arXiv:2410.06351 (2024)
+- Pipeline-aware CI test optimisation (OPP-75): ICST 2025, DOI 10.1109/ICST62969.2025.10989002; DORA 2025 report (labelled survey), https://dora.dev/research/2025/dora-report/
+- Tier-1 silicon vendor claims (OPP-76) VENDOR: Thor press release, https://nvidianews.nvidia.com/news/nvidia-unveils-drive-thor-centralized-car-computer-unifying-cluster-infotainment-automated-driving-and-parking-in-a-single-cost-saving-system; Ride Pilot TOPS TODO(author)
 
 ---
 

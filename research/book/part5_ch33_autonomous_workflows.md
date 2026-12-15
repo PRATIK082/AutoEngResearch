@@ -1,122 +1,201 @@
+---
+id: part5_ch33_autonomous_workflows
+title: "Part V — Future Automotive Engineering — Chapter 33 — Autonomous Engineering Workflows"
+type: concept
+summary: "Autonomous engineering workflows aim to automate large parts of the automotive software lifecycle — requirements analysis, code generation, build, integration, testing, HIL."
+layer: build-toolchain
+tags: [ai/agentic, process/toolchain, testing/hil]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-15"
+---
 # Part V — Future Automotive Engineering
 
 ## Chapter 33 — Autonomous Engineering Workflows
 
-### Summary
-
-Autonomous engineering workflows aim to automate large parts of the automotive software lifecycle — requirements analysis, code generation, build, integration, testing, HIL orchestration, release — with minimal human intervention. The research record shows that automation is already strong in narrow, well-defined tasks (static analysis, MISRA checks, documentation, knowledge capture, test execution) but weak or absent where judgement, safety, and certification are involved (W5 cross-cutting table). The biggest automation opportunities are in the "glue work" between tools ([W4-028](../W4_toolchain_standards.md#w4-028)), build/CI/CD ([W4-020](../W4_toolchain_standards.md#w4-020), [W4-021](../W4_toolchain_standards.md#w4-021)), HIL orchestration ([W3-010](../W3_testing_validation.md#w3-010), [W3-011](../W3_testing_validation.md#w3-011), [W3-016](../W3_testing_validation.md#w3-016)), and traceability ([W1-003](../W1_requirements_system.md#w1-003), [W3-023](../W3_testing_validation.md#w3-023), [W4-007](../W4_toolchain_standards.md#w4-007)). The blockers are tool fragmentation ([W4-001](../W4_toolchain_standards.md#w4-001)), immature shift-left ([W3-031](../W3_testing_validation.md#w3-031)), HIL scarcity (W3-010, [W4-018](../W4_toolchain_standards.md#w4-018)), and the absence of AI governance ([W5-025](../W5_skills_ai.md#w5-025)). "Lights-out" engineering is not supported by the evidence; augmentation with human gates is.
-
----
-
-### 33.1 The automation spectrum
-
-The W5 cross-cutting table summarises what can be automated today:
-
-| Activity | Automatable now | Needs expert judgement | Must stay human authority |
-|---|---|---|---|
-| Requirements handling | Medium (LLM/RAG emerging) | Yes — ambiguity resolution | Safety requirements approval |
-| Compliance checking | Medium-High (RAG) | Yes — interpretation | Compliance sign-off |
-| Code generation (sim/config) | Medium (GPT-4 dominant) | Yes — safety logic | Safety-critical code approval |
-| Test scenario generation | Medium-High (LLM/RAG) | Yes — coverage adequacy | Safety validation sign-off |
-| Static analysis / MISRA | High (existing tools) | Yes — triage | Release decision |
-| Documentation generation | High (LLM) | Yes — accuracy | Release notes approval |
-| Knowledge capture / search | High | Yes — relevance | N/A |
-| Safety case argumentation | Low | Yes | Mandatory human |
-| Cybersecurity architecture | Low-Medium | Yes | Mandatory human |
-| Architecture decisions | Low-Medium | Yes | Mandatory human |
-| Certification | None | N/A | Mandatory human (assessors) |
-
-The pattern: automation is high where tasks are **syntactic and well-scoped**, and low where they are **semantic, safety-relevant, or require judgement** ([W5-003](../W5_skills_ai.md#w5-003), [W5-007](../W5_skills_ai.md#w5-007), [W5-019](../W5_skills_ai.md#w5-019)).
+**Book:** *The State of Automotive Software Engineering*  
+**Part:** V — Future Automotive Engineering  
+**Chapter:** 33 — Autonomous Engineering Workflows  
+**Source workstreams:** W3, W4, W5, ai_automation_opportunity_map (OPP-73 … OPP-76), ai_governance
 
 ---
 
-### 33.2 Autonomous workflows problem map
+## 33.0 Chapter purpose and coverage map
 
-| Problem ID | Title | Workflow relevance |
+An autonomous engineering workflow is a pipeline-level claim: that the chain from requirements through design and configuration, implementation, build and integration, testing across model-, software-, processor- and hardware-in-the-loop environments, evidence assembly, and release can pass artefacts from stage to stage with decreasing human intervention, re-entry, and re-checking. Against the research records, that claim holds only in fragments. Automation is evidenced in narrow, syntactic steps inside the chain; the predictive intelligence that would connect those steps is experimental; and at the points where an accountable human must own the outcome — safety case, security architecture, certification, release — the records mandate that the human remains. "Lights-out" engineering from requirement to release is not supported by the evidence. Supervised automation with mandatory human gates is.
+
+Distinct from [Chapter 31](part5_ch31_agentic_systems.md), which covers agent *components* (planning, tool use, multi-step iteration), this chapter asks the pipeline question: chained across the lifecycle, could they run unattended, fail safely, and produce auditable evidence?
+
+**Reading feasibility language.** Three vocabularies appear below and must not be conflated. The W5 boundary table and the per-record "Automation feasibility" / "Human approval" fields in W3, W4, and W5 are qualitative researcher assessments, not measurements. The opportunity map tags OPP-73 … OPP-76 as [Experimental], [Measurable non-automotive; Experimental automotive], or VENDOR; those tags are preserved exactly and never upgraded. The ai_governance documents state a *derived organisational model* for gates and agent tiers — consistent with the frameworks it summarises, but not a quotation from any standard and not evidence that a deployment exists. The four autonomy levels in §33.1 are this chapter's synthesis of those vocabularies, with the evidence status of each level graded separately.
+
+| Group | Records covered | Count |
 |---|---|---|
-| [W3-001](../W3_testing_validation.md#w3-001) | MIL plant/control models simplified, validated late | Shift-left blocked by model fidelity |
-| [W3-002](../W3_testing_validation.md#w3-002) | MIL test cases not reused for SIL | Wasted test effort across XiL |
-| [W3-003](../W3_testing_validation.md#w3-003) | MIL/SIL model instability prevents deterministic CI | Non-deterministic pipelines |
-| [W3-010](../W3_testing_validation.md#w3-010) | HIL cost and scalability | Bottleneck for automated testing |
-| [W3-011](../W3_testing_validation.md#w3-011) | HIL setup latency, reconfiguration, variants | Automation of bench management |
-| [W3-015](../W3_testing_validation.md#w3-015) | Cloud-based HIL challenges | Remote execution barriers |
-| [W3-016](../W3_testing_validation.md#w3-016) | HIL test environment management | Bench scheduling and utilisation |
-| [W3-023](../W3_testing_validation.md#w3-023) | Horizontal XiL traceability gaps | Automated evidence collection |
-| [W3-028](../W3_testing_validation.md#w3-028) | Regression testing scalability and overhead | Automation of regression selection |
-| [W3-031](../W3_testing_validation.md#w3-031) | Shift-left adoption incomplete | Testing still late |
-| [W4-001](../W4_toolchain_standards.md#w4-001) | Fragmented toolchain, poor interoperability | Automation prerequisite |
-| [W4-020](../W4_toolchain_standards.md#w4-020) | Generic CI/CD unsuitable for safety-critical embedded | Pipeline engineering gap |
-| [W4-021](../W4_toolchain_standards.md#w4-021) | Long build/compilation times | Build automation and caching |
-| [W4-028](../W4_toolchain_standards.md#w4-028) | Manual data transformation ("glue work") | Prime automation target |
-| [W4-030](../W4_toolchain_standards.md#w4-030) | AI tooling trust/certification/IP | AI automation blockers |
-| [W1-003](../W1_requirements_system.md#w1-003) | Requirements traceability burden | Automated link suggestion |
-| [W1-005](../W1_requirements_system.md#w1-005) | Late and uncontrolled changes | Automated impact analysis |
-| [W4-007](../W4_toolchain_standards.md#w4-007) | End-to-end traceability gaps | Automated evidence |
-| [W5-012](../W5_skills_ai.md#w5-012) | Knowledge silos, single-person expertise | Automated knowledge capture |
-| [W5-013](../W5_skills_ai.md#w5-013) | Training and onboarding time/cost | Automated onboarding assistance |
-| [W5-025](../W5_skills_ai.md#w5-025) | Absence of AI governance | Policy for autonomous actions |
+| Automation boundary and AI limits | [W5-003](../W5_skills_ai.md#w5-003), [W5-004](../W5_skills_ai.md#w5-004), [W5-016](../W5_skills_ai.md#w5-016), [W5-017](../W5_skills_ai.md#w5-017), [W5-019](../W5_skills_ai.md#w5-019), [W5-020](../W5_skills_ai.md#w5-020), [W5-025](../W5_skills_ai.md#w5-025), [W4-030](../W4_toolchain_standards.md#w4-030) | 8 |
+| Requirements, architecture, integration, knowledge | [W5-006](../W5_skills_ai.md#w5-006), [W5-007](../W5_skills_ai.md#w5-007), [W5-008](../W5_skills_ai.md#w5-008), [W5-009](../W5_skills_ai.md#w5-009), [W5-012](../W5_skills_ai.md#w5-012), [W5-013](../W5_skills_ai.md#w5-013), [W5-014](../W5_skills_ai.md#w5-014) | 7 |
+| Toolchain glue, build, CI | [W4-001](../W4_toolchain_standards.md#w4-001), [W4-020](../W4_toolchain_standards.md#w4-020), [W4-021](../W4_toolchain_standards.md#w4-021), [W4-024](../W4_toolchain_standards.md#w4-024), [W4-028](../W4_toolchain_standards.md#w4-028) | 5 |
+| Test execution, XiL, HIL, regression | [W3-001](../W3_testing_validation.md#w3-001), [W3-002](../W3_testing_validation.md#w3-002), [W3-003](../W3_testing_validation.md#w3-003), [W3-010](../W3_testing_validation.md#w3-010), [W3-011](../W3_testing_validation.md#w3-011), [W3-015](../W3_testing_validation.md#w3-015), [W3-016](../W3_testing_validation.md#w3-016), [W3-027](../W3_testing_validation.md#w3-027), [W3-028](../W3_testing_validation.md#w3-028), [W3-031](../W3_testing_validation.md#w3-031), [W3-036](../W3_testing_validation.md#w3-036), [W3-037](../W3_testing_validation.md#w3-037), [W4-018](../W4_toolchain_standards.md#w4-018) | 13 |
+| Traceability, evidence, test data | [W4-007](../W4_toolchain_standards.md#w4-007), [W3-023](../W3_testing_validation.md#w3-023), [W3-025](../W3_testing_validation.md#w3-025), [W3-026](../W3_testing_validation.md#w3-026), [W3-030](../W3_testing_validation.md#w3-030) | 5 |
+| Workflow intelligence opportunities | OPP-04, OPP-27, OPP-28, OPP-40, OPP-46, OPP-47, OPP-54, OPP-73, OPP-74, OPP-75, OPP-76 in [ai_automation_opportunity_map.md](../artefacts/ai_automation_opportunity_map.md) | 11 |
 
 ---
 
-### 33.3 Shift-left and CI/CD for embedded (W3-031, W4-020, W4-021)
+## 33.1 Workflow autonomy levels and their evidence status
 
-Shift-left ambition far exceeds reality: only ~33% implemented; "not testing early enough" is rising ([W3-031](../W3_testing_validation.md#w3-031)). Generic CI/CD pipelines (Jenkins, GitLab, GitHub Actions) are unsuitable for safety-critical embedded: they lack deterministic builds, tool qualification, and evidence generation ([W4-020](../W4_toolchain_standards.md#w4-020)). Build times for large AUTOSAR codebases are long, blocking fast feedback ([W4-021](../W4_toolchain_standards.md#w4-021)).
+The records use no common scale, so this chapter defines four levels analytically. The grading against the records, not the labels, is the claim.
 
-Autonomous workflows require **safety-aware CI/CD** that produces qualified, traceable evidence — a capability the industry does not yet have as a standard (W4-020, [W4-007](../W4_toolchain_standards.md#w4-007)). This is a high-value, high-effort gap.
+**Assistive** — a human prompts, inspects every output, edits, and commits; nothing enters a controlled baseline unattended. The ai_governance accountability document defines this tier with the hard boundary that the author must be able to explain the result and no unattended commits occur ([ai_engineering_accountability.md](../ai_governance/ai_engineering_accountability.md)). This level *is evidenced* for narrow tasks: the W5 synthesis lists requirements summarisation and extraction, RAG-based compliance question-and-answer, code generation for simulation and configuration scripts, test-scenario generation, and documentation as delivering value now, while keeping unverified safety-critical code, certification evidence, and ML-based safety functions "not yet reliable." *Evidence status: evidenced for syntactic, well-scoped assistance, always with human verification.*
 
----
+**Supervised automation** — deterministic tooling executes a bounded stage (build, static analysis, scheduled test execution, bench booking) while a human owns admission, promotion, and disposition. The governance model's agentic version confines the agent to a bounded workspace with least-privilege permissions; the human approves promotion, and the agent may not merge, release configuration, close test evidence, or approve safety documents. Most existing non-AI automation already sits here, and several W3 records rate test *execution* high-feasibility while test *design* judgements remain human. *Evidence status: partially evidenced; strong inside one mechanical stage, weak at stage-to-stage handoffs, which are manual (§33.4).*
 
-### 33.4 HIL orchestration and automation (W3-010, W3-011, W3-016, W4-018)
+**Conditional autonomy** — a bounded loop runs unattended only for low-impact, reversible tasks admitted in advance, under recorded tool, model, and data-handling constraints, with a named human owner able to stop it. The governance model permits an "Autonomous loop" tier only on those terms and prohibits it for safety-related artefacts unless the chain is qualified and independent verification defined. The predictive components that might feed such loops (§33.6) are experimental in automotive use. *Evidence status: experimental and narrowly bounded at best; no record evidences a conditional loop carrying safety-relevant artefacts between lifecycle stages.*
 
-HIL is the dominant cost and schedule driver for testing (up to 50% of dev cost) and is scarce ([W3-010](../W3_testing_validation.md#w3-010), [W4-018](../W4_toolchain_standards.md#w4-018)). Bench setup is slow and variant-heavy ([W3-011](../W3_testing_validation.md#w3-011)); utilisation is poor ([W3-016](../W3_testing_validation.md#w3-016)). Cloud HIL is blocked by latency, cybersecurity, and compliance ([W3-015](../W3_testing_validation.md#w3-015), [G3-014](../G3_cloud_fleet.md#g3-014)).
+**Full autonomy** — requirements enter one end, a releasable certifiable product exits the other. No source supports this level: the W5 boundary table rates certification automation "None" and safety-case argumentation, cybersecurity architecture, and architecture decisions mandatory-human; W4-030 rates AI feasibility high for assistance but low for autonomous safety decisions; and the governance principle states that an AI tool or agent is a development tool, not an accountable author — accountability cannot be delegated to a model, vendor, or agent consensus. *Evidence status: absent, and at safety, security, and release points prohibited.*
 
-Autonomous HIL workflows require: automated bench provisioning, variant-aware test scheduling, remote execution with compliance evidence, and AI-assisted test prioritisation. These are partially available but not integrated (W3-010, W3-011, W3-016, [W3-037](../W3_testing_validation.md#w3-037)). HIL automation is a prime opportunity but depends on resolving cloud-HIL barriers (W3-015).
-
----
-
-### 33.5 Traceability and evidence automation (W1-003, W3-023, W4-007)
-
-Traceability is mandated by ISO 26262 and ASPICE but is created manually and is sparse, stale, or wrong ([W1-003](../W1_requirements_system.md#w1-003), [W3-023](../W3_testing_validation.md#w3-023), [W4-007](../W4_toolchain_standards.md#w4-007)). Automated traceability is research-stage; ML elements (models, datasets, ODDs) are not covered by classic traceability ([W1-004](../W1_requirements_system.md#w1-004), W3-023).
-
-Autonomous workflows cannot be audited without automated evidence. The research record treats automated traceability as a high-value, unsolved problem (W4-007, W1-003). AI can assist (link suggestion, gap detection) but cannot self-certify ([W5-017](../W5_skills_ai.md#w5-017), [W4-030](../W4_toolchain_standards.md#w4-030)).
+The practical question is which handoffs can move from assistive to supervised without moving mandatory-human points. TODO(author): no measured end-to-end autonomy evidence — deployment or unattended-transition rates, or production conditional loops on safety-relevant artefacts — appears in these sources.
 
 ---
 
-### 33.6 Knowledge capture and onboarding automation (W5-012, W5-013, W5-014)
+## 33.2 The automation boundary, stage by stage
 
-Knowledge silos and single-person expertise are chronic ([W5-012](../W5_skills_ai.md#w5-012)). AI knowledge capture (RAG, engineering knowledge graphs) can reduce training time by up to 40% ([W5-011](../W5_skills_ai.md#w5-011), W5-012, S11). Onboarding takes 12–24 months for an ASIL B component owner ([W5-013](../W5_skills_ai.md#w5-013)). Communication gaps across disciplines and organisations are chronic ([W5-014](../W5_skills_ai.md#w5-014)).
+The W5 cross-cutting table, compiled to separate what can be automated from what needs expert judgement and what must stay under human authority, is this chapter's key evidence. In substance: requirements handling is medium (LLM/RAG emerging), needs expert ambiguity resolution, keeps safety-requirements approval human; compliance checking is medium-high (RAG), needs expert interpretation, keeps sign-off human; simulation/config code generation is medium, needs expert judgement on safety logic, keeps safety-critical code approval human; test-scenario generation is medium-high, needs expert coverage judgement, keeps safety-validation sign-off human; static analysis/MISRA is high with existing tools, needs expert triage, keeps the release decision human; documentation generation is high, needs accuracy judgement, keeps release-notes approval human; knowledge capture/search is high, needs relevance judgement; safety-case argumentation is low and mandatory human; cybersecurity architecture is low-medium and mandatory human; architecture decisions are low-medium and mandatory human; certification is none and mandatory human, held by assessors.
 
-Automation here is high-feasibility for documentation capture and search, medium for tacit knowledge (W5-012). But RAG quality depends on document quality, which is poor (W5-012, [W4-006](../W4_toolchain_standards.md#w4-006)). This is a high-value, medium-difficulty area.
+The mechanism behind the table governs the whole chapter: feasibility falls as work becomes more semantic, safety-relevant, and accountability-bearing. Correctness that can be checked syntactically — a coding-rule violation, a retrieved passage — automates well. Correctness that depends on intent — whether a requirement captures the real stakeholder need, whether a scenario set adequately supports a safety claim, whether a decomposition preserves freedom from interference — does not, because the checking problem *is* the original engineering problem. A chain inherits this gradient at every handoff: the scarce resource is not artefact generation but the acceptance judgement at each transfer, and removing the human from the handoff removes the check, not the need for it.
 
----
+The per-record fields tell the same story. [W5-003](../W5_skills_ai.md#w5-003) rates safety automation low-medium (AI may assist hazard-analysis and test artefacts, not replace argumentation) with safety-case approval mandatory. [W5-019](../W5_skills_ai.md#w5-019) rates certification automation low: the safety framework is deterministic and evidence-based, learned behaviour is probabilistic and data-driven, current proposals cover only early ASIL levels, and certification of AI-assisted safety functions is unresolved. [W5-017](../W5_skills_ai.md#w5-017) records hallucinated output in believable form, syntax-only static checking, no established AI verification workflow, and human approval "Mandatory" — mitigation automatable, final verification not. [W5-020](../W5_skills_ai.md#w5-020) adds provenance and calibrated-confidence failures that let confidently wrong output enter a baseline unchecked. [W4-030](../W4_toolchain_standards.md#w4-030) ties these together: hallucination, explainability, certification, IP/confidentiality, no safety-certified AI assistants, and no approval framework for AI-generated artefacts — high feasibility for assistance, low for autonomous safety decisions.
 
-### 33.7 Glue work automation (W4-028, W4-001, W4-024)
-
-Manual data transformation via spreadsheets and scripts ("glue work") is a pervasive, low-value activity ([W4-028](../W4_toolchain_standards.md#w4-028)). It exists because tools do not interoperate ([W4-001](../W4_toolchain_standards.md#w4-001)) and PLM/PDM is not integrated with engineering data ([W4-024](../W4_toolchain_standards.md#w4-024)). Automating glue work is high-feasibility and high-value, and is a prerequisite for higher-level agentic automation (W4-028, Chapter 31).
+[W5-016](../W5_skills_ai.md#w5-016) adds a precondition: NDA-protected requirements cannot egress to third-party cloud models, forcing local models needing data, hardware, and time. [W5-025](../W5_skills_ai.md#w5-025) adds another: no established governance yet defines which tasks may use AI, what verification and audit trail are required. Gates are collected in §33.7.
 
 ---
 
-### 33.8 Evidence limitations
+## 33.3 Requirements, design, integration, and knowledge
 
-- Automation feasibility ratings are qualitative assessments from the research reports, not measured.
-- Shift-left adoption statistics (~33%) are survey-based and may not be automotive-specific.
-- Cloud HIL and automated traceability are research-stage; no production-scale evidence cited.
-- AI governance for autonomous workflows does not exist ([W5-025](../W5_skills_ai.md#w5-025)).
+Requirements are where the chain first meets judgement. [W5-006](../W5_skills_ai.md#w5-006) records chronic ambiguity, duplication, inconsistent decomposition, and poor traceability at large per-vehicle scale, with thin skills in unambiguous, testable, safety-traceable authoring; LLM/RAG assistance is medium-high feasibility, safety-requirements approval human. The workflow mechanism is propagation: an automated stage faithfully elaborates an ambiguous requirement into architecture, code embodying one reading, and tests verifying that reading, so the defect surfaces at integration where unpicking is most expensive. Automation accelerates the wrong path as efficiently as the right one — hence human ambiguity resolution at this stage is not conservatism but identification of where a wrong autonomous decision becomes locked in.
 
----
+Architecture is the second judgement-dense stage. [W5-007](../W5_skills_ai.md#w5-007) records shortages in functional/logical/physical architecture, interface definition, allocation, and timing/resource analysis; automation is medium (dependency and change-impact assistance), architecture approval mandatory human — matching the boundary table. Integration, by contrast, has supervised automation's strongest claim and clearest limit: [W5-008](../W5_skills_ai.md#w5-008) rates build/integration automation medium-high via CI/CD and HIL/SIL automation, but notes expert-dependent tools, fragile environments, tacit system-specific knowledge, and human approval required for release. Integration is where implicit cross-component interactions — stated in no single-stage artefact — are discovered; generating components faster than integration discovery merely reaches the bottleneck sooner with more to debug.
 
-### 33.9 Cross-references
-
-- **Chapter 30 (AI-Native):** AI capabilities and blockers.
-- **Chapter 31 (Agentic Systems):** multi-agent orchestration.
-- **Chapter 34 (Future Workforce):** skills for automated workflows.
-- **Part IV, Chapter 25 (Existing Automation):** what automation exists today.
+Knowledge work shows the same split. [W5-012](../W5_skills_ai.md#w5-012) rates documentation capture high-feasibility but tacit knowledge medium: safety rationale and integration quirks are context-dependent and stored by no artefact tool. [W5-013](../W5_skills_ai.md#w5-013) records steep onboarding (its duration figure is a labelled hypothesis, not relied on here; §33.11). [W5-014](../W5_skills_ai.md#w5-014) identifies proprietary formats and manual transformation across boundaries as the handoff predecessor of every chain problem. [W5-009](../W5_skills_ai.md#w5-009) completes the pattern: execution high-feasibility, test design medium, safety-validation approval human. Retrieval and mechanical execution automate; rationale and accountable judgement do not.
 
 ---
 
-### Problem IDs referenced in this chapter
+## 33.4 Glue work, build, and CI
 
-[W1-003](../W1_requirements_system.md#w1-003), [W1-004](../W1_requirements_system.md#w1-004), [W1-005](../W1_requirements_system.md#w1-005); [W3-001](../W3_testing_validation.md#w3-001), [W3-002](../W3_testing_validation.md#w3-002), [W3-003](../W3_testing_validation.md#w3-003), [W3-010](../W3_testing_validation.md#w3-010), [W3-011](../W3_testing_validation.md#w3-011), [W3-015](../W3_testing_validation.md#w3-015), [W3-016](../W3_testing_validation.md#w3-016), [W3-023](../W3_testing_validation.md#w3-023), [W3-028](../W3_testing_validation.md#w3-028), [W3-031](../W3_testing_validation.md#w3-031), [W3-037](../W3_testing_validation.md#w3-037); [W4-001](../W4_toolchain_standards.md#w4-001), [W4-007](../W4_toolchain_standards.md#w4-007), [W4-018](../W4_toolchain_standards.md#w4-018), [W4-020](../W4_toolchain_standards.md#w4-020), [W4-021](../W4_toolchain_standards.md#w4-021), [W4-024](../W4_toolchain_standards.md#w4-024), [W4-028](../W4_toolchain_standards.md#w4-028), [W4-030](../W4_toolchain_standards.md#w4-030); [W5-003](../W5_skills_ai.md#w5-003), [W5-007](../W5_skills_ai.md#w5-007), [W5-009](../W5_skills_ai.md#w5-009), [W5-012](../W5_skills_ai.md#w5-012), [W5-013](../W5_skills_ai.md#w5-013), [W5-014](../W5_skills_ai.md#w5-014), [W5-017](../W5_skills_ai.md#w5-017), [W5-019](../W5_skills_ai.md#w5-019), [W5-025](../W5_skills_ai.md#w5-025).
+If the previous section is where judgement blocks autonomy, toolchain integration is where mechanics block it — the more tractable problem, and the records' prime automation target. [W4-001](../W4_toolchain_standards.md#w4-001) describes dozens of specialised tools exchanging data by manual export/import, scripts, and spreadsheets: file-based, lossy transfer, schema/version mismatch, metadata loss, no semantic diff — its scenario, a signal changed in a system model and re-entered by hand in network database, configuration, ECU configuration, tests, and safety analysis, is the daily reality any autonomy claim must survive. Its feasibility split is exact: medium-high for data movement, low for semantic reconciliation without domain models, high human approval for automated changes to safety-relevant configuration. [W4-028](../W4_toolchain_standards.md#w4-028) names the engineer-side version — undocumented, error-prone spreadsheet/script transformation becoming hidden dependency — high-feasibility for mechanical, low for semantic transforms. [W4-024](../W4_toolchain_standards.md#w4-024) shows the organisational version: the product-lifecycle baseline stored as an opaque file, changes not propagating to engineering configuration, parallel versioning maintained separately.
+
+Glue work is both the clearest near-term win (the effort-share figure in W4-001 is a labelled hypothesis, not relied on here; §33.11) and the prerequisite for anything above supervised automation: a conditional loop cannot execute undocumented spreadsheet steps, because nothing stable or auditable exists for it to run.
+
+Build and CI draw the line between pipeline automation and safety-grade pipeline automation. [W4-021](../W4_toolchain_standards.md#w4-021) records long rebuilds for large generated codebases — monolithic builds and configuration-triggered regeneration defeating incremental builds and caching — on partly anecdotal evidence used here for the mechanism, not a typical value. OPP-27 (incremental builds, caching, parallelisation) is medium-high feasibility and correctly marked "Not safety-critical" for approval: how fast a qualified build runs is economics; whether its output may be released is not. [W4-020](../W4_toolchain_standards.md#w4-020) states the gap: generic CI/CD prioritises speed, while safety-critical embedded work needs reproducible builds, tool qualification, traceability, and certification evidence, with cross-compilation and HIL-in-CI not native; safety-corrective capability (qualified platforms, containerised qualified toolchains, HIL-as-a-service) is rated only medium feasibility with high human approval. OPP-28 (safety-critical CI/CD gating and evidence collection) agrees at medium feasibility, approval required, risk named: pipelines lack safety gating. "The pipeline runs unattended" and "its output is release evidence" are different claims; only the first is achievable with generic tooling today.
+
+Process lateness compounds this. [W3-031](../W3_testing_validation.md#w3-031) records survey responses in which only a minority of respondents reported shift-left implemented — percentages of respondents citing an item, not effort shares (see [Chapter 17 §17.0](part3_ch17_testing_validation_problems.md)) — with cultural resistance, hardware-centric practice, investment, talent shortage, and physical-testing mandates as barriers. A chain built on late, hardware-dependent verification inherits that lateness: machine speed for machine-checkable parts, human speed for the rest. Autonomy cannot compensate for discovering defects at the most expensive stage; it can only arrive there faster.
+
+---
+
+## 33.5 Test execution, XiL orchestration, and HIL
+
+Testing offers supervised automation's best evidence and its clearest boundary. Begin with fidelity, because faster execution against the wrong model automates the wrong answer. [W3-001](../W3_testing_validation.md#w3-001) records plant models simplified under real-time constraints — nonlinearities trimmed, thermal/wear effects omitted — with model validation treated as secondary, no standard model V-cycle, no fidelity KPI, so an algorithm can pass at model level and fail in the vehicle on unmodelled effects. Its split predicts the levels: model validation medium-feasibility to automate, fidelity assessment expert judgement, safety-relevant model acceptance human-approved. [W3-002](../W3_testing_validation.md#w3-002) adds the reuse failure: model-generated cases are not replayed against production code, no back-to-back equivalence gate runs in CI, some features are unsupported downstream; equivalence automation is high for generated paths, medium for hand-written, safety equivalence claims human-approved. The chain's first two links — "the model is faithful," "the code matches the model" — are judgement-gated. Execution can be unattended; meaning cannot be self-certified.
+
+Execution environments are further advanced, within limits. [W3-003](../W3_testing_validation.md#w3-003) records models unstable at start-up, needing restarts, so overnight regression fails indistinguishably from a genuine defect; warm-ups, health checks, and retries are vendor workarounds, not a standard "ECU ready" contract. Unattended execution amplifies whatever nondeterminism the environment contains. [W3-027](../W3_testing_validation.md#w3-027) quantifies the trust consequence within its stated scope — up to 91% of failed executions invalid and 27–53% infrastructure-linked across four projects at a single company whose authors state the result is not industry-representative (see §33.11) — with the generalisable mechanism that, absent automated failure classification and quarantine policy, engineers triage infrastructure noise, real defects hide, trust collapses, and manual fallback cannot scale. OPP-46 (invalid-failure triage, infrastructure health monitoring) at medium-high feasibility and "Not safety-critical" approval is correctly scoped: classifying *why a run failed* is logistics; deciding *whether the product passed* is verification judgement.
+
+HIL couples execution automation to physical scarcity. [W3-010](../W3_testing_validation.md#w3-010) records benches at roughly fifty thousand dollars or more, one to two hundred tests per day, single unparallelisable device under test — large campaigns take weeks. OPP-40 (HIL scheduling, medium, "Not safety-critical") and [W4-018](../W4_toolchain_standards.md#w4-018) frame scheduling as an operations problem automation can help. [W3-011](../W3_testing_validation.md#w3-011) records weeks-long manual reconfiguration, high-feasibility *with tooling investment* — the condition is the finding. [W3-016](../W3_testing_validation.md#w3-016) records idle benches beside queues despite existing orchestration tools. [W3-015](../W3_testing_validation.md#w3-015) records cloud HIL blocked for safety-critical real-time work by latency, compliance, physical-evidence expectations, and legacy friction; hybrid edge/cloud is not yet production-ready there.
+
+Regression and its decision layer close the stage. [W3-028](../W3_testing_validation.md#w3-028) records suite growth outpacing capacity, days of repeated regression per change, impact-based selection needing metadata most suites lack, and human approval wherever tests are skipped. [W3-036](../W3_testing_validation.md#w3-036) records the precondition failure — proprietary formats, results that cannot flow from bench tool to lifecycle tool without re-entry, standards adopted only partially. [W3-037](../W3_testing_validation.md#w3-037) records ad-hoc prioritisation with no unified test-quality KPIs across XiL levels. OPP-47 (regression selection, medium-high, approval required) names the residual risk correctly: skipping safety-critical tests is risk acceptance, not optimisation. Stage verdict: execution, scheduling, health monitoring, and environment generation are supervised-automation territory, partly evidenced; fidelity acceptance, equivalence claims, coverage adequacy, skip-risk acceptance, and safety sign-off are mandatory-human; and the connective tissue remains manual — which makes evidence the chain's weakest link.
+
+---
+
+## 33.6 Traceability, evidence, and the predictive layer
+
+A workflow that cannot produce its own audit trail is unattended, not autonomous. [W4-007](../W4_toolchain_standards.md#w4-007) records required bidirectional traceability from stakeholder needs through requirements, architecture, code, tests, and safety analysis maintained manually or partially, links breaking on change, identifiers inconsistent across silos — feasibility medium-high for code/test links, low for intent-level links, high human approval for compliance evidence. OPP-04 (automated link maintenance and staleness detection, medium, approval required for safety evidence) names the acceptance risk: false links an auditor will not accept. [W3-023](../W3_testing_validation.md#w3-023) records the test-level absence: vertical requirement-to-test traceability largely exists, but horizontal MIL–SIL–HIL identity does not, so a HIL failure cannot be traced to its model-level equivalent and fault origin becomes weeks of manual investigation. For a chain this is decisive: without cross-level correlation it cannot localise failure to a stage, reuse evidence across levels, or demonstrate that an unattended run meant anything beyond itself. Today the human *is* the traceability mechanism.
+
+Volume and reproducibility compound it. [W3-025](../W3_testing_validation.md#w3-025) records compliance documentation of automated and manual testing as a leading burden, still assembled manually across fragmented tools. OPP-54 (safety-case evidence collection and change-impact support, medium) carries *mandatory* human approval with certification acceptance as the risk. [W3-026](../W3_testing_validation.md#w3-026) records the top quality concern as non-exhaustive testing under time pressure, structural coverage dominating while requirements coverage and corner cases lag — and coverage is not correctness. [W3-030](../W3_testing_validation.md#w3-030) records fragmented, tool-specific test-data storage with no unified management standard, so months-old results often cannot be reproduced because producing versions were never recorded. A chain multiplies artefact versions at its operating speed; without data management and provenance (§33.7) it multiplies irreproducible results at the same speed.
+
+The predictive layer — deciding unattended what is risky, what to test, what may proceed — is where the opportunity map is most disciplined, and its labels are preserved here without upgrade. **OPP-73, predictive defect detection** (just-in-time, code-level flagging of risky commits before merge; explicitly *not* production-vehicle quality prediction, the two referents having been split) is tagged **[Experimental]**, feasibility **Low (Experimental)**, approval required, risks: automotive transfer unproven, label noise, concept drift; evidence is general-software literature review and survey, not automotive validation. **OPP-75, CI/CD intelligence** (flaky/failure prediction, pipeline-aware test selection/prioritisation) is tagged **[Experimental]**, feasibility **Low–Medium (Experimental)**, approval required for safety-relevant gating, risks: pipeline specificity, labelled self-reported survey limits, missed failures. **OPP-74, release risk prediction** (diff/change risk scoring from a large-scale non-automotive model) is tagged **[Measurable non-automotive; Experimental automotive]**, feasibility **Low (Experimental in automotive)**, approval required with human release authority explicitly unchanged; risks: false gating, threshold calibration. Its [Measurable] element evidences the technique in its original setting only. **OPP-76**, edge on-vehicle inference on named silicon platforms, is tagged **VENDOR**, feasibility **Low (Experimental)**, safety sign-off human-required, vendor-claimed compute only with no independent real-time/thermal/freedom-from-interference evidence found. OPP-76 is not workflow automation; it bounds the vocabulary — even a future chain's compute substrate may rest on vendor claims alone.
+
+The components conditional autonomy needs for its *decisions* are the least evidenced in the chain; treating predictive scores as release evidence would invert the burden of proof. TODO(author): automotive validation of OPP-73, OPP-74, and OPP-75 is absent here and must not be inferred from non-automotive or survey evidence.
+
+---
+
+## 33.7 Human approval gates the records mandate
+
+The obligations come first. Safety-case ownership is mandatory human ([W5-003](../W5_skills_ai.md#w5-003)); the opportunity map's boundary rule likewise keeps safety-critical sign-off, hazard analysis, safety-case approval, and certification evidence human, AI a tool not an authority. Security architecture is mandatory human ([W5-004](../W5_skills_ai.md#w5-004)). Release stays human even in the highest-automation boundary row, and OPP-74 preserves human release authority unchanged. Certification automation is "None," held by assessors, with AI-assisted safety functions unresolved ([W5-019](../W5_skills_ai.md#w5-019)).
+
+The ai_governance accountability document operationalises this as a derived model — research synthesis, not legal advice or a standards quotation, carrying its own TODO(author) items for licensed-text tool-confidence mapping and per-tool regulatory classification, with EU AI Act oversight provisions applied by analogy under an applicability caution. Its governing principle: a named human adopts, edits, reviews, or rejects every output entering a controlled baseline; accountability cannot be delegated to model, vendor, or agent consensus; the proposer must understand the change well enough to defend it; unexplainable output needs *stronger* independent evidence, not weaker review. Approval boundaries per artefact include: no direct agent commit/merge to controlled branches for safety-related code; AI configuration not released to integration until review and generation checks pass; AI tests not counting as verification evidence until reviewed and executed under configuration control; AI safety rationale never self-approving, signed by a named safety-responsible person; AI triage never silently closing findings; agents confined to bounded workspaces, promotion requiring human author and reviewer.
+
+Gate sequence: tool admission (intended/prohibited uses, data rules, tool-confidence assessment for ASIL use) → provenance completeness → independent technical review → verification evidence → named approval and release (safety concurrence where required; unresolved safety findings block as the project defines) → change/incident handling (tool/model/prompt changes trigger impact assessment; a discovered AI-output defect triggers review of sibling artefacts from the same session/version). Quality-managed work still requires proportionate review — QM does not mean no review — while ASIL-bearing work requires a reviewer independent of the author, with uncertain classification escalating to the stricter treatment.
+
+The [human approval and oversight model](../ai_governance/matrices/human_approval_oversight_model.md) states the same structure per stage — AI role, required human role for quality-managed versus ASIL outputs, and proving artefact (baselined requirements, confirmed safety concept, reviewed commits, accepted safety case, release approval with evidence index). Its QM/ASIL split is a labelled heuristic that customer measures can override.
+
+Provenance makes gates auditable rather than ceremonial. Every AI-assisted artefact entering configuration control should carry a reconstructable record: who adopted what, with which tool/model/version, from which input snapshot, through which edits, reviews, and verification runs, with limitations and rollback reference — the chain running source need → requirement → AI input → generated output → human-edited artefact → review → verification evidence → approval → baseline/release. An unreconstructable link renders the artefact unprovenanced: regenerate, independently re-verify, or reject. Provenance does not replace technical verification; it is the minimum for legitimacy. A chain's autonomy claim is therefore only as strong as its per-artefact gate record.
+
+---
+
+## 33.8 Failure propagation in autonomous chains
+
+No source measures end-to-end autonomous-chain failures, and none is invented here. What follows is mechanism synthesis, each link cited, the composition flagged as inference. TODO(author): measured propagation rates — defects introduced at one automated stage surviving unattended handoffs to integration, release, or field — are unmeasured in these sources.
+
+*Link 1, generation error.* [W5-017](../W5_skills_ai.md#w5-017): believable hallucination, syntax-only checking, no established verification workflow; code can compile while encoding wrong safety logic, caught only later. Supervised, a human catches it. Chained, the next stage builds and tests the wrong logic — potentially generating tests from the same flawed artefact, verifying internal consistency rather than correctness. [W5-020](../W5_skills_ai.md#w5-020) adds the adoption pathway: unprovenanced, confidently wrong output bypassing the independent evidence the governance model requires.
+
+*Link 2, handoff corruption.* [W4-001](../W4_toolchain_standards.md#w4-001) / [W4-028](../W4_toolchain_standards.md#w4-028): lossy, undocumented transformation loses metadata and drifts semantics; [W4-024](../W4_toolchain_standards.md#w4-024): opaque baselines let changes fail to propagate. Automating movement without semantic reconciliation (W4-001's own split) propagates stale artefacts at pipeline speed, discovered — if at all — as stage-less integration failures. OPP-04's wrong-link risk is the audit version: plausible self-generated links misdirecting impact analysis are worse than missing ones.
+
+*Link 3, environment noise.* [W3-003](../W3_testing_validation.md#w3-003) instability and [W3-027](../W3_testing_validation.md#w3-027) invalid failures (scope-limited, §33.11) share a structure: unattended execution alone cannot distinguish product failure from environment failure. Manual process supplies human pattern-recognition discounts; a chain must automate them (classification, health checks, quarantine), which the records describe as recommended but not productised, with no standard readiness contract. Until then autonomy amplifies noise into false stops and lost trust, or false greens hiding real defects.
+
+*Link 4, predictive gating error.* OPP-73's concept drift and label noise, OPP-75's pipeline specificity and missed failures, OPP-74's false gating and calibration risk (§33.6) each describe a decision layer decaying silently or mis-scoping confidently — adequate as advice, inadequate as evidence, which is why their records keep human approval.
+
+Composed, the characteristic failure is a plausible artefact from an ambiguous requirement, lossily transformed, self-consistently tested, noisily executed, predictively under-tested, and risk-scored non-automotively — each stage locally defensible, the chain globally untrustworthy. Governance countermeasures map one-to-one onto the links: provenance, semantic review, health monitoring with human disposition, mandatory recorded-risk approval. Propagation thus specifies where human checks must sit beyond supervised automation.
+
+---
+
+## 33.9 Metrics and feedback loops
+
+Supervised automation can only be tuned if someone can tell whether it works; for end-to-end workflow automation the records say the measurement layer does not exist. [W3-037](../W3_testing_validation.md#w3-037) records no unified test-quality KPIs across XiL levels; [W3-026](../W3_testing_validation.md#w3-026) records structural coverage dominating while requirements coverage, corner cases, and correctness go unmeasured — a chain optimising available metrics optimises coverage volume, not escaped-defect rate, decision validity, or evidence effort. [W3-030](../W3_testing_validation.md#w3-030) removes even retrospective measurement: without versioned data/models/results correlated across levels, past runs cannot be reconstructed. [W3-025](../W3_testing_validation.md#w3-025) records the manual-evidence burden that follows; generated continuous evidence is a rated direction, with per-programme coverage and qualification cost still open questions in its record.
+
+At AI level the gaps are the sources' own unanswered questions: automotive productivity loss, onboarding cost, hallucination rates, certification pathways, fine-tuning data-sharing, and consensus governance — on a survey basis W5 itself calls indicative, not representative. [DATA_VERIFY.md](../DATA_VERIFY.md) flags figures not used here as measurements: unverified knowledge-management whitepaper figures, W4-001's labelled-hypothesis effort share, W5-013's labelled-hypothesis duration, W3-027's single-company scope, and respondent-share-only shift-left percentages.
+
+Conditional autonomy would need this instrumentation as a prerequisite — drift detection, decision-validity and provenance-completeness rates, gate-override tracking. TODO(author): programme-level autonomy metrics are not asserted here.
+
+---
+
+## 33.10 Cross-cutting root causes
+
+1. **The boundary is semantic.** Feasibility falls from syntactic checking to intent, adequacy, and accountability ([W5-003](../W5_skills_ai.md#w5-003), [W5-017](../W5_skills_ai.md#w5-017), [W5-019](../W5_skills_ai.md#w5-019)); acceptance judgement, not generation, is the scarce resource at every handoff.
+2. **Accountability cannot be delegated.** Safety case, security architecture, release, and certification stay mandatory-human ([W5-004](../W5_skills_ai.md#w5-004), [W5-020](../W5_skills_ai.md#w5-020), [W5-025](../W5_skills_ai.md#w5-025), [W4-030](../W4_toolchain_standards.md#w4-030)); gates require named authors, independent reviewers, approvers.
+3. **Handoffs are manual.** Fragmented, lossy, opaque data movement ([W4-001](../W4_toolchain_standards.md#w4-001), [W4-024](../W4_toolchain_standards.md#w4-024), [W4-028](../W4_toolchain_standards.md#w4-028), [W3-036](../W3_testing_validation.md#w3-036)) leaves no stable substrate for conditional loops.
+4. **Generic pipelines are not safety pipelines.** Reproducibility, qualification, HIL-in-CI, and evidence are bolt-ons ([W4-020](../W4_toolchain_standards.md#w4-020)); long builds ([W4-021](../W4_toolchain_standards.md#w4-021)) and late verification ([W3-031](../W3_testing_validation.md#w3-031)) bound loop speed and trust.
+5. **Physical testing is scarce.** Bench economics, reconfiguration latency, scheduling fragmentation, and cloud-HIL barriers ([W3-010](../W3_testing_validation.md#w3-010), [W3-011](../W3_testing_validation.md#w3-011), [W3-015](../W3_testing_validation.md#w3-015), [W3-016](../W3_testing_validation.md#w3-016), [W4-018](../W4_toolchain_standards.md#w4-018)) cap the execution layer.
+6. **Evidence does not generate itself.** Missing horizontal traceability, irreproducible test data, manual compliance assembly ([W4-007](../W4_toolchain_standards.md#w4-007), [W3-023](../W3_testing_validation.md#w3-023), [W3-025](../W3_testing_validation.md#w3-025), [W3-030](../W3_testing_validation.md#w3-030)) make chains unauditable and unimprovable.
+7. **Environment and models abstract.** Instability, invalid failures (in scope), simplified models, non-reused tests ([W3-001](../W3_testing_validation.md#w3-001), [W3-002](../W3_testing_validation.md#w3-002), [W3-003](../W3_testing_validation.md#w3-003), [W3-027](../W3_testing_validation.md#w3-027)) mean unattended runs amplify fidelity/determinism gaps.
+8. **Predictive intelligence is experimental.** OPP-73, OPP-74, OPP-75 carry experimental feasibility on non-automotive/survey evidence; OPP-76 is VENDOR-only — the decision layer autonomy needs is the least evidenced layer.
+9. **People bound the chain.** Siloed tacit knowledge, long onboarding, communication gaps, testing-skill scarcity ([W5-009](../W5_skills_ai.md#w5-009), [W5-012](../W5_skills_ai.md#w5-012), [W5-014](../W5_skills_ai.md#w5-014)) make required gate-humans the bottleneck — an argument for assistive/supervised relief, not removal.
+10. **Confidentiality and governance are preconditions.** IP constraints starve local models ([W5-016](../W5_skills_ai.md#w5-016)); absent governance ([W5-025](../W5_skills_ai.md#w5-025)) leaves admission, provenance, and audit undefined.
+
+Each cause is dependence on an accountable human, a scarce resource, or not-yet-usable data. Removing the human without removing the dependence creates unattended dependence, not autonomy.
+
+---
+
+## 33.11 Evidence limitations
+
+- **Feasibility ratings are qualitative assessments.** The W5 boundary table and W3/W4/W5 per-record fields are researcher judgements from literature/industry sources, several explicitly indicative — not deployment rates, success rates, or measured savings.
+- **Survey percentages are respondent shares**, verified as such in [DATA_VERIFY.md](../DATA_VERIFY.md) via W3-031/W3-025 — never effort, time, cost, or defect shares; year-specific survey values must keep their year labels.
+- **Scope-bound figure kept in scope.** W3-027's invalid-failure/infrastructure rates come from four projects at one company, authors stating non-representativeness; used here only for the triage-dominance mechanism.
+- **Flagged figures not relied on.** W5-012/W5-013 knowledge-management whitepaper figures (replacement cost, training-time reduction) unverified independently per DATA_VERIFY and not attributed to the verified workforce report; W4-001 effort share and W5-013 onboarding duration are labelled hypotheses in their records. Any earlier catalogue statement of these as findings is corrected by removal.
+- **Predictive labels preserved.** OPP-73 [Experimental] (general-software reviews, transfer unproven); OPP-75 [Experimental] (labelled self-reported survey evidence, pipeline-specific study); OPP-74 [Measurable non-automotive; Experimental automotive] (human release authority unchanged); OPP-76 VENDOR (vendor-claimed specifications only, no independent evidence found). None upgraded.
+- **Governance models are derived synthesis**, not legal advice or standards quotations, with TODO(author) items for licensed-text mapping, regulatory classification, retention, and safety-plan confirmation measures; EU AI Act oversight applied by analogy under applicability caution.
+- **Build evidence partly anecdotal** (W4-021, medium confidence in record): used for mechanism, not typical values.
+- **No end-to-end autonomy measurement** — transition rates, gate effectiveness, decision validity, automotive hallucination rates, escaped-defect attribution — exists in these sources; §33.8 is cited-link mechanism synthesis, not a measured chain study.
+
+---
+
+## 33.12 Cross-references
+
+- [Chapter 17: Testing and Validation Problems](part3_ch17_testing_validation_problems.md) — XiL/HIL/traceability evidence beneath §33.5–§33.6.
+- [Chapter 25: Existing Automation](part4_ch25_existing_automation.md) — deterministic automation substrate assumed by supervised levels.
+- [Chapter 26: Current AI Adoption](part4_ch26_current_ai_adoption.md) — adoption reality behind the assistive level.
+- [Chapter 30: AI-Native Engineering](part5_ch30_ai_native.md) — component-level AI capabilities and blockers.
+- [Chapter 31: Agentic Engineering Systems](part5_ch31_agentic_systems.md) — agent components; this chapter covers the pipeline they would form.
+- [Chapter 21: Time, Cost, and Productivity](part3_ch21_time_cost_productivity.md) — motivating pressures and measurement limits.
+- Governance: [ai_governance README](../ai_governance/README.md) | [AI engineering accountability](../ai_governance/ai_engineering_accountability.md) | [Human approval and oversight model](../ai_governance/matrices/human_approval_oversight_model.md)
+- Verification flags: [DATA_VERIFY.md](../DATA_VERIFY.md)
+- Indexes: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md) | [book INDEX.md](INDEX.md)
 
 ---
 
@@ -124,4 +203,3 @@ Manual data transformation via spreadsheets and scripts ("glue work") is a perva
 
 ---
 See also: [CROSS_REFERENCE_INDEX.md](../CROSS_REFERENCE_INDEX.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md)
-

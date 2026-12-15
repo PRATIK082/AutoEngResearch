@@ -1,3 +1,16 @@
+---
+id: G3_cloud_fleet
+title: "G3 — Cloud, Backend and Fleet Management Problems (Automotive)"
+type: report
+summary: "This report isolates workstream G3. It covers cloud/backend and fleet-management problems that sit *above* the vehicle and *across* the fleet: OTA campaign."
+layer: bsw-services
+tags: [domain/cloud-fleet, ota, cybersecurity/unece-r155]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # G3 — Cloud, Backend and Fleet Management Problems (Automotive)
 
 **Workstream:** G3 (Cloud / backend / fleet management problems in automotive)
@@ -288,7 +301,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 - **Domain:** Cloud / cybersecurity
 - **Lifecycle stage:** Field operations
-- **Problem description:** Connected-vehicle cloud backends (OTA, telematics, APIs) are high-value targets; over 95% of automotive attacks in 2023 were remote; API exploitation (e.g., Kia owner portal) allowed remote vehicle control; vSOCs needed for fleet-scale monitoring; security-by-design inconsistently applied. (S4)
+- **Problem description:** Connected-vehicle cloud backends (OTA, telematics, APIs) are high-value targets; over 95% of automotive attacks in 2023 were remote; API exploitation (e.g., OEM owner portal) allowed remote vehicle control; vSOCs needed for fleet-scale monitoring; security-by-design inconsistently applied. (S4)
 - **Actual scenario:** A backend API flaw allows an attacker to unlock/start vehicles using only VIN/license plate; millions of vehicles at risk; OEM scrambles to patch; reputational and legal fallout.
 - **Who experiences:** CISO, security teams, OEM leadership, customers.
 - **Root cause:** Rapid connectivity growth outpacing security engineering; API security gaps; third-party integration.
@@ -375,7 +388,7 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 
 - **Domain:** Cloud / diagnostics / predictive maintenance
 - **Lifecycle stage:** Field operations / service
-- **Problem description:** Remote diagnostics and predictive maintenance require merging telemetry, service records and parts-failure data in real time; pipelines are batch, siloed and lack veracity; alerts are noisy or late; service networks unprepared; monetization unclear. (S3, S4 (Ford example), S9)
+- **Problem description:** Remote diagnostics and predictive maintenance require merging telemetry, service records and parts-failure data in real time; pipelines are batch, siloed and lack veracity; alerts are noisy or late; service networks unprepared; monetization unclear. (S3, S4 (OEM example), S9)
 - **Actual scenario:** A fleet's predictive-maintenance model flags a failure mode days after the vehicle already broke down; service scheduling manual; downtime cost; or false positives cause unnecessary service visits.
 - **Who experiences:** Fleet operators, service networks, OEM warranty teams.
 - **Root cause:** Data silos (telemetry vs service records); batch processing; poor data quality; no closed loop.
@@ -677,14 +690,14 @@ Evidence tiers: published statistics are cited with source; practitioner/market 
 - **Frequency/severity:** Growing; severity medium.
 - **Time/cost impact:** Missed revenue; investment risk.
 - **Downstream effects:** Slows connected-service investment.
-- **Existing solutions:** Subscription models (BMW, Stellantis, GM, Ford cited), data marketplaces.
+- **Existing solutions:** Subscription models (OEM, OEM, GM, OEM cited), data marketplaces.
 - **Why insufficient:** Adoption low; trust; regulation.
 - **Potential improvements:** Clear value exchange; consent-first design; standardized data access (EU Data Act).
 - **Automation feasibility:** Low-Medium.
 - **AI applicability:** Low-Medium — personalization, value prediction.
 - **Human approval:** Mandatory for business/legal decisions.
 - **Evidence:** S4, S6, S3.
-- **Confidence:** Medium (revenue figures are forecasts, e.g., Stellantis €20B by 2030).
+- **Confidence:** Medium (revenue figures are forecasts, e.g., OEM €20B by 2030).
 - **Unanswered questions:** Actual subscription uptake rates; revenue realized vs forecast.
 
 ---

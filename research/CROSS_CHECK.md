@@ -1,3 +1,16 @@
+---
+id: CROSS_CHECK
+title: "Cross-Check Report — Workstreams W1–W5"
+type: report
+summary: "Direct conflicts or mutually incompatible claims between workstreams."
+layer: process-tooling
+tags: [documentation, process/traceability, process/requirements]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Cross-Check Report — Workstreams W1–W5
 
 **Scope:** All files `research/W*.md` (W1 requirements/system engineering, W2 AUTOSAR/middleware, W3 testing/validation, W4 toolchain/standards, W5 skills/AI).  
@@ -15,10 +28,10 @@ Direct conflicts or mutually incompatible claims between workstreams.
 | C1 | W1: "MBSE adoption is slow" ([W1-009](W1_requirements_system.md#w1-009)) and "only 22% of systems-engineering participants could cite a clear MBSE definition." | W1: "66% of enterprises rely on MBSE frameworks (market stat; verify)." | Internal tension within W1: 66% reliance vs. 22% definitional clarity are not reconciled; the 66% figure is flagged unverified. If both were true, "reliance" would be mostly nominal. |
 | C2 | W2: "Adaptive Platform has not gained traction as hoped; Classic still strong; no plans to replace" (cross-cutting §3). | W1: "Transition to zonal/centralised HPC introduces new engineering challenges" ([W1-016](W1_requirements_system.md#w1-016)); W5: "SDV/centralized computing skill gap is acute" ([W5-024](W5_skills_ai.md#w5-024)). | W2 frames Adaptive as stalled, while W1/W5 treat zonal/centralised compute as an active, skill-constrained transition. Scope distinction (Adaptive standard vs. zonal architecture generally) is not stated; readers cannot tell whether the transition is happening on Adaptive or on non-AUTOSAR stacks. |
 | C3 | W5: "45% of current automotive roles could be automated by 2030" ([W5-021](W5_skills_ai.md#w5-021)). | W5: "AI not yet reliable for safety-critical code; certification unresolved" ([W5-017](W5_skills_ai.md#w5-017), [W5-019](W5_skills_ai.md#w5-019)) and "AI applicability Low for safety case/certification." | If 45% of roles are automatable but safety-critical engineering cannot be automated, the 45% must exclude safety-critical roles — but W5 does not state this scope. The figure reads as over-reaching. |
-| C4 | W2: "Only Tesla (as of NHTSA 2020 report) performing OTA of safety-critical ECUs; most OEMs OTA infotainment only." | W4: treats OTA/R156/SUMS as a current, high-priority compliance problem for all connected vehicles ([W4-016](W4_toolchain_standards.md#w4-016)); [W2-010](W2_autosar_middleware.md#w2-010) frames FOTA as a live engineering problem. | The 2020 NHTSA data is presented as a current anchor without staleness caveat, while other workstreams assume broad OTA capability. Either OTA maturity has advanced (making the Tesla claim stale) or it has not (making W4's urgency overstated). |
+| C4 | W2: "Only OEM (as of NHTSA 2020 report) performing OTA of safety-critical ECUs; most OEMs OTA infotainment only." | W4: treats OTA/R156/SUMS as a current, high-priority compliance problem for all connected vehicles ([W4-016](W4_toolchain_standards.md#w4-016)); [W2-010](W2_autosar_middleware.md#w2-010) frames FOTA as a live engineering problem. | The 2020 NHTSA data is presented as a current anchor without staleness caveat, while other workstreams assume broad OTA capability. Either OTA maturity has advanced (making the OEM claim stale) or it has not (making W4's urgency overstated). |
 | C5 | W1: requirements-driven rework is "35–45% of total rework cost" ([W1-012](W1_requirements_system.md#w1-012), cross-industry Capers Jones). | W3: "testing accounts for up to ~50% of total software development cost" (Boehm/Basili 2001). | Different denominators (rework cost vs. development cost) and different bases (cross-industry vs. ISO 26262 context); not strictly contradictory, but the reports do not reconcile them, inviting conflation into a single "cost of quality" narrative. |
 | C6 | W1: MBSE is "the proposed cure but is itself blocked" (cross-cutting §4). | W1-009: "66% of enterprises rely on MBSE frameworks." | Same tension as C1: if two-thirds already rely on MBSE, the "blocked adoption" framing needs qualification (partial/ad-hoc use vs. genuine MBSE). |
-| C7 | W3: "80% of integration issues surface ~6 months before SOP" (KPIT 2025). | W1: "Late defect discovery" cited as a primary cost driver; [W3-031](W3_testing_validation.md#w3-031): "not testing early enough is 2nd top testing concern (24%)." | If 80% of integration issues are found 6 months pre-SOP, discovery is not obviously "late" in calendar terms; the reports do not define what "late" means (relative to fix cost, not schedule). Minor but worth reconciling. |
+| C7 | W3: "80% of integration issues surface ~6 months before SOP" (Tier-2 2025). | W1: "Late defect discovery" cited as a primary cost driver; [W3-031](W3_testing_validation.md#w3-031): "not testing early enough is 2nd top testing concern (24%)." | If 80% of integration issues are found 6 months pre-SOP, discovery is not obviously "late" in calendar terms; the reports do not define what "late" means (relative to fix cost, not schedule). Minor but worth reconciling. |
 
 ---
 
@@ -125,11 +138,11 @@ Topics not covered, or covered only superficially, across all workstreams.
 ### 3.2 Missing cross-cutting concerns
 - **No consolidated problem taxonomy or master index** — IDs are per-workstream ([W1-001](W1_requirements_system.md#w1-001) … [W5-025](W5_skills_ai.md#w5-025)), with no global ID, no deduplication, and no dependency links between problems.
 - **No cross-workstream dependency map** — problems are not linked (e.g., W1-001 ambiguity → [W3-024](W3_testing_validation.md#w3-024) test spec quality → [W4-007](W4_toolchain_standards.md#w4-007) traceability). Each workstream lists "unanswered questions" independently; several are duplicates.
-- **No reconciliation of quantitative anchors** — the same population is measured by different surveys (Perforce ~600 professionals vs. electronica 200 companies) with no attempt to triangulate.
+- **No reconciliation of quantitative anchors** — the same population is measured by different surveys (Tier-2 ~600 professionals vs. electronica 200 companies) with no attempt to triangulate.
 - **No treatment of the "Task.md" master prompt scope** — workstreams reference `Task.md` but its full scope (e.g., root-cause analysis template §11) is not verified as covered.
 
 ### 3.3 Missing evidence on key claims
-- W2's "Tesla only OEM doing safety-critical OTA (NHTSA 2020)" is 6 years stale and presented as current.
+- W2's "OEM only OEM doing safety-critical OTA (NHTSA 2020)" is 6 years stale and presented as current.
 - W1's "66% MBSE reliance" and "22% definitional clarity" are not reconciled.
 - W3's "15% no plan to implement shift-left (up 6% YoY)" is ambiguous (percentage points vs. percent).
 - W5's "80% of embedded job postings unfilled" comes from a recruiting firm with a business interest (acknowledged but not corrected).
@@ -147,12 +160,13 @@ Topics not covered, or covered only superficially, across all workstreams.
 ### 4.2 Numerical and sourcing inconsistencies
 - **Stale data presented as current:** W2's NHTSA 2020 OTA claim (C4); W1's Capers Jones rework figure is cross-industry and dated.
 - **Overlapping cost claims with different bases:** W3 "testing ~50% of dev cost" vs. W1 "requirements-driven rework 35–45% of total rework cost" vs. W4 "10–30% of engineering effort on data transformation (hypothesis)." These could double-count; no reconciliation.
-- **Survey population mismatch:** Perforce ~600 professionals (W3) vs. electronica 200 companies ([W5-001](W5_skills_ai.md#w5-001)) vs. S9 small industry survey n=9 (W5). Treated as complementary without triangulation.
+- **Survey population mismatch:** Tier-2 ~600 professionals (W3) vs. electronica 200 companies ([W5-001](W5_skills_ai.md#w5-001)) vs. S9 small industry survey n=9 (W5). Treated as complementary without triangulation.
 - **Market stats flagged but not resolved:** W1 flags "66% MBSE reliance" as "verify"; W5 flags commercial report stats. Neither follow-up is recorded.
 
 ### 4.3 Internal inconsistencies within workstreams
 - [W2-004](W2_autosar_middleware.md#w2-004) and [W2-018](W2_autosar_middleware.md#w2-018) phrase Adaptive's ASIL target as "ASIL-B (target D)" — unclear whether "target D" is a typo or a statement of aspiration.
-- [W3-019](W3_testing_validation.md#w3-019) cites 43.6% flaky scenarios in CARLA; [W3-003](W3_testing_validation.md#w3-003) cites model instability breaking CI. Both relate to nondeterminism but are recorded separately without cross-reference.
+- [W3-019](W3_testing_validation.md#w3-019) cites 31.3% (40/128 scenarios, corrected per DATA_VERIFY.md) flaky scenarios in CARLA; [W3-003](W3_testing_validation.md#w3-003) cites model instability breaking CI. Both relate to nondeterminism but are recorded separately without cross-reference.
+  - Editor note (2026-12-14): CARLA figure corrected to 31.3% (40/128 scenarios) per DATA_VERIFY.md; historical finding otherwise unchanged.
 - [W5-013](W5_skills_ai.md#w5-013) estimates "12–24 months to independently own an ASIL B component" as inferred; [W5-003](W5_skills_ai.md#w5-003) says safety process knowledge is more available than analytical depth. These two claims about onboarding time and skill scarcity are not linked.
 
 ### 4.4 Cross-reference gaps
@@ -170,7 +184,7 @@ Topics not covered, or covered only superficially, across all workstreams.
 
 ### 5.2 Reconcile quantities and staleness
 4. **Add a "data currency" column** to every quantitative claim (source date, survey population, confidence). Flag stale anchors (NHTSA 2020 OTA) for refresh or removal.
-5. **Triangulate survey figures** (Perforce, electronica, S9 n=9) before using them in prioritization; where triangulation fails, downgrade confidence.
+5. **Triangulate survey figures** (Tier-2, electronica, S9 n=9) before using them in prioritization; where triangulation fails, downgrade confidence.
 6. **Reconcile the cost claims** (50% dev cost for testing, 35–45% rework cost for requirements, 10–30% effort for data transformation) by stating denominators explicitly and noting overlap.
 
 ### 5.3 Close coverage gaps

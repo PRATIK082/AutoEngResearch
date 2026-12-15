@@ -168,3 +168,9 @@ Rules: lowercase, kebab-case, hierarchy with `/`. Check this list before adding 
 | Tag | Definition |
 |---|---|
 | debugging | Debugging, tracing and root-cause analysis. |
+
+### Documentation
+
+| Tag | Definition |
+|---|---|
+| documentation | Index, reference and hub documentation pages. |

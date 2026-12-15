@@ -1,3 +1,16 @@
+---
+id: integration_validation_workflow
+title: "Integration and Validation Workflow Map"
+type: reference
+summary: "This artefact maps the integration and validation workflow as it actually occurs in the automotive industry: five nested integration levels, the XiL."
+layer: test-validation
+tags: [testing/hil, testing/vehicle, process/integration]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Integration and Validation Workflow Map
 
 **Artefact:** #7 (Task.md §15)  
@@ -79,8 +92,8 @@ The dominant diagnosed pattern is **"integration as discovery"** ([W1-006](../W1
 |---|---|---|---|
 | Sequencing | Bottom-up: component → ECU → network → vehicle; defers cross-domain discovery to latest stage | Earlier cross-domain/system-level verification | part2_ch10 §10.5; [W3-031](../W3_testing_validation.md#w3-031) |
 | Shift-left adoption | ~33% implemented; "not testing early enough" rising | Earlier MIL/SIL/vECU integration | W3-031 (W3 report) |
-| Feedback loop to developers | 4–6 weeks traditional | Faster feedback | KPIT/HCLTech 2025 (unverified) |
-| Integration defects timing | ~80% surface ~6 months before SOP | Discover earlier | KPIT 2025 (unverified) |
+| Feedback loop to developers | 4–6 weeks traditional | Faster feedback | Tier-2/Tier-2 2025 (unverified) |
+| Integration defects timing | ~80% surface ~6 months before SOP | Discover earlier | Tier-2 2025 (unverified) |
 
 ---
 
@@ -88,12 +101,12 @@ The dominant diagnosed pattern is **"integration as discovery"** ([W1-006](../W1
 
 | Metric | Value | Source | Confidence |
 |---|---|---|---|
-| Integration issues surfacing ~6 months before SOP | ~80% (unverified; no URL) | KPIT 2025 (cited W3) | Low–Medium |
-| Traditional feedback to dev team | 4–6 weeks | KPIT/HCLTech 2025 | Low–Medium |
-| SOP delays due to late software errors | >2 years | HCLTech 2025 | Low–Medium |
+| Integration issues surfacing ~6 months before SOP | ~80% (unverified; no URL) | Tier-2 2025 (cited W3) | Low–Medium |
+| Traditional feedback to dev team | 4–6 weeks | Tier-2/Tier-2 2025 (unverified - see DATA_VERIFY.md) | Low–Medium |
+| SOP delays due to late software errors | >2 years | Tier-2 2025 (unverified - see DATA_VERIFY.md) | Low–Medium |
 | Requirements-driven rework share of total rework | 35–45% | Capers Jones/Namcook ([W1-012](../W1_requirements_system.md#w1-012)) | Medium (cross-industry) |
 | Testing up to 50% of development cost | up to 50% | W3 cross-cutting (KNOWLEDGE_INDEX) | Medium (estimate) |
-| Invalid test failures | up to 91% | W3 cross-cutting (KNOWLEDGE_INDEX) | Medium (estimate, verify) |
+| Invalid test failures | up to 91% | W3 cross-cutting (KNOWLEDGE_INDEX) | Medium (up to 91% invalid - four projects at one company, ACM ICSE-SEIP 2022; see DATA_VERIFY.md) |
 | Shift-left implemented | ~33% | W3 cross-cutting (KNOWLEDGE_INDEX) | Medium |
 | Max product requirements per stakeholder requirement | up to 67 | Wang et al. 2026 | Medium–High |
 

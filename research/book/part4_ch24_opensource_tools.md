@@ -1,10 +1,23 @@
+---
+id: part4_ch24_opensource_tools
+title: "Part IV — Existing Industry Solutions — Chapter 24 — Open-Source Engineering Tools"
+type: concept
+summary: "Open-source tooling in automotive software engineering exists but is immature, incomplete, and unsupported relative to the safety and certification demands of production."
+layer: build-toolchain
+tags: [process/toolchain, autosar/arxml]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-14"
+---
 # Part IV — Existing Industry Solutions
 
 ## Chapter 24 — Open-Source Engineering Tools
 
 ### Summary
 
-Open-source tooling in automotive software engineering exists but is **immature, incomplete, and unsupported relative to the safety and certification demands of production programmes** ([W4-025](../W4_toolchain_standards.md#w4-025)). It is strongest where it inherits a large non-automotive community (Git, Linux, GoogleTest, Jenkins, Docker, clang-based static analysers) and weakest where it must encode AUTOSAR-specific semantics, safety evidence, or hardware-specific real-time behaviour (ARXML tooling, BSW configuration, HIL, vECU). The VDA Automotive Grade Open-Source Software ecosystem memorandum of understanding signals industry interest in changing this, but no certification path for open-source toolchains exists today (CQ-065). Open source is therefore used in automotive engineering primarily as **infrastructure and glue** (build systems, CI, version control, test frameworks, parsers) and rarely as **safety-critical authoring or validation tools**. Its limitations are structural: AUTOSAR's complexity, the cost of certification, IP/licensing of the standard itself, and single-maintainer community projects. This chapter catalogues the open-source landscape, its genuine strengths, and the gaps that prevent it from displacing commercial tooling in safety-relevant workflows.
+Open-source tooling in automotive software engineering exists but is **immature, incomplete, and unsupported relative to the safety and certification demands of production programmes** ([W4-025](../W4_toolchain_standards.md#w4-025)). It is strongest where it inherits a large non-automotive community (Git, Linux, GoogleTest, Jenkins, Docker, clang-based static analysers) and weakest where it must encode AUTOSAR-specific semantics, safety evidence, or hardware-specific real-time behaviour (ARXML tooling, BSW configuration, HIL, vECU). The VDA Automotive Grade Open-Source Software ecosystem memorandum of understanding signals industry interest in changing this, but the position has changed since CQ-065 was written: a certification/assessment path now exists for at least one open-source safety platform/framework ecosystem (Eclipse TSF, assessed by Tier-2, within the Eclipse Foundation Functional Safety Process — see Updated 2026-12-14 note in §24.9), although this is not a general certification route for arbitrary open-source toolchains. Open source is therefore used in automotive engineering primarily as **infrastructure and glue** (build systems, CI, version control, test frameworks, parsers) and rarely as **safety-critical authoring or validation tools**. Its limitations are structural: AUTOSAR's complexity, the cost of certification, IP/licensing of the standard itself, and single-maintainer community projects. This chapter catalogues the open-source landscape, its genuine strengths, and the gaps that prevent it from displacing commercial tooling in safety-relevant workflows.
 
 ---
 
@@ -96,7 +109,11 @@ The VDA memorandum of understanding on an Automotive Grade Open-Source Software 
 - Open source can reduce duplication and improve transparency.
 - But automotive-grade quality, safety evidence, and long-term maintenance require **funding and governance**, not just community goodwill (W4-025).
 
-No certification path for open-source toolchains exists today (CQ-065), and the gap between "open source for infrastructure" and "open source for safety-critical authoring" remains large.
+Original pre-update sentence (preserved for provenance): "No certification path for open-source toolchains exists today (CQ-065)."
+
+**Updated 2026-12-14 (Eclipse TSF + Functional Safety Process):** Tier-2 announced (29–30 October 2025; vendor/member announcement) a positive, complete Functional Safety Assessment of the Eclipse Trustable Software Framework (TSF) performed by Tier-2 in accordance with IEC 61508, with domain-expert alignment/compatibility with ISO 26262; the quoted Tier-2 determination is that TSF meets/exceeds IEC 61508 rigour at SIL 3 and that organisations implementing TSF may measure progress towards a future certification attempt. Eclipse SDV's year-in-review (18 December 2025) summarises this as a "successful ASIL D safety assessment" by Tier-2 — shorthand that should be read with the IEC 61508 SIL 3 + ISO 26262-compatibility framing above, not as a blanket ISO 26262 product certification for derivative products. The Eclipse Foundation Functional Safety Process (EFFSP) v1.0 (December 2025) supplies the governance path: a Functional Safety Project must produce artefacts that adopters can use to certify their derivative products (§3.2), must adopt an approved Functional Safety Framework (§3.3; the EFFSP Operations Guide lists Eclipse TSF as approved), and may pursue assessment (§5, result is a report) or certification (§6 — only the Eclipse Foundation can seek certification of a Project's products, while an adopter may seek certification of its own products based on Eclipse technology; the effort must be funded). A certification path therefore exists for at least this open-source safety platform/framework ecosystem; the broader gap between "open source for infrastructure" and general "open source for safety-critical authoring" toolchains remains large.
+
+**Updated 2026-12-14 (Eclipse S-CORE 0.5):** In November 2025 Eclipse S-CORE delivered its first public release, version 0.5 (Eclipse Foundation/VDA announcement, 7 January 2026); the platform release note tags it v0.5.0-alpha dated 2025-11-17 and warns it is an early alpha intended for experimentation, with incomplete features, possible instability/unexpected behaviour, and likely breaking changes. Eclipse SDV summarises 0.5 as four core modules — Base Libraries (Baselibs, including basic logging), Inter-Process Communication (IPC, reliable/deterministic data exchange), Orchestration (safe execution across mixed-criticality workloads), and Persistency (secure data storage across power cycles) — matching the release note's Communication (zero-copy shared-memory IPC), Baselibs, Orchestrator (Kyron + orchestration framework), and Persistency modules. The 0.5 open reference platform was first showcased on QNX and Tier-1 hardware (Eclipse SDV); the release note's QNX x86_64 QEMU image is the reference integration, with Red Hat AutoSD Linux and Tier-2 corbos Linux images marked experimental. Eclipse SDV states most development processes were undergoing external audits and being prepared to comply with ASPICE (quality), ISO 26262 (functional safety), and ISO/SAE 21434 (cybersecurity) — i.e. audit/alignment in progress, not a completed certification. **Roadmap claim (Eclipse/VDA association announcement, not an achieved milestone):** S-CORE 1.0/full release was targeted/planned for 2026 (Eclipse SDV: "aim to enable" the 1.0 release in 2026; Eclipse/VDA: "a full release is planned for 2026"), targeting vehicle programmes expected to reach the market at the latest by 2030 (first SOP ≤2030 in MoU roadmap framing).
 
 ### 24.10 What open source does well
 
@@ -128,6 +145,7 @@ No certification path for open-source toolchains exists today (CQ-065), and the 
 - research/W5_skills_ai.md ([W5-012](../W5_skills_ai.md#w5-012), [W5-016](../W5_skills_ai.md#w5-016), [W5-017](../W5_skills_ai.md#w5-017), [W5-018](../W5_skills_ai.md#w5-018))
 - Task.md §6 (open-source AUTOSAR tooling, ARXML editors, HIL automation, simulation/vECU)
 - VDA Automotive Grade OSS MoU (cited in W4-025)
+- Updated 2026-12-14 sources (accessed 2026-12-14): Eclipse Trustable Software Framework project, https://projects.eclipse.org/projects/technology.tsf ; Tier-2, TSF functional-safety assessment announcement (2025-10-30), https://www.codethink.co.uk/news/tsf-announcement.html ; Eclipse SDV year-in-review (2025-12-18), https://eclipsesdv.org/blogs/a-year-in-review-and-a-bold-look-ahead-to-2026/ ; Eclipse Foundation Functional Safety Process v1.0, https://www.eclipse.org/projects/effsp/ , and Operations Guide, https://www.eclipse.org/projects/effsp/operations.php ; Eclipse Safe Open Vehicle Core project, https://projects.eclipse.org/projects/automotive.score , and S-CORE v0.5.0-alpha release note (2025-11-17), https://eclipse-score.github.io/reference_integration/main/s_core_v_1/releases/release_note_score_v0_5_alpha.html ; Eclipse Foundation/VDA MoU expansion announcement (2026-01-07), https://newsroom.eclipse.org/news/announcements/automotive-innovation-through-open-collaboration-momentum-builds-around-open
 - CROSS_QUESTIONS.md (CQ-036, CQ-065)
 
 ---
