@@ -22,8 +22,22 @@ Rules: lowercase, kebab-case, hierarchy with `/`. Check this list before adding 
 | config-arxml | ARXML, ECU configuration, variants and engineering data. |
 | test-validation | MIL/SIL/PIL/HIL/vehicle testing, fault injection and verification. |
 | process-tooling | Requirements, traceability, release, supplier and organisational process. |
+| open-platform | Open-source automotive software platforms, stacks and tooling for next-generation E/E. |
 
 ## Topic tags
+
+### Next-generation open automotive software
+
+| Tag | Definition |
+|---|---|
+| next-gen/overview | Next-generation open automotive software research area and methodology. |
+| next-gen/openbsw | Eclipse OpenBSW open-source Classic-automotive basic software platform. |
+| next-gen/score | Eclipse S-CORE open-source safety-oriented vehicle software core. |
+| next-gen/autosar | Current AUTOSAR Classic/Adaptive status relevant to open stacks. |
+| next-gen/automotive-linux | Automotive Linux distributions, kernel and real-time work. |
+| next-gen/open-toolchain | Open-source automotive engineering tools and stack components. |
+| next-gen/architecture | Synthesis of a next-generation open automotive software architecture. |
+| next-gen/gaps | Research gaps and questions for next-generation open stacks. |
 
 ### AUTOSAR
 
