@@ -85,6 +85,10 @@ Required artefacts live in [artefacts/](./artefacts/) (13 files) plus the indust
 | Glossary of automotive engineering terminology | [\_meta/glossary.md](./_meta/glossary.md) (canonical); [artefacts/glossary.md](./artefacts/glossary.md) (legacy copy) |
 | Comprehensive reference bibliography | [bibliography.md](./artefacts/bibliography.md) |
 
+## Next-generation open automotive software (new topic, 2026-12-20)
+
+- [next_generation/README.md](./next_generation/README.md) — new research topic: how to build a new generation of automotive software from open-source platforms (Eclipse OpenBSW, Eclipse S-CORE), AUTOSAR Classic/Adaptive, Automotive Linux and a complete open toolchain. Linked to the existing book via [NG0 scope and method](./next_generation/NG0_scope_method.md).
+
 ## AI governance, regulations and compliance
 
 - [ai_governance/README.md](./ai_governance/README.md) — research section covering global AI governance, automotive AI regulation, AI engineering accountability, copyright/IP compliance, regulatory research methodology and 10 compliance matrices (expanded 2026-12-14 from primary official sources; each document carries a Sources section and TODO(author) items).

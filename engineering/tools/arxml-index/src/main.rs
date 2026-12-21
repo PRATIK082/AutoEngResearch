@@ -203,7 +203,7 @@ fn build_index<R: BufRead>(reader: R) -> Result<Index, String> {
                 .map(|(name, _)| name.clone())
                 .unwrap_or_default();
 
-            let mut fields = parse_fields(rest);
+            let fields = parse_fields(rest);
             for field in &fields {
                 field_usage
                     .entry(field.name.clone())

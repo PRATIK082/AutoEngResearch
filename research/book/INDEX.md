@@ -83,6 +83,10 @@ last_reviewed: "2026-12-15"
 
 Status is marked per chapter above, not book-wide. `(complete)` marks a full, rewritten, or de-staled chapter. Update 2026-12-15 (wave-4 completion): chapters 7, 9, 12, 28, 29, 31, 33 and 35 were deepened from catalogue-style to full narrative chapters (chapter 35 remains the pointer-table master catalogue by design, now with per-workstream synthesis and a 412 standalone / 93 view / 505 distinct reconciliation), so all 45 chapters are now marked `(complete)`; per-chapter `TODO(author)` evidence gaps recorded inside the chapters still apply. This replaces the earlier blanket completion note dated 2026-12-14 and the waves 2–3 marker note.
 
+## Next-generation research topic (opened 2026-12-20)
+
+A new, linked research area — [Next-Generation Open Automotive Software](../next_generation/README.md) — investigates building a new generation of automotive software from open-source platforms (Eclipse OpenBSW, Eclipse S-CORE), AUTOSAR Classic/Adaptive and Automotive Linux, with a complete open toolchain. It extends the 45 chapters here rather than replacing them; see [scope and method](../next_generation/NG0_scope_method.md).
+
 ## Artefacts
 
 [research/artefacts/](../artefacts/) (13 files) plus the industry domain map at [DOMAIN_MAP.md](../DOMAIN_MAP.md).

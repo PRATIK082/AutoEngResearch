@@ -21,7 +21,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     println!("reading {}", sample.display());
     let file = File::open(&sample)?;
-    let model: AutosarType = arxml::versions::r4_0::read(BufReader::new(file))?;
+    let mut model: AutosarType = arxml::versions::r4_0::read(BufReader::new(file))?;
     println!("  parsed AUTOSAR document");
 
     // ------------------------------------------------------------ validate
@@ -29,15 +29,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("  schema validation: OK");
 
     // -------------------------------------------------------------- mutate
-    if let Some(packages) = model.content.ar_packages.as_ref() {
-        for entry in &packages.content {
-            if let model::ArPackages6ElementTypeContent::ArPackage(package) = entry {
-                package.content.short_name.content.0 = "RenamedPackage".to_string();
-                println!(
-                    "  renamed package to {:?}",
-                    package.content.short_name.content.0
-                );
-            }
+    if let Some(packages) = model.content.ar_packages.as_mut() {
+        for entry in &mut packages.content {
+            let model::ArPackages6ElementTypeContent::ArPackage(package) = entry;
+            package.content.short_name.content.0 = "RenamedPackage".to_string();
+            println!(
+                "  renamed package to {:?}",
+                package.content.short_name.content.0
+            );
         }
     }
 
