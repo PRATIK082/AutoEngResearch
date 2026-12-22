@@ -102,6 +102,7 @@ Required artefacts live in [artefacts/](./artefacts/) (13 files) plus the indust
 - [QUALITY_REVIEW.md](./QUALITY_REVIEW.md), [TASK_COVERAGE.md](./TASK_COVERAGE.md), [ISSUE_TRACKER.md](./ISSUE_TRACKER.md), [INTEGRATION_PLAN.md](./INTEGRATION_PLAN.md) — review history, coverage and planning.
 - [stakeholders.md](./stakeholders.md) — stakeholder analysis.
 - [\_meta/front_matter.md](./_meta/front_matter.md), [\_meta/tags.md](./_meta/tags.md), [\_meta/glossary.md](./_meta/glossary.md) — metadata schema, controlled tag list and canonical glossary.
+- [diagrams/README.md](./diagrams/README.md) — Mermaid diagrams for lifecycle, XiL/integration, AUTOSAR/SDV, OTA/bootloader, toolchain/traceability, safety/cyber compliance, problem-to-solution decisions, and next-generation open stack flows.
 - [OVERLAP_ANALYSIS_W6.md](./OVERLAP_ANALYSIS_W6.md), [OVERLAP_ANALYSIS_W7_G5.md](./OVERLAP_ANALYSIS_W7_G5.md), [SOLUTIONS_BOOTLOADER_FLASH.md](./SOLUTIONS_BOOTLOADER_FLASH.md) — supporting analyses.
 - [REPO_MIGRATION_PLAN.md](./REPO_MIGRATION_PLAN.md) — repository organisation notes.
 - Workstream prompts: [PROMPT_W6_CDI_F.md](./PROMPT_W6_CDI_F.md), [PROMPT_W7_G5_ASIL_DOMAINS.md](./PROMPT_W7_G5_ASIL_DOMAINS.md).
