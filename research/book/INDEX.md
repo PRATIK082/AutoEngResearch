@@ -89,7 +89,7 @@ A new, linked research area — [Next-Generation Open Automotive Software](../ne
 
 ## Diagrams
 
-[research/diagrams/](../diagrams/) — Mermaid flowcharts/sequence/state diagrams for lifecycle, integration/XiL, AUTOSAR/SDV, OTA/bootloader, toolchain/traceability, safety-cyber compliance, problem-to-solution decisions, and next-generation open stack flows.
+[research/diagrams/](../diagrams/) — Mermaid flowcharts/sequence/state diagrams for lifecycle, integration/XiL, AUTOSAR/SDV, OTA/bootloader, toolchain/traceability, safety-cyber compliance, problem-to-solution decisions, and next-generation open stack flows. Part-by-part views: [D9 Part I](../diagrams/D9_part1_foundations.md), [D10 Part II](../diagrams/D10_part2_lifecycle.md), [D11 Part III](../diagrams/D11_part3_problem_investigation.md), [D12 Part IV](../diagrams/D12_part4_solutions.md), [D13 Part V](../diagrams/D13_part5_future_directions.md), [D14 Part VI](../diagrams/D14_part6_problem_catalogue.md), [D15 Part VII](../diagrams/D15_part7_conclusions.md).
 
 ## Artefacts
 
