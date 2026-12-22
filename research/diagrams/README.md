@@ -43,6 +43,17 @@ This folder turns the research book's knowledge into **viewable diagrams** (Merm
 | D20 | [W5 skills/AI](./D20_w5_skills_ai.md) | `../W5_skills_ai.md` | Skills/AI adoption flow with human-approval gates. |
 | D21 | [W6 bootloader/flash](./D21_w6_bootloader_flash.md) | `../W6_bootloader_flash.md` | Bootloader/flash/OTA failure-recovery flow. |
 | D22 | [W7 ASIL/multicore](./D22_w7_asil_multicore.md) | `../W7_asil_mixed_criticality_multicore.md` | Mixed-criticality partitioning and ASIL decomposition/verification decision flow. |
+| D23 | [G1 semiconductor/hardware](./D23_g1_semiconductor_hardware.md) | `../G1_semiconductor_hardware.md` | Semiconductor/hardware problem flow and condition/solution path. |
+| D24 | [G2 vehicle domains](./D24_g2_vehicle_domains.md) | `../G2_vehicle_domains.md` | Vehicle-domain problem flow and condition/solution path. |
+| D25 | [G3 cloud/fleet](./D25_g3_cloud_fleet.md) | `../G3_cloud_fleet.md` | Cloud/fleet problem flow and condition/solution path. |
+| D26 | [G4 energy/thermal](./D26_g4_energy_thermal.md) | `../G4_energy_thermal.md` | Energy/thermal problem flow and condition/solution path. |
+| D27 | [G5 domain deep-dive](./D27_g5_domain_deep_dive.md) | `../G5_domain_deep_dive.md` | Cross-domain deep-dive problem flow and condition/solution path. |
+| D28 | [G6 bootloader/CDI views](./D28_g6_bootloader_cdi_views.md) | `../G6_cdi_bootloader.md` | G6 view/mapping coverage flow to canonical W6 records. |
+| D29 | [G7 ASIL/multicore views](./D29_g7_asil_multicore_views.md) | `../G7_asil_mixed_criticality.md` | G7 view/mapping coverage flow to canonical W7 records. |
+| D30 | [G8 semiconductor chip](./D30_g8_semiconductor_chip.md) | `../G8_semiconductor_chip.md` | G8 chip-level record flow and condition/solution path. |
+| D31 | [G9 domain views](./D31_g9_domain_views.md) | `../G9_domain_views.md` | G9 view/mapping coverage flow to canonical G5 records. |
+| D32 | [G10 domain views](./D32_g10_domain_views.md) | `../G10_domain_views.md` | G10 view/mapping coverage flow to canonical G5 records. |
+| D33 | [G11 domain views](./D33_g11_domain_views.md) | `../G11_domain_views.md` | G11 view/mapping coverage flow to canonical G5 records. |
 
 ## Reading rule
 
