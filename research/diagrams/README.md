@@ -1,0 +1,40 @@
+---
+id: DIAGRAMS_INDEX
+title: "Research Diagrams — Flows, Workflows, Conditions and Solution Paths"
+type: index
+summary: "Mermaid diagrams that visualise the book's lifecycle, integration, architecture, OTA, toolchain, compliance and solution flows."
+layer: cross-domain
+tags: [documentation, process/integration, process/toolchain, architecture/sdv]
+platform: []
+status: draft
+confidence: needs-verification
+related: []
+last_reviewed: "2026-12-22"
+---
+# Research Diagrams — Flows, Workflows, Conditions and Solution Paths
+
+This folder turns the research book's knowledge into **viewable diagrams** (Mermaid). The diagrams are grounded in the existing chapters and artefacts; they summarise flows and decision conditions but do **not** introduce new evidence, statistics, or certification claims.
+
+**How to view:** GitHub renders Mermaid fenced blocks (` ```mermaid `) directly in Markdown. VS Code renders them with a Mermaid/Markdown preview extension. Any Mermaid-compatible viewer also works.
+
+## Diagram index
+
+| ID | Diagram | Source grounding | What it shows |
+|---|---|---|---|
+| D1 | [Lifecycle and V-model flow](./D1_lifecycle_vmodel.md) | `artefacts/lifecycle_map.md`, Part II chapters | End-to-end automotive software lifecycle, feedback loops, and V-model verification/validation gates. |
+| D2 | [Integration, validation and XiL flow](./D2_integration_validation_xil.md) | `artefacts/integration_validation_workflow.md`, Ch10-12 | I1–I5 integration levels, MIL/SIL/PIL/HIL/vehicle progression, entry/exit conditions and failure loops. |
+| D3 | [AUTOSAR / SDV architecture flow](./D3_autosar_architecture.md) | Ch7-9, Ch28-29, W2/G5 records | Classic/Adaptive split, signal-to-service gateway, mixed-criticality partitioning, SDV/zonal control flow. |
+| D4 | [Bootloader, OTA and update flow](./D4_ota_bootloader_update.md) | W6 records, Ch13, NG9 UC-6/7 | Secure boot, flash/update states, A/B rollback, OTA campaign and verification conditions. |
+| D5 | [Toolchain and traceability flow](./D5_toolchain_traceability.md) | `artefacts/toolchain_map.md`, `requirements_to_release_traceability.md`, Ch18/23 | Artefact/tool handoffs, trace links, CI/build/release evidence flow and break conditions. |
+| D6 | [Safety, cybersecurity and compliance flow](./D6_safety_cyber_compliance.md) | Ch22, Ch26, ai_governance/, W4-011..017 | ISO 26262/SOTIF/ISO 21434/UNECE R155/R156 evidence and approval gates (human approval preserved). |
+| D7 | [Problem → root-cause → solution decision flow](./D7_problem_solution_decision.md) | `problem_to_root_cause_matrix.md`, `solution_vs_gap_matrix.md`, Ch36-42 | How a problem record becomes a root-cause hypothesis, solution option, gap, and research action. |
+| D8 | [Next-generation open software stack flow](./D8_nextgen_open_stack.md) | `next_generation/NG1-10` | OpenBSW/S-CORE/AutoLinux/Adaptive AUTOSAR layering and the NG6 feature use-case data/control flows. |
+
+## Reading rule
+
+- A box/edge is a **summary of an existing record or chapter**, not a new claim.
+- Conditions shown as diamonds/gates reflect conditions stated in the sources (e.g. “evidence complete?”, “ASIL boundary?”); where the source is qualitative, the diagram stays qualitative.
+- `TODO(author)` remains in the source material where evidence is missing; diagrams do not fill those gaps.
+
+---
+*End of diagram index.* See also: [Book index](../book/INDEX.md) | [Research master index](../README.md) | [Artefacts](../artefacts/)

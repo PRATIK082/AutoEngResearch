@@ -87,6 +87,10 @@ Status is marked per chapter above, not book-wide. `(complete)` marks a full, re
 
 A new, linked research area — [Next-Generation Open Automotive Software](../next_generation/README.md) — investigates building a new generation of automotive software from open-source platforms (Eclipse OpenBSW, Eclipse S-CORE), AUTOSAR Classic/Adaptive and Automotive Linux, with a complete open toolchain. It extends the 45 chapters here rather than replacing them; see [scope and method](../next_generation/NG0_scope_method.md).
 
+## Diagrams
+
+[research/diagrams/](../diagrams/) — Mermaid flowcharts/sequence/state diagrams for lifecycle, integration/XiL, AUTOSAR/SDV, OTA/bootloader, toolchain/traceability, safety-cyber compliance, problem-to-solution decisions, and next-generation open stack flows.
+
 ## Artefacts
 
 [research/artefacts/](../artefacts/) (13 files) plus the industry domain map at [DOMAIN_MAP.md](../DOMAIN_MAP.md).
