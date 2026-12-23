@@ -29,6 +29,13 @@ This folder turns the research book's knowledge into **viewable diagrams** (Merm
 | D6 | [Safety, cybersecurity and compliance flow](./D6_safety_cyber_compliance.md) | Ch22, Ch26, ai_governance/, W4-011..017 | ISO 26262/SOTIF/ISO 21434/UNECE R155/R156 evidence and approval gates (human approval preserved). |
 | D7 | [Problem → root-cause → solution decision flow](./D7_problem_solution_decision.md) | `problem_to_root_cause_matrix.md`, `solution_vs_gap_matrix.md`, Ch36-42 | How a problem record becomes a root-cause hypothesis, solution option, gap, and research action. |
 | D8 | [Next-generation open software stack flow](./D8_nextgen_open_stack.md) | `next_generation/NG1-10` | OpenBSW/S-CORE/AutoLinux/Adaptive AUTOSAR layering and the NG6 feature use-case data/control flows. |
+| D9 | [Part I foundations](./D9_part1_foundations.md) | Book Part I (Ch1–Ch4) | Evolution, domain/platform stack, and semiconductor-to-vehicle dependency flow. |
+| D10 | [Part II engineering lifecycle](./D10_part2_lifecycle.md) | Book Part II (Ch5–Ch13) | Ch5–Ch13 lifecycle and config/calibration/variant data flow into build/test/release. |
+| D11 | [Part III problem investigation](./D11_part3_problem_investigation.md) | Book Part III (Ch14–Ch22) | Problem-category taxonomy and propagation into quality/safety/cyber risk. |
+| D12 | [Part IV solutions and limitations](./D12_part4_solutions.md) | Book Part IV (Ch23–Ch27) | Solution landscape and limitation/gap-to-residual-risk decision flow. |
+| D13 | [Part V future directions](./D13_part5_future_directions.md) | Book Part V (Ch28–Ch34) | SDV/zonal/AI-native evolution and human+AI approval-gated workflow. |
+| D14 | [Part VI problem catalogue / root cause](./D14_part6_problem_catalogue.md) | Book Part VI (Ch35–Ch40) | Catalogue-to-root-cause-to-findings flow and backlog feedback. |
+| D15 | [Part VII conclusions / research questions](./D15_part7_conclusions.md) | Book Part VII (Ch41–Ch45) | Gaps/opportunities flow and grouped open research questions. |
 
 ## Reading rule
 
