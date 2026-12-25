@@ -20,6 +20,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Eight ECU/SWC packages under `ecus/` (`bcm`, `door-module`, `seat-module`, `lighting-driver`, `zone-controller`, `adas-domain-controller`, `vehicle-control-unit`, `cockpit-domain-controller`) with architecture, working concept, requirements trace and per-SWC use cases/requirements/scenarios/interfaces.
 - Diagram catalogue, Mermaid validation, SysML v2 draft models, and automated repository checks (`scripts/verify-all.ps1` plus `scripts/check_repo.mjs` and `scripts/validate-mermaid.mjs`).
 - Reality cross-check evidence pack under `docs/reality-check/`: 71-source register, topic findings, and [REALITY_CHECK_REPORT.md](docs/reality-check/REALITY_CHECK_REPORT.md) recording verified claims, corrections, and residual limitations.
+- [Requirement Decomposition Standard](docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) and [level-chain template](templates/level-chain-template.md) defining vehicle-to-code traceability (DOM, SYS.1, SYS.2, HWE, SWE.1–SWE.4), nine requirement groups, four level-chain tables (functional/algorithmic, safety, non-functional/interface, hardware/domain), and seven diagram/design views; backed by `scripts/validate-level-chains.mjs`.
+- Level-chain documents across flagship use cases (including the ASIL D Electric Parking Brake exemplar), V-Model specs, body functions and deep dives, ECUs, domains, and platform areas.
 
 ### Changed
 

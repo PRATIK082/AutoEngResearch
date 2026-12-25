@@ -92,6 +92,7 @@ Every factual claim in this repository must be traceable to a source, and safety
 | Problem-pattern library | Library README plus at least five body-domain patterns; six seed patterns (`PP-BODY-001` to `PP-BODY-006`) are drafted | [book/07-problem-patterns/README.md](book/07-problem-patterns/README.md) | `In progress` |
 | ECU and SWC catalogue seeds | BCM, door module, seat module, lighting driver; seed entries for zone controller, ADAS domain controller, cockpit domain controller and vehicle control unit | `ecus/bcm/`, `ecus/door-module/`, `ecus/seat-module/`, `ecus/lighting-driver/`, `ecus/zone-controller/`, `ecus/adas-domain-controller/`, `ecus/cockpit-domain-controller/`, `ecus/vehicle-control-unit/` | `In progress` |
 | Flagship V-Model feature specs | `001-walk-away-locking` (walk-away locking, `REQ-BODY-DOOR-014`, `SCN-BODY-DOOR-021`, `SCN-BODY-DOOR-022`), `002-auto-light-control` (`SCN-BODY-EXT-012`), `003-anti-pinch-window` (`SCN-BODY-WIN-001`) | [specs/001-walk-away-locking/](specs/001-walk-away-locking/), [specs/002-auto-light-control/](specs/002-auto-light-control/), [specs/003-anti-pinch-window/](specs/003-anti-pinch-window/) | `In progress` |
+| Vehicle-to-code level chains | Requirement decomposition standard, template, 35 chain documents across EPB exemplar, specs, body functions/deep dives, ECUs, domains and platform, plus SWE.4 code-level safety patterns | [Requirement Decomposition Standard](docs/REQUIREMENT_DECOMPOSITION_STANDARD.md), [Level-Chain Index](book/06-design/level-chain-index.md), [Level-Chain Traceability Hub](book/04-requirements/level-chain-traceability.md) | `In progress` |
 
 ### Phase 1 success criteria
 
@@ -106,8 +107,8 @@ Every factual claim in this repository must be traceable to a source, and safety
 - [ ] The body ECU map covers all 11 elements (BCM, door module, seat module, lighting driver, rain and light sensor, latch switch, window motor, mirror motor, seat motor, HVAC panel, zone controller); each body ECU traceability table references at least one `REQ-BODY-*` requirement and one `SCN-BODY-*` scenario ([Playbook section 7](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)).
 - [ ] At least 5 problem patterns use the [problem-pattern template](templates/problem-pattern-template.md), cite sources, and label illustrative numbers.
 - [ ] Each flagship spec passes `validate-artifact-status.ps1` and the five coverage validators (`validate-requirement-coverage.ps1`, `validate-system-coverage.ps1`, `validate-architecture-coverage.ps1`, `validate-module-coverage.ps1`, `validate-hazard-coverage.ps1`) with exit code 0 for all five coverage checks, and its `traceability-matrix.md` is regenerated with `build-matrix.ps1`.
-- [ ] `node scripts/check_repo.mjs` and `node scripts/validate-mermaid.mjs` pass from the repository root.
-- [ ] `research/` is untouched and no vendored `.specify/` extension or script files were hand-edited.
+- [ ] `node scripts/check_repo.mjs`, `node scripts/validate-mermaid.mjs`, and `node scripts/validate-level-chains.mjs` pass from the repository root.
+- [ ] `research/` is untouched; vendored `.specify/` PowerShell scripts were patched only for Windows PowerShell 5.1 compatibility (UTF-8 BOM, removal of PS7 `??`, core-schema project root fix) and remain otherwise unmodified.
 
 **Lead roles:** Domain Architect (chapter structure, ECUs, functions), Requirements Engineer (needs, requirements, ID blocks, traceability), Safety Engineer (ASIL context, hazards, degradation), Security Engineer (access/security function, R155/R156 considerations), SW Architect (ECU/SWC allocation, platform choices), SWE (SWC pages, diagnostics, implementations of design choices), Verification Engineer (scenarios, test pairing, validator runs).
 

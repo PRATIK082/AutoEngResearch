@@ -51,7 +51,7 @@ What the project is for:
 
 It is a research and engineering handbook. It does not replace a published standard, a supplier specification, an item-level HARA/TARA, or a project safety case; the ISO 26262 overlay in the tooling is an engineering aid, not a certified safety case ([ADR-004](adr/ADR-004-adopt-spec-kit-and-v-model-extension.md)).
 
-**Project documents:** [CONTRIBUTING.md](CONTRIBUTING.md) · [ROADMAP.md](ROADMAP.md) · [Spec Kit + V-Model Playbook](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) · [Constitution](.specify/memory/constitution.md) · [ADR index](adr/README.md) · [CHANGELOG.md](CHANGELOG.md)
+**Project documents:** [CONTRIBUTING.md](CONTRIBUTING.md) · [ROADMAP.md](ROADMAP.md) · [Spec Kit + V-Model Playbook](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) · [Requirement Decomposition Standard](docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) · [Constitution](.specify/memory/constitution.md) · [ADR index](adr/README.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ## Foundational pillars
 
@@ -100,12 +100,12 @@ Domain-first handbook and specification structure (new):
 | `book/08-standards/` | Standards map and compliance notes | [README](book/08-standards/README.md) |
 | `ecus/` | ECU to SWC to use-case to design catalogue: ECU overview, architecture, `swcs/`, `requirements-trace.md` | [ecus/](ecus/README.md) (all eight ECU packages: BCM, door module, seat module, lighting driver, zone controller, ADAS domain controller, vehicle control unit, cockpit domain controller) |
 | `specs/` | Feature-level Spec Kit and V-Model artifacts: `spec.md`, `plan.md`, `tasks.md`, `v-model/` | [001-walk-away-locking](specs/001-walk-away-locking/spec.md), [002-auto-light-control](specs/002-auto-light-control/spec.md), [003-anti-pinch-window](specs/003-anti-pinch-window/spec.md) |
-| `templates/` | Authoring templates for domains, functions, requirements, scenarios, problem patterns, ECUs, SWCs, use cases, and ADRs | [domain template](templates/domain-template.md), [function template](templates/function-template.md), [requirement template](templates/requirement-template.md), [scenario template](templates/scenario-template.md), [problem-pattern template](templates/problem-pattern-template.md), [ECU template](templates/ecu-template.md), [SWC template](templates/swc-template.md), [use-case template](templates/use-case-template.md), [ADR template](templates/adr-template.md) |
+| `templates/` | Authoring templates for domains, functions, requirements, scenarios, problem patterns, ECUs, SWCs, use cases, level chains, and ADRs | [domain template](templates/domain-template.md), [function template](templates/function-template.md), [requirement template](templates/requirement-template.md), [scenario template](templates/scenario-template.md), [problem-pattern template](templates/problem-pattern-template.md), [ECU template](templates/ecu-template.md), [SWC template](templates/swc-template.md), [use-case template](templates/use-case-template.md), [level-chain template](templates/level-chain-template.md), [ADR template](templates/adr-template.md) |
 | `diagrams/` | Cross-cutting diagram sources; formal SysML v2 models live under `diagrams/sysml/` | [diagrams/](diagrams/) |
 | `adr/` | Architecture Decision Records explaining structural, ID, tooling, and diagram decisions | [ADR index](adr/README.md) |
 | `.specify/` | Spec Kit templates, repository constitution, V-Model extension templates, and PowerShell validators | [Constitution](.specify/memory/constitution.md), [V-Model templates](.specify/extensions/v-model/templates/) |
 | `.github/` | Pull request template, issue templates, and documentation quality workflow | [docs-quality.yml](.github/workflows/docs-quality.yml) |
-| `scripts/` | Repository checks for links, duplicate handbook IDs, and Mermaid syntax | [check_repo.mjs](scripts/check_repo.mjs), [validate-mermaid.mjs](scripts/validate-mermaid.mjs) |
+| `scripts/` | Repository checks for links, duplicate handbook IDs, Mermaid syntax, and level chains | [check_repo.mjs](scripts/check_repo.mjs), [validate-mermaid.mjs](scripts/validate-mermaid.mjs), [validate-level-chains.mjs](scripts/validate-level-chains.mjs) |
 | `docs/` | Playbook, supporting documentation, and reality-check reports under `docs/reality-check/` | [Spec Kit + V-Model Playbook](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), [docs/](docs/) |
 | `research/` | Legacy 289-record research corpus, research book, and artefacts; frozen evidence corpus, not rewritten | [research/](research/README.md), [book index](research/book/INDEX.md) |
 | `research/book/` | 45-chapter legacy research book (frozen evidence corpus) | [Book index](research/book/INDEX.md) |
@@ -125,7 +125,7 @@ The handbook is written to be read in the order below. The [front matter](book/0
 5. **Follow requirements and scenarios to design** — [book/04-requirements/README.md](book/04-requirements/README.md) and the [traceability matrix](book/04-requirements/traceability-matrix.md) link stakeholder needs, system requirements, software requirements, scenarios, and verification methods; [book/05-scenarios/README.md](book/05-scenarios/README.md) and [scenario conventions](book/05-scenarios/scenario-conventions.md) define the scenario library; [book/06-design/README.md](book/06-design/README.md) covers the V-model, SWC design, and working-concept method.
 6. **Learn from field problems** — [book/07-problem-patterns/README.md](book/07-problem-patterns/README.md) lists the body-domain seed patterns `PP-BODY-001` to `PP-BODY-006` (symptoms, context, root cause, detection, solution, verification, prevention, affected versions).
 7. **Check standards and compliance context** — [book/08-standards/README.md](book/08-standards/README.md) maps the relevant standards and regulations (ISO 26262, ISO 21448, ISO/SAE 21434, UNECE R155/R156, AUTOSAR, and related communication and diagnostics standards).
-8. **Go deeper into ECUs, feature specs, and decisions** — use [ecus/](ecus/) for ECU to SWC to use-case design and traceability, feature specifications such as [specs/001-walk-away-locking/spec.md](specs/001-walk-away-locking/spec.md) for validator-checked V-Model specifications ([Playbook section 8](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)), and the [ADR index](adr/README.md) for the reasoning behind repository structure, ID rules, tooling, and diagram choices.
+8. **Go deeper into ECUs, feature specs, and decisions** — use [ecus/](ecus/) for ECU to SWC to use-case design and traceability, feature specifications such as [specs/001-walk-away-locking/spec.md](specs/001-walk-away-locking/spec.md) for validator-checked V-Model specifications ([Playbook section 8](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)), the [Level-Chain Index](book/06-design/level-chain-index.md) and [Level-Chain Traceability Hub](book/04-requirements/level-chain-traceability.md) for vehicle-to-code SYS.1 to SWE.4 chains (including the ASIL D [Electric Parking Brake exemplar](book/05-scenarios/chains/EPB_electric-parking-brake.md)), and the [ADR index](adr/README.md) for the reasoning behind repository structure, ID rules, tooling, and diagram choices.
 
 ## How to contribute a new domain
 
@@ -170,7 +170,7 @@ Use [templates/requirement-template.md](templates/requirement-template.md) and r
 | `Linked Scenarios` | At least one scenario ID (`SCN-...`); the template field is labelled `Scenarios:`. |
 | `Status` | `Draft`, `In review`, `Approved`, or `Deprecated`. |
 
-Cover the requirement types that apply: functional, performance/timing, safety, security, diagnostics (DTC/UDS), configuration, interface, and environmental/EMC ([Playbook section 4](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)). Numeric values must be sourced or marked *(illustrative)*. Feature specs under `specs/NNN-feature/v-model/` use the paired V-Model ID rules in [Playbook sections 3.2 and 8](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) and the templates in `.specify/extensions/v-model/templates/`.
+Cover the requirement types that apply: functional, performance/timing, safety, security, diagnostics (DTC/UDS), configuration, interface, and environmental/EMC ([Playbook section 4](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)). Numeric values must be sourced or marked *(illustrative)*. For end-to-end SYS.1/SYS.2/HWE/SWE.1–SWE.4 decomposition across domain, functional, non-functional, interface, hardware, software, and safety chains, follow the [Requirement Decomposition Standard](docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) and [level-chain template](templates/level-chain-template.md). Feature specs under `specs/NNN-feature/v-model/` use the paired V-Model ID rules in [Playbook sections 3.2 and 8](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) and the templates in `.specify/extensions/v-model/templates/`.
 
 ### Scenario
 
@@ -267,6 +267,7 @@ Run these from the repository root. PowerShell 5.1 is the supported shell on Win
 ```powershell
 node scripts/check_repo.mjs
 node scripts/validate-mermaid.mjs
+node scripts/validate-level-chains.mjs
 ```
 
 When the change touches a Spec Kit feature (`specs/NNN-feature/`), also run the V-Model validators for each touched feature, replacing the example feature path:
