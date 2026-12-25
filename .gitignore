@@ -21,6 +21,10 @@ generic-edit.arxml
 # Logs
 *.log
 
+# Node dependencies for scripts/ checks
+node_modules/
+scripts/node_modules/
+
 # Editor / OS
 .DS_Store
 Thumbs.db
