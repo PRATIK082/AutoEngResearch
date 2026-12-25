@@ -32,11 +32,14 @@ Build a structured, evidence-based research corpus for automotive software engin
 - `research/` — primary research content
 - `research/book/` — 45-chapter research book
 - `research/artefacts/` — 13 supporting artefacts (plus `research/DOMAIN_MAP.md`)
+- `research/domain_engineering/` — feature-to-ECU engineering handbook and reusable design templates
 - `engineering/` — Rust AUTOSAR tooling and templates
 - `docs/` — supporting documentation
 - `assets/` — branding and diagrams
 
 ## Research navigation
+
+- [Domain engineering handbook](research/domain_engineering/README.md)
 
 - [Migration plan](research/REPO_MIGRATION_PLAN.md)
 - [Cross-reference index](research/CROSS_REFERENCE_INDEX.md)
