@@ -572,6 +572,7 @@ DTC discipline: proxies (`ECU-NW-DIAG`, `ECU-NW-CGW`, `ZCU-*`) do **not** fabric
 - **ASIL decomposition discipline:** `ASIL-B(D)` in `REQ-NW-FR-002`, `REQ-NW-PERF-002`, `REQ-NW-SF-004` and `REQ-NW-IF-001` is valid only with a parent safety requirement, sufficient independence evidence and dependent failure analysis per ISO 26262-9 Clause 5 Table 1 and Clause 7; hardware metric targets stay at the original ASIL.
 - No ASIL rating, FTTI, bus load, latency, current, power, memory or threshold in this page is a certified OEM value; all unsourced numbers are marked *(illustrative)* or *(assumption)* and require HARA, TARA, timing, traffic-matrix and thermal verification on the selected silicon and variant.
 - Keeping ASIL-D actuation local while consolidating orchestration and transport on ZCU/HPC matches placement gates G1–G5 of [sdv-architecture-overview.md](../../01c-sdv-zonal-architecture/sdv-architecture-overview.md) and `DOM-SDV-003`; `ECU-ZC-REF` remains a software baseline on `ZCU-FL`, not a second hardware controller.
+`REQ-NW-FR-001`, `REQ-NW-PERF-001` and `REQ-NW-SF-001` address `G5-001`, `G5-002`, `G5-003`, `G5-025`, `G5-026`, `G5-027`, `G5-029`, `G5-030`, `G5-031`, `W1-016`, `W1-018`, `W2-002`, `W2-007`, `W7-006`, `W7-019` and `G1-044` on gateway translation, deterministic time sync, service versioning, zonal/HPC interference evidence and storage lifetime.
 
 ## References
 
@@ -591,3 +592,4 @@ DTC discipline: proxies (`ECU-NW-DIAG`, `ECU-NW-CGW`, `ZCU-*`) do **not** fabric
 14. ISO — ISO 26262:2018 (Parts 2–9) — <https://www.iso.org/standard/68383.html> ; ISO/SAE 21434:2021 — <https://www.iso.org/standard/70918.html> — accessed 2026-12-26.
 15. IEEE SA — IEEE 802.1ASdm-2024, Amendment 3: Hot Standby and Clock Drift Error Reduction (consolidated into IEEE 802.1AS-2025) — <https://ieeexplore.ieee.org/document/10707145> ; <https://1.ieee802.org/tsn/802-1asdm> — accessed 2026-12-26.
 16. AUTOSAR CP R24-11 — Specification of IEEE1722 Transport Protocol Module (`IEEE1722Tp`, CDD-only ACF limitation, no RTE) — <https://www.autosar.org/fileadmin/standards/R24-11/CP/AUTOSAR_CP_SWS_IEEE1722TransportLayer.pdf> — accessed 2026-12-26.
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)

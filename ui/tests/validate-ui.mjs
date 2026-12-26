@@ -62,6 +62,7 @@ const ENTITY_ARRAYS = [
   "ecus",
   "swcs",
   "specs",
+  "vmodel",
   "diagrams",
   "chains",
 ];
@@ -75,12 +76,14 @@ const COUNT_KEYS = [
   "ecus",
   "swcs",
   "specs",
+  "vmodel",
   "diagrams",
   "ids",
   "links",
   "chains",
   "mermaidBlocks",
 ];
+const VMODEL_GROUPS = new Set(["overview", "web-evidence", "domains", "ecus", "specs", "audits"]);
 
 let checkedArrays = 0;
 let entryCount = 0;
@@ -129,6 +132,9 @@ if (catalogue !== null) {
           if (!isNonEmptyString(item[field])) {
             fail(`${at}.${field} must be a non-empty string`);
           }
+        }
+        if (key === "vmodel" && !VMODEL_GROUPS.has(item.group)) {
+          fail(`${at}.group must be one of ${[...VMODEL_GROUPS].join(", ")}`);
         }
       });
     }

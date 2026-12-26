@@ -765,6 +765,7 @@ All values below are *(illustrative)* or *(assumption)* pending OEM HARA/TARA, t
 - **Unverified / open:** all numeric FTTI, current, power, temperature, debounce, limp-home and calibration values are *(illustrative)* or *(assumption)* pending OEM HARA, FMEDA, thermal and timing validation; no silicon FIT rates, SPFM/LFM/PMHF targets or OEM-specific numeric DTCs are asserted here.
 
 ---
+`ECU-SY-SAFE` independent supervision and FFI containment respond to `W7-006`, `W7-007`, `W7-008`, `W1-019` and `W1-020` on memory/timing/control-flow interference and safety–cyber conflicts.
 
 ## References
 
@@ -783,3 +784,4 @@ All values below are *(illustrative)* or *(assumption)* pending OEM HARA/TARA, t
 13. ISO 14229-1:2020 — Unified diagnostic services, application layer — <https://www.iso.org/standard/72439.html> — accessed 2026-12-26.
 14. UN Regulation No. 155 [2025/5] consolidated text, EUR-Lex — <https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng> — accessed 2026-12-26.
 15. AUTOSAR standards portal — <https://www.autosar.org/standards/> — accessed 2026-12-26.
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)

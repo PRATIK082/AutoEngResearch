@@ -679,6 +679,7 @@ Host, SoC class and baseline safety class align with the [master catalogue §3](
 - **BbW electrical-storage and ADS amendments are current.** R13-H amendment 6 adds static nine-actuation endurance limits for electrical storage (8.0 m/s² demand cap, 8.0 s actuations, >= 5.0 s interval), and WP.29 2026/8/Rev.1 adds ADS braking warning forwarding and dedicated test activation ([R013Hr4am6e](https://unece.org/sites/default/files/2025-07/R013Hr4am6e.pdf), accessed 2026-12-26; [WP.29 2026/8/Rev.1](https://unece.org/sites/default/files/2026-05/ECE-TRANS-WP.29-2026-8-Rev.1e.pdf), accessed 2026-12-26). `REQ-CH-PERF-004` and `UC-CH-005` incorporate both.
 - **SOTIF boundary is genuine.** ISO 21448:2022 addresses false-positive AEB and perception-triggered hazards without E/E failure ([ISO 21448:2022](https://www.iso.org/standard/77490.html?browse=tc), accessed 2026-12-26; [SAE SOTIF paper](https://saemobilus.sae.org/downloads/articles/2024-01-2643/Full%20Text%20PDF), accessed 2026-12-26), so `ECU-CH-CA` cannot be assured by ISO 26262 alone; the ODD/confidence fallback in `REQ-CH-SAF-004` is a design derivation requiring scenario validation.
 - **Open calibration and evidence gaps.** FTTI (10–20 ms), cycle times, pedal divergence threshold and debounce, `BBW-RED` switchover time, E2E profile selection per PDU, SecOC freshness sync, ZCU ASIL-D partition evidence, TPMS RF thresholds, 12 V supply sizing, thermal derate setpoints and SOTIF triggering-condition catalogue remain *(illustrative)* / *(assumption)* pending OEM HARA, FMEDA/DFA, vehicle network simulation, HIL timing measurement and regional type approval. The C snippet in §5 is an illustrative SWE.4 pattern, not production-certified code.
+`REQ-CH-FUN-001`, `REQ-CH-SAF-001` and `REQ-CH-VAR-001` respond to the chassis and brake-by-wire evidence in `G2-006`, `G2-007`, `G2-008`, `G2-014`, `G2-035`, `G4-010`, `W3-039` and `W7-004`, covering actuator coordination, redundant fallback, road-preview degradation, regen blending and timing under load.
 
 ## References
 
@@ -695,6 +696,7 @@ Host, SoC class and baseline safety class align with the [master catalogue §3](
 11. UNECE — UN R155 (CSMS), UN R156 (SUMS) and vehicle regulations portal — [R156 PDF](https://unece.org/sites/default/files/2024-03/R156e%20(2).pdf), [vehicle regulations](https://unece.org/transport/vehicle-regulations) — accessed 2026-12-26.
 12. ISO/SAE 21434:2021 — Road vehicles, cybersecurity engineering — [iso.org](https://www.iso.org/standard/70918.html) — accessed 2026-12-26.
 13. Repository baselines — [Requirement Decomposition Standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md), [Deep Research Protocol](../../../docs/SDV_VMODEL_DEEP_RESEARCH_PROTOCOL.md), [master catalogue §3](../../01c-sdv-zonal-architecture/ecu-master-catalogue.md), [D2 architecture detail](../../01c-sdv-zonal-architecture/domains/02-chassis-braking-dynamics.md) — accessed 2026-12-26.
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)
 
 
 

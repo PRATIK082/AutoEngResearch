@@ -556,6 +556,7 @@ Safety, SoC class, SWC names, gates, signal sets and DTCs are *(illustrative / a
 | G1 and G5 are not triggered in D5 | G1–G5 gate definitions in [sdv-architecture-overview.md](../../01c-sdv-zonal-architecture/sdv-architecture-overview.md) (2026-12-26) | A future certified legacy cluster carry-over would activate G5; a hard real-time ASIL-D edge tell-tale loop would activate G1 |
 
 ---
+`FR-IF-001`, `PERF-IF-001`, `SAF-IF-001` and `SEC-IF-001` are grounded in `G5-017`, `G5-018`, `G5-019`, `G5-020`, `G5-021`, `G5-022`, `G5-023`, `G2-015`, `G2-016`, `G2-017`, `W7-005`, `W7-007` and `W7-009` on tell-tale integrity, QM–ASIL coexistence, rendering deadlines, app cadence and timing/common-cause interference.
 
 ## References
 
@@ -577,3 +578,4 @@ Safety, SoC class, SWC names, gates, signal sets and DTCs are *(illustrative / a
 16. `[R16]` AUTOSAR Adaptive Platform R24-11 — Specification of Firewall, Specification of IdsM, Specification of Automotive API Gateway (VSS/VISS) — https://www.autosar.org/fileadmin/standards/R24-11/AP/AUTOSAR_AP_SWS_Firewall.pdf · https://www.autosar.org/fileadmin/standards/R24-11/AP/AUTOSAR_AP_SWS_IdsM.pdf · https://www.autosar.org/fileadmin/standards/R24-11/AP/AUTOSAR_AP_SWS_AutomotiveAPIGateway.pdf — accessed 2026-12-26.
 17. `[R17]` UN Regulation No. 10, 07 series (entry into force 2025-06-12; consolidated EUR-Lex 2026/2583) — vehicle/ESA EMC immunity 20 MHz–6 GHz and paragraph 3.1.8 RF statement — https://unece.org/sites/default/files/2025-10/R10r6am4e.pdf · https://eur-lex.europa.eu/eli/reg/2026/2583/oj — accessed 2026-12-26.
 18. `[R18]` A2B single-main multi-subordinate automotive audio bus — AD2426/27/28 datasheet and A2B generations overview (50 Mbps, < 50 us at 48 kHz, 16-bit control CRC, daisy-chain) — https://www.analog.com/media/en/technical-documentation/data-sheets/ad2426-ad2427-ad2428.pdf · https://audioxpress.com/article/a2b-automotive-audio-bus-ten-years-and-three-generations — accessed 2026-12-26.
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)

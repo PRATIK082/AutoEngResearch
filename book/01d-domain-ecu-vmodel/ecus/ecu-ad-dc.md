@@ -571,6 +571,7 @@ stateDiagram-v2
 8. **Neutrality.** No exact-token forbidden proprietary organisation or vendor names appear in this page; silicon is described only by generic class names and `cockpit` is used solely as the neutral HMI domain substring.
 
 ---
+`ECU-AD-DC` partitioning and acceptance coverage are grounded in `G5-013`, `G5-014`, `G2-033`, `W1-004` and `W3-018` on fusion, ODD exits, fallback ownership and ML traceability.
 
 ## References
 
@@ -583,3 +584,4 @@ stateDiagram-v2
 - ISO 14229-1:2026 (UDS application layer), ISO 14229-2:2021 (session layer), ISO 14229-3:2022 (UDSonCAN): https://www.iso.org/standard/87962.html · https://www.iso.org/standard/77322.html · https://www.iso.org/standard/77323.html — accessed 2026-12-26.
 - ISO 16750-1:2023 (environmental conditions and testing for electrical and electronic equipment): https://www.iso.org/standard/77578.html — accessed 2026-12-26.
 - Repository baseline (accessed 2026-12-26): [SDV V-Model Deep Research Protocol](../../../docs/SDV_VMODEL_DEEP_RESEARCH_PROTOCOL.md), [Requirement Decomposition Standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md), [01d handbook](../README.md), [canonical ECU master catalogue](../../01c-sdv-zonal-architecture/ecu-master-catalogue.md), [D3 domain V-Model specification](../domains/03-adas-autonomous-driving.md), [D3 web evidence](../web-evidence/03-adas-autonomous-driving.md), [G1–G5 placement gates](../../01c-sdv-zonal-architecture/sdv-architecture-overview.md).
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)

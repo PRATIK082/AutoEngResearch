@@ -774,6 +774,7 @@ Code-level rules: no dynamic allocation; bounded `for` loops over compile-time c
 - **ISO/SAE 21434:2021:** provides technology-agnostic cybersecurity risk management across concept, product development, production, operations and maintenance (including updates) and decommissioning, with TARA methods in Clause 15 and a normative reference to ISO 26262-3:2018; it is complementary to functional safety rather than a substitute ([ISO/SAE 21434:2021](https://www.iso.org/standard/70918.html), accessed 2026-12-26). The standard entered systematic review in 2026 with a revision in development, so TARA treatment decisions should be re-checked against the revision when published.
 - **UDS / DoIP boundary:** `0x29` Authentication was added in ISO 14229-1:2020; DoIP ISO 13400-2:2025 defines **optional** TLS, so TLS activation on the diagnostic transport remains an explicit *(assumption)* at vehicle type level, consistent with D8 `REQ-SY-DIAG-002`.
 - **Contradictions and unresolved gaps:** no single ECU or firewall rule is itself UN R156/R155 certified — approval applies to the vehicle type and manufacturer SUMS/CSMS. `ECU-SY-OTA` and `ECU-SY-UCM` are architectural functions on `HPC-CENTRAL` rather than necessarily discrete physical boxes. OEM HARA/TARA, SUMS certification evidence, HSM silicon selection, exact FTTI/WCET budgets, DTC allocation, EDR thresholds, RXSWIN register contents, A/B partition sizes, campaign power/SoC floor and SIEM event schema remain open; all numeric values in this dossier except standard-sourced citations are *(illustrative)* or *(assumption)*.
+`ECU-SY-OTA` A/B activation, anti-rollback and campaign gates are anchored in `W6-003`, `W6-005`, `W6-006`, `W6-026`, `G3-017`, `G3-018` and `W4-016`.
 
 ## References
 
@@ -787,3 +788,4 @@ Code-level rules: no dynamic allocation; bounded `for` loops over compile-time c
 8. ISO/SAE, *ISO/SAE 21434:2021 — Road vehicles — Cybersecurity engineering* — <https://www.iso.org/standard/70918.html> — accessed 2026-12-26.
 9. ISO, *ISO 14229-1:2020 — Unified diagnostic services (UDS), application layer* — <https://www.iso.org/standard/72439.html> — accessed 2026-12-26.
 10. AUTOSAR, *Classic and Adaptive Platform specifications (DCM, Dem, SecOC, UCM)* — <https://www.autosar.org/standards/> — accessed 2026-12-26.
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)
