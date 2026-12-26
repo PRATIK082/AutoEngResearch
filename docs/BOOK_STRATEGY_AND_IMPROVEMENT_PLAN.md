@@ -76,27 +76,25 @@ This gives a verifiable chain: **research problem record -> stakeholder/domain n
 - [x] Keep `.opencode/`, `.specify/`, `Task.md`, and `docs/SPEC_KIT_V_MODEL_PLAYBOOK.md` local-only (untracked + ignored); no prompt or AI-agent-specific Markdown is pushed.
 - [x] Replace links to local-only files in public Markdown with plain-code references so GitHub has no dead links.
 - [x] Gate V-Model PowerShell steps in `.github/workflows/docs-quality.yml` on local tooling presence; add level-chain and UI checks to CI.
-- [ ] Add forbidden exact-token check to CI so proprietary organisation names can never be reintroduced.
+- [x] Add forbidden exact-token check (`scripts/check-forbidden-tokens.mjs`) to CI so proprietary organisation names can never be reintroduced.
 - [x] Publish the PR-based remote branches (`pr/01-...`–`pr/06-...`) with full PR descriptions; user merges them one by one manually.
 
 ### P1 — Bridge and calibration (highest engineering value)
-- [ ] Add `book/00-front-matter/research-evidence-bridge.md` and `scripts/build-evidence-bridge.mjs` (Section 4).
-- [ ] Close documented cross-document calibration backlog from [REALITY_CHECK_REPORT.md](./reality-check/REALITY_CHECK_REPORT.md):
-  - Auto-light activation timing (300 ms illustrative vs UN R48 2 s below 1000 lux; RLS 60/100 ms vs 1 s timeout).
-  - Door-control CAN FD 20/200 ms vs LIN 100/300 ms and 10 ms vs 20 ms anti-pinch supervision.
-  - `ECU-IVI-CDC` vs `ECU-INF-CDC` naming.
-  - Confirm illustrative ASIL / FTTI / DTC / WCET / RAM / bus-load numbers against OEM HARA, TARA, and timing analysis.
-- [ ] Verify all 37 level chains still carry the required 9 groups, 4 chains, 7 views after calibration edits; regenerate `ui/data/catalogue.json`.
+- [x] Add `book/00-front-matter/research-evidence-bridge.md` and `scripts/build-evidence-bridge.mjs` (Section 4); CI runs `build-evidence-bridge.mjs --check`.
+- [x] Close documented cross-document calibration backlog via [calibration-reconciliation.md](./01d-domain-ecu-vmodel/audits/calibration-reconciliation.md) (`CR-001..CR-020`, 6 resolved, 2 variant-specific, 12 OEM-owned; `CR-RULE-1` keeps unresolved values explicitly *(illustrative)*/*(assumption)*) and [REALITY_CHECK_REPORT.md](./reality-check/REALITY_CHECK_REPORT.md) §8.
+- [x] Verify all 45 level chains still carry the required 9 groups, 4 chains, 7 views after calibration edits (`scripts/validate-level-chains.mjs` PASS); regenerate `ui/data/catalogue.json`.
 
 ### P2 — Depth, completeness, and verification
-- [ ] Add authored V-Model feature specs for vehicle variants (variant matrix/allocation) and network security/diagnostics (`book/03b-networks/` level chain as input), following the three flagship specs.
+- [x] Add authored V-Model feature specs (101–107 flagship sets covering HV battery thermal safety, OTA rollback, ADAS MRM, HV charging/V2G/MCS, zonal power failover, SOVD/cyber/OTA/R156, ADAS ODD/DSSAD/SOTIF) plus 172 ECU/vECU/ZCU/HPC V-cycle dossiers with named SWCs.
 - [ ] Extend small-ECU packages with per-use-case acceptance tests and fault-injection scenarios mapped to `PP-BODY-*` and research problem IDs.
 - [ ] Validate SysML v2 textual models under `diagrams/sysml/` with a SysML v2 tool once available; document tool version and results.
-- [ ] Automate `ui/data/catalogue.json` regeneration and forbidden-token scan in CI; add a GitHub Pages deployment workflow for `ui/` (read-only static site).
+- [x] Automate forbidden-token scan in CI (`scripts/check-forbidden-tokens.mjs`).
+- [ ] Automate `ui/data/catalogue.json` regeneration in CI; add a GitHub Pages deployment workflow for `ui/` (read-only static site).
 - [ ] Add a documented release/tag strategy (`research-evidence-v1.x` frozen vs `handbook-v1.x` living) and a domain-chapter Definition-of-Done automation check.
 
 ### P3 — Longer-term improvements
-- [ ] Search/filter index in `ui/` across requirement IDs, scenarios, DTCs, and research record IDs; add variant comparison view.
+- [x] Search/filter index in `ui/` across requirement IDs, scenarios, DTCs, ECU/SWC IDs and research record IDs, with a 01d V-Model layer switcher.
+- [ ] Add variant comparison view to `ui/`.
 - [ ] Automated consistency checks for ASIL decomposition, FFI evidence, E2E protection, and security zones across variants and networks.
 - [ ] Periodic evidence review cadence: new public standards/regulations -> update `docs/reality-check/SOURCES.md` -> bridge impact analysis -> engineering change PR.
 
@@ -152,7 +150,7 @@ That is 6 core PRs + 1 optional calibration/bridge PR (within the requested 5–
 - `research/` and `research/book/` remain a frozen evidence corpus; the living handbook is top-level `book/` with `ecus/`, `specs/`, `diagrams/`, and `ui/`.
 - `.opencode/`, `.specify/`, `Task.md`, and `docs/SPEC_KIT_V_MODEL_PLAYBOOK.md` stay **local-only** and are never pushed.
 - `engineering/` is removed from the repository.
-- `research/domain-ecu-taxonomy` is the cumulative handbook branch; the 6 sequential PR branches (`pr/01-housekeeping-governance` .. `pr/06-visual-ui-explorer`) are pushed to remote with PRs that the user merges one by one manually (PR-7 evidence bridge remains optional follow-up).
+- Sequential PR branches are pushed to remote for manual one-by-one merging by the user (the agent never merges): PR #14–#19 (`pr/01-housekeeping-governance` .. `pr/06-visual-ui-explorer` → `main`), PR #20 (`research/sdv-zonal-ecu-architecture` → `research/domain-ecu-taxonomy`), PR #21 (`research/domain-ecu-vmodel-deep-research` → `research/sdv-zonal-ecu-architecture`), and the next stacked PR from `research/complete-ecu-vcycle-and-architecture`.
 - Zero proprietary organisation/vendor names anywhere in the repository.
 
 ---

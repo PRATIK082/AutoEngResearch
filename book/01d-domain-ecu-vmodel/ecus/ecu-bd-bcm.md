@@ -677,6 +677,7 @@ Traces: `REQ-BCM-SF-002`, `REQ-BCM-SE-001`, `REQ-BCM-SF-003`; pattern aligned wi
 - **Open calibration ledger.** Confirm HARA/ASIL for crash unlock, lighting availability and power-mode; crash FTTI and WCET budgets; eFuse trip curves, derate thresholds and E-22 output class; E-19 parked-current exemption vs per-ZCU allocation; LDF schedules, NAD assignments and LIN frame timeouts; SecOC freshness/counter sync and key provisioning; production DID/RID/DTC numbers; SOME/IP-SD TTL and MACsec scope; 24 V variant supply-code qualification; UN R48 / UN R21 / FMVSS 118 market-coding matrix.
 
 ---
+`ECU-BD-BCM` I/O abstraction, load control and power-state governance trace to `G5-005`, `G5-006`, `G2-003`, `W2-024` and `W2-027`.
 
 ## References
 
@@ -694,3 +695,4 @@ Traces: `REQ-BCM-SF-002`, `REQ-BCM-SE-001`, `REQ-BCM-SF-003`; pattern aligned wi
 11. AUTOSAR. [AUTOSAR_CP_SWS_DiagnosticCommunicationManager, Classic Platform R24-11](https://www.autosar.org/fileadmin/standards/R24-11/CP/AUTOSAR_CP_SWS_DiagnosticCommunicationManager.pdf) (accessed 2026-12-26).
 
 **Repository baseline (relative links, accessed 2026-12-26):** [Protocol](../../../docs/SDV_VMODEL_DEEP_RESEARCH_PROTOCOL.md) · [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) · [01d hub](../README.md) · [D4 domain derivation](../domains/04-body-comfort-lighting.md) · [D4 web-evidence](../web-evidence/04-body-comfort-lighting.md) · [Canonical master catalogue](../../01c-sdv-zonal-architecture/ecu-master-catalogue.md) · [D4 01c derivation](../../01c-sdv-zonal-architecture/domains/04-body-comfort-lighting.md).
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)

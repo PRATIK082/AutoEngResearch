@@ -161,6 +161,21 @@ Numeric values are *(illustrative)* or *(assumption)* unless the cited primary s
 | `REQ-MRM-ENV-005` | Environmental impairments (glare, rain, snow, dirt, condensation, icing, poor reflection, inter-vehicle radar/LiDAR interference, EMI, vibration and misalignment) shall be mapped to ISO 23150-20 sensor performance/health signals and to ODD-exit trigger conditions per ISO 21448:2022 7.3.3. | ASIL-B/D *(illustrative)* + SOTIF / P0 | `ATP-MRM-002`, `ATP-MRM-003`, `ATP-MRM-016` | `ECU-AD-SF`, `ECU-AD-CAM-F`, `ECU-AD-FR`, `ECU-AD-LID`; `UC-MRM-002`, `UC-MRM-003` |
 
 ---
+`REQ-MRM-ENV-001` and its adverse-weather acceptance cases respond to `W3-046` on per-modality sensor degradation.
+
+`REQ-MRM-IF-001` cites `W7-013` and `G5-001` for E2E signal integrity and gateway translation correctness on the fallback path.
+
+`REQ-MRM-CFG-001` constrains ODD/calibration variant binding against `W7-024` and `W1-011`.
+
+`REQ-MRM-DIA-001` specifies fault reporting and boundary-value diagnostics per `W3-044` and `W3-041`.
+
+`REQ-MRM-SEC-001` limits the ADAS attack surface and in-vehicle security-stack gaps documented in `G2-024` and `W2-028`.
+
+`REQ-MRM-SAF-001` resolves actuator-conflict, FFI and unknown-unsafe-scenario risks recorded in `G2-032`, `W7-006`, `W7-007` and `W4-017`.
+
+`REQ-MRM-PRF-001` sets FTTI and latency budgets against `G2-002`, `W1-010` and `W7-015` on ADAS priority assignment and multicore timing analysis.
+
+`REQ-MRM-FUN-001` addresses the perception/fusion-to-actuation chain, ODD exit and L3-versus-L4 fallback ownership gaps in `G5-013`, `G5-014` and `G2-033`.
 
 ## 5. Acceptance Criteria (`ATP-MRM-*`) and Status Gates
 
@@ -310,3 +325,4 @@ stateDiagram-v2
 9. ISO/SAE 21434:2021 and UNECE UN R155 / R156 — `https://www.iso.org/standard/70918.html` · `https://unece.org/transport/vehicle-regulations` — accessed 2026-12-26.
 10. ISO 14229-1:2020 (UDS) and ISO 13400-2:2025 (DoIP) — `https://www.iso.org/standard/72439.html` · `https://www.iso.org/standard/87961.html` — accessed 2026-12-26.
 11. D3 web-evidence reality cross-check — [03-adas-autonomous-driving.md](../../web-evidence/03-adas-autonomous-driving.md) — accessed 2026-12-26.
+[Frozen research evidence index](../../../../research/KNOWLEDGE_INDEX.md)

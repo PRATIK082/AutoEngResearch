@@ -2,8 +2,8 @@
 
 **Canonical baseline:** 153 entries in [ecu-master-catalogue.md](../../01c-sdv-zonal-architecture/ecu-master-catalogue.md).
 **Per-ECU dossier directory:** [book/01d-domain-ecu-vmodel/ecus/](./), one authoritative V-cycle dossier per canonical ID.
-**Legacy catalogue:** [ecus/README.md](../../../ecus/README.md) (12 original handbook packages / 43 SWCs) remains valid and is cross-linked from this manifest.
-**Flagship V-cycle specs:** [specs/README.md](../../../../specs/README.md) and [01d flagship specs](../specs/README.md).
+**Legacy catalogue:** [ecus/README.md](../../../ecus/README.md) (12 original handbook packages / 43 SWCs) is a frozen pre-canonical baseline (2026-12-25) and is cross-linked from this manifest.
+**Flagship V-cycle specs:** [specs/README.md](../../../specs/README.md) and [01d flagship specs](../specs/README.md).
 
 ## Coverage summary
 
@@ -201,3 +201,10 @@
 ## Completed before Wave A (24)
 
 `ECU-AD-DC` → `ecu-ad-dc.md`, `ECU-AD-DMS` → `ecu-ad-dms.md`, `ECU-AD-RC` → `ecu-ad-rc.md`, `ECU-BD-BCM` → `ecu-bd-bcm.md`, `ECU-BD-HLD-L` → `ecu-bd-hld-l.md`, `ECU-BD-PEPS` → `ecu-bd-peps.md`, `ECU-CH-BBW` → `ecu-ch-bbw.md`, `ECU-CH-EPS` → `ecu-ch-eps.md`, `ECU-CH-ESC` → `ecu-ch-esc.md`, `ECU-EN-CTHERM` → `ecu-en-ctherm.md`, `ECU-EN-DCDC` → `ecu-en-dcdc.md`, `ECU-EN-OBC` → `ecu-en-obc.md`, `ECU-IF-HUD` → `ecu-if-hud.md`, `ECU-IF-ICU` → `ecu-if-icu.md`, `ECU-IF-TEL` → `ecu-if-tel.md`, `ECU-NW-CGW` → `ecu-nw-cgw.md`, `ECU-PT-BMS` → `ecu-pt-bms.md`, `ECU-PT-ECM` → `ecu-pt-ecm.md`, `ECU-PT-MCU` → `ecu-pt-mcu.md`, `ECU-SY-OTA` → `ecu-sy-ota.md`, `ECU-SY-SAFE` → `ecu-sy-safe.md`, `ECU-SY-SEC` → `ecu-sy-sec.md`, `HPC-CENTRAL` → `hpc-central.md`, `ZCU-FL` → `zcu-fl.md`
+
+## Wave B ratified boundary decisions (2026-12-27)
+
+- **`ECU-EN-V2L` / `ECU-EN-V2G` split (D6 G-D6-04):** `ECU-EN-V2L` is narrowed to appliance-output V2L (~3.6–3.7 kW AC); ISO 15118-20:2022/Amd 1:2026 AC DER grid export, IEEE 1547-2018 interconnection, anti-islanding and utility settings belong to `ECU-EN-V2G` ([ecu-en-v2g.md](./ecu-en-v2g.md)).
+- **`ECU-PT-FCU` (derived FCEV):** fuel-cell control unit added from Wave B discovery; absent from the 153-entry 2026-12-26 baseline and recorded in the 172-entry addendum rather than retroactively renumbering the baseline.
+- **`ECU-CH-SBW` / `ECU-CH-EPS`:** steer-by-wire is variant-optional with `ECU-CH-EPS` on `SAFETY-ISLAND` as the required mechanical/electrical fallback; `ZCU-FR` has no steering authority.
+- **`ECU-AD-DSSAD` / `ECU-SY-EDR`:** UN R157 Rev.1 clause 8 DSSAD is a distinct safety loop from 49 CFR 563 / UN R160 EDR; shared `SAFETY-ISLAND` NVM/supply/clock independence requires DFA evidence.

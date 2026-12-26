@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`ui/` is a static, read-only visual explorer for the AutoEngResearch handbook. It lets a reader switch between vehicle variants, domains, ECUs, use cases, and networks, filter the diagram catalogue by category and free-text search, render the selected Mermaid diagram in the browser, and inspect a traceability detail panel with linked IDs and the owning Markdown source path.
+`ui/` is a static, read-only visual explorer for the AutoEngResearch handbook. It lets a reader switch between vehicle variants, domains, ECUs, use cases, networks, and the `book/01d-domain-ecu-vmodel/` layer (web evidence, domain V-models, canonical ECU dossiers, flagship specs 101–107 and peer audits), filter the diagram catalogue by category and free-text search across canonical ECU, SWC, requirement and research record IDs, render the selected Mermaid diagram in the browser, and inspect a traceability detail panel with linked IDs and the owning Markdown source path.
 
 The explorer is driven by a generated [catalogue](data/catalogue.json) and uses [app.js](app.js) as an ES module loaded by [index.html](index.html). It follows [ADR-006: Vehicle-Variant, Network, Small-ECU and Visual Explorer Layers](../adr/ADR-006-vehicle-variant-network-and-visual-explorer-layers.md) and is intended to be deployable as static files on GitHub Pages.
 
@@ -10,7 +10,7 @@ The explorer is driven by a generated [catalogue](data/catalogue.json) and uses 
 
 All engineering content is authored as committed Markdown, Mermaid blocks, SysML v2 models, and JSON under `book/`, `ecus/`, `specs/`, `diagrams/`, and `adr/`. Examples of authoritative entry points are the [repository map](../README.md), [vehicle E/E architecture](../book/01-vehicle-ee-architecture/README.md), [body domain](../book/02-domains/body/README.md), [requirements and traceability](../book/04-requirements/README.md), and the [level-chain index](../book/06-design/level-chain-index.md).
 
-The UI never edits or authors requirements. It resolves canonical repository IDs such as `REQ-BODY-*`, `SCN-BODY-*`, `ECU-*`, `SWC-*`, `CH-*`, `StR-*`, and `REQ-*-*`, and every diagram links back to its source Markdown path. Diagram syntax and authoring rules are defined by [ADR-005: Mermaid and SysML v2 Diagram Standard](../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md) and the Spec Kit + V-Model Playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
+The UI never edits or authors requirements. It resolves canonical repository IDs such as `REQ-BODY-*`, `SCN-BODY-*`, `ECU-*`, `ZCU-*`, `HPC-*`, `SWC-*`, `CH-*`, `StR-*`, `ATP-*`, `STP-*`, `ITP-*`, `UTP-*`, `REQ-*-*`, research evidence keys `S-nn`, residual records `RES-nn`, and research record IDs `W1-001` / `G5-032` / `NG7-015`; every diagram links back to its source Markdown path. Diagram syntax and authoring rules are defined by [ADR-005: Mermaid and SysML v2 Diagram Standard](../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md) and the Spec Kit + V-Model Playbook (local-only, never indexed or linked from published pages).
 
 ## Regenerate the catalogue
 
@@ -20,7 +20,11 @@ From the repository root, run:
 node ui/scripts/generate-catalogue.mjs
 ```
 
-The generator reads the committed Markdown and JSON sources, extracts diagram blocks and associated IDs, and writes `ui/data/catalogue.json`. Commit the regenerated catalogue alongside the source changes that produced it. If the catalogue file is absent or invalid, `app.js` shows an error banner and a fallback link, and points the reader to the Markdown sources instead of failing silently.
+The generator reads git-visible Markdown and SysML v2 sources under `book/`, `ecus/`, `specs/`, `diagrams/`, `adr/` and `docs/`, extracts Mermaid blocks, canonical IDs, relative links and the 01d artefact groups, and writes `ui/data/catalogue.json`. It uses `git ls-files -z --cached --others --exclude-standard` by default so ready-to-commit sources are indexed while git-ignored local-only files (for example `.opencode/`, `Task.md` and the local playbook) never appear; pass `--tracked-only` to scan git index entries exclusively. Commit the regenerated catalogue alongside the source changes that produced it, and re-run after each batch of new 01d dossiers or flagship specs. If the catalogue file is absent or invalid, `app.js` shows an error banner and a fallback link, and points the reader to the Markdown sources instead of failing silently.
+
+## Filter layers and search IDs
+
+The sidebar provides a **Handbook layer** tab bar (`All`, `Variants`, `Domains`, `ECUs`, `Use cases`, `Networks`, `01d V-Model`) alongside the existing variant, domain, ECU, use-case, network and diagram-category switchers. Selecting `01d V-Model` reveals **01d section** tabs for `All 01d`, `Web Evidence`, `Domains`, `ECU Dossiers`, `Flagship Specs` and `Peer Audits`, plus an artefact select and quick-pick list. The free-text search matches titles, paths, owners and canonical IDs across all layers, and surfaces a **Canonical ID matches** list with relative links to the owning Markdown pages.
 
 ## Run locally
 
@@ -53,12 +57,13 @@ Run these from the repository root:
 
 ```sh
 node --check ui/app.js
+node ui/tests/validate-ui.mjs
 node scripts/check_repo.mjs
 node scripts/validate-mermaid.mjs
 node scripts/validate-level-chains.mjs
 ```
 
-`check_repo.mjs` verifies relative Markdown links and duplicate handbook ID definitions; `validate-mermaid.mjs` parses Mermaid blocks; `validate-level-chains.mjs` checks level-chain structure. Regenerate `ui/data/catalogue.json` with `node ui/scripts/generate-catalogue.mjs` after any source change and compare the generated JSON before committing. Note that `check_repo.mjs` scans the handbook directories and root guides, not `ui/`; verify links inside `ui/README.md` separately when editing this file.
+`validate-ui.mjs` checks catalogue schema (including the `vmodel` array and group values), path resolvability, core UI files and forbidden tokens across `ui/`; `check_repo.mjs` verifies relative Markdown links and duplicate handbook ID definitions; `validate-mermaid.mjs` parses Mermaid blocks; `validate-level-chains.mjs` checks level-chain structure. Regenerate `ui/data/catalogue.json` with `node ui/scripts/generate-catalogue.mjs` after any source change and compare the generated JSON before committing. Note that `check_repo.mjs` scans the handbook directories and root guides, not `ui/`; verify links inside `ui/README.md` separately when editing this file.
 
 ## No-backend design
 

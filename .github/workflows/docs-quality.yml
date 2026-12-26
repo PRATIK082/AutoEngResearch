@@ -40,6 +40,12 @@ jobs:
       - name: Validate level-chain documents
         run: node scripts/validate-level-chains.mjs
 
+      - name: Check research-to-engineering evidence bridge
+        run: node scripts/build-evidence-bridge.mjs --check
+
+      - name: Check forbidden proprietary names
+        run: node scripts/check-forbidden-tokens.mjs
+
       - name: Validate visual UI catalogue
         if: hashFiles('ui/index.html') != ''
         run: node ui/tests/validate-ui.mjs

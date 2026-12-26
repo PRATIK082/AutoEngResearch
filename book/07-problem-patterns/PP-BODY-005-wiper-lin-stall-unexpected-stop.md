@@ -70,6 +70,7 @@ Body / Wiper and Washer - LIN-controlled wiper motor, stall detection and park-p
 - **Scenario catalogue:** add scenarios for wiper stall in snow, LIN timeout during wiping, park Hall failure and low-voltage shutdown during wipe (next free `SCN-BODY-WIP-NNN` IDs).
 - **DVP / HIL:** keep LIN cut, frame suppression, stall, Hall fault and low-voltage tests in the HIL regression suite; include snow-load/frozen-blade vehicle tests and EMC tests on the LIN harness.
 - **Diagnostics and supplier alignment:** require freeze-frame data (position, current, supply, temperature, LIN status) for wiper motor faults; agree stall, thermal and park-on-timeout requirements with the motor supplier in the motor specification.
+Bounded stall retry, park-before-sleep and Hall plausibility address `G5-005`, `G2-026`, `W2-029` and `W3-041` on body load control, hardware abstraction and boundary conditions.
 
 ## Affected Versions
 

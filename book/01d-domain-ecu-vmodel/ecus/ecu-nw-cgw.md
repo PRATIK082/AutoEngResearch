@@ -815,6 +815,7 @@ End-to-end worst-case path budget *(illustrative)*: rim CAN FD reception <= 2 ms
 6. **Open calibration gaps.** The 12–22 W typical / <= 28 W peak power envelope, <= 5 mA sleep quiescent, 6 V cold-crank recovery, 4096-entry route table, 3-miss/60 ms debounce, 30 s holdover, 100 frames/s token bucket and 6.7 ms path budget are *(illustrative)* or *(assumption)* and must be replaced with measured vehicle/HIL data per `VAR-CEV-001`, `VAR-PSUV-001` and `VAR-CVAN-001`. The split of duty between `ECU-NW-CGW`, `ECU-NW-SW`, `ECU-NW-TSYNC`, `ECU-NW-FW` and `ECU-NW-DIAG` vECU partitions remains an OEM architecture decision.
 
 ---
+`ECU-NW-CGW` gateway, time-sync and hardware-lifecycle controls address `G5-001`, `G5-002`, `W1-018`, `W2-002`, `W2-007`, `G1-038` and `G1-042` on interop, jitter, errata and PCN requalification.
 
 ## References
 
@@ -838,3 +839,4 @@ All sources accessed **2026-12-26**. Standards-body and public-documentation URL
 ---
 
 *End of ECU-NW-CGW dossier. Governing local references (plain code, not linked): `docs/SDV_VMODEL_DEEP_RESEARCH_PROTOCOL.md`, `docs/REQUIREMENT_DECOMPOSITION_STANDARD.md`, `scripts/validate-mermaid.mjs`, `scripts/check_repo.mjs`.*
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)

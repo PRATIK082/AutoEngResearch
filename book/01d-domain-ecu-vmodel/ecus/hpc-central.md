@@ -746,6 +746,7 @@ sequenceDiagram
 - **Contradictions resolved:** (1) DoIP base transport offers no authentication or encryption by itself, so TLS on port 3496 *(assumption)* and `0x29` Authentication are mandatory engineering gates; (2) UCM provides no client authentication, so campaign authorization and signature verification sit above UCM in `SWC-HPC-UCM-BROKER`; (3) DDS and SOME/IP-SD are distinct middleware bindings, so `ECU-NW-BGW` performs allowlisted service bridging rather than treating them as one protocol; (4) S2S translation in R24-11 is specified for CP↔AP interoperability, so the gateway translation SWC is the single conversion point.
 
 ---
+`HPC-CENTRAL` consolidation, interference and storage-lifetime controls map to `G5-029`, `G5-030`, `G5-031`, `W2-009`, `G1-037`, `G1-044` and `G8-009` on SOA deployment, hypervisor qualification, accelerator determinism and thermal/storage wear.
 
 ## References
 
@@ -761,3 +762,4 @@ sequenceDiagram
 10. UNECE — *UN Regulation No. 156 — Software update and software update management system* — <https://unece.org/transport/documents/2021/03/standards/un-regulation-no-156-software-update-and-software-update> — accessed 2026-12-26.
 11. ISO — *ISO 14229-1:2020, Road vehicles — Unified diagnostic services (UDS)* — <https://www.iso.org/standard/72439.html> — accessed 2026-12-26.
 12. ISO — *ISO 13400-2:2025, Road vehicles — Diagnostic communication over Internet Protocol (DoIP)* — <https://www.iso.org/standard/87961.html> — accessed 2026-12-26.
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)

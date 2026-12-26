@@ -74,6 +74,7 @@ latch_unstable                            -> reject, stay asleep
 - **Design rule:** every local wake pin must have hardware or software qualification; an unconfirmed local event must never wake the network; use EcuM wake validation; persist wake-reason counters for field diagnosis.
 - **FMEA / review checklist:** review every wake source for stuck-active, floating and bounce failure modes; check that the debounce value is derived from switch supplier data (bounce over temperature and lifetime), not copied from an older platform.
 - **Supplier data:** require latch-switch bounce characterisation over the full temperature range and lifetime, including aged and cold switches, as part of the door-module DVP.
+The wake-qualification and partial-networking prevention rules correspond to `W2-024`, `G5-005`, `G5-008` and `W3-045` on NM coordination, BCM load control and bus-load/restbus validation.
 
 ## Affected Versions
 

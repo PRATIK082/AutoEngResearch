@@ -1,4 +1,4 @@
-# Independent Cross-Verification Audits — Wave 1 / Wave 2
+# Independent Cross-Verification Audits — Wave 1 / Wave 2 / V-Cycle Completion
 
 Per the [deep-research protocol](../../../docs/SDV_VMODEL_DEEP_RESEARCH_PROTOCOL.md), independent verifier agents audit peers' artefacts rather than self-certifying, and **directly fix material gaps** in the files they audit (missing use cases, thin requirement data, missing diagrams, broken IDs/links, mislabelled standards editions, Spec Kit + v-model gate violations). Verifiers never commit, push, or merge.
 
@@ -20,6 +20,21 @@ Per the [deep-research protocol](../../../docs/SDV_VMODEL_DEEP_RESEARCH_PROTOCOL
 | [wave1-b-verification.md](./wave1-b-verification.md) | `domains/05,06`; `web-evidence/05,06` | Infotainment/HMI & energy/charging reality cross-check | PASS WITH NOTES |
 | [wave1-c-verification.md](./wave1-c-verification.md) | `domains/07,08`; `web-evidence/07,08` | Zonal/HPC & safety/cyber/OTA reality cross-check | PASS WITH NOTES |
 | [wave1-protocol-verification.md](./wave1-protocol-verification.md) | `docs/SDV_VMODEL_DEEP_RESEARCH_PROTOCOL.md`, `book/01d-domain-ecu-vmodel/README.md`, D1–D8 conformance | Spec Kit + v-model v0.7.2 conformance and cross-domain ID integrity | PASS WITH NOTES |
+
+### 153-ID V-cycle completion and discovery audits
+
+| Audit | Audited artefacts | Verifier scope | Status |
+|---|---|---|---|
+| [missing-ecu-discovery.md](./missing-ecu-discovery.md) | 153-entry canonical catalogue vs 2026 production / SDV inventories | Missing ECU discovery, 19 proposed new IDs, redundant/virtual ID review | PASS WITH NOTES |
+| [network-topology-gap-analysis.md](./network-topology-gap-analysis.md) | `book/03b-networks/**`, `topology-addenda-2026.md` | `GAP-01..26`, `FP-01..12`, `NET-TOPO-018..031` and P0 baseline corrections | PASS WITH NOTES |
+| [supply-chain-responsibility-audit.md](./supply-chain-responsibility-audit.md) | `docs/SDV_SUPPLY_CHAIN_RESPONSIBILITY_MATRIX.md` | OEM / Tier-1 / Tier-2 / semiconductor / service-company ownership (`SRC-G01..G05`) | PASS WITH NOTES |
+| [legacy-vs-vmodel-coverage-audit.md](./legacy-vs-vmodel-coverage-audit.md) | Legacy `ecus/` + `specs/` vs `book/01d-domain-ecu-vmodel/**` | 12 legacy ECU crosswalk, 43-SWC ledger, namespace hazards, E1–E10 / F1–F7 | PASS WITH NOTES |
+| [vehicle-level-failure-point-audit.md](./vehicle-level-failure-point-audit.md) | Cross-domain vehicle architecture and handoffs | `VLP-001..028`, 14 handoffs, 17 SPOFs, P0/P1/P2 remediation | PASS WITH NOTES |
+| [calibration-reconciliation.md](./calibration-reconciliation.md) | `docs/reality-check/REALITY_CHECK_REPORT.md`, numeric conflicts across D1–D8 | `CR-001..CR-020`: 6 resolved, 2 variant-specific, 12 OEM-owned; `CR-RULE-1` | PASS WITH NOTES |
+| [research-citation-enrichment.md](./research-citation-enrichment.md) | Frozen `research/` record IDs vs living `book/` citations | 130 proposed research-ID citations; 48 applied across 27 living files | PASS WITH NOTES |
+| [wave2-d1-d2-verification.md](./wave2-d1-d2-verification.md) | 36 Wave A dossiers in D1 (powertrain) + D2 (chassis) | Independent peer verification and 70 direct gap fixes across 9 classes | PASS WITH NOTES |
+| [wave2-d3-d4-verification.md](./wave2-d3-d4-verification.md) | 45 Wave A dossiers in D3 (ADAS) + D4 (body) | Independent peer verification and material gap fixes across 21 files | PASS WITH NOTES |
+| [wave2-d5-d8-verification.md](./wave2-d5-d8-verification.md) | 48 Wave A dossiers in D5–D8 (HMI, energy, network, safety/cyber) | Independent peer verification, 362 diagram-label fixes and 14 VLP handoffs | PASS WITH NOTES |
 
 ## Global gap disposition (main agent)
 
