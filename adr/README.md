@@ -13,6 +13,7 @@ ADRs explain **why** the repository, its taxonomy, and its tooling are shaped th
 | [ADR-003](ADR-003-body-domain-as-first-deep-dive.md) | Body Domain as First Deep Dive | Accepted | 2026-12-25 | Body is the first complete domain: 9 function pages, 3 deep dives, requirement and scenario catalogues, and an ECU map. |
 | [ADR-004](ADR-004-adopt-spec-kit-and-v-model-extension.md) | Adopt GitHub Spec Kit and the V-Model Extension | Accepted | 2026-12-25 | Pins Spec Kit 1.5.1 with the spec-kit-v-model 0.7.2 extension, OpenCode integration, the ISO 26262 domain overlay, and PowerShell 5.1 validator invocation. |
 | [ADR-005](ADR-005-mermaid-and-sysml-v2-diagram-standard.md) | Mermaid and SysML v2 Diagram Standard | Accepted | 2026-12-25 | Mermaid fenced blocks are the primary diagram source in Markdown; SysML v2 textual models under `diagrams/sysml/` cover formal structure and use-case views. |
+| [ADR-006](ADR-006-vehicle-variant-network-and-visual-explorer-layers.md) | Vehicle-Variant, Network, Small-ECU and Visual Explorer Layers | Accepted | 2026-12-26 | Extends the existing top-level `book/` with vehicle variants, per-variant network topologies, additional small-ECU packages, and a static visual explorer while keeping `research/` frozen. |
 
 ## Status values
 

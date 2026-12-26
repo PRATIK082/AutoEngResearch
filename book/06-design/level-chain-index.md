@@ -9,6 +9,8 @@ Start with the [Electric Parking Brake exemplar](../../book/05-scenarios/chains/
 | Area | Document |
 |---|---|
 | Flagship use-case chains | [Electric Parking Brake (ASIL D exemplar)](../05-scenarios/chains/EPB_electric-parking-brake.md) |
+| Vehicle and variant chains | [Vehicle variants](../01b-vehicle-variants/level-chain.md) |
+| Network chains | [Network topology and communication](../03b-networks/level-chain.md) |
 | Body function chains | [Body function: access-and-security](../02-domains/body/09-level-chains/access-and-security.md) |
 | Body function chains | [Body function: climate-control](../02-domains/body/09-level-chains/climate-control.md) |
 | Body function chains | [Body function: door-control](../02-domains/body/09-level-chains/door-control.md) |
@@ -36,7 +38,11 @@ Start with the [Electric Parking Brake exemplar](../../book/05-scenarios/chains/
 | ECU chains | [ECU: bcm](../../ecus/bcm/level-chain.md) |
 | ECU chains | [ECU: cockpit-domain-controller](../../ecus/cockpit-domain-controller/level-chain.md) |
 | ECU chains | [ECU: door-module](../../ecus/door-module/level-chain.md) |
+| ECU chains | [ECU: headlamp-driver](../../ecus/headlamp-driver/level-chain.md) |
+| ECU chains | [ECU: hvac-panel](../../ecus/hvac-panel/level-chain.md) |
+| ECU chains | [ECU: latch-window-driver](../../ecus/latch-window-driver/level-chain.md) |
 | ECU chains | [ECU: lighting-driver](../../ecus/lighting-driver/level-chain.md) |
+| ECU chains | [ECU: rain-light-sensor](../../ecus/rain-light-sensor/level-chain.md) |
 | ECU chains | [ECU: seat-module](../../ecus/seat-module/level-chain.md) |
 | ECU chains | [ECU: vehicle-control-unit](../../ecus/vehicle-control-unit/level-chain.md) |
 | ECU chains | [ECU: zone-controller](../../ecus/zone-controller/level-chain.md) |

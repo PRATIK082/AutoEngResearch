@@ -49,8 +49,10 @@ function collectFiles() {
   const files = new Set();
   for (const f of walk('book/02-domains/body/09-level-chains')) files.add(f);
   for (const f of walk('book/05-scenarios/chains')) files.add(f);
-  for (const dir of ['book/02-domains', 'book/03-platform', 'ecus', 'specs']) {
+  for (const dir of ['book/01b-vehicle-variants', 'book/02-domains', 'book/03-platform', 'book/03b-networks', 'ecus', 'specs']) {
     if (!fs.existsSync(dir)) continue;
+    const rootCandidate = path.join(dir, 'level-chain.md');
+    if (fs.existsSync(rootCandidate)) files.add(rootCandidate);
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       if (!e.isDirectory()) continue;
       const candidate = path.join(dir, e.name, 'level-chain.md');
