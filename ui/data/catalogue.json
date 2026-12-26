@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T14:30:07.778Z",
+  "generatedAt": "2026-12-26T15:15:29.009Z",
   "counts": {
     "files": 300,
     "variants": 14,
@@ -9,8 +9,8 @@
     "swcs": 43,
     "specs": 3,
     "diagrams": 603,
-    "ids": 14399,
-    "links": 2870,
+    "ids": 14359,
+    "links": 2784,
     "chains": 28,
     "mermaidBlocks": 603
   },
@@ -4285,7 +4285,7 @@
     {
       "id": "ADR-001",
       "kind": "ADR",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
+      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
     },
     {
       "id": "ADR-001",
@@ -4418,6 +4418,11 @@
       "path": "book/06-design/v-model-and-spec-kit.md"
     },
     {
+      "id": "ADR-004",
+      "kind": "ADR",
+      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
+    },
+    {
       "id": "ADR-005",
       "kind": "ADR",
       "path": "adr/ADR-001-domain-based-repository-taxonomy.md"
@@ -4540,6 +4545,11 @@
     {
       "id": "ADR-006",
       "kind": "ADR",
+      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
+    },
+    {
+      "id": "ADR-006",
+      "kind": "ADR",
       "path": "ecus/headlamp-driver/README.md"
     },
     {
@@ -4566,11 +4576,6 @@
       "id": "ADR-NNN",
       "kind": "ADR",
       "path": "book/06-design/requirements-engineering.md"
-    },
-    {
-      "id": "ADR-NNN",
-      "kind": "ADR",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "CH-ADAS-001",
@@ -6720,11 +6725,6 @@
     {
       "id": "ECU-BODY-BCM",
       "kind": "ECU",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "ECU-BODY-BCM",
-      "kind": "ECU",
       "path": "ecus/README.md"
     },
     {
@@ -7725,6 +7725,11 @@
     {
       "id": "ECU-INF-CDC",
       "kind": "ECU",
+      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
+    },
+    {
+      "id": "ECU-INF-CDC",
+      "kind": "ECU",
       "path": "docs/reality-check/REALITY_CHECK_REPORT.md"
     },
     {
@@ -7836,6 +7841,11 @@
       "id": "ECU-IVI-CDC",
       "kind": "ECU",
       "path": "diagrams/variant-to-network-overview.md"
+    },
+    {
+      "id": "ECU-IVI-CDC",
+      "kind": "ECU",
+      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
     },
     {
       "id": "ECU-IVI-CDC",
@@ -8753,6 +8763,11 @@
       "path": "diagrams/variant-to-network-overview.md"
     },
     {
+      "id": "NET-TOPO",
+      "kind": "NET",
+      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
+    },
+    {
       "id": "NET-TOPO-001",
       "kind": "NET",
       "path": "book/03b-networks/README.md"
@@ -8781,6 +8796,11 @@
       "id": "NET-TOPO-001",
       "kind": "NET",
       "path": "diagrams/variant-to-network-overview.md"
+    },
+    {
+      "id": "NET-TOPO-001",
+      "kind": "NET",
+      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
     },
     {
       "id": "NET-TOPO-002",
@@ -9131,6 +9151,11 @@
       "id": "NET-TOPO-NNN",
       "kind": "NET",
       "path": "book/03b-networks/topology-catalogue.md"
+    },
+    {
+      "id": "PP-BODY",
+      "kind": "PP",
+      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
     },
     {
       "id": "PP-BODY-001",
@@ -9235,7 +9260,7 @@
     {
       "id": "PP-BODY-001",
       "kind": "PP",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
+      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
     },
     {
       "id": "PP-BODY-001",
@@ -9718,11 +9743,6 @@
       "path": "book/04-requirements/README.md"
     },
     {
-      "id": "PP-BODY-NNN",
-      "kind": "PP",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "id": "REQ-001",
       "kind": "REQ",
       "path": "adr/ADR-002-separate-requirements-scenarios-and-design-artifacts.md"
@@ -9801,11 +9821,6 @@
       "id": "REQ-001",
       "kind": "REQ",
       "path": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "id": "REQ-001",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-001",
@@ -10001,11 +10016,6 @@
       "id": "REQ-002",
       "kind": "REQ",
       "path": "book/06-design/v-model-and-spec-kit.md"
-    },
-    {
-      "id": "REQ-002",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-002",
@@ -13975,11 +13985,6 @@
     {
       "id": "REQ-BCM-LIGHT-001",
       "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "REQ-BCM-LIGHT-001",
-      "kind": "REQ",
       "path": "ecus/README.md"
     },
     {
@@ -14900,11 +14905,6 @@
     {
       "id": "REQ-BODY",
       "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "REQ-BODY",
-      "kind": "REQ",
       "path": "docs/reality-check/LEVEL_CHAIN_STANDARD_NOTES.md"
     },
     {
@@ -15066,11 +15066,6 @@
       "id": "REQ-BODY-ACC-001",
       "kind": "REQ",
       "path": "diagrams/sysml/use-cases.sysml"
-    },
-    {
-      "id": "REQ-BODY-ACC-001",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-BODY-ACC-001",
@@ -15361,11 +15356,6 @@
       "id": "REQ-BODY-CLI-001",
       "kind": "REQ",
       "path": "diagrams/sysml/use-cases.sysml"
-    },
-    {
-      "id": "REQ-BODY-CLI-001",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-BODY-CLI-001",
@@ -16126,11 +16116,6 @@
       "id": "REQ-BODY-DOOR-001",
       "kind": "REQ",
       "path": "book/06-design/v-model-and-spec-kit.md"
-    },
-    {
-      "id": "REQ-BODY-DOOR-001",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-BODY-DOOR-001",
@@ -16905,11 +16890,6 @@
     {
       "id": "REQ-BODY-DOOR-011",
       "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "REQ-BODY-DOOR-011",
-      "kind": "REQ",
       "path": "ecus/bcm/requirements-trace.md"
     },
     {
@@ -17221,11 +17201,6 @@
       "id": "REQ-BODY-DOOR-014",
       "kind": "REQ",
       "path": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "id": "REQ-BODY-DOOR-014",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-BODY-DOOR-014",
@@ -17751,11 +17726,6 @@
       "id": "REQ-BODY-DOOR-031",
       "kind": "REQ",
       "path": "book/02-domains/body/deep-dives/door-and-access.md"
-    },
-    {
-      "id": "REQ-BODY-DOOR-031",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-BODY-DOOR-032",
@@ -18360,12 +18330,12 @@
     {
       "id": "REQ-BODY-EXT-011",
       "kind": "REQ",
-      "path": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
+      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
     },
     {
       "id": "REQ-BODY-EXT-011",
       "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
+      "path": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
     },
     {
       "id": "REQ-BODY-EXT-011",
@@ -18596,11 +18566,6 @@
       "id": "REQ-BODY-EXT-012",
       "kind": "REQ",
       "path": "book/06-design/code-level-safety-patterns.md"
-    },
-    {
-      "id": "REQ-BODY-EXT-012",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-BODY-EXT-012",
@@ -20086,11 +20051,6 @@
       "id": "REQ-BODY-EXT-031",
       "kind": "REQ",
       "path": "diagrams/sysml/use-cases.sysml"
-    },
-    {
-      "id": "REQ-BODY-EXT-031",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-BODY-EXT-031",
@@ -21190,11 +21150,6 @@
     {
       "id": "REQ-BODY-INT-001",
       "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "REQ-BODY-INT-001",
-      "kind": "REQ",
       "path": "ecus/bcm/README.md"
     },
     {
@@ -21596,11 +21551,6 @@
       "id": "REQ-BODY-MIR-001",
       "kind": "REQ",
       "path": "book/02-domains/body/level-chain.md"
-    },
-    {
-      "id": "REQ-BODY-MIR-001",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-BODY-MIR-001",
@@ -22081,11 +22031,6 @@
       "id": "REQ-BODY-SEAT-001",
       "kind": "REQ",
       "path": "book/04-requirements/level-chain-traceability.md"
-    },
-    {
-      "id": "REQ-BODY-SEAT-001",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-BODY-SEAT-001",
@@ -22856,11 +22801,6 @@
       "id": "REQ-BODY-SEAT-011",
       "kind": "REQ",
       "path": "book/02-domains/body/level-chain.md"
-    },
-    {
-      "id": "REQ-BODY-SEAT-011",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-BODY-SEAT-011",
@@ -23841,11 +23781,6 @@
       "id": "REQ-BODY-SYS-001",
       "kind": "REQ",
       "path": "book/06-design/requirements-engineering.md"
-    },
-    {
-      "id": "REQ-BODY-SYS-001",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-BODY-SYS-001",
@@ -31860,11 +31795,6 @@
     {
       "id": "REQ-BODY-SYS-NNN",
       "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "REQ-BODY-SYS-NNN",
-      "kind": "REQ",
       "path": "ecus/cockpit-domain-controller/requirements-trace.md"
     },
     {
@@ -32031,11 +31961,6 @@
       "id": "REQ-BODY-WIN-001",
       "kind": "REQ",
       "path": "diagrams/variant-to-network-overview.md"
-    },
-    {
-      "id": "REQ-BODY-WIN-001",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-BODY-WIN-001",
@@ -33231,11 +33156,6 @@
       "id": "REQ-BODY-WIP-001",
       "kind": "REQ",
       "path": "diagrams/sysml/use-cases.sysml"
-    },
-    {
-      "id": "REQ-BODY-WIP-001",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-BODY-WIP-001",
@@ -35246,11 +35166,6 @@
       "id": "REQ-CN-001",
       "kind": "REQ",
       "path": "book/06-design/requirements-engineering.md"
-    },
-    {
-      "id": "REQ-CN-001",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-CN-001",
@@ -39725,11 +39640,6 @@
     {
       "id": "REQ-IF-001",
       "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "REQ-IF-001",
-      "kind": "REQ",
       "path": "ecus/door-module/requirements-trace.md"
     },
     {
@@ -43145,11 +43055,6 @@
     {
       "id": "REQ-NF",
       "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "REQ-NF",
-      "kind": "REQ",
       "path": "ecus/adas-domain-controller/requirements-trace.md"
     },
     {
@@ -43216,11 +43121,6 @@
       "id": "REQ-NF-001",
       "kind": "REQ",
       "path": "book/06-design/v-model-and-spec-kit.md"
-    },
-    {
-      "id": "REQ-NF-001",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-NF-001",
@@ -44026,11 +43926,6 @@
       "id": "REQ-NNN",
       "kind": "REQ",
       "path": "book/08-standards/iso-26262-roadmap.md"
-    },
-    {
-      "id": "REQ-NNN",
-      "kind": "REQ",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "REQ-NNN",
@@ -46903,6 +46798,11 @@
       "path": "book/01b-vehicle-variants/README.md"
     },
     {
+      "id": "REQ-VAR",
+      "kind": "REQ",
+      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
+    },
+    {
       "id": "REQ-VAR-001",
       "kind": "REQ",
       "path": "book/01b-vehicle-variants/level-chain.md"
@@ -49620,11 +49520,6 @@
     {
       "id": "SCN-001-A1",
       "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "SCN-001-A1",
-      "kind": "SCN",
       "path": "ecus/adas-domain-controller/requirements-trace.md"
     },
     {
@@ -52110,11 +52005,6 @@
     {
       "id": "SCN-BCM-LIGHT-001",
       "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "SCN-BCM-LIGHT-001",
-      "kind": "SCN",
       "path": "ecus/README.md"
     },
     {
@@ -52570,11 +52460,6 @@
     {
       "id": "SCN-BODY",
       "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "SCN-BODY",
-      "kind": "SCN",
       "path": "ecus/README.md"
     },
     {
@@ -52671,11 +52556,6 @@
       "id": "SCN-BODY-ACC-001",
       "kind": "SCN",
       "path": "diagrams/sysml/use-cases.sysml"
-    },
-    {
-      "id": "SCN-BODY-ACC-001",
-      "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "SCN-BODY-ACC-002",
@@ -52876,11 +52756,6 @@
       "id": "SCN-BODY-CLI-001",
       "kind": "SCN",
       "path": "book/05-scenarios/scenario-conventions.md"
-    },
-    {
-      "id": "SCN-BODY-CLI-001",
-      "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "SCN-BODY-CLI-001",
@@ -53280,11 +53155,6 @@
     {
       "id": "SCN-BODY-DOOR-001",
       "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "SCN-BODY-DOOR-001",
-      "kind": "SCN",
       "path": "ecus/bcm/architecture.md"
     },
     {
@@ -53735,11 +53605,6 @@
     {
       "id": "SCN-BODY-DOOR-021",
       "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "SCN-BODY-DOOR-021",
-      "kind": "SCN",
       "path": "docs/reality-check/REALITY_CHECK_REPORT.md"
     },
     {
@@ -54025,11 +53890,6 @@
     {
       "id": "SCN-BODY-DOOR-022",
       "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "SCN-BODY-DOOR-022",
-      "kind": "SCN",
       "path": "ecus/bcm/README.md"
     },
     {
@@ -54286,11 +54146,6 @@
       "id": "SCN-BODY-DOOR-031",
       "kind": "SCN",
       "path": "book/05-scenarios/scenario-conventions.md"
-    },
-    {
-      "id": "SCN-BODY-DOOR-031",
-      "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "SCN-BODY-DOOR-032",
@@ -54660,11 +54515,6 @@
     {
       "id": "SCN-BODY-EXT-011",
       "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "SCN-BODY-EXT-011",
-      "kind": "SCN",
       "path": "ecus/bcm/architecture.md"
     },
     {
@@ -54941,11 +54791,6 @@
       "id": "SCN-BODY-EXT-012",
       "kind": "SCN",
       "path": "diagrams/variant-to-network-overview.md"
-    },
-    {
-      "id": "SCN-BODY-EXT-012",
-      "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "SCN-BODY-EXT-012",
@@ -55530,11 +55375,6 @@
     {
       "id": "SCN-BODY-EXT-021",
       "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "SCN-BODY-EXT-021",
-      "kind": "SCN",
       "path": "docs/reality-check/REALITY_CHECK_REPORT.md"
     },
     {
@@ -56095,11 +55935,6 @@
     {
       "id": "SCN-BODY-INT-001",
       "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "SCN-BODY-INT-001",
-      "kind": "SCN",
       "path": "ecus/bcm/architecture.md"
     },
     {
@@ -56281,11 +56116,6 @@
       "id": "SCN-BODY-MIR-001",
       "kind": "SCN",
       "path": "book/05-scenarios/scenario-conventions.md"
-    },
-    {
-      "id": "SCN-BODY-MIR-001",
-      "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "SCN-BODY-MIR-001",
@@ -56561,11 +56391,6 @@
       "id": "SCN-BODY-SEAT-001",
       "kind": "SCN",
       "path": "book/05-scenarios/scenario-conventions.md"
-    },
-    {
-      "id": "SCN-BODY-SEAT-001",
-      "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "SCN-BODY-SEAT-001",
@@ -56966,11 +56791,6 @@
       "id": "SCN-BODY-SEAT-011",
       "kind": "SCN",
       "path": "book/05-scenarios/scenario-conventions.md"
-    },
-    {
-      "id": "SCN-BODY-SEAT-011",
-      "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "SCN-BODY-SEAT-011",
@@ -57451,11 +57271,6 @@
       "id": "SCN-BODY-SYS-001",
       "kind": "SCN",
       "path": "book/05-scenarios/scenario-conventions.md"
-    },
-    {
-      "id": "SCN-BODY-SYS-001",
-      "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "SCN-BODY-SYS-001",
@@ -59845,11 +59660,6 @@
     {
       "id": "SCN-BODY-WIN-001",
       "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "SCN-BODY-WIN-001",
-      "kind": "SCN",
       "path": "ecus/door-module/README.md"
     },
     {
@@ -60311,11 +60121,6 @@
       "id": "SCN-BODY-WIP-001",
       "kind": "SCN",
       "path": "diagrams/sysml/use-cases.sysml"
-    },
-    {
-      "id": "SCN-BODY-WIP-001",
-      "kind": "SCN",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "SCN-BODY-WIP-001",
@@ -68165,11 +67970,6 @@
     {
       "id": "SWC-BCM-LIGHT",
       "kind": "SWC",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "SWC-BCM-LIGHT",
-      "kind": "SWC",
       "path": "docs/reality-check/REALITY_CHECK_REPORT.md"
     },
     {
@@ -71930,11 +71730,6 @@
     {
       "id": "StR-BODY",
       "kind": "StR",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "StR-BODY",
-      "kind": "StR",
       "path": "ecus/zone-controller/requirements-trace.md"
     },
     {
@@ -72166,11 +71961,6 @@
       "id": "StR-BODY-ACCESS-003",
       "kind": "StR",
       "path": "diagrams/variant-to-network-overview.md"
-    },
-    {
-      "id": "StR-BODY-ACCESS-003",
-      "kind": "StR",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "id": "StR-BODY-ACCESS-003",
@@ -74320,11 +74110,6 @@
     {
       "id": "UC-BCM-LIGHT-001",
       "kind": "UC",
-      "path": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "id": "UC-BCM-LIGHT-001",
-      "kind": "UC",
       "path": "ecus/README.md"
     },
     {
@@ -76025,6 +75810,11 @@
     {
       "id": "VAR-CEV-001",
       "kind": "VAR",
+      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
+    },
+    {
+      "id": "VAR-CEV-001",
+      "kind": "VAR",
       "path": "ecus/headlamp-driver/README.md"
     },
     {
@@ -76111,6 +75901,11 @@
       "id": "VAR-CVAN-001",
       "kind": "VAR",
       "path": "diagrams/variant-to-network-overview.md"
+    },
+    {
+      "id": "VAR-CVAN-001",
+      "kind": "VAR",
+      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
     },
     {
       "id": "VAR-CVAN-001",
@@ -76205,6 +76000,11 @@
     {
       "id": "VAR-PSUV-001",
       "kind": "VAR",
+      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
+    },
+    {
+      "id": "VAR-PSUV-001",
+      "kind": "VAR",
       "path": "ecus/headlamp-driver/README.md"
     },
     {
@@ -76235,10 +76035,6 @@
       "to": "adr/README.md"
     },
     {
-      "from": "adr/ADR-001-domain-based-repository-taxonomy.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "adr/ADR-002-separate-requirements-scenarios-and-design-artifacts.md",
       "to": "adr/ADR-001-domain-based-repository-taxonomy.md"
     },
@@ -76249,10 +76045,6 @@
     {
       "from": "adr/ADR-002-separate-requirements-scenarios-and-design-artifacts.md",
       "to": "adr/ADR-004-adopt-spec-kit-and-v-model-extension.md"
-    },
-    {
-      "from": "adr/ADR-002-separate-requirements-scenarios-and-design-artifacts.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "adr/ADR-003-body-domain-as-first-deep-dive.md",
@@ -76271,10 +76063,6 @@
       "to": "adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md"
     },
     {
-      "from": "adr/ADR-003-body-domain-as-first-deep-dive.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "adr/ADR-004-adopt-spec-kit-and-v-model-extension.md",
       "to": "adr/ADR-001-domain-based-repository-taxonomy.md"
     },
@@ -76291,10 +76079,6 @@
       "to": "adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md"
     },
     {
-      "from": "adr/ADR-004-adopt-spec-kit-and-v-model-extension.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md",
       "to": "adr/ADR-001-domain-based-repository-taxonomy.md"
     },
@@ -76309,10 +76093,6 @@
     {
       "from": "adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md",
       "to": "adr/ADR-004-adopt-spec-kit-and-v-model-extension.md"
-    },
-    {
-      "from": "adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md",
@@ -76363,10 +76143,6 @@
       "to": "adr/ADR-006-vehicle-variant-network-and-visual-explorer-layers.md"
     },
     {
-      "from": "adr/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/00-front-matter/README.md",
       "to": "book/00-front-matter/README.md"
     },
@@ -76383,10 +76159,6 @@
       "to": "book/00-front-matter/notation-and-conventions.md"
     },
     {
-      "from": "book/00-front-matter/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/00-front-matter/contributing-to-the-book.md",
       "to": "book/00-front-matter/README.md"
     },
@@ -76395,16 +76167,8 @@
       "to": "book/00-front-matter/notation-and-conventions.md"
     },
     {
-      "from": "book/00-front-matter/contributing-to-the-book.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/00-front-matter/glossary.md",
       "to": "book/00-front-matter/notation-and-conventions.md"
-    },
-    {
-      "from": "book/00-front-matter/notation-and-conventions.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/01-vehicle-ee-architecture/README.md",
@@ -76495,10 +76259,6 @@
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
     },
     {
-      "from": "book/01-vehicle-ee-architecture/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/01-vehicle-ee-architecture/power-modes.md",
       "to": "book/01-vehicle-ee-architecture/README.md"
     },
@@ -76576,10 +76336,6 @@
     },
     {
       "from": "book/01b-vehicle-variants/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "book/01b-vehicle-variants/README.md",
       "to": "ecus/README.md"
     },
     {
@@ -76633,10 +76389,6 @@
     {
       "from": "book/01b-vehicle-variants/level-chain.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/01b-vehicle-variants/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/01b-vehicle-variants/level-chain.md",
@@ -76741,10 +76493,6 @@
     {
       "from": "book/01b-vehicle-variants/variant-requirements.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/01b-vehicle-variants/variant-requirements.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/01b-vehicle-variants/variant-requirements.md",
@@ -76913,10 +76661,6 @@
     {
       "from": "book/01b-vehicle-variants/variant-to-use-case-matrix.md",
       "to": "book/03-platform/ota/update-lifecycle.md"
-    },
-    {
-      "from": "book/01b-vehicle-variants/variant-to-use-case-matrix.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/01b-vehicle-variants/variant-to-use-case-matrix.md",
@@ -77339,10 +77083,6 @@
       "to": "book/05-scenarios/README.md"
     },
     {
-      "from": "book/02-domains/adas/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/02-domains/adas/level-chain.md",
       "to": "book/02-domains/adas/README.md"
     },
@@ -77353,10 +77093,6 @@
     {
       "from": "book/02-domains/adas/level-chain.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/02-domains/adas/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/adas/level-chain.md",
@@ -77492,10 +77228,6 @@
     },
     {
       "from": "book/02-domains/body/03-functions/access-and-security.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "book/02-domains/body/03-functions/access-and-security.md",
       "to": "ecus/bcm/README.md"
     },
     {
@@ -77529,10 +77261,6 @@
     {
       "from": "book/02-domains/body/03-functions/climate-control.md",
       "to": "book/02-domains/body/08-failure-modes/fmea-body.md"
-    },
-    {
-      "from": "book/02-domains/body/03-functions/climate-control.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/body/03-functions/door-control.md",
@@ -77604,10 +77332,6 @@
     },
     {
       "from": "book/02-domains/body/03-functions/interior-lighting.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "book/02-domains/body/03-functions/interior-lighting.md",
       "to": "ecus/bcm/README.md"
     },
     {
@@ -77653,10 +77377,6 @@
     {
       "from": "book/02-domains/body/03-functions/window-control.md",
       "to": "book/00-front-matter/notation-and-conventions.md"
-    },
-    {
-      "from": "book/02-domains/body/03-functions/window-control.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/body/04-requirements/README.md",
@@ -77721,10 +77441,6 @@
     {
       "from": "book/02-domains/body/04-requirements/README.md",
       "to": "book/05-scenarios/README.md"
-    },
-    {
-      "from": "book/02-domains/body/04-requirements/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/body/04-requirements/requirements-catalogue.md",
@@ -77977,10 +77693,6 @@
     {
       "from": "book/02-domains/body/05-scenarios/README.md",
       "to": "book/05-scenarios/scenario-conventions.md"
-    },
-    {
-      "from": "book/02-domains/body/05-scenarios/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/body/06-interfaces/README.md",
@@ -78543,10 +78255,6 @@
       "to": "book/08-standards/iso-26262-roadmap.md"
     },
     {
-      "from": "book/02-domains/body/08-failure-modes/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/02-domains/body/08-failure-modes/fmea-body.md",
       "to": "book/02-domains/body/03-functions/access-and-security.md"
     },
@@ -78607,10 +78315,6 @@
       "to": "book/08-standards/iso-26262-roadmap.md"
     },
     {
-      "from": "book/02-domains/body/08-failure-modes/fmea-body.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/02-domains/body/09-level-chains/access-and-security.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
     },
@@ -78644,10 +78348,6 @@
     },
     {
       "from": "book/02-domains/body/09-level-chains/climate-control.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "book/02-domains/body/09-level-chains/climate-control.md",
       "to": "docs/reality-check/SOURCES.md"
     },
     {
@@ -78673,10 +78373,6 @@
     {
       "from": "book/02-domains/body/09-level-chains/exterior-lighting.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/02-domains/body/09-level-chains/exterior-lighting.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/body/09-level-chains/exterior-lighting.md",
@@ -78712,10 +78408,6 @@
     },
     {
       "from": "book/02-domains/body/09-level-chains/interior-lighting.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "book/02-domains/body/09-level-chains/interior-lighting.md",
       "to": "docs/reality-check/SOURCES.md"
     },
     {
@@ -78748,10 +78440,6 @@
     },
     {
       "from": "book/02-domains/body/09-level-chains/mirror-control.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "book/02-domains/body/09-level-chains/mirror-control.md",
       "to": "docs/reality-check/SOURCES.md"
     },
     {
@@ -78769,10 +78457,6 @@
     {
       "from": "book/02-domains/body/09-level-chains/seat-comfort.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/02-domains/body/09-level-chains/seat-comfort.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/body/09-level-chains/seat-comfort.md",
@@ -78797,10 +78481,6 @@
     {
       "from": "book/02-domains/body/09-level-chains/window-control.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/02-domains/body/09-level-chains/window-control.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/body/09-level-chains/window-control.md",
@@ -78833,10 +78513,6 @@
     {
       "from": "book/02-domains/body/09-level-chains/wiper-and-washer.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/02-domains/body/09-level-chains/wiper-and-washer.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/body/09-level-chains/wiper-and-washer.md",
@@ -79032,10 +78708,6 @@
     },
     {
       "from": "book/02-domains/body/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "book/02-domains/body/README.md",
       "to": "ecus/bcm/README.md"
     },
     {
@@ -79068,10 +78740,6 @@
     },
     {
       "from": "book/02-domains/body/deep-dives/chains/door-and-access.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "book/02-domains/body/deep-dives/chains/door-and-access.md",
       "to": "docs/reality-check/REALITY_CHECK_REPORT.md"
     },
     {
@@ -79093,10 +78761,6 @@
     {
       "from": "book/02-domains/body/deep-dives/chains/exterior-lighting.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/02-domains/body/deep-dives/chains/exterior-lighting.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/body/deep-dives/chains/exterior-lighting.md",
@@ -79133,10 +78797,6 @@
     {
       "from": "book/02-domains/body/deep-dives/chains/seat-and-comfort.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/02-domains/body/deep-dives/chains/seat-and-comfort.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/body/deep-dives/chains/seat-and-comfort.md",
@@ -79291,10 +78951,6 @@
       "to": "diagrams/README.md"
     },
     {
-      "from": "book/02-domains/body/diagrams/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/02-domains/body/level-chain.md",
       "to": "book/02-domains/body/01-scope.md"
     },
@@ -79321,10 +78977,6 @@
     {
       "from": "book/02-domains/body/level-chain.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/02-domains/body/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/body/level-chain.md",
@@ -79379,10 +79031,6 @@
       "to": "book/05-scenarios/README.md"
     },
     {
-      "from": "book/02-domains/chassis/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/02-domains/chassis/level-chain.md",
       "to": "book/02-domains/chassis/README.md"
     },
@@ -79401,10 +79049,6 @@
     {
       "from": "book/02-domains/chassis/level-chain.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/02-domains/chassis/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/connectivity/README.md",
@@ -79447,10 +79091,6 @@
       "to": "book/03-platform/ota/README.md"
     },
     {
-      "from": "book/02-domains/connectivity/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/02-domains/connectivity/level-chain.md",
       "to": "book/02-domains/connectivity/README.md"
     },
@@ -79469,10 +79109,6 @@
     {
       "from": "book/02-domains/connectivity/level-chain.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/02-domains/connectivity/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/infotainment/README.md",
@@ -79543,10 +79179,6 @@
       "to": "book/05-scenarios/README.md"
     },
     {
-      "from": "book/02-domains/infotainment/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/02-domains/infotainment/level-chain.md",
       "to": "book/02-domains/infotainment/README.md"
     },
@@ -79557,10 +79189,6 @@
     {
       "from": "book/02-domains/infotainment/level-chain.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/02-domains/infotainment/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/02-domains/infotainment/level-chain.md",
@@ -79643,20 +79271,12 @@
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
     },
     {
-      "from": "book/02-domains/powertrain/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/03-platform/diagnostics/README.md",
       "to": "book/03-platform/diagnostics/dtc-and-dem.md"
     },
     {
       "from": "book/03-platform/diagnostics/README.md",
       "to": "book/03-platform/diagnostics/uds-services.md"
-    },
-    {
-      "from": "book/03-platform/diagnostics/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/03-platform/diagnostics/dtc-and-dem.md",
@@ -79689,10 +79309,6 @@
     {
       "from": "book/03-platform/diagnostics/level-chain.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/03-platform/diagnostics/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/03-platform/diagnostics/level-chain.md",
@@ -79823,10 +79439,6 @@
       "to": "book/03-platform/middleware/service-oriented-communication.md"
     },
     {
-      "from": "book/03-platform/middleware/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/03-platform/middleware/adaptive-autosar.md",
       "to": "book/03-platform/middleware/README.md"
     },
@@ -79849,10 +79461,6 @@
     {
       "from": "book/03-platform/middleware/adaptive-autosar.md",
       "to": "book/03-platform/middleware/service-oriented-communication.md"
-    },
-    {
-      "from": "book/03-platform/middleware/adaptive-autosar.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/03-platform/middleware/classic-autosar.md",
@@ -79879,10 +79487,6 @@
       "to": "book/03-platform/middleware/service-oriented-communication.md"
     },
     {
-      "from": "book/03-platform/middleware/classic-autosar.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/03-platform/middleware/classic-vs-adaptive.md",
       "to": "book/03-platform/middleware/README.md"
     },
@@ -79905,10 +79509,6 @@
     {
       "from": "book/03-platform/middleware/classic-vs-adaptive.md",
       "to": "book/03-platform/middleware/service-oriented-communication.md"
-    },
-    {
-      "from": "book/03-platform/middleware/classic-vs-adaptive.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/03-platform/middleware/coexistence-in-zonal.md",
@@ -79935,10 +79535,6 @@
       "to": "book/03-platform/middleware/service-oriented-communication.md"
     },
     {
-      "from": "book/03-platform/middleware/coexistence-in-zonal.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/03-platform/middleware/execution-and-health-management.md",
       "to": "book/03-platform/middleware/README.md"
     },
@@ -79961,10 +79557,6 @@
     {
       "from": "book/03-platform/middleware/execution-and-health-management.md",
       "to": "book/03-platform/middleware/service-oriented-communication.md"
-    },
-    {
-      "from": "book/03-platform/middleware/execution-and-health-management.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/03-platform/middleware/level-chain.md",
@@ -79975,10 +79567,6 @@
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
     },
     {
-      "from": "book/03-platform/middleware/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/03-platform/middleware/service-oriented-communication.md",
       "to": "book/03-platform/middleware/README.md"
     },
@@ -80001,10 +79589,6 @@
     {
       "from": "book/03-platform/middleware/service-oriented-communication.md",
       "to": "book/03-platform/middleware/execution-and-health-management.md"
-    },
-    {
-      "from": "book/03-platform/middleware/service-oriented-communication.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/03-platform/os-and-hypervisor/README.md",
@@ -80077,10 +79661,6 @@
     {
       "from": "book/03-platform/ota/level-chain.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/03-platform/ota/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/03-platform/ota/level-chain.md",
@@ -80257,10 +79837,6 @@
     {
       "from": "book/03b-networks/level-chain.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/03b-networks/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/03b-networks/level-chain.md",
@@ -80500,10 +80076,6 @@
     },
     {
       "from": "book/04-requirements/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "book/04-requirements/README.md",
       "to": "specs/001-walk-away-locking/v-model/traceability-matrix.md"
     },
     {
@@ -80684,10 +80256,6 @@
     },
     {
       "from": "book/04-requirements/traceability-matrix.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "book/04-requirements/traceability-matrix.md",
       "to": "ecus/bcm/requirements-trace.md"
     },
     {
@@ -80771,10 +80339,6 @@
       "to": "book/05-scenarios/scenario-conventions.md"
     },
     {
-      "from": "book/05-scenarios/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/05-scenarios/chains/EPB_electric-parking-brake.md",
       "to": "book/02-domains/chassis/README.md"
     },
@@ -80807,10 +80371,6 @@
       "to": "book/05-scenarios/README.md"
     },
     {
-      "from": "book/05-scenarios/scenario-conventions.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/06-design/README.md",
       "to": "adr/ADR-004-adopt-spec-kit-and-v-model-extension.md"
     },
@@ -80835,10 +80395,6 @@
       "to": "book/06-design/v-model-and-spec-kit.md"
     },
     {
-      "from": "book/06-design/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/06-design/code-level-safety-patterns.md",
       "to": "book/03-platform/diagnostics/level-chain.md"
     },
@@ -80857,10 +80413,6 @@
     {
       "from": "book/06-design/code-level-safety-patterns.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "book/06-design/code-level-safety-patterns.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/06-design/code-level-safety-patterns.md",
@@ -81115,10 +80667,6 @@
       "to": "book/06-design/v-model-and-spec-kit.md"
     },
     {
-      "from": "book/06-design/requirements-engineering.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/06-design/swc-design-method.md",
       "to": "book/00-front-matter/notation-and-conventions.md"
     },
@@ -81151,20 +80699,12 @@
       "to": "book/06-design/v-model-and-spec-kit.md"
     },
     {
-      "from": "book/06-design/swc-design-method.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/06-design/v-model-and-spec-kit.md",
       "to": "adr/ADR-004-adopt-spec-kit-and-v-model-extension.md"
     },
     {
       "from": "book/06-design/v-model-and-spec-kit.md",
       "to": "book/04-requirements/traceability-matrix.md"
-    },
-    {
-      "from": "book/06-design/v-model-and-spec-kit.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/07-problem-patterns/README.md",
@@ -81189,10 +80729,6 @@
     {
       "from": "book/07-problem-patterns/README.md",
       "to": "book/07-problem-patterns/PP-BODY-006-quiescent-current-drain-lin-sleep.md"
-    },
-    {
-      "from": "book/07-problem-patterns/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/08-standards/README.md",
@@ -81295,10 +80831,6 @@
       "to": "book/08-standards/iso-26262-roadmap.md"
     },
     {
-      "from": "book/08-standards/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "book/08-standards/communication-and-diagnostic-standards.md",
       "to": "book/01-vehicle-ee-architecture/domain-vs-zonal.md"
     },
@@ -81377,10 +80909,6 @@
     {
       "from": "book/08-standards/communication-and-diagnostic-standards.md",
       "to": "book/08-standards/iso-26262-roadmap.md"
-    },
-    {
-      "from": "book/08-standards/communication-and-diagnostic-standards.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "book/08-standards/iso-26262-roadmap.md",
@@ -81471,10 +80999,6 @@
       "to": "book/08-standards/communication-and-diagnostic-standards.md"
     },
     {
-      "from": "book/08-standards/iso-26262-roadmap.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "diagrams/README.md",
       "to": "adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md"
     },
@@ -81523,10 +81047,6 @@
       "to": "diagrams/sysml/use-cases.sysml"
     },
     {
-      "from": "diagrams/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
       "from": "diagrams/sysml/README.md",
       "to": "adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md"
     },
@@ -81557,10 +81077,6 @@
     {
       "from": "diagrams/sysml/README.md",
       "to": "diagrams/sysml/use-cases.sysml"
-    },
-    {
-      "from": "diagrams/sysml/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "diagrams/sysml/README.md",
@@ -81667,8 +81183,56 @@
       "to": "specs/README.md"
     },
     {
-      "from": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
+      "from": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md",
+      "to": "adr/ADR-001-domain-based-repository-taxonomy.md"
+    },
+    {
+      "from": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md",
+      "to": "adr/ADR-004-adopt-spec-kit-and-v-model-extension.md"
+    },
+    {
+      "from": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md",
+      "to": "adr/ADR-006-vehicle-variant-network-and-visual-explorer-layers.md"
+    },
+    {
+      "from": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md",
+      "to": "book/00-front-matter/README.md"
+    },
+    {
+      "from": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md",
+      "to": "book/01b-vehicle-variants/README.md"
+    },
+    {
+      "from": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md",
+      "to": "book/03b-networks/README.md"
+    },
+    {
+      "from": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md",
+      "to": "book/04-requirements/level-chain-traceability.md"
+    },
+    {
+      "from": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md",
+      "to": "book/06-design/level-chain-index.md"
+    },
+    {
+      "from": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md",
+      "to": "book/07-problem-patterns/README.md"
+    },
+    {
+      "from": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md",
+      "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
+    },
+    {
+      "from": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md",
+      "to": "docs/reality-check/REALITY_CHECK_REPORT.md"
+    },
+    {
+      "from": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md",
+      "to": "ecus/README.md"
+    },
+    {
+      "from": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md",
+      "to": "specs/README.md"
     },
     {
       "from": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md",
@@ -81765,10 +81329,6 @@
     {
       "from": "ecus/README.md",
       "to": "diagrams/variant-to-network-overview.md"
-    },
-    {
-      "from": "ecus/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "ecus/README.md",
@@ -81980,10 +81540,6 @@
     },
     {
       "from": "ecus/adas-domain-controller/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "ecus/adas-domain-controller/README.md",
       "to": "ecus/adas-domain-controller/architecture.md"
     },
     {
@@ -82080,10 +81636,6 @@
     },
     {
       "from": "ecus/adas-domain-controller/architecture.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "ecus/adas-domain-controller/architecture.md",
       "to": "ecus/adas-domain-controller/README.md"
     },
     {
@@ -82133,10 +81685,6 @@
     {
       "from": "ecus/adas-domain-controller/level-chain.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "ecus/adas-domain-controller/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "ecus/adas-domain-controller/level-chain.md",
@@ -82244,10 +81792,6 @@
     },
     {
       "from": "ecus/adas-domain-controller/requirements-trace.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "ecus/adas-domain-controller/requirements-trace.md",
       "to": "ecus/adas-domain-controller/README.md"
     },
     {
@@ -82284,10 +81828,6 @@
     },
     {
       "from": "ecus/adas-domain-controller/swcs/SWC-ADAS-DMS.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "ecus/adas-domain-controller/swcs/SWC-ADAS-DMS.md",
       "to": "ecus/adas-domain-controller/README.md"
     },
     {
@@ -82321,10 +81861,6 @@
     {
       "from": "ecus/adas-domain-controller/swcs/SWC-ADAS-PERCEPT.md",
       "to": "book/06-design/v-model-and-spec-kit.md"
-    },
-    {
-      "from": "ecus/adas-domain-controller/swcs/SWC-ADAS-PERCEPT.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "ecus/adas-domain-controller/swcs/SWC-ADAS-PERCEPT.md",
@@ -82365,10 +81901,6 @@
     {
       "from": "ecus/adas-domain-controller/swcs/SWC-ADAS-PLAN.md",
       "to": "book/02-domains/powertrain/README.md"
-    },
-    {
-      "from": "ecus/adas-domain-controller/swcs/SWC-ADAS-PLAN.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "ecus/adas-domain-controller/swcs/SWC-ADAS-PLAN.md",
@@ -82417,10 +81949,6 @@
     {
       "from": "ecus/adas-domain-controller/swcs/SWC-ADAS-VIF.md",
       "to": "book/02-domains/powertrain/README.md"
-    },
-    {
-      "from": "ecus/adas-domain-controller/swcs/SWC-ADAS-VIF.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "ecus/adas-domain-controller/swcs/SWC-ADAS-VIF.md",
@@ -82509,10 +82037,6 @@
     {
       "from": "ecus/adas-domain-controller/working-concept.md",
       "to": "book/06-design/v-model-and-spec-kit.md"
-    },
-    {
-      "from": "ecus/adas-domain-controller/working-concept.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "ecus/adas-domain-controller/working-concept.md",
@@ -82684,10 +82208,6 @@
     },
     {
       "from": "ecus/bcm/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "ecus/bcm/level-chain.md",
       "to": "docs/reality-check/REALITY_CHECK_REPORT.md"
     },
     {
@@ -82757,10 +82277,6 @@
     {
       "from": "ecus/bcm/requirements-trace.md",
       "to": "book/04-requirements/traceability-matrix.md"
-    },
-    {
-      "from": "ecus/bcm/requirements-trace.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "ecus/bcm/requirements-trace.md",
@@ -83192,10 +82708,6 @@
     },
     {
       "from": "ecus/cockpit-domain-controller/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "ecus/cockpit-domain-controller/level-chain.md",
       "to": "docs/reality-check/REALITY_CHECK_REPORT.md"
     },
     {
@@ -83281,10 +82793,6 @@
     {
       "from": "ecus/cockpit-domain-controller/requirements-trace.md",
       "to": "book/03-platform/os-and-hypervisor/hypervisor-and-mixed-criticality.md"
-    },
-    {
-      "from": "ecus/cockpit-domain-controller/requirements-trace.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "ecus/cockpit-domain-controller/requirements-trace.md",
@@ -83745,10 +83253,6 @@
     {
       "from": "ecus/door-module/level-chain.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "ecus/door-module/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "ecus/door-module/level-chain.md",
@@ -84360,10 +83864,6 @@
     },
     {
       "from": "ecus/headlamp-driver/requirements-trace.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "ecus/headlamp-driver/requirements-trace.md",
       "to": "ecus/bcm/architecture.md"
     },
     {
@@ -84532,10 +84032,6 @@
     },
     {
       "from": "ecus/hvac-panel/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "ecus/hvac-panel/README.md",
       "to": "ecus/README.md"
     },
     {
@@ -84637,10 +84133,6 @@
     {
       "from": "ecus/hvac-panel/requirements-trace.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "ecus/hvac-panel/requirements-trace.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "ecus/hvac-panel/requirements-trace.md",
@@ -85225,10 +84717,6 @@
     {
       "from": "ecus/lighting-driver/level-chain.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "ecus/lighting-driver/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "ecus/lighting-driver/level-chain.md",
@@ -85980,10 +85468,6 @@
     },
     {
       "from": "ecus/seat-module/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "ecus/seat-module/README.md",
       "to": "ecus/seat-module/architecture.md"
     },
     {
@@ -86061,10 +85545,6 @@
     {
       "from": "ecus/seat-module/level-chain.md",
       "to": "docs/REQUIREMENT_DECOMPOSITION_STANDARD.md"
-    },
-    {
-      "from": "ecus/seat-module/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "ecus/seat-module/level-chain.md",
@@ -86517,10 +85997,6 @@
     {
       "from": "ecus/vehicle-control-unit/requirements-trace.md",
       "to": "book/05-scenarios/scenario-conventions.md"
-    },
-    {
-      "from": "ecus/vehicle-control-unit/requirements-trace.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "ecus/vehicle-control-unit/requirements-trace.md",
@@ -86912,10 +86388,6 @@
     },
     {
       "from": "ecus/zone-controller/requirements-trace.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "ecus/zone-controller/requirements-trace.md",
       "to": "ecus/README.md"
     },
     {
@@ -87208,10 +86680,6 @@
     },
     {
       "from": "specs/001-walk-away-locking/level-chain.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
-    },
-    {
-      "from": "specs/001-walk-away-locking/level-chain.md",
       "to": "docs/reality-check/REALITY_CHECK_REPORT.md"
     },
     {
@@ -87301,10 +86769,6 @@
     {
       "from": "specs/001-walk-away-locking/spec.md",
       "to": "book/05-scenarios/scenario-conventions.md"
-    },
-    {
-      "from": "specs/001-walk-away-locking/spec.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "specs/001-walk-away-locking/spec.md",
@@ -87457,10 +86921,6 @@
     {
       "from": "specs/002-auto-light-control/spec.md",
       "to": "book/02-domains/body/deep-dives/exterior-lighting.md"
-    },
-    {
-      "from": "specs/002-auto-light-control/spec.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "specs/002-auto-light-control/spec.md",
@@ -87641,10 +87101,6 @@
     {
       "from": "specs/003-anti-pinch-window/v-model/system-design.md",
       "to": "ecus/door-module/swcs/SWC-DDM-WIN.md"
-    },
-    {
-      "from": "specs/README.md",
-      "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
       "from": "specs/README.md",

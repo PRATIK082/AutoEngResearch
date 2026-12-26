@@ -13,6 +13,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -193,11 +194,21 @@ function pickReadme(dirAbs, selected) {
 }
 
 function main() {
+  // Index committed files only: local-only prompt/agent tooling is ignored by git
+  // and must never enter the published catalogue or its link checks.
+  let tracked;
+  try {
+    const raw = execFileSync("git", ["ls-files", "-z"], { cwd: repoRoot, encoding: "utf8" });
+    tracked = new Set(raw.split("\0").filter(Boolean));
+  } catch {
+    tracked = null;
+  }
   const absFiles = [];
   for (const d of scanDirs) walk(path.join(repoRoot, d), absFiles);
-  absFiles.sort((a, b) => cmp(rel(a), rel(b)));
+  const filtered = tracked ? absFiles.filter((p) => tracked.has(rel(p))) : absFiles;
+  filtered.sort((a, b) => cmp(rel(a), rel(b)));
 
-  const docs = absFiles.map((abs) => {
+  const docs = filtered.map((abs) => {
     const p = rel(abs);
     const text = readText(abs);
     return {
