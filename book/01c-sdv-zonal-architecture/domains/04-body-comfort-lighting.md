@@ -151,7 +151,7 @@ All cycle, timeout, debounce and latency figures are *(illustrative)*; LIN bit r
 | Zone-to-HPC backbone | 1000BASE-T1 Automotive Ethernet with TSN VLAN | SOME/IP + SOME/IP-SD for comfort services; CAN FD gateway bridge | MACsec on backbone, TLS 1.3 for backend, UDS 0x29 for calibration | 100 ms status events; SOME/IP-SD TTL 3 s *(assumption)* | All D4 IDs via ZCU |
 | Wake and partial networking | CAN FD wake/partial networking ISO 11898-2, LIN wake pulse 250 us–5 ms *(normative)*, KL30 local switches | Hardware wake qualification and SBC state machine | Wake-source logging and plausibility | Wake qualification 10 ms *(illustrative)*; sleep request 2–5 s *(assumption)* | All D4 IDs |
 | Lighting control link | CAN FD from `HPC-ADAS` ADB to `ZCU-FL/FR`, LIN from ZCU to headlamp drivers | E2E-protected ADB shading request plus LIN bean commands | E2E Profile 2 with sequence counter and timeout; lamp-open diagnostics *(illustrative)* | 20 ms ADB cycle; timeout 100 ms; fail to low beam *(illustrative)* | ECU-BD-HLD-L/R, ECU-BD-LCM |
-| Diagnostics and flashing | DoIP ISO 13400 to ZCU, UDS ISO 14229-1 and -7 to LIN slaves | DCM/DoIp router, UDSonLIN via NAD, UCM staged update | 0x29 SecurityAccess, signed update image, HSM verification | P2Server 50 ms, P2* 5000 ms, S3Server 5000 ms *(standard)* | All D4 IDs |
+| Diagnostics and flashing | DoIP ISO 13400 to ZCU, UDS ISO 14229-1 and -7 to LIN slaves | DCM/DoIp router, UDSonLIN via NAD, UCM staged update | 0x29 Authentication, signed update image, HSM verification | P2Server 50 ms, P2* 5000 ms, S3Server 5000 ms *(standard)* | All D4 IDs |
 
 See [protocol-and-stack-matrix.md](../protocol-and-stack-matrix.md) for E2E profiles, frame layouts and bus-load topology.
 
@@ -257,7 +257,7 @@ stateDiagram-v2
 
 - **Functional safety (ISO 26262:2018):** anti-pinch and anti-trap protection for power windows, sunroof, sunshade and tailgate; ASIL-B *(illustrative)* local force/current limit and reversal executed in ZCU/DCM without waiting for HPC; exterior lighting failure detection (open load, short to battery/ground) with telltale request; wiper stall cut-off to prevent motor fire; driver-override priority for column/wheel switches.
 - **Regulatory context:** UN R21 (glazing and window safety / anti-pinch), FMVSS No. 118 (power-window auto-reverser), UN R48 (lighting installation), UN R7 / R112 (headlamp and ADB provisions), UNECE R155/R156 (cybersecurity and software updates) — applicability is *(assumption)* by market and variant.
-- **Access security (ISO/SAE 21434:2021):** UWB ranging with distance-bound checks to defeat relay attacks, rolling-code key authentication in `ECU-BD-PEPS` backed by HSM, SecOC freshness/MAC on CAN FD lock commands, diagnostic SecurityAccess `0x29` before writing immobiliser or calibration data, and secure boot of ZCU firmware with signed A/B update staging via `ECU-SY-UCM`.
+- **Access security (ISO/SAE 21434:2021):** UWB ranging with distance-bound checks to defeat relay attacks, rolling-code key authentication in `ECU-BD-PEPS` backed by HSM, SecOC freshness/MAC on CAN FD lock commands, diagnostic Authentication `0x29` before writing immobiliser or calibration data, and secure boot of ZCU firmware with signed A/B update staging via `ECU-SY-UCM`.
 
 ## 10. Diagnostics: UDS services and DTC strategy
 

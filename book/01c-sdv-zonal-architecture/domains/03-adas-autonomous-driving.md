@@ -165,7 +165,7 @@ All cycle, timeout, debounce and latency figures are *(illustrative)*; E2E profi
 | V2X message ingress | 100BASE-T1 to ZCU-FL, 1000BASE-T1 to HPC-ADAS | SOME/IP + SOME/IP-SD, ITS message container | Certificate signature verification in V2X HSM, freshness, SecOC on internal bus | Event-driven; validity TTL 500 ms *(assumption)*; replay window 5 s *(assumption)* | ECU-AD-V2X, ECU-AD-ADS |
 | HPC internal world model | Shared memory plus DDS RTPS over virtual TSN switch | DDS DataWriter/DataReader with QoS deadline and liveliness | DDS QoS deadline, CRC-32, partition-level FFI | 20 ms cycle for fusion/plan; deadline miss >50 ms triggers degraded mode *(illustrative)* | ECU-AD-SF, ECU-AD-PLN, ECU-AD-DC |
 | Vehicle motion requests | Redundant CAN FD to safety island, plus 1000BASE-T1 SOME/IP | CAN FD Com with E2E Profile 5 or 11, SOME/IP service mirror | AUTOSAR E2E Profile 5 with CRC-16 and counter; SecOC; safety-island plausibility | 10 ms TX; 30 ms timeout; 3-cycle debounce *(illustrative)* | ECU-AD-LKA, ECU-AD-ACC, ECU-AD-CA, ECU-AD-CTRL |
-| Diagnostics and update | DoIP ISO 13400 over 1000BASE-T1, UDS ISO 14229 | UDSonIP via DCM/DoIP, routed to CAN FD/LIN slaves | UDS 0x29 SecurityAccess, TLS 1.3 for backend, signed UCM packages | P2Server 50 ms, P2* 5000 ms *(standard)*; S3Server 5000 ms *(standard)* | All D3 IDs |
+| Diagnostics and update | DoIP ISO 13400 over 1000BASE-T1, UDS ISO 14229 | UDSonIP via DCM/DoIP, routed to CAN FD/LIN slaves | UDS 0x29 Authentication, TLS 1.3 for backend, signed UCM packages | P2Server 50 ms, P2* 5000 ms *(standard)*; S3Server 5000 ms *(standard)* | All D3 IDs |
 
 See [protocol-and-stack-matrix.md](../protocol-and-stack-matrix.md) for normative details, frame layouts and E2E calculations.
 

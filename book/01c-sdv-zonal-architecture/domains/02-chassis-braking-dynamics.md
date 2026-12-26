@@ -156,7 +156,7 @@ Quantities and ratings are *(illustrative)* for one vehicle derivative; safety-r
 | PSI5 sensor bus | PSI5 (peripheral sensor interface) 125 kbit/s / 189 kbit/s *(illustrative)* | Crash acceleration satellites, occupant/pressure sensors | 1–2 ms frame *(illustrative)* | CRC, sensor ID, plausibility against internal accelerometer |
 | LIN / RF local buses | LIN 2.2A (ISO 17987), 433 MHz RF *(illustrative)* | CDC valve commands, height sensor values, TPMS pressure/temp/wheel ID | 20–100 ms *(illustrative)* | LIN checksum/counter, RF rolling ID and authentication |
 | Service layer | SOME/IP + SOME/IP-SD (status/health), DDS (ADS planning-side traffic) | `CH.VehicleDynamicsState`, `CH.BrakeCapability`, `CA.CollisionRisk` | 10–50 ms *(illustrative)* | VLAN isolation, MACsec on backbone, safety payloads duplicated over CH-CAN |
-| Diagnostics | UDS ISO 14229-1 over DoIP / CAN FD; OBD where applicable | `0x10`, `0x19`, `0x22`, `0x27`, `0x29`, `0x31` (valve/actuator tests) | Workshop timing *(illustrative)* | SecurityAccess, SecureAccess, audit events, HV/LV interlock for pyro tests |
+| Diagnostics | UDS ISO 14229-1 over DoIP / CAN FD; OBD where applicable | `0x10`, `0x19`, `0x22`, `0x27`, `0x29`, `0x31` (valve/actuator tests) | Workshop timing *(illustrative)* | SecurityAccess `0x27`, Authentication `0x29`, audit events, HV/LV interlock for pyro tests |
 
 ---
 
