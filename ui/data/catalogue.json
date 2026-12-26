@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-26T19:50:01.973Z",
+  "generatedAt": "2026-12-26T20:03:26.329Z",
   "counts": {
-    "files": 591,
+    "files": 594,
     "variants": 15,
     "networks": 26,
     "domains": 6,
     "ecus": 12,
     "swcs": 43,
     "specs": 3,
-    "vmodel": 248,
+    "vmodel": 251,
     "diagrams": 4038,
-    "ids": 51260,
-    "links": 5502,
+    "ids": 51748,
+    "links": 5545,
     "chains": 36,
     "mermaidBlocks": 4038
   },
@@ -738,6 +738,27 @@
     {
       "path": "book/01d-domain-ecu-vmodel/audits/wave1-protocol-verification.md",
       "title": "Wave 1 Protocol, Hub and Cross-Domain Verification",
+      "type": "audits",
+      "owner": "audits",
+      "group": "audits"
+    },
+    {
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md",
+      "title": "Wave 2 Independent Peer Verification - D1 Powertrain & D2 Chassis/Braking Wave A Dossiers",
+      "type": "audits",
+      "owner": "audits",
+      "group": "audits"
+    },
+    {
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md",
+      "title": "Wave 2 Independent Peer Cross-Verification - D3 (ADAS/ADS) and D4 (Body/Comfort/Lighting)",
+      "type": "audits",
+      "owner": "audits",
+      "group": "audits"
+    },
+    {
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md",
+      "title": "Wave 2 Independent Peer Cross-Verification - D5 / D6 / D7 / D8 Wave A Dossiers",
       "type": "audits",
       "owner": "audits",
       "group": "audits"
@@ -26879,6 +26900,11 @@
     {
       "id": "ADR-005",
       "kind": "ADR",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
+    },
+    {
+      "id": "ADR-005",
+      "kind": "ADR",
       "path": "book/01d-domain-ecu-vmodel/domains/01-powertrain-propulsion.md"
     },
     {
@@ -48479,6 +48505,11 @@
     {
       "id": "ECU-AD-CA",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
+    },
+    {
+      "id": "ECU-AD-CA",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/domains/03-adas-autonomous-driving.md"
     },
     {
@@ -49030,6 +49061,11 @@
       "id": "ECU-AD-CTRL",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/vehicle-level-failure-point-audit.md"
+    },
+    {
+      "id": "ECU-AD-CTRL",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
     },
     {
       "id": "ECU-AD-CTRL",
@@ -50084,6 +50120,11 @@
     {
       "id": "ECU-AD-LKA",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
+    },
+    {
+      "id": "ECU-AD-LKA",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/domains/03-adas-autonomous-driving.md"
     },
     {
@@ -50980,6 +51021,11 @@
       "id": "ECU-AD-SF",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/vehicle-level-failure-point-audit.md"
+    },
+    {
+      "id": "ECU-AD-SF",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
     },
     {
       "id": "ECU-AD-SF",
@@ -53154,6 +53200,11 @@
     {
       "id": "ECU-BD-HLD-R",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
+    },
+    {
+      "id": "ECU-BD-HLD-R",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/domains/04-body-comfort-lighting.md"
     },
     {
@@ -53305,6 +53356,11 @@
       "id": "ECU-BD-HVAC",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/missing-ecu-discovery.md"
+    },
+    {
+      "id": "ECU-BD-HVAC",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
     },
     {
       "id": "ECU-BD-HVAC",
@@ -53484,6 +53540,11 @@
     {
       "id": "ECU-BD-KICK",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
+    },
+    {
+      "id": "ECU-BD-KICK",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/domains/04-body-comfort-lighting.md"
     },
     {
@@ -53570,6 +53631,11 @@
       "id": "ECU-BD-LCM",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/vehicle-level-failure-point-audit.md"
+    },
+    {
+      "id": "ECU-BD-LCM",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
     },
     {
       "id": "ECU-BD-LCM",
@@ -54040,6 +54106,11 @@
       "id": "ECU-BD-RLS",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/wave1-a-verification.md"
+    },
+    {
+      "id": "ECU-BD-RLS",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
     },
     {
       "id": "ECU-BD-RLS",
@@ -54690,6 +54761,11 @@
       "id": "ECU-BD-WIPER",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/legacy-vs-vmodel-coverage-audit.md"
+    },
+    {
+      "id": "ECU-BD-WIPER",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
     },
     {
       "id": "ECU-BD-WIPER",
@@ -55989,6 +56065,16 @@
     {
       "id": "ECU-CH",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "ECU-CH",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
+    },
+    {
+      "id": "ECU-CH",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/domains/02-chassis-braking-dynamics.md"
     },
     {
@@ -56050,6 +56136,11 @@
       "id": "ECU-CH-ABS",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/missing-ecu-discovery.md"
+    },
+    {
+      "id": "ECU-CH-ABS",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
     },
     {
       "id": "ECU-CH-ABS",
@@ -56415,6 +56506,11 @@
       "id": "ECU-CH-BBW",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/wave1-protocol-verification.md"
+    },
+    {
+      "id": "ECU-CH-BBW",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
     },
     {
       "id": "ECU-CH-BBW",
@@ -56799,6 +56895,11 @@
     {
       "id": "ECU-CH-BBW-RED",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "ECU-CH-BBW-RED",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/domains/02-chassis-braking-dynamics.md"
     },
     {
@@ -57030,6 +57131,11 @@
       "id": "ECU-CH-CA",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/vehicle-level-failure-point-audit.md"
+    },
+    {
+      "id": "ECU-CH-CA",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
     },
     {
       "id": "ECU-CH-CA",
@@ -57829,6 +57935,16 @@
     {
       "id": "ECU-CH-EPS",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "ECU-CH-EPS",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
+    },
+    {
+      "id": "ECU-CH-EPS",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/domains/02-chassis-braking-dynamics.md"
     },
     {
@@ -58589,6 +58705,11 @@
     {
       "id": "ECU-CH-HYDF",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "ECU-CH-HYDF",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/ecus/ecu-ch-hydf.md"
     },
     {
@@ -58864,6 +58985,11 @@
     {
       "id": "ECU-CH-SBW",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "ECU-CH-SBW",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/ecus/COVERAGE_MANIFEST.md"
     },
     {
@@ -59065,6 +59191,11 @@
       "id": "ECU-CH-SRS",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/vehicle-level-failure-point-audit.md"
+    },
+    {
+      "id": "ECU-CH-SRS",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
     },
     {
       "id": "ECU-CH-SRS",
@@ -64279,6 +64410,11 @@
     {
       "id": "ECU-IF-ECL",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
+    },
+    {
+      "id": "ECU-IF-ECL",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
     },
     {
@@ -65839,11 +65975,6 @@
     {
       "id": "ECU-INF-CDC",
       "kind": "ECU",
-      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
-    },
-    {
-      "id": "ECU-INF-CDC",
-      "kind": "ECU",
       "path": "docs/reality-check/REALITY_CHECK_REPORT.md"
     },
     {
@@ -66000,11 +66131,6 @@
       "id": "ECU-IVI-CDC",
       "kind": "ECU",
       "path": "diagrams/variant-to-network-overview.md"
-    },
-    {
-      "id": "ECU-IVI-CDC",
-      "kind": "ECU",
-      "path": "docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md"
     },
     {
       "id": "ECU-IVI-CDC",
@@ -68674,6 +68800,16 @@
     {
       "id": "ECU-PT",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "ECU-PT",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
+    },
+    {
+      "id": "ECU-PT",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/domains/01-powertrain-propulsion.md"
     },
     {
@@ -68945,6 +69081,11 @@
       "id": "ECU-PT-BMS",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/wave1-protocol-verification.md"
+    },
+    {
+      "id": "ECU-PT-BMS",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
     },
     {
       "id": "ECU-PT-BMS",
@@ -69300,6 +69441,11 @@
       "id": "ECU-PT-CMU",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/vehicle-level-failure-point-audit.md"
+    },
+    {
+      "id": "ECU-PT-CMU",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
     },
     {
       "id": "ECU-PT-CMU",
@@ -69754,6 +69900,11 @@
     {
       "id": "ECU-PT-FCU",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "ECU-PT-FCU",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/ecus/COVERAGE_MANIFEST.md"
     },
     {
@@ -70100,6 +70251,11 @@
       "id": "ECU-PT-HV-JB",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/vehicle-level-failure-point-audit.md"
+    },
+    {
+      "id": "ECU-PT-HV-JB",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
     },
     {
       "id": "ECU-PT-HV-JB",
@@ -71045,6 +71201,11 @@
       "id": "ECU-PT-TCM",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/missing-ecu-discovery.md"
+    },
+    {
+      "id": "ECU-PT-TCM",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
     },
     {
       "id": "ECU-PT-TCM",
@@ -74299,6 +74460,11 @@
     {
       "id": "ECU-SY-HSM",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "ECU-SY-HSM",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
     },
     {
@@ -74880,6 +75046,16 @@
       "id": "ECU-SY-OTA",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/wave1-protocol-verification.md"
+    },
+    {
+      "id": "ECU-SY-OTA",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "ECU-SY-OTA",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
     },
     {
       "id": "ECU-SY-OTA",
@@ -75514,6 +75690,11 @@
     {
       "id": "ECU-SY-PKI",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
+    },
+    {
+      "id": "ECU-SY-PKI",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
     },
     {
@@ -75860,6 +76041,16 @@
       "id": "ECU-SY-SAFE",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/wave1-c-verification.md"
+    },
+    {
+      "id": "ECU-SY-SAFE",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "ECU-SY-SAFE",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
     },
     {
       "id": "ECU-SY-SAFE",
@@ -76559,6 +76750,16 @@
     {
       "id": "ECU-SY-SEC",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "ECU-SY-SEC",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
+    },
+    {
+      "id": "ECU-SY-SEC",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/domains/02-chassis-braking-dynamics.md"
     },
     {
@@ -77109,6 +77310,11 @@
     {
       "id": "ECU-SY-SOC",
       "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
+    },
+    {
+      "id": "ECU-SY-SOC",
+      "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
     },
     {
@@ -77500,6 +77706,16 @@
       "id": "ECU-SY-UCM",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/wave1-c-verification.md"
+    },
+    {
+      "id": "ECU-SY-UCM",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "ECU-SY-UCM",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
     },
     {
       "id": "ECU-SY-UCM",
@@ -78345,6 +78561,11 @@
       "id": "ECU-ZC-REF",
       "kind": "ECU",
       "path": "book/01d-domain-ecu-vmodel/audits/wave1-protocol-verification.md"
+    },
+    {
+      "id": "ECU-ZC-REF",
+      "kind": "ECU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
     },
     {
       "id": "ECU-ZC-REF",
@@ -81044,6 +81265,11 @@
     {
       "id": "G-D6-04",
       "kind": "G",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
+    },
+    {
+      "id": "G-D6-04",
+      "kind": "G",
       "path": "book/01d-domain-ecu-vmodel/ecus/COVERAGE_MANIFEST.md"
     },
     {
@@ -81324,7 +81550,17 @@
     {
       "id": "G1-001",
       "kind": "G1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G1-001",
+      "kind": "G1",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G1-014",
+      "kind": "G1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G1-014",
@@ -81334,7 +81570,17 @@
     {
       "id": "G1-031",
       "kind": "G1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G1-031",
+      "kind": "G1",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G1-036",
+      "kind": "G1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G1-036",
@@ -81344,7 +81590,22 @@
     {
       "id": "G1-037",
       "kind": "G1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G1-037",
+      "kind": "G1",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G1-037",
+      "kind": "G1",
+      "path": "book/01d-domain-ecu-vmodel/ecus/hpc-central.md"
+    },
+    {
+      "id": "G1-038",
+      "kind": "G1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G1-038",
@@ -81352,14 +81613,44 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G1-038",
+      "kind": "G1",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-nw-cgw.md"
+    },
+    {
       "id": "G1-040",
+      "kind": "G1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G1-040",
+      "kind": "G1",
+      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G1-040",
+      "kind": "G1",
+      "path": "book/01d-domain-ecu-vmodel/domains/01-powertrain-propulsion.md"
+    },
+    {
+      "id": "G1-042",
+      "kind": "G1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G1-042",
       "kind": "G1",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
       "id": "G1-042",
       "kind": "G1",
-      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-nw-cgw.md"
+    },
+    {
+      "id": "G1-043",
+      "kind": "G1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G1-043",
@@ -81369,7 +81660,22 @@
     {
       "id": "G1-044",
       "kind": "G1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G1-044",
+      "kind": "G1",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G1-044",
+      "kind": "G1",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "G1-044",
+      "kind": "G1",
+      "path": "book/01d-domain-ecu-vmodel/ecus/hpc-central.md"
     },
     {
       "id": "G1-G12",
@@ -81549,7 +81855,22 @@
     {
       "id": "G2-001",
       "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G2-001",
+      "kind": "G2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G2-001",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/03-adas-autonomous-driving.md"
+    },
+    {
+      "id": "G2-002",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G2-002",
@@ -81557,9 +81878,39 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G2-002",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/03-adas-autonomous-driving.md"
+    },
+    {
+      "id": "G2-002",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "G2-003",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G2-003",
       "kind": "G2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G2-003",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/04-body-comfort-lighting.md"
+    },
+    {
+      "id": "G2-003",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-bd-bcm.md"
+    },
+    {
+      "id": "G2-004",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G2-004",
@@ -81567,9 +81918,29 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G2-004",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/01-powertrain-propulsion.md"
+    },
+    {
+      "id": "G2-005",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G2-005",
       "kind": "G2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G2-005",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/01-powertrain-propulsion.md"
+    },
+    {
+      "id": "G2-006",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G2-006",
@@ -81577,9 +81948,34 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G2-006",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/02-chassis-braking-dynamics.md"
+    },
+    {
+      "id": "G2-007",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G2-007",
       "kind": "G2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G2-007",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/02-chassis-braking-dynamics.md"
+    },
+    {
+      "id": "G2-007",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-ch-bbw.md"
+    },
+    {
+      "id": "G2-008",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G2-008",
@@ -81587,9 +81983,29 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G2-008",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/02-chassis-braking-dynamics.md"
+    },
+    {
+      "id": "G2-010",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G2-010",
       "kind": "G2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G2-010",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/01-powertrain-propulsion.md"
+    },
+    {
+      "id": "G2-011",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G2-011",
@@ -81597,9 +82013,39 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G2-011",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/06-energy-charging-thermal.md"
+    },
+    {
+      "id": "G2-011",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-pt-bms.md"
+    },
+    {
+      "id": "G2-012",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G2-012",
       "kind": "G2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G2-012",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/06-energy-charging-thermal.md"
+    },
+    {
+      "id": "G2-012",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/specs/101-hv-battery-thermal-safety/specification.md"
+    },
+    {
+      "id": "G2-013",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G2-013",
@@ -81607,9 +82053,39 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G2-013",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/06-energy-charging-thermal.md"
+    },
+    {
+      "id": "G2-013",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-en-ctherm.md"
+    },
+    {
+      "id": "G2-014",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G2-014",
       "kind": "G2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G2-014",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/02-chassis-braking-dynamics.md"
+    },
+    {
+      "id": "G2-014",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-ch-bbw.md"
+    },
+    {
+      "id": "G2-015",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G2-015",
@@ -81617,9 +82093,29 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G2-015",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
+    },
+    {
+      "id": "G2-016",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G2-016",
       "kind": "G2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G2-016",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
+    },
+    {
+      "id": "G2-017",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G2-017",
@@ -81627,9 +82123,34 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G2-017",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
+    },
+    {
+      "id": "G2-023",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G2-023",
       "kind": "G2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G2-023",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
+      "id": "G2-023",
+      "kind": "G2",
+      "path": "book/07-problem-patterns/PP-BODY-002-exterior-led-open-load-false-dtc.md"
+    },
+    {
+      "id": "G2-024",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G2-024",
@@ -81637,9 +82158,39 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G2-024",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
+      "id": "G2-024",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "G2-026",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G2-026",
       "kind": "G2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G2-026",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/04-body-comfort-lighting.md"
+    },
+    {
+      "id": "G2-026",
+      "kind": "G2",
+      "path": "book/07-problem-patterns/PP-BODY-005-wiper-lin-stall-unexpected-stop.md"
+    },
+    {
+      "id": "G2-028",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G2-028",
@@ -81649,7 +82200,17 @@
     {
       "id": "G2-030",
       "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G2-030",
+      "kind": "G2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G2-032",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G2-032",
@@ -81657,14 +82218,54 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G2-032",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
       "id": "G2-033",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G2-033",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G2-033",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/03-adas-autonomous-driving.md"
+    },
+    {
+      "id": "G2-033",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-ad-dc.md"
+    },
+    {
+      "id": "G2-033",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "G2-035",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G2-035",
       "kind": "G2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
       "id": "G2-035",
       "kind": "G2",
-      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+      "path": "book/01d-domain-ecu-vmodel/domains/02-chassis-braking-dynamics.md"
+    },
+    {
+      "id": "G2-036",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G2-036",
@@ -81674,7 +82275,17 @@
     {
       "id": "G2-038",
       "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G2-038",
+      "kind": "G2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G2-039",
+      "kind": "G2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G2-039",
@@ -81682,14 +82293,44 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G2-039",
+      "kind": "G2",
+      "path": "book/01d-domain-ecu-vmodel/domains/04-body-comfort-lighting.md"
+    },
+    {
       "id": "G3-001",
+      "kind": "G3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G3-001",
+      "kind": "G3",
+      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G3-001",
+      "kind": "G3",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "G3-002",
+      "kind": "G3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G3-002",
       "kind": "G3",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
       "id": "G3-002",
       "kind": "G3",
-      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "G3-003",
+      "kind": "G3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G3-003",
@@ -81699,7 +82340,17 @@
     {
       "id": "G3-016",
       "kind": "G3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G3-016",
+      "kind": "G3",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G3-017",
+      "kind": "G3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G3-017",
@@ -81707,14 +82358,54 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G3-017",
+      "kind": "G3",
+      "path": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
+      "id": "G3-017",
+      "kind": "G3",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-ota.md"
+    },
+    {
       "id": "G3-018",
+      "kind": "G3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G3-018",
+      "kind": "G3",
+      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G3-018",
+      "kind": "G3",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-ota.md"
+    },
+    {
+      "id": "G3-018",
+      "kind": "G3",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "G3-019",
+      "kind": "G3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G3-019",
       "kind": "G3",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
       "id": "G3-019",
       "kind": "G3",
-      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "G3-020",
+      "kind": "G3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G3-020",
@@ -81724,7 +82415,17 @@
     {
       "id": "G3-028",
       "kind": "G3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G3-028",
+      "kind": "G3",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G4-001",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G4-001",
@@ -81732,9 +82433,39 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G4-001",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/domains/06-energy-charging-thermal.md"
+    },
+    {
+      "id": "G4-001",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-pt-bms.md"
+    },
+    {
+      "id": "G4-002",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G4-002",
       "kind": "G4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G4-002",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/domains/06-energy-charging-thermal.md"
+    },
+    {
+      "id": "G4-002",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-pt-bms.md"
+    },
+    {
+      "id": "G4-003",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G4-003",
@@ -81742,9 +82473,39 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G4-003",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-pt-bms.md"
+    },
+    {
+      "id": "G4-004",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G4-004",
       "kind": "G4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G4-004",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/domains/06-energy-charging-thermal.md"
+    },
+    {
+      "id": "G4-004",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-pt-bms.md"
+    },
+    {
+      "id": "G4-004",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/specs/101-hv-battery-thermal-safety/specification.md"
+    },
+    {
+      "id": "G4-005",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G4-005",
@@ -81752,9 +82513,44 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G4-005",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/domains/06-energy-charging-thermal.md"
+    },
+    {
+      "id": "G4-005",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-en-ctherm.md"
+    },
+    {
+      "id": "G4-005",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/specs/101-hv-battery-thermal-safety/specification.md"
+    },
+    {
+      "id": "G4-006",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G4-006",
       "kind": "G4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G4-006",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/domains/06-energy-charging-thermal.md"
+    },
+    {
+      "id": "G4-006",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-en-ctherm.md"
+    },
+    {
+      "id": "G4-007",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G4-007",
@@ -81764,7 +82560,27 @@
     {
       "id": "G4-010",
       "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G4-010",
+      "kind": "G4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G4-010",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/domains/02-chassis-braking-dynamics.md"
+    },
+    {
+      "id": "G4-010",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-ch-bbw.md"
+    },
+    {
+      "id": "G4-011",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G4-011",
@@ -81774,12 +82590,37 @@
     {
       "id": "G4-012",
       "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G4-012",
+      "kind": "G4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G4-012",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/domains/06-energy-charging-thermal.md"
+    },
+    {
+      "id": "G4-013",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G4-013",
       "kind": "G4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G4-013",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/domains/06-energy-charging-thermal.md"
+    },
+    {
+      "id": "G4-014",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G4-014",
@@ -81789,7 +82630,17 @@
     {
       "id": "G4-017",
       "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G4-017",
+      "kind": "G4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G4-018",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G4-018",
@@ -81797,9 +82648,44 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G4-018",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/domains/06-energy-charging-thermal.md"
+    },
+    {
+      "id": "G4-018",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/specs/101-hv-battery-thermal-safety/specification.md"
+    },
+    {
+      "id": "G4-019",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G4-019",
       "kind": "G4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G4-019",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/domains/06-energy-charging-thermal.md"
+    },
+    {
+      "id": "G4-019",
+      "kind": "G4",
+      "path": "book/07-problem-patterns/PP-BODY-004-seat-memory-loss-undervoltage.md"
+    },
+    {
+      "id": "G4-019",
+      "kind": "G4",
+      "path": "book/07-problem-patterns/PP-BODY-006-quiescent-current-drain-lin-sleep.md"
+    },
+    {
+      "id": "G4-020",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G4-020",
@@ -81809,7 +82695,22 @@
     {
       "id": "G4-021",
       "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G4-021",
+      "kind": "G4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G4-021",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-pt-bms.md"
+    },
+    {
+      "id": "G4-022",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G4-022",
@@ -81817,14 +82718,49 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G4-022",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-en-ctherm.md"
+    },
+    {
       "id": "G4-024",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G4-024",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G4-024",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/domains/06-energy-charging-thermal.md"
+    },
+    {
+      "id": "G4-024",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/specs/101-hv-battery-thermal-safety/specification.md"
+    },
+    {
+      "id": "G4-025",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G4-025",
       "kind": "G4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
       "id": "G4-025",
       "kind": "G4",
-      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+      "path": "book/01d-domain-ecu-vmodel/specs/101-hv-battery-thermal-safety/specification.md"
+    },
+    {
+      "id": "G4-026",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G4-026",
@@ -81834,7 +82770,22 @@
     {
       "id": "G4-027",
       "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G4-027",
+      "kind": "G4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G4-027",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-en-ctherm.md"
+    },
+    {
+      "id": "G4-028",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G4-028",
@@ -81844,7 +82795,27 @@
     {
       "id": "G4-029",
       "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G4-029",
+      "kind": "G4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G4-029",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-pt-bms.md"
+    },
+    {
+      "id": "G4-029",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/specs/101-hv-battery-thermal-safety/specification.md"
+    },
+    {
+      "id": "G4-030",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G4-030",
@@ -81852,9 +82823,34 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G4-030",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/domains/06-energy-charging-thermal.md"
+    },
+    {
+      "id": "G4-030",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/specs/101-hv-battery-thermal-safety/specification.md"
+    },
+    {
+      "id": "G4-031",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G4-031",
       "kind": "G4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G4-031",
+      "kind": "G4",
+      "path": "book/01d-domain-ecu-vmodel/specs/101-hv-battery-thermal-safety/specification.md"
+    },
+    {
+      "id": "G4-032",
+      "kind": "G4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G4-032",
@@ -81864,7 +82860,32 @@
     {
       "id": "G5-001",
       "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G5-001",
+      "kind": "G5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G5-001",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "G5-001",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-nw-cgw.md"
+    },
+    {
+      "id": "G5-001",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "G5-002",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G5-002",
@@ -81872,9 +82893,34 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G5-002",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "G5-002",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-nw-cgw.md"
+    },
+    {
+      "id": "G5-003",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G5-003",
       "kind": "G5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G5-003",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "G5-005",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G5-005",
@@ -81882,9 +82928,69 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G5-005",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/04-body-comfort-lighting.md"
+    },
+    {
+      "id": "G5-005",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-bd-bcm.md"
+    },
+    {
+      "id": "G5-005",
+      "kind": "G5",
+      "path": "book/07-problem-patterns/PP-BODY-001-door-module-repeated-wake.md"
+    },
+    {
+      "id": "G5-005",
+      "kind": "G5",
+      "path": "book/07-problem-patterns/PP-BODY-002-exterior-led-open-load-false-dtc.md"
+    },
+    {
+      "id": "G5-005",
+      "kind": "G5",
+      "path": "book/07-problem-patterns/PP-BODY-003-window-anti-pinch-false-reversal.md"
+    },
+    {
+      "id": "G5-005",
+      "kind": "G5",
+      "path": "book/07-problem-patterns/PP-BODY-005-wiper-lin-stall-unexpected-stop.md"
+    },
+    {
+      "id": "G5-005",
+      "kind": "G5",
+      "path": "book/07-problem-patterns/PP-BODY-006-quiescent-current-drain-lin-sleep.md"
+    },
+    {
+      "id": "G5-006",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G5-006",
       "kind": "G5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G5-006",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/04-body-comfort-lighting.md"
+    },
+    {
+      "id": "G5-006",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-bd-bcm.md"
+    },
+    {
+      "id": "G5-006",
+      "kind": "G5",
+      "path": "book/07-problem-patterns/PP-BODY-003-window-anti-pinch-false-reversal.md"
+    },
+    {
+      "id": "G5-007",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G5-007",
@@ -81892,9 +82998,34 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G5-007",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/04-body-comfort-lighting.md"
+    },
+    {
+      "id": "G5-008",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G5-008",
       "kind": "G5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G5-008",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/04-body-comfort-lighting.md"
+    },
+    {
+      "id": "G5-008",
+      "kind": "G5",
+      "path": "book/07-problem-patterns/PP-BODY-001-door-module-repeated-wake.md"
+    },
+    {
+      "id": "G5-009",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G5-009",
@@ -81902,9 +83033,29 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G5-009",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/01-powertrain-propulsion.md"
+    },
+    {
+      "id": "G5-010",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G5-010",
       "kind": "G5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G5-010",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/01-powertrain-propulsion.md"
+    },
+    {
+      "id": "G5-011",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G5-011",
@@ -81912,6 +83063,11 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G5-011",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/01-powertrain-propulsion.md"
+    },
+    {
       "id": "G5-013",
       "kind": "G5",
       "path": "book/00-front-matter/research-evidence-bridge.md"
@@ -81920,6 +83076,21 @@
       "id": "G5-013",
       "kind": "G5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G5-013",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/03-adas-autonomous-driving.md"
+    },
+    {
+      "id": "G5-013",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-ad-dc.md"
+    },
+    {
+      "id": "G5-013",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
     },
     {
       "id": "G5-013",
@@ -81939,6 +83110,21 @@
     {
       "id": "G5-014",
       "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/03-adas-autonomous-driving.md"
+    },
+    {
+      "id": "G5-014",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-ad-dc.md"
+    },
+    {
+      "id": "G5-014",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "G5-014",
+      "kind": "G5",
       "path": "book/02-domains/adas/README.md"
     },
     {
@@ -81950,6 +83136,11 @@
       "id": "G5-015",
       "kind": "G5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G5-015",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/03-adas-autonomous-driving.md"
     },
     {
       "id": "G5-015",
@@ -81974,7 +83165,27 @@
     {
       "id": "G5-017",
       "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G5-017",
+      "kind": "G5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G5-017",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
+    },
+    {
+      "id": "G5-017",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-if-icu.md"
+    },
+    {
+      "id": "G5-018",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G5-018",
@@ -81982,9 +83193,34 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G5-018",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
+    },
+    {
+      "id": "G5-018",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-if-icu.md"
+    },
+    {
+      "id": "G5-019",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G5-019",
       "kind": "G5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G5-019",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
+    },
+    {
+      "id": "G5-020",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G5-020",
@@ -81992,9 +83228,34 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G5-020",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
+    },
+    {
+      "id": "G5-021",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G5-021",
       "kind": "G5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G5-021",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
+    },
+    {
+      "id": "G5-021",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-if-icu.md"
+    },
+    {
+      "id": "G5-022",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G5-022",
@@ -82002,9 +83263,34 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G5-022",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
+    },
+    {
+      "id": "G5-022",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-if-icu.md"
+    },
+    {
+      "id": "G5-023",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G5-023",
       "kind": "G5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G5-023",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
+    },
+    {
+      "id": "G5-025",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G5-025",
@@ -82012,9 +83298,29 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G5-025",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "G5-026",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G5-026",
       "kind": "G5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G5-026",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "G5-027",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G5-027",
@@ -82022,9 +83328,39 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G5-027",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "G5-027",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "G5-029",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G5-029",
       "kind": "G5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G5-029",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "G5-029",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/ecus/hpc-central.md"
+    },
+    {
+      "id": "G5-030",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G5-030",
@@ -82032,9 +83368,39 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "G5-030",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "G5-030",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/ecus/hpc-central.md"
+    },
+    {
+      "id": "G5-031",
+      "kind": "G5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "G5-031",
       "kind": "G5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G5-031",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "G5-031",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/ecus/hpc-central.md"
+    },
+    {
+      "id": "G5-031",
+      "kind": "G5",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
     },
     {
       "id": "G5-032",
@@ -82054,7 +83420,17 @@
     {
       "id": "G6-013",
       "kind": "G6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G6-013",
+      "kind": "G6",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G6-015",
+      "kind": "G6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G6-015",
@@ -82064,7 +83440,17 @@
     {
       "id": "G6-027",
       "kind": "G6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G6-027",
+      "kind": "G6",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G6-028",
+      "kind": "G6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G6-028",
@@ -82079,7 +83465,17 @@
     {
       "id": "G8-006",
       "kind": "G8",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G8-006",
+      "kind": "G8",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G8-008",
+      "kind": "G8",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G8-008",
@@ -82089,7 +83485,22 @@
     {
       "id": "G8-009",
       "kind": "G8",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G8-009",
+      "kind": "G8",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G8-009",
+      "kind": "G8",
+      "path": "book/01d-domain-ecu-vmodel/ecus/hpc-central.md"
+    },
+    {
+      "id": "G8-010",
+      "kind": "G8",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G8-010",
@@ -82099,7 +83510,17 @@
     {
       "id": "G8-012",
       "kind": "G8",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G8-012",
+      "kind": "G8",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G8-017",
+      "kind": "G8",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G8-017",
@@ -82109,12 +83530,27 @@
     {
       "id": "G8-018",
       "kind": "G8",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G8-018",
+      "kind": "G8",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
       "id": "G8-020",
       "kind": "G8",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "G8-020",
+      "kind": "G8",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "G8-024",
+      "kind": "G8",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "G8-024",
@@ -86039,6 +87475,16 @@
     {
       "id": "HPC-ADAS",
       "kind": "HPC",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "HPC-ADAS",
+      "kind": "HPC",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
+    },
+    {
+      "id": "HPC-ADAS",
+      "kind": "HPC",
       "path": "book/01d-domain-ecu-vmodel/domains/02-chassis-braking-dynamics.md"
     },
     {
@@ -86715,6 +88161,16 @@
       "id": "HPC-CENTRAL",
       "kind": "HPC",
       "path": "book/01d-domain-ecu-vmodel/audits/wave1-c-verification.md"
+    },
+    {
+      "id": "HPC-CENTRAL",
+      "kind": "HPC",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "HPC-CENTRAL",
+      "kind": "HPC",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
     },
     {
       "id": "HPC-CENTRAL",
@@ -106039,6 +107495,11 @@
     {
       "id": "PP-BODY-001",
       "kind": "PP",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "PP-BODY-001",
+      "kind": "PP",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
@@ -106209,6 +107670,11 @@
     {
       "id": "PP-BODY-002",
       "kind": "PP",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "PP-BODY-002",
+      "kind": "PP",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
@@ -106315,6 +107781,11 @@
       "id": "PP-BODY-002",
       "kind": "PP",
       "path": "ecus/lighting-driver/working-concept.md"
+    },
+    {
+      "id": "PP-BODY-003",
+      "kind": "PP",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "PP-BODY-003",
@@ -106439,6 +107910,11 @@
     {
       "id": "PP-BODY-004",
       "kind": "PP",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "PP-BODY-004",
+      "kind": "PP",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
@@ -106470,6 +107946,11 @@
       "id": "PP-BODY-004",
       "kind": "PP",
       "path": "book/07-problem-patterns/README.md"
+    },
+    {
+      "id": "PP-BODY-005",
+      "kind": "PP",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "PP-BODY-005",
@@ -106510,6 +107991,11 @@
       "id": "PP-BODY-005",
       "kind": "PP",
       "path": "book/07-problem-patterns/README.md"
+    },
+    {
+      "id": "PP-BODY-006",
+      "kind": "PP",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "PP-BODY-006",
@@ -115404,6 +116890,11 @@
     {
       "id": "REQ-BBR-FUN-003",
       "kind": "REQ",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "REQ-BBR-FUN-003",
+      "kind": "REQ",
       "path": "book/01d-domain-ecu-vmodel/ecus/ecu-ch-bbw-red.md"
     },
     {
@@ -115440,6 +116931,11 @@
       "id": "REQ-BBR-PERF-002",
       "kind": "REQ",
       "path": "book/01d-domain-ecu-vmodel/ecus/ecu-ch-bbw-red.md"
+    },
+    {
+      "id": "REQ-BBR-PERF-003",
+      "kind": "REQ",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
     },
     {
       "id": "REQ-BBR-PERF-003",
@@ -161944,6 +163440,11 @@
     {
       "id": "REQ-HSM-FUN-003",
       "kind": "REQ",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
+    },
+    {
+      "id": "REQ-HSM-FUN-003",
+      "kind": "REQ",
       "path": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-hsm.md"
     },
     {
@@ -178514,6 +180015,11 @@
     {
       "id": "REQ-PT",
       "kind": "REQ",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "REQ-PT",
+      "kind": "REQ",
       "path": "book/01d-domain-ecu-vmodel/domains/01-powertrain-propulsion.md"
     },
     {
@@ -184189,6 +185695,11 @@
     {
       "id": "REQ-PT-VCU-SAF-006",
       "kind": "REQ",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "REQ-PT-VCU-SAF-006",
+      "kind": "REQ",
       "path": "book/01d-domain-ecu-vmodel/ecus/ecu-pt-vcu.md"
     },
     {
@@ -185165,6 +186676,11 @@
       "id": "REQ-RLS-CF-001",
       "kind": "REQ",
       "path": "book/01d-domain-ecu-vmodel/ecus/ecu-bd-rls.md"
+    },
+    {
+      "id": "REQ-RLS-CF-002",
+      "kind": "REQ",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
     },
     {
       "id": "REQ-RLS-CF-002",
@@ -195844,6 +197360,11 @@
     {
       "id": "REQ-VDC-PERF-003",
       "kind": "REQ",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "id": "REQ-VDC-PERF-003",
+      "kind": "REQ",
       "path": "book/01d-domain-ecu-vmodel/ecus/ecu-ch-vdc.md"
     },
     {
@@ -196585,6 +198106,11 @@
       "id": "REQ-ZC-FR-003",
       "kind": "REQ",
       "path": "book/01d-domain-ecu-vmodel/ecus/ecu-zc-ref.md"
+    },
+    {
+      "id": "REQ-ZC-FR-004",
+      "kind": "REQ",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
     },
     {
       "id": "REQ-ZC-FR-004",
@@ -197974,6 +199500,11 @@
     {
       "id": "REQ-ZFR-IF-004",
       "kind": "REQ",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
+    },
+    {
+      "id": "REQ-ZFR-IF-004",
+      "kind": "REQ",
       "path": "book/01d-domain-ecu-vmodel/ecus/zcu-fr.md"
     },
     {
@@ -198015,6 +199546,11 @@
       "id": "REQ-ZFR-SEC-004",
       "kind": "REQ",
       "path": "book/01d-domain-ecu-vmodel/ecus/zcu-fr.md"
+    },
+    {
+      "id": "REQ-ZFR-SF-001",
+      "kind": "REQ",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
     },
     {
       "id": "REQ-ZFR-SF-001",
@@ -199697,6 +201233,11 @@
       "path": "book/01d-domain-ecu-vmodel/audits/legacy-vs-vmodel-coverage-audit.md"
     },
     {
+      "id": "S-1",
+      "kind": "S",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
+    },
+    {
       "id": "S-10",
       "kind": "S",
       "path": "book/01d-domain-ecu-vmodel/audits/legacy-vs-vmodel-coverage-audit.md"
@@ -199725,6 +201266,11 @@
       "id": "S-11",
       "kind": "S",
       "path": "book/01d-domain-ecu-vmodel/audits/legacy-vs-vmodel-coverage-audit.md"
+    },
+    {
+      "id": "S-11",
+      "kind": "S",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
     },
     {
       "id": "S-11",
@@ -279359,12 +280905,37 @@
     {
       "id": "W1-002",
       "kind": "W1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W1-002",
+      "kind": "W1",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
       "id": "W1-004",
       "kind": "W1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W1-004",
+      "kind": "W1",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W1-004",
+      "kind": "W1",
+      "path": "book/01d-domain-ecu-vmodel/domains/03-adas-autonomous-driving.md"
+    },
+    {
+      "id": "W1-004",
+      "kind": "W1",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-ad-dc.md"
+    },
+    {
+      "id": "W1-005",
+      "kind": "W1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W1-005",
@@ -279374,7 +280945,17 @@
     {
       "id": "W1-009",
       "kind": "W1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W1-009",
+      "kind": "W1",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W1-010",
+      "kind": "W1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W1-010",
@@ -279382,9 +280963,29 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W1-010",
+      "kind": "W1",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "W1-011",
+      "kind": "W1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "W1-011",
       "kind": "W1",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W1-011",
+      "kind": "W1",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "W1-012",
+      "kind": "W1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W1-012",
@@ -279394,7 +280995,17 @@
     {
       "id": "W1-013",
       "kind": "W1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W1-013",
+      "kind": "W1",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W1-014",
+      "kind": "W1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W1-014",
@@ -279404,7 +281015,17 @@
     {
       "id": "W1-015",
       "kind": "W1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W1-015",
+      "kind": "W1",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W1-016",
+      "kind": "W1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W1-016",
@@ -279412,9 +281033,34 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W1-016",
+      "kind": "W1",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "W1-018",
+      "kind": "W1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "W1-018",
       "kind": "W1",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W1-018",
+      "kind": "W1",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "W1-018",
+      "kind": "W1",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-nw-cgw.md"
+    },
+    {
+      "id": "W1-019",
+      "kind": "W1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W1-019",
@@ -279422,9 +281068,39 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W1-019",
+      "kind": "W1",
+      "path": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
+      "id": "W1-019",
+      "kind": "W1",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-safe.md"
+    },
+    {
+      "id": "W1-020",
+      "kind": "W1",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "W1-020",
       "kind": "W1",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W1-020",
+      "kind": "W1",
+      "path": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
+      "id": "W1-020",
+      "kind": "W1",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-safe.md"
+    },
+    {
+      "id": "W2-001",
+      "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W2-001",
@@ -279434,7 +281110,27 @@
     {
       "id": "W2-002",
       "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W2-002",
+      "kind": "W2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W2-002",
+      "kind": "W2",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "W2-002",
+      "kind": "W2",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-nw-cgw.md"
+    },
+    {
+      "id": "W2-003",
+      "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W2-003",
@@ -279444,7 +281140,17 @@
     {
       "id": "W2-005",
       "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W2-005",
+      "kind": "W2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W2-007",
+      "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W2-007",
@@ -279452,14 +281158,49 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W2-007",
+      "kind": "W2",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "W2-007",
+      "kind": "W2",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-nw-cgw.md"
+    },
+    {
       "id": "W2-009",
+      "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W2-009",
+      "kind": "W2",
+      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W2-009",
+      "kind": "W2",
+      "path": "book/01d-domain-ecu-vmodel/ecus/hpc-central.md"
+    },
+    {
+      "id": "W2-010",
+      "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W2-010",
       "kind": "W2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
       "id": "W2-010",
       "kind": "W2",
-      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "W2-014",
+      "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W2-014",
@@ -279469,7 +281210,17 @@
     {
       "id": "W2-015",
       "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W2-015",
+      "kind": "W2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W2-016",
+      "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W2-016",
@@ -279479,7 +281230,17 @@
     {
       "id": "W2-020",
       "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W2-020",
+      "kind": "W2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W2-021",
+      "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W2-021",
@@ -279489,7 +281250,37 @@
     {
       "id": "W2-024",
       "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W2-024",
+      "kind": "W2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W2-024",
+      "kind": "W2",
+      "path": "book/01d-domain-ecu-vmodel/domains/04-body-comfort-lighting.md"
+    },
+    {
+      "id": "W2-024",
+      "kind": "W2",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-bd-bcm.md"
+    },
+    {
+      "id": "W2-024",
+      "kind": "W2",
+      "path": "book/07-problem-patterns/PP-BODY-001-door-module-repeated-wake.md"
+    },
+    {
+      "id": "W2-024",
+      "kind": "W2",
+      "path": "book/07-problem-patterns/PP-BODY-006-quiescent-current-drain-lin-sleep.md"
+    },
+    {
+      "id": "W2-026",
+      "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W2-026",
@@ -279497,9 +281288,49 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W2-026",
+      "kind": "W2",
+      "path": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
+      "id": "W2-026",
+      "kind": "W2",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "W2-027",
+      "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "W2-027",
       "kind": "W2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W2-027",
+      "kind": "W2",
+      "path": "book/01d-domain-ecu-vmodel/domains/04-body-comfort-lighting.md"
+    },
+    {
+      "id": "W2-027",
+      "kind": "W2",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-bd-bcm.md"
+    },
+    {
+      "id": "W2-027",
+      "kind": "W2",
+      "path": "book/07-problem-patterns/PP-BODY-003-window-anti-pinch-false-reversal.md"
+    },
+    {
+      "id": "W2-027",
+      "kind": "W2",
+      "path": "book/07-problem-patterns/PP-BODY-004-seat-memory-loss-undervoltage.md"
+    },
+    {
+      "id": "W2-028",
+      "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W2-028",
@@ -279507,9 +281338,34 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W2-028",
+      "kind": "W2",
+      "path": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
+      "id": "W2-028",
+      "kind": "W2",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "W2-029",
+      "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "W2-029",
       "kind": "W2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W2-029",
+      "kind": "W2",
+      "path": "book/07-problem-patterns/PP-BODY-005-wiper-lin-stall-unexpected-stop.md"
+    },
+    {
+      "id": "W2-030",
+      "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W2-030",
@@ -279519,7 +281375,17 @@
     {
       "id": "W2-032",
       "kind": "W2",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W2-032",
+      "kind": "W2",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W3-001",
+      "kind": "W3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W3-001",
@@ -279529,12 +281395,37 @@
     {
       "id": "W3-017",
       "kind": "W3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W3-017",
+      "kind": "W3",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
       "id": "W3-018",
       "kind": "W3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W3-018",
+      "kind": "W3",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W3-018",
+      "kind": "W3",
+      "path": "book/01d-domain-ecu-vmodel/domains/03-adas-autonomous-driving.md"
+    },
+    {
+      "id": "W3-018",
+      "kind": "W3",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-ad-dc.md"
+    },
+    {
+      "id": "W3-019",
+      "kind": "W3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W3-019",
@@ -279544,12 +281435,32 @@
     {
       "id": "W3-030",
       "kind": "W3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W3-030",
+      "kind": "W3",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
       "id": "W3-033",
       "kind": "W3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W3-033",
+      "kind": "W3",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W3-033",
+      "kind": "W3",
+      "path": "book/01d-domain-ecu-vmodel/specs/101-hv-battery-thermal-safety/specification.md"
+    },
+    {
+      "id": "W3-038",
+      "kind": "W3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W3-038",
@@ -279559,7 +281470,22 @@
     {
       "id": "W3-039",
       "kind": "W3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W3-039",
+      "kind": "W3",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W3-039",
+      "kind": "W3",
+      "path": "book/01d-domain-ecu-vmodel/domains/02-chassis-braking-dynamics.md"
+    },
+    {
+      "id": "W3-041",
+      "kind": "W3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W3-041",
@@ -279567,9 +281493,59 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W3-041",
+      "kind": "W3",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "W3-041",
+      "kind": "W3",
+      "path": "book/07-problem-patterns/PP-BODY-002-exterior-led-open-load-false-dtc.md"
+    },
+    {
+      "id": "W3-041",
+      "kind": "W3",
+      "path": "book/07-problem-patterns/PP-BODY-003-window-anti-pinch-false-reversal.md"
+    },
+    {
+      "id": "W3-041",
+      "kind": "W3",
+      "path": "book/07-problem-patterns/PP-BODY-005-wiper-lin-stall-unexpected-stop.md"
+    },
+    {
+      "id": "W3-044",
+      "kind": "W3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "W3-044",
       "kind": "W3",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W3-044",
+      "kind": "W3",
+      "path": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
+      "id": "W3-044",
+      "kind": "W3",
+      "path": "book/01d-domain-ecu-vmodel/specs/101-hv-battery-thermal-safety/specification.md"
+    },
+    {
+      "id": "W3-044",
+      "kind": "W3",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "W3-044",
+      "kind": "W3",
+      "path": "book/07-problem-patterns/PP-BODY-002-exterior-led-open-load-false-dtc.md"
+    },
+    {
+      "id": "W3-045",
+      "kind": "W3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W3-045",
@@ -279577,9 +281553,39 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W3-045",
+      "kind": "W3",
+      "path": "book/07-problem-patterns/PP-BODY-001-door-module-repeated-wake.md"
+    },
+    {
+      "id": "W3-045",
+      "kind": "W3",
+      "path": "book/07-problem-patterns/PP-BODY-006-quiescent-current-drain-lin-sleep.md"
+    },
+    {
+      "id": "W3-046",
+      "kind": "W3",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "W3-046",
       "kind": "W3",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W3-046",
+      "kind": "W3",
+      "path": "book/01d-domain-ecu-vmodel/domains/03-adas-autonomous-driving.md"
+    },
+    {
+      "id": "W3-046",
+      "kind": "W3",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "W4-001",
+      "kind": "W4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W4-001",
@@ -279589,7 +281595,17 @@
     {
       "id": "W4-010",
       "kind": "W4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W4-010",
+      "kind": "W4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W4-011",
+      "kind": "W4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W4-011",
@@ -279599,7 +281615,17 @@
     {
       "id": "W4-014",
       "kind": "W4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W4-014",
+      "kind": "W4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W4-015",
+      "kind": "W4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W4-015",
@@ -279607,14 +281633,59 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W4-015",
+      "kind": "W4",
+      "path": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
       "id": "W4-016",
+      "kind": "W4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W4-016",
+      "kind": "W4",
+      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W4-016",
+      "kind": "W4",
+      "path": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
+      "id": "W4-016",
+      "kind": "W4",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-ota.md"
+    },
+    {
+      "id": "W4-016",
+      "kind": "W4",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "W4-017",
+      "kind": "W4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W4-017",
       "kind": "W4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
       "id": "W4-017",
       "kind": "W4",
-      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+      "path": "book/01d-domain-ecu-vmodel/domains/03-adas-autonomous-driving.md"
+    },
+    {
+      "id": "W4-017",
+      "kind": "W4",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "W4-020",
+      "kind": "W4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W4-020",
@@ -279624,12 +281695,32 @@
     {
       "id": "W4-028",
       "kind": "W4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W4-028",
+      "kind": "W4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
       "id": "W4-033",
       "kind": "W4",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W4-033",
+      "kind": "W4",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W4-033",
+      "kind": "W4",
+      "path": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
+      "id": "W5-001",
+      "kind": "W5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W5-001",
@@ -279639,7 +281730,17 @@
     {
       "id": "W5-017",
       "kind": "W5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W5-017",
+      "kind": "W5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W5-019",
+      "kind": "W5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W5-019",
@@ -279649,7 +281750,17 @@
     {
       "id": "W5-025",
       "kind": "W5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W5-025",
+      "kind": "W5",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W5-029",
+      "kind": "W5",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W5-029",
@@ -279659,7 +281770,17 @@
     {
       "id": "W6-001",
       "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W6-001",
+      "kind": "W6",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W6-003",
+      "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W6-003",
@@ -279667,9 +281788,49 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W6-003",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
+      "id": "W6-003",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-ota.md"
+    },
+    {
+      "id": "W6-003",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "W6-005",
+      "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "W6-005",
       "kind": "W6",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W6-005",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
+      "id": "W6-005",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-ota.md"
+    },
+    {
+      "id": "W6-005",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "W6-006",
+      "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W6-006",
@@ -279677,14 +281838,49 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W6-006",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-ota.md"
+    },
+    {
       "id": "W6-008",
+      "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W6-008",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W6-008",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "W6-008",
+      "kind": "W6",
+      "path": "book/07-problem-patterns/PP-BODY-004-seat-memory-loss-undervoltage.md"
+    },
+    {
+      "id": "W6-009",
+      "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W6-009",
       "kind": "W6",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
       "id": "W6-009",
       "kind": "W6",
-      "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "W6-013",
+      "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W6-013",
@@ -279702,6 +281898,16 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W6-014",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "W6-015",
+      "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "W6-015",
       "kind": "W6",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
@@ -279709,7 +281915,17 @@
     {
       "id": "W6-016",
       "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W6-016",
+      "kind": "W6",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W6-016",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
     },
     {
       "id": "W6-017",
@@ -279729,12 +281945,42 @@
     {
       "id": "W6-019",
       "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W6-019",
+      "kind": "W6",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W6-019",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
+      "id": "W6-019",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "W6-022",
+      "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W6-022",
       "kind": "W6",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W6-022",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "W6-023",
+      "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W6-023",
@@ -279744,12 +281990,42 @@
     {
       "id": "W6-025",
       "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W6-025",
+      "kind": "W6",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W6-025",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "W6-026",
+      "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W6-026",
       "kind": "W6",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W6-026",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-ota.md"
+    },
+    {
+      "id": "W6-026",
+      "kind": "W6",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "W6-027",
+      "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W6-027",
@@ -279759,7 +282035,17 @@
     {
       "id": "W6-030",
       "kind": "W6",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
+      "id": "W6-030",
+      "kind": "W6",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W7-004",
+      "kind": "W7",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W7-004",
@@ -279767,9 +282053,49 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W7-004",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/domains/01-powertrain-propulsion.md"
+    },
+    {
+      "id": "W7-004",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/domains/02-chassis-braking-dynamics.md"
+    },
+    {
+      "id": "W7-004",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-ch-bbw.md"
+    },
+    {
+      "id": "W7-004",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/specs/101-hv-battery-thermal-safety/specification.md"
+    },
+    {
+      "id": "W7-005",
+      "kind": "W7",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "W7-005",
       "kind": "W7",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W7-005",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
+    },
+    {
+      "id": "W7-005",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-if-icu.md"
+    },
+    {
+      "id": "W7-006",
+      "kind": "W7",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W7-006",
@@ -279777,9 +282103,54 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W7-006",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "W7-006",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-safe.md"
+    },
+    {
+      "id": "W7-006",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "W7-007",
+      "kind": "W7",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "W7-007",
       "kind": "W7",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W7-007",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
+    },
+    {
+      "id": "W7-007",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-if-icu.md"
+    },
+    {
+      "id": "W7-007",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-safe.md"
+    },
+    {
+      "id": "W7-007",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "W7-008",
+      "kind": "W7",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W7-008",
@@ -279787,9 +282158,29 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W7-008",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-safe.md"
+    },
+    {
+      "id": "W7-009",
+      "kind": "W7",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "W7-009",
       "kind": "W7",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W7-009",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
+    },
+    {
+      "id": "W7-013",
+      "kind": "W7",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W7-013",
@@ -279797,9 +282188,34 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W7-013",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/specs/101-hv-battery-thermal-safety/specification.md"
+    },
+    {
+      "id": "W7-013",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "W7-015",
+      "kind": "W7",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "W7-015",
       "kind": "W7",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W7-015",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
+    },
+    {
+      "id": "W7-019",
+      "kind": "W7",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
     },
     {
       "id": "W7-019",
@@ -279807,9 +282223,39 @@
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
     },
     {
+      "id": "W7-019",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/domains/07-zonal-gateways-and-hpc.md"
+    },
+    {
+      "id": "W7-024",
+      "kind": "W7",
+      "path": "book/00-front-matter/research-evidence-bridge.md"
+    },
+    {
       "id": "W7-024",
       "kind": "W7",
       "path": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "id": "W7-024",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/domains/01-powertrain-propulsion.md"
+    },
+    {
+      "id": "W7-024",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/specs/101-hv-battery-thermal-safety/specification.md"
+    },
+    {
+      "id": "W7-024",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "id": "W7-024",
+      "kind": "W7",
+      "path": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
     },
     {
       "id": "WEB-A",
@@ -280739,6 +283185,16 @@
     {
       "id": "ZCU-FL",
       "kind": "ZCU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
+    },
+    {
+      "id": "ZCU-FL",
+      "kind": "ZCU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
+    },
+    {
+      "id": "ZCU-FL",
+      "kind": "ZCU",
       "path": "book/01d-domain-ecu-vmodel/domains/02-chassis-braking-dynamics.md"
     },
     {
@@ -281515,6 +283971,11 @@
       "id": "ZCU-FR",
       "kind": "ZCU",
       "path": "book/01d-domain-ecu-vmodel/audits/wave1-c-verification.md"
+    },
+    {
+      "id": "ZCU-FR",
+      "kind": "ZCU",
+      "path": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
     },
     {
       "id": "ZCU-FR",
@@ -283126,7 +285587,15 @@
     },
     {
       "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/audits/research-citation-enrichment.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
       "to": "book/01d-domain-ecu-vmodel/audits/vehicle-level-failure-point-audit.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/domains/01-powertrain-propulsion.md"
     },
     {
       "from": "book/00-front-matter/research-evidence-bridge.md",
@@ -283134,7 +285603,15 @@
     },
     {
       "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/domains/03-adas-autonomous-driving.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
       "to": "book/01d-domain-ecu-vmodel/domains/04-body-comfort-lighting.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/domains/05-infotainment-connectivity-hmi.md"
     },
     {
       "from": "book/00-front-matter/research-evidence-bridge.md",
@@ -283146,7 +285623,51 @@
     },
     {
       "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/domains/08-safety-cyber-ota-diagnostics.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
       "to": "book/01d-domain-ecu-vmodel/ecus/COVERAGE_MANIFEST.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/ecus/ecu-ad-dc.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/ecus/ecu-bd-bcm.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/ecus/ecu-ch-bbw.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/ecus/ecu-en-ctherm.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/ecus/ecu-if-icu.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/ecus/ecu-nw-cgw.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/ecus/ecu-pt-bms.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-ota.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/ecus/ecu-sy-safe.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/ecus/hpc-central.md"
     },
     {
       "from": "book/00-front-matter/research-evidence-bridge.md",
@@ -283155,6 +285676,10 @@
     {
       "from": "book/00-front-matter/research-evidence-bridge.md",
       "to": "book/01d-domain-ecu-vmodel/specs/102-sdv-ota-rollback-campaign/specification.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/01d-domain-ecu-vmodel/specs/103-adas-fail-operational-mrm/specification.md"
     },
     {
       "from": "book/00-front-matter/research-evidence-bridge.md",
@@ -283187,6 +285712,30 @@
     {
       "from": "book/00-front-matter/research-evidence-bridge.md",
       "to": "book/06-design/level-chain-index.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/07-problem-patterns/PP-BODY-001-door-module-repeated-wake.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/07-problem-patterns/PP-BODY-002-exterior-led-open-load-false-dtc.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/07-problem-patterns/PP-BODY-003-window-anti-pinch-false-reversal.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/07-problem-patterns/PP-BODY-004-seat-memory-loss-undervoltage.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/07-problem-patterns/PP-BODY-005-wiper-lin-stall-unexpected-stop.md"
+    },
+    {
+      "from": "book/00-front-matter/research-evidence-bridge.md",
+      "to": "book/07-problem-patterns/PP-BODY-006-quiescent-current-drain-lin-sleep.md"
     },
     {
       "from": "book/00-front-matter/research-evidence-bridge.md",
@@ -285982,6 +288531,18 @@
     },
     {
       "from": "book/01d-domain-ecu-vmodel/audits/README.md",
+      "to": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/README.md",
+      "to": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/README.md",
+      "to": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/README.md",
       "to": "book/01d-domain-ecu-vmodel/specs/README.md"
     },
     {
@@ -286507,6 +289068,78 @@
     {
       "from": "book/01d-domain-ecu-vmodel/audits/wave1-a-verification.md",
       "to": "docs/SDV_VMODEL_DEEP_RESEARCH_PROTOCOL.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md",
+      "to": "book/01c-sdv-zonal-architecture/ecu-master-catalogue.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md",
+      "to": "book/01d-domain-ecu-vmodel/audits/legacy-vs-vmodel-coverage-audit.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md",
+      "to": "book/01d-domain-ecu-vmodel/audits/vehicle-level-failure-point-audit.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md",
+      "to": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md",
+      "to": "book/01d-domain-ecu-vmodel/ecus/COVERAGE_MANIFEST.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d1-d2-verification.md",
+      "to": "docs/AGENT_BRIEF_ECU_VCYCLE_COMPLETION.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md",
+      "to": "book/01c-sdv-zonal-architecture/ecu-master-catalogue.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md",
+      "to": "book/01d-domain-ecu-vmodel/audits/legacy-vs-vmodel-coverage-audit.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md",
+      "to": "book/01d-domain-ecu-vmodel/audits/vehicle-level-failure-point-audit.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md",
+      "to": "book/01d-domain-ecu-vmodel/ecus/COVERAGE_MANIFEST.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md",
+      "to": "book/01d-domain-ecu-vmodel/web-evidence/03-adas-autonomous-driving.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md",
+      "to": "book/01d-domain-ecu-vmodel/web-evidence/04-body-comfort-lighting.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d3-d4-verification.md",
+      "to": "docs/AGENT_BRIEF_ECU_VCYCLE_COMPLETION.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md",
+      "to": "book/01c-sdv-zonal-architecture/ecu-master-catalogue.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md",
+      "to": "book/01d-domain-ecu-vmodel/audits/legacy-vs-vmodel-coverage-audit.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md",
+      "to": "book/01d-domain-ecu-vmodel/audits/vehicle-level-failure-point-audit.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md",
+      "to": "book/01d-domain-ecu-vmodel/ecus/COVERAGE_MANIFEST.md"
+    },
+    {
+      "from": "book/01d-domain-ecu-vmodel/audits/wave2-d5-d8-verification.md",
+      "to": "docs/AGENT_BRIEF_ECU_VCYCLE_COMPLETION.md"
     },
     {
       "from": "book/01d-domain-ecu-vmodel/domains/01-powertrain-propulsion.md",

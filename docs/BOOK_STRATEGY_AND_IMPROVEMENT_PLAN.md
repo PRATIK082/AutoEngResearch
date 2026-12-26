@@ -81,7 +81,7 @@ This gives a verifiable chain: **research problem record -> stakeholder/domain n
 
 ### P1 — Bridge and calibration (highest engineering value)
 - [x] Add `book/00-front-matter/research-evidence-bridge.md` and `scripts/build-evidence-bridge.mjs` (Section 4); CI runs `build-evidence-bridge.mjs --check`.
-- [x] Close documented cross-document calibration backlog via [calibration-reconciliation.md](./01d-domain-ecu-vmodel/audits/calibration-reconciliation.md) (`CR-001..CR-020`, 6 resolved, 2 variant-specific, 12 OEM-owned; `CR-RULE-1` keeps unresolved values explicitly *(illustrative)*/*(assumption)*) and [REALITY_CHECK_REPORT.md](./reality-check/REALITY_CHECK_REPORT.md) §8.
+- [x] Close documented cross-document calibration backlog via [calibration-reconciliation.md](../book/01d-domain-ecu-vmodel/audits/calibration-reconciliation.md) (`CR-001..CR-020`, 6 resolved, 2 variant-specific, 12 OEM-owned; `CR-RULE-1` keeps unresolved values explicitly *(illustrative)*/*(assumption)*) and [REALITY_CHECK_REPORT.md](./reality-check/REALITY_CHECK_REPORT.md) §8.
 - [x] Verify all 45 level chains still carry the required 9 groups, 4 chains, 7 views after calibration edits (`scripts/validate-level-chains.mjs` PASS); regenerate `ui/data/catalogue.json`.
 
 ### P2 — Depth, completeness, and verification
