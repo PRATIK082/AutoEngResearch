@@ -15,7 +15,7 @@ The physical split follows the placement gates G1–G5 of [sdv-architecture-over
 
 - **`HPC-COCKPIT` (upper tier)** hosts virtualised IVI, cluster, HUD graphics compositing, navigation, voice, gesture, ANC DSP, rear-seat entertainment, media flow and the safety-isolated tell-tale / AR warning overlay. Gate **G3** (graphics, fusion of vehicle state, cross-zone service orchestration) drives consolidation; gate **G4** adds an ASIL-B safety island partition for the tell-tale and AR warning path so a Linux/QNX guest crash cannot suppress mandatory warnings *(illustrative ASIL allocation)*.
 - **`ZCU-FL` (front-left zone)** terminates the radio and cabin-front rim: telematics front-end share, eCall modem, Wi-Fi/BT/UWB combo, digital-key secure element, cabin microphone array, and the overhead solar/antenna feeders. Gate **G2** (regional I/O and local power switching) plus gate **G4** (independent emergency-call supply and key storage) keep these as zonal-attached hardware rather than pure software partitions.
-- **`ZCU-RR` (rear-right zone)** hosts the premium amplifier/DSP (`ECU-IF-AMP`), the single-point audio bus termination for rear speakers and subwoofer, reducing analogue speaker wiring to a digital A2B ring *(illustrative topology)*.
+- **`ZCU-RR` (rear-right zone)** hosts the premium amplifier/DSP (`ECU-IF-AMP`), the single-point audio bus termination for rear speakers and subwoofer, reducing analogue speaker wiring to a digital A2B daisy-chain *(illustrative topology)*.
 - **`HPC-CENTRAL` (middle tier)** terminates authenticated fleet, OTA and security back-end channels for `ECU-IF-TEL` and `ECU-IF-ECL` through `ECU-NW-CGW` / `ECU-SY-SEC`, so cockpit guests never hold a direct unmediated path to the internet.
 
 Safety-signals contract with other domains: `HPC-ADAS` publishes ADAS state, MRM state and AR overlay primitives over DDS/SOME/IP; `ECU-PT-VCU` and `ECU-CH-ESC` publish drive-ready, gear, speed and brake-lamp status over secured CAN FD gateway; `ECU-EN-PWR` publishes power mode and load-shedding requests; `ECU-SY-DEM` receives DFC/DTC events from every D5 partition. Cockpit must never generate propulsion or braking commands: all driver requests for drive mode or climate flow through `HPC-CENTRAL` arbitration.
@@ -84,7 +84,7 @@ flowchart LR
   OTA -- "signed A/B cockpit image" --> HYP
   RADIO -- "SOME/IP over 100BASE-T1" --> CDC
   MIC -- "A2B TDMA" --> QM
-  AMP -- "A2B ring" --> QM
+  AMP -- "A2B daisy-chain" --> QM
   SOURCES -- "secured CAN FD and SOME/IP" --> CDC
   CDC -- "E2E protected vehicle signals" --> SAFE
   SAFE -- "priority surface" --> HYP
@@ -161,7 +161,7 @@ stateDiagram-v2
   BOOT_COCKPIT --> ACTIVE: Hypervisor guests and safety island ready
   ACTIVE --> WARNING_OVERLAY: Safety tell-tale or AR cue received
   WARNING_OVERLAY --> ACTIVE: Warning cleared and acknowledged
-  ACTIVE --> AUDIO_DEGRADED: A2B ring break or amp fault
+  ACTIVE --> AUDIO_DEGRADED: A2B daisy-chain break or amp fault
   AUDIO_DEGRADED --> ACTIVE: Ring recovered
   ACTIVE --> CONNECTIVITY_DEGRADED: Cellular and Wi-Fi unavailable
   CONNECTIVITY_DEGRADED --> ACTIVE: Link restored and auth OK
@@ -185,7 +185,7 @@ Quantities and ratings are *(illustrative)* architecture-level selections, not a
 | Cockpit compute | Cockpit SoC with GPU, NPU, hardware video codec, safety island; hypervisor; UFS A/B storage | 1 SoC, 2 A/B slots + golden image | `HPC-COCKPIT` | Partition isolation certified per ISO 26262 *(illustrative)* |
 | Cluster and HUD | Cluster panel, HUD optical unit, GMSL2 deserialisers | 1 cluster, 1 HUD, 2 serial links | `HPC-COCKPIT` | Safety island drives direct panel fallback |
 | Centre and rear displays | Centre touch display, rear displays, GMSL2 or HDMI distribution | 1 centre + 1 to 2 rear | `HPC-COCKPIT` | `ECU-IF-DISP` compositor |
-| Audio chain | Audio DSP, A2B controller, class-D amplifier, speakers, subwoofer | 1 A2B ring, 1 amplifier | `HPC-COCKPIT` + `ZCU-RR` | `ECU-IF-AMP` owns thermal and speaker protection |
+| Audio chain | Audio DSP, A2B controller, class-D amplifier, speakers, subwoofer | 1 A2B daisy-chain, 1 amplifier | `HPC-COCKPIT` + `ZCU-RR` | `ECU-IF-AMP` owns thermal and speaker protection |
 | Acoustic I/O | Cabin mic array, ANC reference microphones, A2B or LIN front-end | 1 mic array module | `ZCU-FL` | Feeds `ECU-IF-VR` and `ECU-IF-ANC` |
 | Cellular and GNSS | 5G/LTE modem, SIM or eSIM, GNSS receiver, roof antenna, coax | 1 modem, 2 antenna paths | `ZCU-FL` | `ECU-IF-TEL` front-end |
 | eCall | Dedicated modem or shared modem with independent backup supply, SOS switch, GNSS | 1 module | `ZCU-FL` | Minimum Set of Data per UNECE R100 / eCall regulation *(assumption)* |
@@ -204,7 +204,7 @@ Quantities and ratings are *(illustrative)* architecture-level selections, not a
 | Display video | GMSL2 / FPD-Link III, HDMI for RSE | `HPC-COCKPIT` → panels | Link CRC, parity, frame-liveness | < 50 ms glass-to-command *(illustrative)* |
 | Wireless | Wi-Fi 6, Bluetooth 5.x, UWB, C-V2X relay via `ECU-AD-V2X` | `ECU-IF-WIFI`, `ECU-IF-DKEY`, handsets | WPA3, TLS 1.3, BLE LE Secure Connections | 50–500 ms link event *(illustrative)* |
 | Cellular / emergency | 5G/LTE, GNSS, eCall, TLS 1.3 | `ECU-IF-TEL`, `ECU-IF-ECL` ↔ back end | Mutual TLS, certificate pinning | Call setup seconds *(assumption)* |
-| Diagnostics | UDS ISO 14229 over DoIP ISO 13400 and CAN FD | `ECU-NW-DIAG`, `ECU-SY-DCM` | SecureAccess 0x29, role-based | Diagnostic session < 2 s *(illustrative)* |
+| Diagnostics | UDS ISO 14229 over DoIP ISO 13400 and CAN FD | `ECU-NW-DIAG`, `ECU-SY-DCM` | 0x29 Authentication, role-based | Diagnostic session < 2 s *(illustrative)* |
 
 ## 9. Operating modes and trigger conditions
 
@@ -236,7 +236,7 @@ Power-domain and eFuse coordination is owned by `ECU-EN-EFUSE` via `ZCU-FL`/`ZCU
 
 **Safety (ISO 26262:2018, illustrative ASIL allocation):** Safety Goal `SG-D5-001` — "The vehicle shall present mandatory warnings and AR take-over cues within the FTTI after a safety-relevant request" *(illustrative ASIL-B)*. TSRs: E2E CRC/counter/deadline on all `tell-tale_req`, `ar_overlay` and `mrm_state`; independent watchdog on the safety island; compositor frame-liveness and black-screen supervision; direct panel fail-safe pattern on partition loss; hardware isolation of the safety partition from QM guests (MMU/IOMPU, no shared DMA buffers). Freedom from interference is demonstrated by budgeted CPU, memory and Ethernet scheduling plus a unidirectional signal bridge. `ECU-IF-IC` tell-tales and `ECU-IF-HUD` AR overlay are treated as ASIL-B display paths, while media, navigation, voice, gesture, ANC and RSE are QM *(illustrative)*. Cluster warning and HUD warning are cross-checked against `ECU-SY-SAFE` so a single stuck pixel or panel driver fault does not silently remove a mandatory tell-tale.
 
-**Security (ISO/SAE 21434, UNECE R155/R156):** TARA threats include cellular stalking and IMSI catching, rogue UWB relay attack on `ECU-IF-DKEY`, malicious SOME/IP service injection, compromised infotainment guest pivoting to the backbone, eCall spoofing/suppression, and privacy leakage from cabin microphones and GNSS traces. Controls: mutual TLS 1.3 with certificate pinning for back-end channels; MACsec on the backbone; SOME/IP service allowlist enforced by `ECU-NW-FW` and `ECU-SY-SEC`; SecOC on the key-to-PEPS CAN FD path; secure element key storage with `ECU-SY-HSM`; hardware wake authentication for UWB/BLE; guest isolation and no raw socket from QM partition to safety bus; microphone mute hardware interlock and user-visible recording indicator *(assumption)*; SecureAccess 0x29 for diagnostics; signed A/B OTA via `ECU-SY-UCM` and `ECU-SY-BOOT`. Security events are forwarded to `ECU-SY-SOC` and logged with gPTP timestamps.
+**Security (ISO/SAE 21434, UNECE R155/R156):** TARA threats include cellular stalking and IMSI catching, rogue UWB relay attack on `ECU-IF-DKEY`, malicious SOME/IP service injection, compromised infotainment guest pivoting to the backbone, eCall spoofing/suppression, and privacy leakage from cabin microphones and GNSS traces. Controls: mutual TLS 1.3 with certificate pinning for back-end channels; MACsec on the backbone; SOME/IP service allowlist enforced by `ECU-NW-FW` and `ECU-SY-SEC`; SecOC on the key-to-PEPS CAN FD path; secure element key storage with `ECU-SY-HSM`; hardware wake authentication for UWB/BLE; guest isolation and no raw socket from QM partition to safety bus; microphone mute hardware interlock and user-visible recording indicator *(assumption)*; 0x29 Authentication for diagnostics; signed A/B OTA via `ECU-SY-UCM` and `ECU-SY-BOOT`. Security events are forwarded to `ECU-SY-SOC` and logged with gPTP timestamps.
 
 ## 12. Diagnostics (UDS / DTC) and vehicle health
 
@@ -263,7 +263,7 @@ UDS ISO 14229 services are routed by `ECU-NW-DIAG` over DoIP ISO 13400 or CAN FD
 | QM guest hang or hypervisor fault | Guest heartbeat, watchdog, compositor frame-liveness | Safety island drives direct tell-tale pattern; media blacked out; cluster speed and warnings preserved | Loss of infotainment, safety HMI retained |
 | Loss of E2E on `tell-tale_req` | CRC/counter/deadline check in `ECU-IF-IC` | Hold last valid safety tell-tale or fail-safe default warning; report DFC | No false cancellation of warnings |
 | Display panel or GMSL2 link break | Link CRC, black-screen detector | Fail over to secondary display if available; acoustic warning via `ECU-IF-AUD` | Degraded HMI, audible warning maintained |
-| `ECU-IF-AMP` A2B ring break or thermal overtemperature | A2B CRC, `amp_temp` threshold *(illustrative)* | Mute affected speaker group, thermal derate, log DTC | Reduced audio; chimes rerouted to retained speakers |
+| `ECU-IF-AMP` A2B daisy-chain break or thermal overtemperature | A2B CRC, `amp_temp` threshold *(illustrative)* | Mute affected speaker group, thermal derate, log DTC | Reduced audio; chimes rerouted to retained speakers |
 | Cellular denied or no SIM | `sim_state`, `tls_session_state`, attach timer *(illustrative)* | Offline navigation, cached media; eCall retains independent path | No remote services, emergency path intact |
 | eCall unavailable | Modem health and antenna fault detection | Visual SOS fault tell-tale; retry with backup network *(assumption)* | Emergency call degraded, not silently hidden |
 | UWB relay / digital key replay | Distance-bound check, rolling code, secure element counter | Deny unlock; require physical key or PEPS fallback | Access denied, no unintended unlock |
@@ -302,7 +302,7 @@ UDS ISO 14229 services are routed by `ECU-NW-DIAG` over DoIP ISO 13400 or CAN FD
 1. OEM HARA confirmation of ASIL-B versus QM split for `ECU-IF-IC`, `ECU-IF-HUD` and the AR overlay path, including FTTI for take-over cues *(illustrative values pending)*.
 2. Measured glass-to-command and tell-tale onset latency for GMSL2 panels, compositor and safety island under worst-case CPU load.
 3. Hypervisor partition budget for CPU, GPU, memory and IOMPU, plus evidence of freedom from interference under ISO 26262 Part 6 Annex D/E.
-4. A2B ring topology, cable length and fault-isolation strategy for `ECU-IF-AMP` and `ECU-IF-MIC` across `VAR-CEV-001`, `VAR-PSUV-001` and `VAR-CVAN-001`.
+4. A2B daisy-chain topology, cable length and fault-isolation strategy for `ECU-IF-AMP` and `ECU-IF-MIC` across `VAR-CEV-001`, `VAR-PSUV-001` and `VAR-CVAN-001`.
 5. Variant content decisions for HUD, RSE, ANC, gesture and premium amplifier per vehicle family *(assumption today)*.
 6. eCall regulatory type-approval scope, backup-supply hold-up time and Minimum Set of Data content for target markets.
 7. UWB anchor geometry, relay-attack resistance test plan and digital-key certificate lifecycle with `ECU-SY-PKI`.

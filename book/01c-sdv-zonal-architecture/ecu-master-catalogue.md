@@ -13,7 +13,7 @@
 - `Host`: physical runtime host — `ZCU-FL/FR/RL/RR`, `HPC-CENTRAL/ADAS/COCKPIT`, `EDGE-LOCAL` (dedicated ECU retained), or `SAFETY-ISLAND` (independent local safety ECU).
 - `SoC class`: representative public-source compute family, not a mandated part number *(illustrative selection)*.
 - `Stack`: primary bus / middleware / OS tags; full detail in [protocol-and-stack-matrix.md](./protocol-and-stack-matrix.md).
-- `Safety`: target ASIL / safety relevance *(illustrative pending OEM HARA)*; `QM` = quality management, `SIL` = safety integrity level for ADS.
+- `Safety`: target ASIL / safety relevance *(illustrative pending OEM HARA)*; `QM` = quality management, `SIL` = safety integrity level for ADS, `SEC` = cybersecurity / CSMS relevance under ISO/SAE 21434 and UNECE R155 (not a functional-safety ASIL), `ASIL-B / SEC` = both attributes apply.
 - `Placement`: `EDGE` (ECU-local), `ZCU` (migrated to zone), `HPC` (centralised/virtualised), `SHARED` (split primary + supervisor/back-up).
 
 ## 2. D1 — Powertrain & Propulsion (20 entries)
@@ -184,7 +184,7 @@ Detail: [domains/06-energy-charging-thermal.md](./domains/06-energy-charging-the
 | ECU-EN-IBS | 12V Battery / Intelligent Battery Sensor ECU | DERIVED | ZCU-RR | Sensor MCU | LIN, CAN FD | ASIL-B | ZCU |
 | ECU-EN-EFUSE | Power Distribution / eFuse Controller | DERIVED | ZCU-FL/FR/RL/RR | S32K3 + smart power switches | CAN FD, local SPI | ASIL-B | ZCU |
 | ECU-EN-COOLP | Coolant Pump / Valve Actuator ECU | DERIVED | ZCU-FR / ZCU-RR | S32K3 | LIN / PWM | ASIL-B | ZCU |
-| ECU-EN-ISO15118 | Charging Station / ISO 15118 Comms vECU | DERIVED | HPC-CENTRAL | HPC partition | TLS 1.3, SOME/IP | ASIL-B | HPC |
+| ECU-EN-ISO15118 | EVCC / ISO 15118 Comms vECU (in-vehicle) | DERIVED | HPC-CENTRAL | HPC partition | TLS 1.2 (-2) / TLS 1.3 (-20), SOME/IP | ASIL-B | HPC |
 | ECU-EN-TSUP | Thermal Supervisor / Loop Arbitration vECU | DERIVED | HPC-CENTRAL | HPC partition | SOME/IP, CAN FD | ASIL-B | HPC |
 
 ## 8. D7 — Zonal Gateways, Central HPC & Networking (14 entries)

@@ -323,6 +323,8 @@ During OTA campaign `DOWNLOAD` and `INSTALL`, additional host power *(illustrati
 - The 12 D8 entries are a **derived architecture-level superset** covering ISO 26262, ISO/SAE 21434, UNECE R155/R156 and ISO 24089 lifecycle obligations; no single ECU or firewall rule is claimed to be R155/R156 certified, since type approval applies to the vehicle type and manufacturer CSMS/SUMS.
 - DoIP has no built-in authentication or encryption in its base transport; TLS and firewall capabilities are optional under ISO 13400-2:2025, so explicit enablement is assumed here and marked *(assumption)*.
 - AUTOSAR DCM, Dem and UCM are platform-independent software modules instantiated across CP/AP hosts, not always discrete physical boxes; the 12 canonical IDs identify architectural functions and their hosting partitions.
+- UNECE R156 **01 series of amendments** (in force 2026-06-04) introduces dedicated RXSWIN requirements (`7.1.1.3` per Regulation X type approval and `7.1.4` for registered vehicles with 2028/2030 transition); the RXSWIN DID gate, V-UCM / host UCM split and distributed `IdsM`/`IdsR` IDS pipeline here are reference implementations pending OEM SUMS/CSMS confirmation.
+- UDS `0x27` SecurityAccess (seed/key) and ISO 14229-1:2020+ `0x29` Authentication (role-based, APCE/ACR) coexist: `0x29` is preferred for new high-security roles while `0x27` remains for backward-compatible fielded diagnostics *(assumption pending OEM diagnostic policy)*.
 - All ASIL, FTTI, power, current, timing and storage figures are *(illustrative)* or *(assumption)* pending OEM HARA/TARA, timing analysis and thermal validation.
 
 ## References

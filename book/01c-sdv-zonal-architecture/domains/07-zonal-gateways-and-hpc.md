@@ -347,6 +347,8 @@ Trust zones *(assumption)* are external/diagnostic, central compute, powertrain/
 - Standard-defined facts (CAN FD 64-byte payload per ISO 11898-1, LIN 20 kbit/s per ISO 17987, 100/1000/10GBASE-T1 per IEEE 802.3bw/bp/ch, gPTP per IEEE 802.1AS, DoIP optional TLS per ISO 13400-2) are distinguished from architectural selections, which are all marked *(illustrative)* or *(assumption)*.
 - No ASIL rating, FTTI, bus load, latency, power or memory figure in this page is a certified OEM value; all require HARA, TARA, timing and thermal verification on the selected silicon and variant.
 - Keeping ASIL-D actuation local while consolidating comfort and orchestration onto ZCU/HPC matches the placement gates G1–G5 in [sdv-architecture-overview.md](../sdv-architecture-overview.md) and `DOM-SDV-003`.
+- Dual-domain gPTP hot standby (IEEE 802.1ASdm-2024 / 802.1AS-2025, interoperable time interface and skew rejection) is the reference choice for grandmaster redundancy; holdover duration and BMCA boundaries remain *(illustrative)* pending OEM timing validation.
+- AUTOSAR AP R24-11 `RS_CM_00004` / `RS_CM_00006` IEEE 1722 S2S tunnelling is marked **DRAFT**, and CP `IEEE1722Tp` is CDD-only; production S2S support is an *(assumption)* pending a published release and silicon validation.
 
 ## References
 
