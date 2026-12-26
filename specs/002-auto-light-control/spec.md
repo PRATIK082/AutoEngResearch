@@ -199,7 +199,7 @@ As a validation engineer and system owner, I want debounce/hysteresis/tunnel han
 | [plan.md](plan.md) | Spec Kit implementation plan and constitution gate |
 | [tasks.md](tasks.md) | TDD-ordered, hazard-aware implementation tasks with Implement directives |
 
-Validation follows [SPEC_KIT_V_MODEL_PLAYBOOK.md](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) and the project [constitution](../../.specify/memory/constitution.md).
+Validation follows SPEC_KIT_V_MODEL_PLAYBOOK.md (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) and the project constitution (`../../.specify/memory/constitution.md`, local-only).
 
 ## Reality Cross-Check
 
@@ -216,6 +216,6 @@ All URLs accessed 2026-12-25.
 | UDS diagnostic services and session timing | ISO 14229-1:2026 ([ISO 14229-1](https://www.iso.org/standard/87962.html)) and ISO 14229-2:2021 ([ISO 14229-2](https://www.iso.org/standard/77322.html)) | Services 0x19, 0x14 and 0x22 with configured P2/P2* timing. |
 | E2E protection of safety-related communication | AUTOSAR E2E Protocol Specification and Requirements R25-11 ([AUTOSAR PRS E2E](https://www.autosar.org/fileadmin/standards/R25-11/FO/AUTOSAR_FO_PRS_E2EProtocol.pdf)) | E2E detects corruption/replay; the receiver implements the fault reaction. |
 | AUTOSAR Classic Platform for body ECUs | AUTOSAR Classic Platform ([AUTOSAR](https://www.autosar.org/standards/classic-platform/)) | SWCs `SWC-BCM-LIGHT` and `SWC-LIGHT-BEAM` use RTE/Com/Dcm/Dem/NvM/WdgM. |
-| LIN 2.2A sensor and lamp driver network | LIN Consortium ([LIN-CIA](https://www.lin-cia.org/)) and project standards baseline in [playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) | LIN frame layout and timeouts are illustrative until the network database is frozen. |
+| LIN 2.2A sensor and lamp driver network | LIN Consortium ([LIN-CIA](https://www.lin-cia.org/)) and project standards baseline in playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | LIN frame layout and timeouts are illustrative until the network database is frozen. |
 | Existing lighting-driver interface names and diagnostics | [lighting driver architecture](../../ecus/lighting-driver/architecture.md) and [README](../../ecus/lighting-driver/README.md) | `IF-LIGHT-BEAM-001/002/005/006` and DTC classes are aligned; thresholds and timeouts remain illustrative. |
 | Existing BCM/exterior-lighting interface baseline | [SWC-BCM-LIGHT](../../ecus/bcm/swcs/SWC-BCM-LIGHT.md), [BCM README](../../ecus/bcm/README.md), [exterior-lighting function page](../../book/02-domains/body/03-functions/exterior-lighting.md), [deep dive](../../book/02-domains/body/deep-dives/exterior-lighting.md) | The feature's `REQ-IF-001..004` map conceptually to `IF-BCM-LIGHT-001/002/003/004/006` and `IF-LIGHT-BEAM-001/002/005/006`; timeout/debounce values in this feature are illustrative and to be reconciled with the ECU pages (for example 60 ms RLS timeout here versus 1 s on the BCM page; 100 ms debounce here versus 300 ms sample qualification there). |

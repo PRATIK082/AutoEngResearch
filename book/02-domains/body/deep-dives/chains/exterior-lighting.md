@@ -566,7 +566,7 @@ void Extdd_AdbControlRunnable(const ExtddInputType * const pst_Input)
 
 ## References
 
-1. [Decomposition Standard](../../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) - accessed 2026-12-26; [Level-Chain Playbook](../../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - accessed 2026-12-26.
+1. [Decomposition Standard](../../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) - accessed 2026-12-26; Level-Chain Playbook (`../../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - accessed 2026-12-26.
 2. [AutoEngResearch exterior lighting deep dive](../exterior-lighting.md) (`REQ-BODY-EXT-031..045`, `SCN-BODY-EXT-021..030`) - accessed 2026-12-26.
 3. [AutoEngResearch exterior lighting function page](../../03-functions/exterior-lighting.md) (`REQ-BODY-EXT-011..030`, `SCN-BODY-EXT-011..020`) - accessed 2026-12-26.
 4. [SWC-BCM-LIGHT](../../../../../ecus/bcm/swcs/SWC-BCM-LIGHT.md), [SWC-LIGHT-BEAM](../../../../../ecus/lighting-driver/swcs/SWC-LIGHT-BEAM.md), [SWC-LIGHT-DIAG](../../../../../ecus/lighting-driver/swcs/SWC-LIGHT-DIAG.md) - accessed 2026-12-26.
@@ -584,4 +584,4 @@ void Extdd_AdbControlRunnable(const ExtddInputType * const pst_Input)
 16. [Reality-check SOURCES](../../../../../docs/reality-check/SOURCES.md) and [Reality-check report](../../../../../docs/reality-check/REALITY_CHECK_REPORT.md) - accessed 2026-12-26.
 
 ---
-*See also: [Decomposition standard](../../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)*
+*See also: [Decomposition standard](../../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)*

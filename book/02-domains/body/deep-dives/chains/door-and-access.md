@@ -5,7 +5,7 @@
 **Level chain:** DOM -> SYS.1 -> SYS.2 -> HWE -> SWE.1 -> SWE.2 -> SWE.3 -> SWE.4  
 **Chain record:** CH-BODY-DOORDD-001 (deep-dive level chain for door/access advanced behaviour)  
 **Canonical anchors:** `REQ-BODY-DOOR-014`, `REQ-BODY-DOOR-031..045`, `SCN-BODY-DOOR-031..040`, `SCN-BODY-DOOR-021`, `SCN-BODY-DOOR-022`, `REQ-001..REQ-015`, `SWC-BCM-DOOR`, `SWC-DDM-LOCK`  
-**Normative basis:** [Requirement Decomposition Standard](../../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) (ASPICE 4.1, ISO 26262:2018, ISO/SAE 21434, MISRA C:2025); baseline [door and access deep dive](../door-and-access.md) and [Spec Kit V-Model Playbook](../../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+**Normative basis:** [Requirement Decomposition Standard](../../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) (ASPICE 4.1, ISO 26262:2018, ISO/SAE 21434, MISRA C:2025); baseline [door and access deep dive](../door-and-access.md) and Spec Kit V-Model Playbook (`../../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 ## 1. Feature scope and assumptions
 
@@ -511,7 +511,7 @@ void DoorAccess_MainRunnable(void)
 | U0140 is a receiver-side lost-communication DTC ("Lost Communication With Body Control Module"), not proof of BCM internal failure; all ASIL labels and timings here are illustrative pending HARA and calibration. | [Reality Check Report](../../../../../docs/reality-check/REALITY_CHECK_REPORT.md); [ISO 26262:2018](https://www.iso.org/standard/68383.html) | Verified / (illustrative) |
 
 ## References
-1. [Requirement Decomposition Standard](../../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) and [Spec Kit V-Model Playbook](../../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)  - accessed 2026-12-26 (repository standard).
+1. [Requirement Decomposition Standard](../../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) and Spec Kit V-Model Playbook (`../../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)  - accessed 2026-12-26 (repository standard).
 2. [Reality Check Report](../../../../../docs/reality-check/REALITY_CHECK_REPORT.md) and [SOURCES.md](../../../../../docs/reality-check/SOURCES.md)  - accessed 2026-12-26 (verified source register).
 3. [Door and access deep dive](../../../../../book/02-domains/body/deep-dives/door-and-access.md) (`REQ-BODY-DOOR-031..045`, `SCN-BODY-DOOR-031..040`) and [access and security function page](../../03-functions/access-and-security.md) (`REQ-BODY-DOOR-014`)  - accessed 2026-12-26 (canonical anchors).
 4. [Walk-away locking V-Model requirements](../../../../../specs/001-walk-away-locking/v-model/requirements.md) (`REQ-001..REQ-015`)  - accessed 2026-12-26 (canonical flagship spec).

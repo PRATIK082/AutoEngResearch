@@ -2,7 +2,7 @@
 
 **Status:** Engineering drafts, 2026-12-25. **Not tool-validated.**  
 **Owning layer:** Cross-cutting diagrams (`diagrams/`), body domain (`book/02-domains/body/`) and ECU catalogue (`ecus/`).  
-**Related:** [Diagram catalogue](../README.md) - [ADR-005](../../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md) - [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - [Notation and conventions](../../book/00-front-matter/notation-and-conventions.md)
+**Related:** [Diagram catalogue](../README.md) - [ADR-005](../../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md) - Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - [Notation and conventions](../../book/00-front-matter/notation-and-conventions.md)
 
 This folder holds formal, normative-style **OMG SysML v2 textual models** for views where Mermaid is not expressive enough: typed part/port/interface structure, ECU to SWC allocation, and body-domain use cases with actor and subject semantics.
 
@@ -105,6 +105,6 @@ Rules that keep the two notations aligned:
 1. [OMG Systems Modeling Language (SysML) v2.0 specification](https://www.omg.org/spec/SysML/2.0/) - accessed 2026-12-25.
 2. [SysML v2 Release repository (textual notation examples)](https://github.com/Systems-Modeling/SysML-v2-Release) - accessed 2026-12-25.
 3. [ADR-005: Mermaid and SysML v2 Diagram Standard](../../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md).
-4. [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - sections 3 and 6.
+4. Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - sections 3 and 6.
 5. [Notation and conventions](../../book/00-front-matter/notation-and-conventions.md) - section 7.
 6. [Diagram catalogue](../README.md).

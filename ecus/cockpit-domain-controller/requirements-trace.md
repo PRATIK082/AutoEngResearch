@@ -141,7 +141,7 @@ All interface IDs are defined in the SWC pages and summarized in [architecture](
 
 ## 7. Open Trace Gaps and Notes
 
-1. **No Spec Kit feature yet:** `specs/` contains no feature folder for the cockpit domain controller; the proposed test IDs in this trace are handbook identifiers, not validated V-Model artifacts. When a feature is promoted, create paired `v-model/` artifacts and run the V-Model validators per the [playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+1. **No Spec Kit feature yet:** `specs/` contains no feature folder for the cockpit domain controller; the proposed test IDs in this trace are handbook identifiers, not validated V-Model artifacts. When a feature is promoted, create paired `v-model/` artifacts and run the V-Model validators per the playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 2. **Body function-page IDs:** body function pages for exterior lighting, access/security etc. are being written in parallel; this trace links only to the already defined `REQ-BODY-SYS-*` records in the catalogue. Additional cross-links (for example body lighting telltales, access warnings, charging interfaces) should be added when those pages are available and their IDs are confirmed.
 3. **Infotainment domain ID mismatch:** the [infotainment README](../../book/02-domains/infotainment/README.md) uses `ECU-INF-CDC` for the CDC; this ECU folder uses `ECU-IVI-CDC` per its brief. No infotainment `REQ-INF-*` records existed when this trace was written; add cross-links if an `INF` ID block is allocated in the playbook.
 4. **AVAS scope:** `REQ-CDC-AUDIO-007` applies only if the OEM allocates AVAS to the cockpit controller; otherwise move the requirement to the external AVAS controller and keep only the AVAS status display/chime in this ECU.
@@ -168,4 +168,4 @@ All interface IDs are defined in the SWC pages and summarized in [architecture](
 14. [ISO 26262-6:2018](https://www.iso.org/standard/68388.html), [ISO 26262-9:2018](https://www.iso.org/standard/68391.html) (accessed 2026-12-25)
 15. [ISO/SAE 21434:2021](https://www.iso.org/standard/70918.html) (accessed 2026-12-25)
 16. [UNECE R155](https://unece.org/transport/documents/2021/03/standards/un-regulation-no-155-cyber-security-and-cyber-security), [UNECE R156](https://unece.org/transport/documents/2021/03/standards/un-regulation-no-156-software-update-and-software-update) (accessed 2026-12-25)
-17. [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
+17. Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)

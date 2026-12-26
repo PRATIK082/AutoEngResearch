@@ -2,7 +2,7 @@
 
 This directory is the decision log for AutoEngResearch. Each Architecture Decision Record (ADR) captures one significant, hard-to-reverse decision: the context that forced it, the option chosen, the trade-offs accepted, and how the decision is enforced.
 
-ADRs explain **why** the repository, its taxonomy, and its tooling are shaped the way they are. The operational rules live in [Task.md](../Task.md), the [Spec Kit + V-Model Playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), and the templates under `templates/`.
+ADRs explain **why** the repository, its taxonomy, and its tooling are shaped the way they are. The operational rules live in Task.md (`../Task.md`, local-only), the Spec Kit + V-Model Playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), and the templates under `templates/`.
 
 ## Index
 
@@ -63,5 +63,5 @@ Typical fixes (typos, wording, adding a page inside the existing structure and I
 ## Related documents
 
 - [ADR template](../templates/adr-template.md)
-- [Spec Kit + V-Model Playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
-- [Task.md](../Task.md) - repository direction and domain scope
+- Spec Kit + V-Model Playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
+- Task.md (`../Task.md`, local-only) - repository direction and domain scope

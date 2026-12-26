@@ -356,4 +356,4 @@ All links accessed 2026-12-25.
 21. [Body domain diagnostic services (UDS 0x2F for HVAC doors)](../07-diagnostics/diagnostic-services.md)
 22. [Body domain FMEA (FM-BODY-016, FM-BODY-017)](../08-failure-modes/fmea-body.md)
 23. [Body domain requirements catalogue (REQ-BODY-SYS-020, REQ-BODY-SYS-021)](../04-requirements/requirements-catalogue.md)
-24. [Spec Kit + V-Model Playbook (repository authoring rules)](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
+24. Spec Kit + V-Model Playbook (repository authoring rules) (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)

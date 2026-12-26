@@ -755,7 +755,7 @@ static void SeatHvac_ThermalGuard(uint16 u16NtcAdc,
 ## References
 
 1. [Decomposition Standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) - accessed 2026-12-26.
-2. [SPEC Kit V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - accessed 2026-12-26.
+2. SPEC Kit V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - accessed 2026-12-26.
 3. [Verified Sources](../../docs/reality-check/SOURCES.md) and [Reality Check Report](../../docs/reality-check/REALITY_CHECK_REPORT.md) - accessed 2026-12-25/26.
 4. [ECU-BODY-SEAT README](README.md), [Software Architecture](architecture.md), [Working Concept](working-concept.md), [Requirements Traceability](requirements-trace.md) - accessed 2026-12-25/26.
 5. [SWC-SEAT-POS](swcs/SWC-SEAT-POS.md), [SWC-SEAT-MEM](swcs/SWC-SEAT-MEM.md), [SWC-SEAT-HVAC](swcs/SWC-SEAT-HVAC.md), [SWC-SEAT-OCC](swcs/SWC-SEAT-OCC.md) - accessed 2026-12-25/26.
@@ -770,4 +770,4 @@ static void SeatHvac_ThermalGuard(uint16 u16NtcAdc,
 14. [TI TIDA-020008 Automotive Power Seat Reference Design](https://www.ti.com/lit/ug/tidued3/tidued3.pdf), [FORVIA Hella Memory Seat Module](https://www.hella.com/electronics/en/product-portfolio/memory-seat-module.html), [Webasto CARBONTECH Installation Manual](http://www.techwebasto.com/old/accessories_main/seat_accessories/g_carbontech_install_manual.pdf), [Saab 9-5 WIS DTC B1925/B2170](https://saabwisonline.com/9-5-9650/2011/8-body/seats/fault-diagnosis-diagnostic-trouble-codes/dtc-b1925-or-b2170-with-memory), [Nissan QX70 seat climate service manual](https://www.jdmfsm.info/Auto/Japan/Nissan/S50%20J50%20Infiniti%20FX35%20FX45%20EX35/2015%20QX70/se.pdf) - accessed 2026-12-25/26.
 
 ---
-*See also: [Decomposition standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)*
+*See also: [Decomposition standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)*

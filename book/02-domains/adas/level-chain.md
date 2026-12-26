@@ -491,4 +491,4 @@ The C snippet uses illustrative symbolic constants (`ENVELOPE_MIN_ACCEL`, `ENVEL
 20. [MISRA](https://www.misra.org.uk/) (MISRA C:2025) - accessed 2026-12-26.
 
 ---
-*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) | [Reality-check sources](../../../docs/reality-check/SOURCES.md)*
+*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | [Reality-check sources](../../../docs/reality-check/SOURCES.md)*

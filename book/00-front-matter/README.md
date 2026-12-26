@@ -85,7 +85,7 @@ The repository separates three linked layers. They cross-reference each other ra
 | ECU catalogue | [ecus/](../../ecus/) | ECU -> SWC -> use cases -> design: architecture, ports, state machines, traceability, working concepts. | `ECU-BODY-BCM`, `SWC-BCM-LIGHT`, `UC-BCM-LIGHT-001`, `IF-BCM-LIGHT-001` |
 | Feature specs | [specs/](../../specs/) | Spec Kit features with paired V-Model artifacts validated by `spec-kit-v-model`. | `REQ-001`, `ATP-001-A`, `SYS-001`, `ARCH-001`, `MOD-001`, `HAZ-001` |
 
-In practice: start with the vehicle feature in `book/`, allocate it to ECUs and SWCs in `ecus/`, and write formal, validator-checked specifications under `specs/NNN-feature/`. Reusable authoring shapes live in [templates/](../../templates/), cross-cutting Mermaid and SysML v2 sources in [diagrams/](../../diagrams/), and architecture decisions in [adr/](../../adr/). Every hand-written ID is defined in [Notation and conventions](notation-and-conventions.md) and the [playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+In practice: start with the vehicle feature in `book/`, allocate it to ECUs and SWCs in `ecus/`, and write formal, validator-checked specifications under `specs/NNN-feature/`. Reusable authoring shapes live in [templates/](../../templates/), cross-cutting Mermaid and SysML v2 sources in [diagrams/](../../diagrams/), and architecture decisions in [adr/](../../adr/). Every hand-written ID is defined in [Notation and conventions](notation-and-conventions.md) and the playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 ## Where to go next
 
@@ -94,6 +94,6 @@ In practice: start with the vehicle feature in `book/`, allocate it to ECUs and 
 - [Contributing to the book](contributing-to-the-book.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) - how to add domains, functions, ECUs, requirements and scenarios.
 - [Notation and conventions](notation-and-conventions.md) - IDs, record formats, ASIL/QM, evidence labels, diagram rules.
 - [Glossary](glossary.md) - automotive software terms used across the handbook.
-- [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - operational authoring and validation detail.
-- [Constitution](../../.specify/memory/constitution.md) - the principles that govern every page.
+- Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - operational authoring and validation detail.
+- Constitution (`../../.specify/memory/constitution.md`, local-only) - the principles that govern every page.
 - [Templates](../../templates/) - domain, function, ECU, SWC, use-case, requirement, scenario, problem-pattern and ADR templates.

@@ -317,7 +317,7 @@ Notes:
 - [Traceability matrix](../04-requirements/traceability-matrix.md)
 - [ECU catalogue](../../ecus/)
 - [Feature specs](../../specs/)
-- [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
+- Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
 
 ## 12. References (official pages, accessed 2026-12-25)
 

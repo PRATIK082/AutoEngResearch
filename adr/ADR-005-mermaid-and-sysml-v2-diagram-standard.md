@@ -94,7 +94,7 @@ Mermaid is the de facto text diagram syntax rendered natively by GitHub Markdown
 - [ADR-002](ADR-002-separate-requirements-scenarios-and-design-artifacts.md) - design artifacts that embed or reference diagrams
 - [ADR-003](ADR-003-body-domain-as-first-deep-dive.md) - first domain applying the state-machine and diagram rules
 - [ADR-004](ADR-004-adopt-spec-kit-and-v-model-extension.md) - V-Model artifacts that reference diagram sources
-- [Spec Kit + V-Model Playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - section 6 (Mermaid rules)
+- Spec Kit + V-Model Playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - section 6 (Mermaid rules)
 - [Single truth solution](../docs/single-truth-solution.md) - text-first, diff-friendly, Git-versioned authoring principles
 - [Mermaid documentation](https://mermaid.js.org/) (accessed 2026-12-25)
 - [OMG Systems Modeling Language (SysML) v2.0](https://www.omg.org/spec/SysML/2.0/) (accessed 2026-12-25)

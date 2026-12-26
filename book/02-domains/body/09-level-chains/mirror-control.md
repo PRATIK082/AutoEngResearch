@@ -534,4 +534,4 @@ void Mir_CtrlStep(const Mir_InputType * const in, Mir_OutputType * const out)
 19. [TI TIDA034](https://www.ti.com/lit/an/tida034/tida034.pdf), [TI SLVAG33](https://www.ti.com/lit/pdf/slvag33), [onsemi NCV7755 datasheet](https://www.onsemi.com/pdf/datasheet/ncv7755-d.pdf) - accessed 2026-12-25 (Vendor claim on open-load detection and high-side drivers).
 
 ---
-*See also: [Decomposition standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) | [Reality-check sources](../../../../docs/reality-check/SOURCES.md)*
+*See also: [Decomposition standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | [Reality-check sources](../../../../docs/reality-check/SOURCES.md)*

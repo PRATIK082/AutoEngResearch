@@ -742,4 +742,4 @@ static void Ldr_MainFunction(const uint8_t *pu8_RxPayload, uint8_t u8_RxLen,
 16. Repository baselines: [README.md](README.md), [architecture.md](architecture.md), [working-concept.md](working-concept.md), [requirements-trace.md](requirements-trace.md), [SWC-LIGHT-BEAM](swcs/SWC-LIGHT-BEAM.md), [SWC-LIGHT-TURN](swcs/SWC-LIGHT-TURN.md), [SWC-LIGHT-WELCOME](swcs/SWC-LIGHT-WELCOME.md), [SWC-LIGHT-DIAG](swcs/SWC-LIGHT-DIAG.md), and [decomposition standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md)
 
 ---
-*See also: [Decomposition standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) | [Requirements trace](requirements-trace.md)*
+*See also: [Decomposition standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | [Requirements trace](requirements-trace.md)*

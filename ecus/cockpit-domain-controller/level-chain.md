@@ -652,4 +652,4 @@ static bool Cdc_NavServiceGuard(uint16_t rxCrc, uint8_t rxCounter,
 15. Repository canonical pages: [ECU README](README.md), [ECU architecture](architecture.md), [Working concept](working-concept.md), [Requirements trace](requirements-trace.md), [HMI SWC](swcs/SWC-CDC-HMI.md), [AUDIO SWC](swcs/SWC-CDC-AUDIO.md), [NAV SWC](swcs/SWC-CDC-NAV.md), [VSTATE SWC](swcs/SWC-CDC-VSTATE.md), [Infotainment domain README](../../book/02-domains/infotainment/README.md), [Body requirements catalogue](../../book/02-domains/body/04-requirements/requirements-catalogue.md) - accessed 2026-12-26 (Verified canonical IDs).
 
 ---
-*See also: [Decomposition standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)*
+*See also: [Decomposition standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)*

@@ -1,7 +1,7 @@
 # Requirements Traceability Matrix
 
 **Baseline:** 1.0.0 (2026-12-25)  
-**Companion documents:** [Requirements engineering README](README.md), [Scenario library](../05-scenarios/README.md), [Scenario conventions](../05-scenarios/scenario-conventions.md), [SPEC_KIT_V_MODEL_PLAYBOOK.md](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
+**Companion documents:** [Requirements engineering README](README.md), [Scenario library](../05-scenarios/README.md), [Scenario conventions](../05-scenarios/scenario-conventions.md), SPEC_KIT_V_MODEL_PLAYBOOK.md (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
 
 ## Purpose and status conventions
 
@@ -210,7 +210,7 @@ This baseline does not claim numeric coverage percentages. Handbook-level covera
 
 ### Change procedure
 
-1. **Allocate the ID** from the owning block in [playbook section 3.1](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md#31-handbook-layer) (or the feature-local schema for `specs/`). Never renumber or reuse an ID.
+1. **Allocate the ID** from the owning block in playbook section 3.1 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md#31-handbook-layer`, local-only) (or the feature-local schema for `specs/`). Never renumber or reuse an ID.
 2. **Update the owning record:** function page or body catalogue (stakeholder need, system requirement), scenario record, SWC page and `requirements-trace.md`, or feature `v-model/` artifact.
 3. **Update this matrix:** add or promote the row; set status honestly (`baseline` only when the linked record exists); keep both directions of the chain. If SWC IDs are not yet allocated, keep the row `planned` with the phrase "to be aligned with `ecus/<ecu>/`".
 4. **Update verification and safety evidence:** `Verification` field, scenario expected behaviour and pass/fail criteria, test plan; for safety-related requirements, link the hazard row (`HAZ-NNN`) and record the ASIL source.
@@ -268,7 +268,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .specify/extensions/v-model/
 
 ## References
 
-1. AutoEngResearch, [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - sections 3 (ID rules), 4 (requirement record), 5 (scenario record), 7 (ECU/SWC layer), 8 (Spec Kit + V-Model workflow) - accessed 2026-12-25.
+1. AutoEngResearch, Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - sections 3 (ID rules), 4 (requirement record), 5 (scenario record), 7 (ECU/SWC layer), 8 (Spec Kit + V-Model workflow) - accessed 2026-12-25.
 2. VDA QMC, [Automotive SPICE Process Assessment Model v4.0](https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf) - accessed 2026-12-25.
 3. VDA QMC, [Automotive SPICE](https://vda-qmc.de/en/automotive-spice/) - accessed 2026-12-25.
 4. UL Solutions, [Automotive SPICE SWE.6 Guide - Software Verification](https://www.ul.com/sis/resources/process-swe-6) - accessed 2026-12-25.
@@ -277,5 +277,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .specify/extensions/v-model/
 7. ISO, [ISO 26262-8:2018](https://www.iso.org/standard/68390.html); [ANSI preview PDF](https://webstore.ansi.org/preview-pages/ISO/preview_ISO+26262-8-2018.pdf) - accessed 2026-12-25.
 8. ISO/SAE International, [ISO/SAE 21434:2021](https://www.iso.org/standard/70918.html); [preview PDF](https://cdn.standards.iteh.ai/samples/iso/iso-sae-21434-2021/d10b253f4fa94db482416f4fc608d83a/iso-sae-21434-2021.pdf) - accessed 2026-12-25.
 9. ISO/IEC/IEEE, [ISO/IEC/IEEE 29148:2018](https://www.iso.org/standard/72089.html); [ANSI preview PDF](https://webstore.ansi.org/preview-pages/ISO/preview_ISO+IEC+IEEE+29148-2018.pdf) - accessed 2026-12-25.
-10. AutoEngResearch V-Model matrix builder: [.specify/extensions/v-model/scripts/powershell/build-matrix.ps1](../../.specify/extensions/v-model/scripts/powershell/build-matrix.ps1).
+10. AutoEngResearch V-Model matrix builder: .specify/extensions/v-model/scripts/powershell/build-matrix.ps1 (`../../.specify/extensions/v-model/scripts/powershell/build-matrix.ps1`, local-only).
 11. AutoEngResearch feature specs: [001-walk-away-locking](../../specs/001-walk-away-locking/), [002-auto-light-control](../../specs/002-auto-light-control/), [003-anti-pinch-window](../../specs/003-anti-pinch-window/).

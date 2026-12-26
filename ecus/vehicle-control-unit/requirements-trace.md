@@ -185,7 +185,7 @@
 2. Add or change the scenario in the same SWC page (section 6, scenarios) with the fields Scenario ID, Title, Preconditions, Trigger, Expected Behavior, Fault Injection, Recovery, Linked Requirements.
 3. Update the corresponding row in this file: upstream source, scenario, use case, verification method and `TEST-VCU-<SWC>-NNN` work product.
 4. If the upstream source is a body or powertrain requirement, link to the owning catalogue/page and keep the domain ID exact; when the upstream page is still in progress, mark the row as a planning reference in the gap analysis table.
-5. When a V-model feature spec is created for a VCU function, pair requirements with `ATP/SCN` and `SYS/STP/STS` artifacts per the [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) and add the feature link in the trace row.
+5. When a V-model feature spec is created for a VCU function, pair requirements with `ATP/SCN` and `SYS/STP/STS` artifacts per the Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) and add the feature link in the trace row.
 
 ## 9. References
 
@@ -194,7 +194,7 @@ Internal trace anchors (repository):
 - [Body requirements catalogue](../../book/02-domains/body/04-requirements/requirements-catalogue.md) and [body traceability](../../book/02-domains/body/04-requirements/traceability.md).
 - [Powertrain domain README](../../book/02-domains/powertrain/README.md) sections 6-7 (proposed `REQ-PWT-*` and `SCN-PWT-*`).
 - [Repository traceability matrix](../../book/04-requirements/traceability-matrix.md) and [scenario library conventions](../../book/05-scenarios/scenario-conventions.md).
-- [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+- Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 Public sources supporting the trace (all URLs accessed 2026-12-25):
 

@@ -1,6 +1,6 @@
 # Notation and Conventions
 
-This page defines the identifiers, record formats, ASIL/QM notation, evidence labels and diagram conventions used across `book/`, `ecus/` and `specs/`. The authoritative operational detail is the [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md); reusable shapes are in [templates/](../../templates/).
+This page defines the identifiers, record formats, ASIL/QM notation, evidence labels and diagram conventions used across `book/`, `ecus/` and `specs/`. The authoritative operational detail is the Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only); reusable shapes are in [templates/](../../templates/).
 
 ## 1. Identifier rules (handbook layer)
 
@@ -21,7 +21,7 @@ IDs are ASCII, hyphen-separated, and immutable: never renumber or reuse an ID; d
 | Problem pattern | `PP-<DOMAIN>-NNN` | `PP-BODY-001` |
 | Architecture Decision Record | `ADR-NNN` | `ADR-001` |
 
-`<FUNC>` codes in the body domain: `EXT` exterior lighting, `INT` interior lighting, `DOOR` door control, `WIN` windows/sunroof, `MIR` mirrors, `SEAT` seat/comfort, `CLI` climate, `WIP` wipers/washers, `ACC` access and security, `SYS` body cross-cutting. Number ranges are allocated per owner in the [playbook, section 3.1](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md); stay inside your allocated block. Mandatory worked examples include `REQ-BODY-DOOR-014`, `SCN-BODY-DOOR-021`, `SCN-BODY-DOOR-022` and `SCN-BODY-EXT-012`.
+`<FUNC>` codes in the body domain: `EXT` exterior lighting, `INT` interior lighting, `DOOR` door control, `WIN` windows/sunroof, `MIR` mirrors, `SEAT` seat/comfort, `CLI` climate, `WIP` wipers/washers, `ACC` access and security, `SYS` body cross-cutting. Number ranges are allocated per owner in the playbook, section 3.1 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only); stay inside your allocated block. Mandatory worked examples include `REQ-BODY-DOOR-014`, `SCN-BODY-DOOR-021`, `SCN-BODY-DOOR-022` and `SCN-BODY-EXT-012`.
 
 ## 2. Identifier rules (V-Model feature layer)
 
@@ -48,12 +48,12 @@ Pairing rules:
 - The base key of a requirement equals the base key of its acceptance test: `REQ-NF-001` <-> `ATP-NF-001-A`; the same rule applies at system, architecture and module level.
 - Every ATP/STP/ITP/UTP has at least one scenario/test step whose suffix starts with the procedure key: `ATP-001-A` <-> `SCN-001-A1`, `STP-001-A` <-> `STS-001-A1`.
 - Every `REQ` appears as a parent in a `system-design.md` decomposition row; every `SYS` appears in an architecture parent cell unless that cell contains `[CROSS-CUTTING]`; every `ARCH` is a module parent; every `SYS` is covered by a hazard row and every hazard has a mitigation reference.
-- Copy the validator table layouts from the templates in [.specify/extensions/v-model/templates/](../../.specify/extensions/v-model/templates/), for example:
+- Copy the validator table layouts from the templates in .specify/extensions/v-model/templates/ (`../../.specify/extensions/v-model/templates/`, local-only), for example:
   - `system-design.md`: `| SYS-001 | Name | Description | REQ-001, REQ-002 | Subsystem |`
   - `architecture-design.md`: `| ARCH-001 | Name | Description | SYS-001, SYS-002 | Component |` or `| [CROSS-CUTTING] - rationale |` in the parent cell
   - `module-design.md`: `| MOD-001 | Name | Description | ARCH-001 | ... |`
   - `hazard-analysis.md` FMEA row (10 content columns): `| HAZ-001 | SYS-001 | Failure description | STATE | System-level effect | Severity | Likelihood | Risk Level | REQ-NNN / SYS-NNN refs | Residual risk after mitigation |`. The `STATE` cell must match an uppercase state in a system-design table headed "Operational States", "Operating Modes" or "System States" (or `ALL`); without a state table the validator assumes `NORMAL`.
-- Every canonical feature artifact has `**Status**: Approved` as its first `**Status**:` line; remove `[ ]` placeholders and `TODO` cells. Acceptance/plan/tasks conventions and validator commands are in the [playbook, section 8](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+- Every canonical feature artifact has `**Status**: Approved` as its first `**Status**:` line; remove `[ ]` placeholders and `TODO` cells. Acceptance/plan/tasks conventions and validator commands are in the playbook, section 8 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 ## 3. Requirement record format (handbook layer)
 
@@ -112,7 +112,7 @@ Linked Requirements: REQ-BODY-EXT-011, REQ-BODY-EXT-012
 | `ASIL C` | Integrity level above B. |
 | `ASIL D` | Highest automotive safety integrity level. |
 
-ASILs are assigned per ISO 26262-3 HARA from severity, exposure and controllability ratings; record the value in every requirement's `ASIL` field as `QM`, `A`, `B`, `C` or `D`. A page that touches a safety goal must state the safe state and degradation path (see the [constitution](../../.specify/memory/constitution.md)).
+ASILs are assigned per ISO 26262-3 HARA from severity, exposure and controllability ratings; record the value in every requirement's `ASIL` field as `QM`, `A`, `B`, `C` or `D`. A page that touches a safety goal must state the safe state and degradation path (see the constitution (`../../.specify/memory/constitution.md`, local-only)).
 
 ## 6. Evidence labels
 
@@ -149,4 +149,4 @@ Where a number matters (for example wake debounce or lock timeout), give a sourc
 - [Requirement template](../../templates/requirement-template.md), [scenario template](../../templates/scenario-template.md), [function template](../../templates/function-template.md), [domain template](../../templates/domain-template.md)
 - [ECU template](../../templates/ecu-template.md), [SWC template](../../templates/swc-template.md), [use-case template](../../templates/use-case-template.md)
 - [Problem-pattern template](../../templates/problem-pattern-template.md), [ADR template](../../templates/adr-template.md)
-- [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), [constitution](../../.specify/memory/constitution.md), [V-Model artifact templates](../../.specify/extensions/v-model/templates/)
+- Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), constitution (`../../.specify/memory/constitution.md`, local-only), V-Model artifact templates (`../../.specify/extensions/v-model/templates/`, local-only)

@@ -7,7 +7,7 @@
 
 ## 1. Purpose and Conventions
 
-The trace chain for this ECU follows the handbook layer of the [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md):
+The trace chain for this ECU follows the handbook layer of the Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only):
 
 ```text
 StR-BODY-*  ->  REQ-BODY-SYS-NNN or REQ-BODY-<FUNC>-NNN  ->  REQ-ZC-<SWC>-NNN
@@ -168,7 +168,7 @@ This table answers the reverse question: for each cross-cutting body requirement
 
 ## 10. References
 
-1. [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
+1. Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
 2. [Body requirements catalogue](../../book/02-domains/body/04-requirements/requirements-catalogue.md); [body stakeholder needs](../../book/02-domains/body/04-requirements/stakeholder-needs.md); [body traceability overview](../../book/02-domains/body/04-requirements/traceability.md); [central traceability matrix](../../book/04-requirements/traceability-matrix.md)
 3. [ECU-ZONE-ZCU README](README.md); [architecture](architecture.md); [working concept](working-concept.md)
 4. [SWC-ZC-POWER](swcs/SWC-ZC-POWER.md); [SWC-ZC-GATEWAY](swcs/SWC-ZC-GATEWAY.md); [SWC-ZC-IO](swcs/SWC-ZC-IO.md); [SWC-ZC-UPDATE](swcs/SWC-ZC-UPDATE.md)

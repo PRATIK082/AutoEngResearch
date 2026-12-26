@@ -1,8 +1,8 @@
 # Design Methodology: From Requirements to Verification
 
 **Section:** `book/06-design/`  
-**Baseline:** 1.0.0 (2026-12-25), aligned with [SPEC_KIT_V_MODEL_PLAYBOOK.md](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) v1.0.0  
-**Companion documents:** [AutoEngResearch Constitution](../../.specify/memory/constitution.md), [ADR-004 - Adopt GitHub Spec Kit and the V-Model Extension](../../adr/ADR-004-adopt-spec-kit-and-v-model-extension.md)
+**Baseline:** 1.0.0 (2026-12-25), aligned with SPEC_KIT_V_MODEL_PLAYBOOK.md (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) v1.0.0  
+**Companion documents:** AutoEngResearch Constitution (`../../.specify/memory/constitution.md`, local-only), [ADR-004 - Adopt GitHub Spec Kit and the V-Model Extension](../../adr/ADR-004-adopt-spec-kit-and-v-model-extension.md)
 
 This section is the design-methodology part of the AutoEngResearch handbook. It explains how a domain need becomes a verified automotive software design: the V-Model method, how that method is encoded as paired artifacts with GitHub Spec Kit and the `spec-kit-v-model` extension, how an ECU is decomposed into software components (SWCs) and a working concept, and how requirements are written so that every statement can be verified.
 
@@ -26,7 +26,7 @@ It is a **method guide**, not a second copy of the domain or ECU content:
 
 ## 2. The design chain
 
-The repository decomposes a vehicle top-down ([playbook, introduction](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md); [constitution, Principle IV](../../.specify/memory/constitution.md)):
+The repository decomposes a vehicle top-down (playbook, introduction (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only); constitution, Principle IV (`../../.specify/memory/constitution.md`, local-only)):
 
 `Vehicle feature -> System function -> Logical architecture -> ECU/Hardware/Software allocation -> Requirement (all types) -> Scenario -> Verification`
 
@@ -56,7 +56,7 @@ The left and right halves of the diagram are produced in pairs; see [v-model-and
 
 | Layer | Location | Owns | Example IDs | Enforcement |
 |---|---|---|---|---|
-| Layer 1 - Domain and ECU handbook | `book/`, `ecus/` | Narrative, functions, requirements, scenarios, problem patterns, ECU/SWC pages, use cases, design and working-concept pages | `StR-BODY-ACCESS-003`, `REQ-BODY-DOOR-014`, `SCN-BODY-EXT-012`, `ECU-BODY-BCM`, `SWC-BCM-LIGHT`, `UC-BCM-LIGHT-001`, `IF-BCM-LIGHT-001` | Review against [templates/](../../templates/), the [playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), ID uniqueness, link and Mermaid checks; curated by people |
+| Layer 1 - Domain and ECU handbook | `book/`, `ecus/` | Narrative, functions, requirements, scenarios, problem patterns, ECU/SWC pages, use cases, design and working-concept pages | `StR-BODY-ACCESS-003`, `REQ-BODY-DOOR-014`, `SCN-BODY-EXT-012`, `ECU-BODY-BCM`, `SWC-BCM-LIGHT`, `UC-BCM-LIGHT-001`, `IF-BCM-LIGHT-001` | Review against [templates/](../../templates/), the playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), ID uniqueness, link and Mermaid checks; curated by people |
 | Layer 2 - Spec Kit feature specs | `specs/NNN-feature/` (`spec.md`, `plan.md`, `tasks.md`, `v-model/`) | Formal, feature-local specification and its paired verification artifacts | `REQ-001`, `REQ-NF-001`, `REQ-IF-001`, `REQ-CN-001`, `ATP-001-A`, `SCN-001-A1`, `SYS-001`, `STP-001-A`, `ARCH-001`, `ITP-001-A`, `MOD-001`, `UTP-001-A`, `HAZ-001` | Deterministic PowerShell validators, artifact status check, generated `traceability-matrix.md`; strict mode requires all canonical artifacts Approved before bridge commands run |
 
 The layers connect through explicit references, not shared numbering. A handbook requirement ID and a feature requirement ID are different namespaces: `REQ-001` in a feature spec does not mean `REQ-BODY-...-001`. Record the source handbook ID (for example in the Rationale/Description text or in the feature's traceability notes) whenever a feature requirement formalizes a handbook need. The full paired-artifact model is in [v-model-and-spec-kit.md](v-model-and-spec-kit.md).
@@ -74,7 +74,7 @@ The layers connect through explicit references, not shared numbering. A handbook
 
 ## 5. Quality gates for design content
 
-Before a design pull request is complete ([playbook section 9](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), [constitution Principle VI](../../.specify/memory/constitution.md)):
+Before a design pull request is complete (playbook section 9 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), constitution Principle VI (`../../.specify/memory/constitution.md`, local-only)):
 
 - Every required file exists at its assigned path and keeps the heading order of its template.
 - IDs are unique and immutable; deprecate with `[DEPRECATED - ...]` rather than deleting or renumbering.
@@ -88,23 +88,23 @@ Before a design pull request is complete ([playbook section 9](../../docs/SPEC_K
 
 - **Working concept** is a repository convention for the ECU-level description of power, interfaces, startup/shutdown, diagnostics and safety behaviour. It is not a defined work-product name in ISO 26262 or Automotive SPICE; map its content to the work products listed in [swc-design-method.md](swc-design-method.md#8-aspice-traceability-and-iso-26262-work-products).
 - **Module design** in this repository means the V-Model level-4 design artifact (`module-design.md`, `MOD-NNN`) with four views, aligned with the extension's IEEE 1016/IEEE 42010-based method; it is software detailed design, not a hardware module.
-- **SWC** follows AUTOSAR usage (a software component communicating through typed ports and runnables), but the method also applies to non-AUTOSAR software units by keeping explicit port contracts ([AUTOSAR RTE](../../.specify/extensions/v-model/docs/v-model-overview.md), [AUTOSAR VFB](https://www.autosar.org/fileadmin/standards/R24-11/CP/AUTOSAR_CP_EXP_VFB.pdf), accessed 2026-12-25).
+- **SWC** follows AUTOSAR usage (a software component communicating through typed ports and runnables), but the method also applies to non-AUTOSAR software units by keeping explicit port contracts (AUTOSAR RTE (`../../.specify/extensions/v-model/docs/v-model-overview.md`, local-only), [AUTOSAR VFB](https://www.autosar.org/fileadmin/standards/R24-11/CP/AUTOSAR_CP_EXP_VFB.pdf), accessed 2026-12-25).
 
 ## Reality cross-check
 
 | Claim | Reality / source | Notes |
 |---|---|---|
-| The repository combines domain-first handbook pages with Spec Kit feature specs that use paired V-Model artifacts | [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) sections 1, 7-8; [ADR-004](../../adr/ADR-004-adopt-spec-kit-and-v-model-extension.md); [spec-kit-v-model](https://github.com/leocamello/spec-kit-v-model) (accessed 2026-12-25) | Playbook and ADR are the repository's own governing sources; the upstream extension is the tool that implements pairing. |
+| The repository combines domain-first handbook pages with Spec Kit feature specs that use paired V-Model artifacts | Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) sections 1, 7-8; [ADR-004](../../adr/ADR-004-adopt-spec-kit-and-v-model-extension.md); [spec-kit-v-model](https://github.com/leocamello/spec-kit-v-model) (accessed 2026-12-25) | Playbook and ADR are the repository's own governing sources; the upstream extension is the tool that implements pairing. |
 | Spec Kit is a toolkit for spec-driven development with AI coding agents and supports extensions and hooks | [GitHub Spec Kit](https://github.com/github/spec-kit) README (accessed 2026-12-25) | Online README uses skill-style names (`/speckit-specify`) in its example; this repository's installed OpenCode integration exposes dot-style slash commands (`speckit.specify`, `speckit.v-model.*`) under `.opencode/commands/`. |
-| `spec-kit-v-model` 0.7.2 enforces paired development and test artifacts with deterministic coverage scripts | [spec-kit-v-model](https://github.com/leocamello/spec-kit-v-model) and [v0.7.2 release](https://github.com/leocamello/spec-kit-v-model/releases/tag/v0.7.2) (accessed 2026-12-25); [extension.yml](../../.specify/extensions/v-model/extension.yml) (`version: "0.7.2"`); [README](../../.specify/extensions/v-model/README.md) | Upstream describes 17 commands, 5 matrices (A-D, H) and script-based coverage; the vendored `extension.yml` lists the same version and command set. |
-| V-Model design levels map to IEEE 1016:2009, IEEE 42010:2022/Kruchten 4+1, ISO 29119-4, ISO/IEC/IEEE 29148 and ISO 26262 | [v-model-overview.md](../../.specify/extensions/v-model/docs/v-model-overview.md); [compliance-guide.md](../../.specify/extensions/v-model/docs/compliance-guide.md); [ISO/IEC/IEEE 29148:2018](https://www.iso.org/standard/72089.html) (accessed 2026-12-25) | The mapping is the extension's design basis, not a certification or an assessment of this repository. |
-| "Working concept" is a repository-defined label for ECU-level power/interface/startup/diagnostics/safety design | [Playbook section 7](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md); [ECU template](../../templates/ecu-template.md) | No ISO 26262 or ASPICE work product is named "working concept"; treat it as a container mapped to standard work products. |
+| `spec-kit-v-model` 0.7.2 enforces paired development and test artifacts with deterministic coverage scripts | [spec-kit-v-model](https://github.com/leocamello/spec-kit-v-model) and [v0.7.2 release](https://github.com/leocamello/spec-kit-v-model/releases/tag/v0.7.2) (accessed 2026-12-25); extension.yml (`../../.specify/extensions/v-model/extension.yml`, local-only) (`version: "0.7.2"`); README (`../../.specify/extensions/v-model/README.md`, local-only) | Upstream describes 17 commands, 5 matrices (A-D, H) and script-based coverage; the vendored `extension.yml` lists the same version and command set. |
+| V-Model design levels map to IEEE 1016:2009, IEEE 42010:2022/Kruchten 4+1, ISO 29119-4, ISO/IEC/IEEE 29148 and ISO 26262 | v-model-overview.md (`../../.specify/extensions/v-model/docs/v-model-overview.md`, local-only); compliance-guide.md (`../../.specify/extensions/v-model/docs/compliance-guide.md`, local-only); [ISO/IEC/IEEE 29148:2018](https://www.iso.org/standard/72089.html) (accessed 2026-12-25) | The mapping is the extension's design basis, not a certification or an assessment of this repository. |
+| "Working concept" is a repository-defined label for ECU-level power/interface/startup/diagnostics/safety design | Playbook section 7 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only); [ECU template](../../templates/ecu-template.md) | No ISO 26262 or ASPICE work product is named "working concept"; treat it as a container mapped to standard work products. |
 
 ## References
 
-1. AutoEngResearch, [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), v1.0.0 (2026-12-25) - accessed 2026-12-25.
-2. AutoEngResearch, [Constitution](../../.specify/memory/constitution.md) and [ADR-004](../../adr/ADR-004-adopt-spec-kit-and-v-model-extension.md) - accessed 2026-12-25.
-3. AutoEngResearch, [V-Model overview](../../.specify/extensions/v-model/docs/v-model-overview.md) and [v-model-config reference](../../.specify/extensions/v-model/docs/v-model-config.md) - accessed 2026-12-25.
+1. AutoEngResearch, Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), v1.0.0 (2026-12-25) - accessed 2026-12-25.
+2. AutoEngResearch, Constitution (`../../.specify/memory/constitution.md`, local-only) and [ADR-004](../../adr/ADR-004-adopt-spec-kit-and-v-model-extension.md) - accessed 2026-12-25.
+3. AutoEngResearch, V-Model overview (`../../.specify/extensions/v-model/docs/v-model-overview.md`, local-only) and v-model-config reference (`../../.specify/extensions/v-model/docs/v-model-config.md`, local-only) - accessed 2026-12-25.
 4. GitHub, [spec-kit](https://github.com/github/spec-kit) - accessed 2026-12-25.
 5. leocamello, [spec-kit-v-model](https://github.com/leocamello/spec-kit-v-model) and [release v0.7.2](https://github.com/leocamello/spec-kit-v-model/releases/tag/v0.7.2) - accessed 2026-12-25.
 6. ISO, [ISO/IEC/IEEE 29148:2018 - Requirements engineering](https://www.iso.org/standard/72089.html) - accessed 2026-12-25.

@@ -1,7 +1,7 @@
 # Requirements Engineering
 
 **Section:** `book/04-requirements/`  
-**Baseline:** 1.0.0 (2026-12-25), aligned with [SPEC_KIT_V_MODEL_PLAYBOOK.md](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) v1.0.0  
+**Baseline:** 1.0.0 (2026-12-25), aligned with SPEC_KIT_V_MODEL_PLAYBOOK.md (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) v1.0.0  
 **Companion documents:** [Traceability matrix](traceability-matrix.md), [Scenario library](../05-scenarios/README.md), [Scenario conventions](../05-scenarios/scenario-conventions.md)
 
 ## Purpose
@@ -12,7 +12,7 @@ This section defines how AutoEngResearch writes, identifies, classifies, allocat
 Stakeholder need -> System requirement -> Software / SWC requirement -> Scenario -> Verification
 ```
 
-The repository keeps two linked working layers (see the [playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)):
+The repository keeps two linked working layers (see the playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)):
 
 1. **Layer 1 - Domain & ECU handbook:** requirement records live on body function pages, in the body requirements catalogue, and in `ecus/<ecu>/` SWC pages. IDs use the `REQ-BODY-<FUNC>-NNN` and `REQ-<ECU>-<SWC>-NNN` schemes.
 2. **Layer 2 - Spec Kit / V-Model feature specs:** feature-level requirements and their paired test artifacts live in `specs/NNN-feature/v-model/` and use the feature-local `REQ-NNN`, `ATP-NNN-X`, `SCN-NNN-X#`, `SYS-NNN`, `ARCH-NNN`, `MOD-NNN`, and `HAZ-NNN` schemes.
@@ -150,7 +150,7 @@ Stakeholder need (StR-BODY-*)
         -> Verification (HIL / bench / vehicle / analysis / inspection / demonstration)
 ```
 
-Traceability is **bidirectional** at every level: every requirement traces upward to a need/source and downward to scenarios and verification; every scenario traces to at least one requirement; every SWC requirement traces to a body requirement. The playbook's [ID rules](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md#3-id-rules) and the [traceability matrix maintenance section](traceability-matrix.md#how-the-matrix-is-maintained-and-validated) describe ownership and review.
+Traceability is **bidirectional** at every level: every requirement traces upward to a need/source and downward to scenarios and verification; every scenario traces to at least one requirement; every SWC requirement traces to a body requirement. The playbook's ID rules (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md#3-id-rules`, local-only) and the [traceability matrix maintenance section](traceability-matrix.md#how-the-matrix-is-maintained-and-validated) describe ownership and review.
 
 Feature-level V-Model traceability matrices are generated deterministically by scripts, not written by hand.
 
@@ -198,7 +198,7 @@ All five coverage validators must exit 0. Replace `001-walk-away-locking` with `
 
 ## ID rules
 
-The authoritative ID rules are in [SPEC_KIT_V_MODEL_PLAYBOOK.md section 3](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md#3-id-rules). Summary:
+The authoritative ID rules are in SPEC_KIT_V_MODEL_PLAYBOOK.md section 3 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md#3-id-rules`, local-only). Summary:
 
 ### Handbook layer
 
@@ -267,7 +267,7 @@ Clause summaries above are paraphrased from public previews and public summaries
 
 ## References
 
-1. AutoEngResearch, [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) (v1.0.0, 2026-12-25).
+1. AutoEngResearch, Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) (v1.0.0, 2026-12-25).
 2. VDA QMC, [Automotive SPICE Process Assessment Model v4.0](https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf) - accessed 2026-12-25.
 3. VDA QMC, [Automotive SPICE](https://vda-qmc.de/en/automotive-spice/) - accessed 2026-12-25.
 4. UL Solutions, [Automotive SPICE SWE.6 Guide - Software Verification](https://www.ul.com/sis/resources/process-swe-6) - accessed 2026-12-25.

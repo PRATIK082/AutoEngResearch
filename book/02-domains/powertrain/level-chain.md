@@ -575,4 +575,4 @@ Std_ReturnType Pwt_TorqueArb_10ms(const Pwt_InputType * const pst_In,
 12. [MISRA C:2025](https://misra.org.uk/product/misra-c2025/) - Standard, accessed 2026-12-25.
 
 ---
-*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) | [Powertrain domain README](./README.md)*
+*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | [Powertrain domain README](./README.md)*

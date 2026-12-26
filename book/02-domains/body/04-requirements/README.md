@@ -3,7 +3,7 @@
 **Domain:** Body (`book/02-domains/body/`)  
 **Scope:** Requirements layer of the body-domain V-model chain: stakeholder needs -> body requirements -> scenarios -> verification.  
 **Status:** Draft (working baseline, 2026-12-25).  
-**Playbook:** [`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
+**Playbook:** `docs/SPEC_KIT_V_MODEL_PLAYBOOK.md` (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
 
 ## Purpose
 
@@ -182,7 +182,7 @@ and the corresponding inspections and analyses.
 - **Central scenario library:** [`../../../05-scenarios/README.md`](../../../05-scenarios/README.md)
 - **Requirement template:** [`templates/requirement-template.md`](../../../../templates/requirement-template.md)
 - **Scenario template:** [`templates/scenario-template.md`](../../../../templates/scenario-template.md)
-- **Playbook:** [`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
+- **Playbook:** `docs/SPEC_KIT_V_MODEL_PLAYBOOK.md` (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
 - **ECU and SWC layer:** [`ecus/`](../../../../ecus/) (for example [`ecus/bcm/`](../../../../ecus/bcm/) for the body control module)
 
 ## Status and review rules

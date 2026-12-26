@@ -2,7 +2,7 @@
 
 **Domain:** Body | **Owning ECU:** Body Control Module (BCM, `ECU-BODY-BCM`) with LIN door/window modules or local H-bridge/relay outputs; sunroof/panoramic roof by roof module or BCM | **Status:** Draft research baseline (2026-12-25)
 
-This page follows the [function template](../../../../templates/function-template.md) and the [Spec Kit + V-Model playbook](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md). Evidence labels: **Normative**, **Vendor**, **Assumption**, **Illustrative** (see [notation and conventions](../../../00-front-matter/notation-and-conventions.md)). All numbers marked *(illustrative)* are engineering examples, not production measurements.
+This page follows the [function template](../../../../templates/function-template.md) and the Spec Kit + V-Model playbook (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only). Evidence labels: **Normative**, **Vendor**, **Assumption**, **Illustrative** (see [notation and conventions](../../../00-front-matter/notation-and-conventions.md)). All numbers marked *(illustrative)* are engineering examples, not production measurements.
 
 ## Purpose
 

@@ -473,7 +473,7 @@ void ChasMotionGuard_Run(const uint8 *p_CanData, uint16 u16_Length,
 
 ## References
 1. [Decomposition Standard - Requirement Decomposition Standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) - accessed 2026-12-26 (Standard / repository convention).
-2. [Spec Kit + V-Model Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - accessed 2026-12-26 (Repository convention).
+2. Spec Kit + V-Model Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - accessed 2026-12-26 (Repository convention).
 3. [Chassis Domain README](README.md) - accessed 2026-12-26 (Verified canonical `REQ-CHASSIS-*`, `SCN-CHASSIS-*`, `StR-CHASSIS-*` IDs).
 4. [EPB worked exemplar CH-CHAS-EPB-001](../../05-scenarios/chains/EPB_electric-parking-brake.md) and [Scenarios README](../../05-scenarios/README.md) - accessed 2026-12-26 (Verified exemplar for `REQ-CHASSIS-BRK-004`).
 5. [ISO 26262:2018 Roadmap](../../08-standards/iso-26262-roadmap.md) - accessed 2026-12-26 (Standard overview, ASIL inheritance and FFI).
@@ -492,4 +492,4 @@ void ChasMotionGuard_Run(const uint8 *p_CanData, uint16 u16_Length,
 18. [Infineon AN1100 EPS functional safety](https://documentation.infineon.com/aurixtc3xx/docs/iat1745576007982), [Infineon TC39x](https://www.infineon.com/products/microcontroller/32-bit-tricore/aurix-tc3xx/tc39xxx), [Nexteer SbW series production](https://www.nexteer.com/release/nexteer-puts-steer-by-wire-into-series-production), [Bosch ESP](https://www.bosch-mobility.com/en/solutions/braking-systems/electronic-stability-program/), [Bosch Brake-by-wire whitepaper](https://www.bosch-mobility.com/media/global/solutions/passenger-cars-and-light-commercial-vehicles/driving-safety-systems/brake-by-wire/whitepaper/bosch_whitepaper_brake-by-wire.pdf), [ZF EPB](https://www.zf.com/products/en/cars/products_64237.html), [ZF CDC ECU](https://www.zf.com/products/en/cars/products_69696.html), [Audi Q5 adaptive air suspension](https://www.audi-technology-portal.de/en/chassis/suspension-control-systems/audi-q5-adaptive-air-suspensiopn-with-damper-control) - accessed 2026-12-25 (Vendor claim).
 
 ---
-*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) | [Chassis Domain README](README.md)*
+*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | [Chassis Domain README](README.md)*

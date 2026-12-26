@@ -1,10 +1,10 @@
 # Contributing to AutoEngResearch
 
-AutoEngResearch is a domain-first automotive software engineering handbook (`book/`), an ECU and software-component catalogue (`ecus/`), and a Spec Kit + V-Model feature layer (`specs/`). The legacy `research/` corpus is frozen and is not rewritten. This guide covers how to propose, author, validate, review, and merge changes. The operational detail for authoring and validation lives in the [Spec Kit + V-Model playbook](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md); the principles every page must satisfy live in the [constitution](.specify/memory/constitution.md). Step-by-step how-tos for adding a domain, function, ECU, or SWC are in [Contributing to the Book](book/00-front-matter/contributing-to-the-book.md).
+AutoEngResearch is a domain-first automotive software engineering handbook (`book/`), an ECU and software-component catalogue (`ecus/`), and a Spec Kit + V-Model feature layer (`specs/`). The legacy `research/` corpus is frozen and is not rewritten. This guide covers how to propose, author, validate, review, and merge changes. The operational detail for authoring and validation lives in the Spec Kit + V-Model playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only); the principles every page must satisfy live in the constitution (`.specify/memory/constitution.md`, local-only). Step-by-step how-tos for adding a domain, function, ECU, or SWC are in [Contributing to the Book](book/00-front-matter/contributing-to-the-book.md).
 
 ## Before you start
 
-- Read the [playbook](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), the [constitution](.specify/memory/constitution.md), and [Notation and conventions](book/00-front-matter/notation-and-conventions.md) before writing content that defines IDs or records.
+- Read the playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), the constitution (`.specify/memory/constitution.md`, local-only), and [Notation and conventions](book/00-front-matter/notation-and-conventions.md) before writing content that defines IDs or records.
 - Work in your assigned scope only. Do not edit another contributor's files, `Task.md`, `research/`, `.specify/` extension code, or `scripts/` unless your task explicitly assigns them.
 - Existing content is preserved: extend and correct it, do not delete or rewrite unrelated material. See [COPYRIGHT.md](COPYRIGHT.md).
 - Every factual claim about a standard, regulation, vendor product, or numeric limit must be cited or explicitly labelled; see [Citation and evidence discipline](#citation-and-evidence-discipline).
@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 1. **Branch** from an up-to-date `main` using the naming rules below. Keep one logical change per branch.
-2. **Author** new or updated content from the matching template under [templates/](templates/) or the [V-Model templates](.specify/extensions/v-model/templates/), and keep cross-links to the pages you touched accurate.
+2. **Author** new or updated content from the matching template under [templates/](templates/) or the V-Model templates (`.specify/extensions/v-model/templates/`, local-only), and keep cross-links to the pages you touched accurate.
 3. **Validate** locally with the Node checks and, when you touch `specs/`, the PowerShell V-Model validators and traceability-matrix build.
 4. **Open a pull request** using `.github/PULL_REQUEST_TEMPLATE.md` and complete the author checklist.
 5. **Review** against the review checklist below. Resolve all blocking comments and re-run validation after changes.
@@ -164,7 +164,7 @@ Approve only when every blocking comment is resolved and the documentation check
 
 ## Requirement ID rules
 
-IDs are ASCII, hyphen-separated, and immutable. The full conventions are in [Notation and conventions](book/00-front-matter/notation-and-conventions.md) and the [playbook](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+IDs are ASCII, hyphen-separated, and immutable. The full conventions are in [Notation and conventions](book/00-front-matter/notation-and-conventions.md) and the playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 ### Global functional ID families (handbook layer)
 
@@ -200,7 +200,7 @@ The validators parse these exact shapes: `REQ-([A-Z]+-)?[0-9]{3}`, `ATP-([A-Z]+-
 - A requirement's base key must equal its test case's base key: `REQ-NF-001` <-> `ATP-NF-001-A`, `SYS-001` <-> `STP-001-A`, `ARCH-001` <-> `ITP-001-A`, `MOD-001` <-> `UTP-001-A`.
 - Every test procedure has at least one paired step/scenario whose suffix starts with the procedure key: `ATP-001-A` <-> `SCN-001-A1`, `STP-001-A` <-> `STS-001-A1`, and likewise at each level.
 - Every `REQ` must appear as a parent in a `system-design.md` decomposition row; every `SYS` must appear in an architecture parent cell unless that cell contains `[CROSS-CUTTING]`; every `ARCH` must appear as a module parent; every `SYS` must be covered by a hazard row and each hazard must carry a mitigation reference (`REQ-...` or `SYS-...`).
-- Copy the validator table layouts from the [V-Model templates](.specify/extensions/v-model/templates/) exactly (see the playbook section 3.2 for the column layouts, including the 10-column `hazard-analysis.md` FMEA row and its `STATE` requirement).
+- Copy the validator table layouts from the V-Model templates (`.specify/extensions/v-model/templates/`, local-only) exactly (see the playbook section 3.2 for the column layouts, including the 10-column `hazard-analysis.md` FMEA row and its `STATE` requirement).
 
 ### One definition per ID
 
@@ -225,7 +225,7 @@ Every requirement record has all nine fields, as a Markdown table or definition 
 | `Linked Scenarios` | Linked scenario IDs (`SCN-...`). The template label may also be `Scenarios`; `Task.md` calls the field "Linked Scenarios". |
 | `Status` | `Draft`, `In review`, `Approved`, or `Deprecated`. |
 
-Across a domain, cover the relevant requirement types: functional, performance, safety (ASIL), security, diagnostics (DTC/UDS), configuration, interface, and environmental/EMC. Use the [requirement template](templates/requirement-template.md) for the record shape. V-Model requirement tables in `specs/NNN-feature/v-model/requirements.md` use the template columns `ID | Description | Priority | Rationale | Verification Method`, with `MUST`/`SHALL`/`SHOULD` wording, priority `P1`/`P2`/`P3`, and verification method `Test`/`Inspection`/`Analysis`/`Demonstration` (see the [V-Model requirements template](.specify/extensions/v-model/templates/requirements-template.md)).
+Across a domain, cover the relevant requirement types: functional, performance, safety (ASIL), security, diagnostics (DTC/UDS), configuration, interface, and environmental/EMC. Use the [requirement template](templates/requirement-template.md) for the record shape. V-Model requirement tables in `specs/NNN-feature/v-model/requirements.md` use the template columns `ID | Description | Priority | Rationale | Verification Method`, with `MUST`/`SHALL`/`SHOULD` wording, priority `P1`/`P2`/`P3`, and verification method `Test`/`Inspection`/`Analysis`/`Demonstration` (see the V-Model requirements template (`.specify/extensions/v-model/templates/requirements-template.md`, local-only)).
 
 Example record (from `Task.md`):
 
@@ -271,7 +271,7 @@ Recovery: Default to manual switch state and set DTC
 Linked Requirements: REQ-BODY-EXT-011, REQ-BODY-EXT-012
 ```
 
-V-Model scenarios live under their acceptance test case with the `SCN-...` ID and Given/When/Then steps (see the [acceptance plan template](.specify/extensions/v-model/templates/acceptance-plan-template.md) and the [playbook](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) section 3.2).
+V-Model scenarios live under their acceptance test case with the `SCN-...` ID and Given/When/Then steps (see the acceptance plan template (`.specify/extensions/v-model/templates/acceptance-plan-template.md`, local-only) and the playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) section 3.2).
 
 ### Traceability rules
 
@@ -296,7 +296,7 @@ Diagrams are text-first: Mermaid for flows, state machines, sequences, architect
 
 ## Citation and evidence discipline
 
-Every factual claim about a standard, regulation, vendor product, or numeric limit must be traceable to a source or labelled as an assumption. Follow the [constitution](.specify/memory/constitution.md) and [Notation and conventions](book/00-front-matter/notation-and-conventions.md).
+Every factual claim about a standard, regulation, vendor product, or numeric limit must be traceable to a source or labelled as an assumption. Follow the constitution (`.specify/memory/constitution.md`, local-only) and [Notation and conventions](book/00-front-matter/notation-and-conventions.md).
 
 | Label | Use for | How to write it |
 |---|---|---|
@@ -323,9 +323,9 @@ Feature specifications live in `specs/NNN-kebab-name/` with `spec.md`, `plan.md`
 6. **Module design and unit test**: `module-design.md` with `MOD-...` and `unit-test.md` with `UTP-...` / `UTS-...`.
 7. **Traceability**: `traceability-matrix.md` generated by `build-matrix.ps1`; do not hand-edit it.
 8. **Spec Kit bridge**: `plan.md` and `tasks.md`; `tasks.md` must follow the template headings checked by `validate-core-schema.ps1 ... -Tasks`.
-9. **Audit**: generate the audit report from the [audit report template](.specify/extensions/v-model/templates/audit-report-template.md) (`Build-Audit-Report.ps1`) and complete the [peer review template](.specify/extensions/v-model/templates/peer-review-template.md) before requesting approval.
+9. **Audit**: generate the audit report from the audit report template (`.specify/extensions/v-model/templates/audit-report-template.md`, local-only) (`Build-Audit-Report.ps1`) and complete the peer review template (`.specify/extensions/v-model/templates/peer-review-template.md`, local-only) before requesting approval.
 
-Every canonical artifact must carry `**Status**: Approved` as its first `**Status**:` line (a working baseline approved for review is acceptable), remove `[ ]` placeholders and `TODO` cells, and follow the exact section and table layouts in the [V-Model templates](.specify/extensions/v-model/templates/). See the playbook section 8 and the [ID schema guide](.specify/extensions/v-model/docs/id-schema-guide.md) for details.
+Every canonical artifact must carry `**Status**: Approved` as its first `**Status**:` line (a working baseline approved for review is acceptable), remove `[ ]` placeholders and `TODO` cells, and follow the exact section and table layouts in the V-Model templates (`.specify/extensions/v-model/templates/`, local-only). See the playbook section 8 and the ID schema guide (`.specify/extensions/v-model/docs/id-schema-guide.md`, local-only) for details.
 
 | Check | Enforces |
 |---|---|
@@ -371,4 +371,4 @@ A change is ready to merge when:
 - [ ] Claims are cited and labelled; illustrative numbers are marked *(illustrative)*; major pages include a `## Reality cross-check`.
 - [ ] `node scripts/check_repo.mjs` and `node scripts/validate-mermaid.mjs` pass; every touched `specs/*/v-model` passes all six V-Model validators and its traceability matrix is regenerated with `build-matrix.ps1`.
 - [ ] `CHANGELOG.md` is updated under `[Unreleased]` for user-visible changes.
-- [ ] The PR checklist is complete and the review checklist has been satisfied. The full quality checklist is in the [playbook](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) section 9.
+- [ ] The PR checklist is complete and the review checklist has been satisfied. The full quality checklist is in the playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) section 9.

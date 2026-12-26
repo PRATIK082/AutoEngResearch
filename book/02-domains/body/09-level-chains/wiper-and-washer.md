@@ -455,7 +455,7 @@ boolean Wip_IsSafeToActuate(void)
 
 ## References
 
-1. [Requirement Decomposition Standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) and [SPEC Kit V-Model Playbook](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - accessed 2026-12-26 (repository standard / playbook).
+1. [Requirement Decomposition Standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) and SPEC Kit V-Model Playbook (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - accessed 2026-12-26 (repository standard / playbook).
 2. [Wiper and Washer System function page](../03-functions/wiper-and-washer.md) - accessed 2026-12-25 (canonical `REQ-BODY-WIP-001`..`010`, `SCN-BODY-WIP-001`..`005`, diagnostics and interfaces).
 3. [SWC-BCM-WIPER](../../../../ecus/bcm/swcs/SWC-BCM-WIPER.md) - accessed 2026-12-25 (canonical `REQ-BCM-WIPER-001`..`010`, `IF-BCM-WIPER-001`..`007`, port and task design).
 4. [Problem Pattern PP-BODY-005 - Wiper LIN stall or unexpected stop](../../../07-problem-patterns/PP-BODY-005-wiper-lin-stall-unexpected-stop.md) - accessed 2026-12-25 (field failure and verification pattern).

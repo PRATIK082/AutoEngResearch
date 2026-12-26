@@ -8,7 +8,7 @@ the `spec-kit-v-model` extension. Each feature follows the same chain:
 The handbook and ECU layers in `book/` and `ecus/` are Layer 1. A feature in
 this folder translates a handbook requirement or scenario into a
 validator-checked V-Model package. Conventions live in
-[the playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), and the ISO 26262 domain
+the playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), and the ISO 26262 domain
 profile is enabled in `.specify/extensions/v-model/v-model-config.yml`.
 
 ## Feature index
@@ -58,7 +58,7 @@ temporary file (the committed matrices are not overwritten). On Linux CI,
 PowerShell 7 (`pwsh`) and uploads the generated matrices as workflow artifacts.
 
 Individual validator commands and expected table layouts are documented in
-[Playbook section 8](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+Playbook section 8 (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 ## Adding a feature
 

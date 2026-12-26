@@ -158,8 +158,8 @@ The detailed, testable requirements are maintained in [v-model/requirements.md](
 
 ## References
 
-- [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
-- [Task.md](../../Task.md)
+- Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
+- Task.md (`../../Task.md`, local-only)
 - [Body requirements catalogue](../../book/02-domains/body/04-requirements/requirements-catalogue.md)
 - [Body stakeholder needs](../../book/02-domains/body/04-requirements/stakeholder-needs.md)
 - [Body requirements traceability](../../book/02-domains/body/04-requirements/traceability.md)

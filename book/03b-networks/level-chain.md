@@ -452,7 +452,7 @@ Note: `u8_DataId` is carried in `s_aRouteTable` for the BSW E2E configuration bi
 ## References
 
 1. [Requirement Decomposition Standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) - accessed 2026-12-26, Standard (repo baseline).
-2. [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - accessed 2026-12-26, Standard (repo baseline).
+2. Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - accessed 2026-12-26, Standard (repo baseline).
 3. [Reality-check report](../../docs/reality-check/REALITY_CHECK_REPORT.md) and [SOURCES.md](../../docs/reality-check/SOURCES.md) - accessed 2026-12-25, Verified source register.
 4. [ASPICE 4.1](https://www.automotivespice.com/) - accessed 2026-12-25, Standard.
 5. [ISO 26262-1:2018](https://www.iso.org/standard/68383.html) - accessed 2026-12-25, Standard.

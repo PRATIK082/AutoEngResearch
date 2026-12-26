@@ -12,7 +12,7 @@ The body scenario index connects body requirements (`REQ-BODY-*`) to testable si
 Related pages:
 
 - [Body README](../README.md) - [scope](../01-scope.md) - [ECUs and components](../02-ecus-and-components.md) - [requirements overview](../04-requirements/README.md) - [requirements catalogue](../04-requirements/requirements-catalogue.md) - [body traceability](../04-requirements/traceability.md) - [diagrams](../diagrams/README.md).
-- Global [scenario library](../../../05-scenarios/README.md), [scenario conventions](../../../05-scenarios/scenario-conventions.md), [central traceability matrix](../../../04-requirements/traceability-matrix.md), [playbook](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+- Global [scenario library](../../../05-scenarios/README.md), [scenario conventions](../../../05-scenarios/scenario-conventions.md), [central traceability matrix](../../../04-requirements/traceability-matrix.md), playbook (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 - [Function template](../../../../templates/function-template.md), [scenario template](../../../../templates/scenario-template.md), [requirement template](../../../../templates/requirement-template.md).
 
 ## 1. Scenario ID blocks
@@ -122,7 +122,7 @@ sequenceDiagram
 
 ## References
 
-1. [AutoEngResearch - Spec Kit + V-Model playbook](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - section 3 (ID rules), section 4 (requirement format), section 5 (scenario format), section 6 (Mermaid rules).
+1. AutoEngResearch - Spec Kit + V-Model playbook (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - section 3 (ID rules), section 4 (requirement format), section 5 (scenario format), section 6 (Mermaid rules).
 2. [Scenario template](../../../../templates/scenario-template.md); [function template](../../../../templates/function-template.md); [requirement template](../../../../templates/requirement-template.md).
 3. [Global scenario library](../../../05-scenarios/README.md) and [scenario conventions](../../../05-scenarios/scenario-conventions.md).
 4. [Central traceability matrix](../../../04-requirements/traceability-matrix.md); [body traceability overview](../04-requirements/traceability.md); [requirements catalogue](../04-requirements/requirements-catalogue.md).

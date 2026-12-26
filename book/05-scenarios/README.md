@@ -1,7 +1,7 @@
 # Scenario Library
 
 **Section:** `book/05-scenarios/`  
-**Baseline:** 1.0.0 (2026-12-25), aligned with [SPEC_KIT_V_MODEL_PLAYBOOK.md](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) v1.0.0  
+**Baseline:** 1.0.0 (2026-12-25), aligned with SPEC_KIT_V_MODEL_PLAYBOOK.md (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) v1.0.0  
 **Companion documents:** [Scenario conventions](scenario-conventions.md), [Traceability matrix](../04-requirements/traceability-matrix.md), [Requirements engineering](../04-requirements/README.md)
 
 ## Purpose
@@ -18,7 +18,7 @@ Library rules:
 
 - Every requirement links at least one scenario, and every scenario links at least one requirement ([requirement template](../../templates/requirement-template.md), [scenario template](../../templates/scenario-template.md)).
 - Every function page carries at least three Given/When/Then scenarios and covers the relevant categories (normal, boundary, sensor failure, actuator failure, network loss, low voltage, sleep/wake, diagnostics, and misuse/abuse where relevant).
-- Scenario IDs are unique and immutable. Allocation follows [playbook section 3](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md#3-id-rules) and the owning page block.
+- Scenario IDs are unique and immutable. Allocation follows playbook section 3 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md#3-id-rules`, local-only) and the owning page block.
 - Quantitative expectations must have a source or be marked `(illustrative)`.
 
 Detailed field rules, naming, coverage expectations, and testability rules are in [scenario-conventions.md](scenario-conventions.md).
@@ -92,7 +92,7 @@ Rows marked as examples in this index are a starting point; the authoritative re
 
 ## How to add a scenario
 
-1. **Pick the owner and allocate the ID.** Function-level scenarios belong to the owning function page and its block in [playbook section 3.1](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md#31-handbook-layer) (for example `SCN-BODY-EXT-011..020` on the exterior-lighting page, `SCN-BODY-DOOR-021..030` on the access-and-security page, `SCN-BODY-WIN-001..005` on the window-control page, `SCN-BODY-SYS-001..030` for the body scenarios catalogue). Use the next free ID; never renumber or reuse.
+1. **Pick the owner and allocate the ID.** Function-level scenarios belong to the owning function page and its block in playbook section 3.1 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md#31-handbook-layer`, local-only) (for example `SCN-BODY-EXT-011..020` on the exterior-lighting page, `SCN-BODY-DOOR-021..030` on the access-and-security page, `SCN-BODY-WIN-001..005` on the window-control page, `SCN-BODY-SYS-001..030` for the body scenarios catalogue). Use the next free ID; never renumber or reuse.
 2. **Write the record** with all eight fields from [templates/scenario-template.md](../../templates/scenario-template.md), then add the Given/When/Then form. Use `None` and `Not applicable` only when fault injection or recovery genuinely does not apply.
 3. **Choose the category and check coverage.** State the category (normal, boundary, sensor/actuator failure, network loss, low voltage, sleep/wake, diagnostics, misuse/abuse) and check the page against the [coverage expectations](scenario-conventions.md#coverage-expectations).
 4. **Link requirements both ways.** Every scenario links at least one requirement ID (`Linked Requirements`); add the scenario ID to each linked requirement's `Scenarios` field.
@@ -118,7 +118,7 @@ Rows marked as examples in this index are a starting point; the authoritative re
 
 ## References
 
-1. AutoEngResearch, [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - sections 3 (ID rules), 5 (scenario record), 8 (Spec Kit + V-Model workflow) - accessed 2026-12-25.
+1. AutoEngResearch, Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - sections 3 (ID rules), 5 (scenario record), 8 (Spec Kit + V-Model workflow) - accessed 2026-12-25.
 2. AutoEngResearch, [Scenario template](../../templates/scenario-template.md) and [Scenario conventions](scenario-conventions.md).
 3. AutoEngResearch, [Requirements traceability matrix](../04-requirements/traceability-matrix.md).
 4. VDA QMC, [Automotive SPICE Process Assessment Model v4.0](https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf) - accessed 2026-12-25.

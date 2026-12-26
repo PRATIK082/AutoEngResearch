@@ -113,14 +113,14 @@ This document provides the bidirectional allocation from canonical body-domain c
 
 | Claim / value | Source (accessed 2026-12-25 / 2026-12-26) | Status |
 |---|---|---|
-| `REQ-BODY-CLI-001..010` and `SCN-BODY-CLI-001..005` are the canonical climate requirement and scenario blocks | [Climate Control function page](../../book/02-domains/body/03-functions/climate-control.md); [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) Section 3.1 | Repository baseline; accessed 2026-12-25 |
+| `REQ-BODY-CLI-001..010` and `SCN-BODY-CLI-001..005` are the canonical climate requirement and scenario blocks | [Climate Control function page](../../book/02-domains/body/03-functions/climate-control.md); Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) Section 3.1 | Repository baseline; accessed 2026-12-25 |
 | UDS defines diagnostic services for DTC read, live data, write and actuator control; body DTCs follow SAE J2012-style B and U code structure | [ISO 14229-1:2026](https://www.iso.org/standard/87962.html); [Wikipedia - Unified Diagnostic Services](https://en.wikipedia.org/wiki/Unified_Diagnostic_Services) | Standard / secondary source; accessed 2026-12-25. Specific `B1D4x`/`U1D4x` codes are **(illustrative)** |
 | Defrost and visibility performance is regulated by FMVSS 103 | [49 CFR 571.103](https://www.law.cornell.edu/cfr/text/49/571.103) | Regulation; accessed 2026-12-25. Detection times are **(illustrative)** |
 
 ## References
 
 1. [Climate Control function page](../../book/02-domains/body/03-functions/climate-control.md).
-2. [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+2. Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 3. [Requirement Decomposition Standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md).
 4. [Body Requirements Catalogue](../../book/02-domains/body/04-requirements/requirements-catalogue.md).
 5. [Body Traceability](../../book/02-domains/body/04-requirements/traceability.md).

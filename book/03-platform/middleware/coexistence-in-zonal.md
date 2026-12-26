@@ -340,7 +340,7 @@ sequenceDiagram
 - [Classic vs Adaptive AUTOSAR](classic-vs-adaptive.md)
 - [Service-Oriented Communication](service-oriented-communication.md)
 - [Execution, Health Management, and Update](execution-and-health-management.md)
-- [Spec Kit + V-Model Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
+- Spec Kit + V-Model Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
 
 ## Reality Cross-Check
 

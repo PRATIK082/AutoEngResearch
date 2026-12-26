@@ -135,7 +135,7 @@ Related platform pages: [OS and hypervisor](../../03-platform/os-and-hypervisor/
 
 ## 6. Key Requirement Categories
 
-The ID examples below are **illustrative patterns only**; a `REQ-CONN-*` / `SCN-CONN-*` block is not yet allocated in [the playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), so no requirement records are defined in this README.
+The ID examples below are **illustrative patterns only**; a `REQ-CONN-*` / `SCN-CONN-*` block is not yet allocated in the playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), so no requirement records are defined in this README.
 
 | Category | What belongs here | Example IDs (illustrative) |
 |---|---|---|
@@ -303,7 +303,7 @@ flowchart TD
 - [HPC platform](../../03-platform/hpc/README.md) - central compute hosting OTA master, remote diagnostics and V2X applications.
 - [Diagnostics platform](../../03-platform/diagnostics/README.md) - UDS, DoIP, SOVD, diagnostic architecture.
 - [OTA platform](../../03-platform/ota/README.md) - update campaigns, A/B slots, rollback, RXSWIN and R156.
-- [Spec Kit + V-Model playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) and [domain template](../../../templates/domain-template.md).
+- Spec Kit + V-Model playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) and [domain template](../../../templates/domain-template.md).
 
 ## Reality Cross-Check
 

@@ -124,7 +124,7 @@ The tester-to-ECU session sequence is in [UDS Services and Diagnostic Transports
 
 - [UDS Services and Diagnostic Transports](uds-services.md)
 - [DTC and AUTOSAR DEM/DCM](dtc-and-dem.md)
-- [Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
+- Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
 - [Domain template](../../../templates/domain-template.md)
 - Sibling platform areas (middleware, OS and hypervisor, HPC, OTA) and the body domain pages are authored separately; no relative links are created here to avoid broken links.
 

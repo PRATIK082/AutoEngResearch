@@ -3,7 +3,7 @@
 **Layer:** `book/01b-vehicle-variants/`  
 **Purpose:** bind concrete vehicle variants to E/E architecture archetypes, domains, features, use cases, ECUs, network segments, and safety targets.  
 **Status:** Draft baseline, 2026-12-26.  
-**Governance:** [ADR-006 - Vehicle-Variant, Network, Small-ECU and Visual Explorer Layers](../../adr/ADR-006-vehicle-variant-network-and-visual-explorer-layers.md), [ADR-001 - Domain-Based Repository Taxonomy](../../adr/ADR-001-domain-based-repository-taxonomy.md), [ADR-002 - Separate Requirements, Scenarios and Design Artifacts](../../adr/ADR-002-separate-requirements-scenarios-and-design-artifacts.md), [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+**Governance:** [ADR-006 - Vehicle-Variant, Network, Small-ECU and Visual Explorer Layers](../../adr/ADR-006-vehicle-variant-network-and-visual-explorer-layers.md), [ADR-001 - Domain-Based Repository Taxonomy](../../adr/ADR-001-domain-based-repository-taxonomy.md), [ADR-002 - Separate Requirements, Scenarios and Design Artifacts](../../adr/ADR-002-separate-requirements-scenarios-and-design-artifacts.md), Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 This layer is an **additive navigation and allocation view**. It does not redefine domain requirements, scenarios, ECU contracts, or V-Model feature packages. All canonical IDs remain owned by their original pages; this layer only references them and adds two ID families of its own:
 
@@ -96,7 +96,7 @@ flowchart TD
 - `REQ-BODY-*` and `SCN-BODY-*` definitions stay in [book/02-domains/body/04-requirements/requirements-catalogue.md](../02-domains/body/04-requirements/requirements-catalogue.md) and the function pages under [book/02-domains/body/03-functions/](../02-domains/body/03-functions/). Variant pages cite them without redefining them.
 - `ECU-*` and `SWC-*` definitions stay under [ecus/](../../ecus/README.md). The four additional small-ECU packages (`headlamp-driver`, `hvac-panel`, `rain-light-sensor`, `latch-window-driver`) are linked by folder path here so that their own packages remain authoritative for ECU IDs.
 - Variant-specific numbers (ECU counts, network rates, timing, ASIL) are labelled *(illustrative)* or *(assumption)* and must not be read as an OEM type approval or HARA result. ISO 26262 assigns ASIL from a vehicle-specific HARA ([ISO 26262-3:2018](https://www.iso.org/standard/68385.html)) **(normative)**.
-- All Mermaid blocks are ASCII-only and GitHub-renderable, in line with [ADR-005](../../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md) and the [Playbook Mermaid rules](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+- All Mermaid blocks are ASCII-only and GitHub-renderable, in line with [ADR-005](../../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md) and the Playbook Mermaid rules (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 ## 5. Open Questions
 

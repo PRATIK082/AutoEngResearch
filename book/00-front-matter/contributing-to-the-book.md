@@ -1,6 +1,6 @@
 # Contributing to the Book
 
-This is a short pointer for adding content to the handbook. The full rules live in [CONTRIBUTING.md](../../CONTRIBUTING.md) (branch naming, commit style, PR and review checklists, changelog) and the [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) (authoring detail, ID blocks, validator layouts). The [constitution](../../.specify/memory/constitution.md) lists the principles every page must satisfy. Identifier syntax and record formats are defined in [Notation and conventions](notation-and-conventions.md).
+This is a short pointer for adding content to the handbook. The full rules live in [CONTRIBUTING.md](../../CONTRIBUTING.md) (branch naming, commit style, PR and review checklists, changelog) and the Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) (authoring detail, ID blocks, validator layouts). The constitution (`../../.specify/memory/constitution.md`, local-only) lists the principles every page must satisfy. Identifier syntax and record formats are defined in [Notation and conventions](notation-and-conventions.md).
 
 ## Add a domain
 
@@ -31,7 +31,7 @@ This is a short pointer for adding content to the handbook. The full rules live 
 | Scenario | Domain `05-scenarios/` or function page | [scenario-template.md](../../templates/scenario-template.md) |
 | Problem pattern | [book/07-problem-patterns/](../07-problem-patterns/) | [problem-pattern-template.md](../../templates/problem-pattern-template.md) |
 | Architecture decision | [adr/](../../adr/) | [adr-template.md](../../templates/adr-template.md) |
-| Feature specification | [specs/](../../specs/) `NNN-feature/v-model/` | [playbook section 8](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) and [V-Model templates](../../.specify/extensions/v-model/templates/) |
+| Feature specification | [specs/](../../specs/) `NNN-feature/v-model/` | playbook section 8 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) and V-Model templates (`../../.specify/extensions/v-model/templates/`, local-only) |
 
 ## Definition of done (summary)
 
@@ -49,5 +49,5 @@ This is a short pointer for adding content to the handbook. The full rules live 
 ## Full rules
 
 - [CONTRIBUTING.md](../../CONTRIBUTING.md) - branch naming, commit message style, PR and review checklists, ID and diagram rules, changelog expectations.
-- [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - repository map, authoring rules, ID blocks, validator layouts and commands.
-- [Constitution](../../.specify/memory/constitution.md) - evidence, safety/security, traceability, decomposition and diagram principles.
+- Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - repository map, authoring rules, ID blocks, validator layouts and commands.
+- Constitution (`../../.specify/memory/constitution.md`, local-only) - evidence, safety/security, traceability, decomposition and diagram principles.

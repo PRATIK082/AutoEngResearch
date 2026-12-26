@@ -224,7 +224,7 @@ Related platform pages: [OS and hypervisor](../../03-platform/os-and-hypervisor/
 
 ## 6. Key Requirement Categories
 
-The ID examples below are **illustrative patterns only**: a `REQ-ADAS-*` / `SCN-ADAS-*` block is not yet allocated in [the playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), so no requirement records are defined in this README (see section 9).
+The ID examples below are **illustrative patterns only**: a `REQ-ADAS-*` / `SCN-ADAS-*` block is not yet allocated in the playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), so no requirement records are defined in this README (see section 9).
 
 | Category | What belongs here | Example IDs (illustrative pattern) |
 |---|---|---|
@@ -247,7 +247,7 @@ Example requirement patterns **(illustrative; not approved requirement records)*
 
 ## 7. Key Scenario Categories
 
-Each row is a scenario category to be expanded into Given/When/Then records following the [playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md). Scenario IDs are illustrative patterns.
+Each row is a scenario category to be expanded into Given/When/Then records following the playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only). Scenario IDs are illustrative patterns.
 
 | Category | Example scenario (illustrative ID) | Given / When / Then sketch | Verification focus |
 |---|---|---|---|
@@ -460,7 +460,7 @@ sequenceDiagram
 - [Vehicle E/E architecture](../../01-vehicle-ee-architecture/README.md) - domain, zonal and central-HPC topology, gateways and networks.
 - [OS and hypervisor](../../03-platform/os-and-hypervisor/README.md), [HPC](../../03-platform/hpc/README.md), [Middleware](../../03-platform/middleware/README.md), [Diagnostics](../../03-platform/diagnostics/README.md), [OTA](../../03-platform/ota/).
 - [Requirements traceability](../../04-requirements/traceability-matrix.md) and [Scenario library](../../05-scenarios/README.md).
-- [Standards](../../08-standards/), [Spec Kit + V-Model playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), [domain template](../../../templates/domain-template.md).
+- [Standards](../../08-standards/), Spec Kit + V-Model playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), [domain template](../../../templates/domain-template.md).
 - Legacy research corpus (frozen): [G5 domain deep dive](../../../research/G5_domain_deep_dive.md), records G5-013, G5-014, G5-015 and G5-016.
 
 ## Reality Cross-Check

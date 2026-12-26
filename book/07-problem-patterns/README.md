@@ -2,7 +2,7 @@
 
 Structured engineering memory of recurring, diagnosed automotive software problems. One file = one problem pattern = one known problem, its root cause, how to detect it, the fix, how to prove the fix, and how to prevent it from coming back.
 
-The library is the structured successor to the "problem-solving knowledge base" example in [Task.md](../../Task.md) and follows the [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md). Problem patterns feed requirements, scenarios, diagnostic specifications, FMEA reviews, V-Model test cases and lessons learned across the handbook (`book/`) and ECU layer (`ecus/`).
+The library is the structured successor to the "problem-solving knowledge base" example in Task.md (`../../Task.md`, local-only) and follows the Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only). Problem patterns feed requirements, scenarios, diagnostic specifications, FMEA reviews, V-Model test cases and lessons learned across the handbook (`book/`) and ECU layer (`ecus/`).
 
 ## Current scope
 
@@ -85,8 +85,8 @@ Do not invent field measurements, life-cycle durations or price figures. If a va
 ## Related artefacts
 
 - [Problem pattern template](../../templates/problem-pattern-template.md) - required section structure.
-- [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - repository map, ID rules, authoring rules, V-Model workflow.
-- [Task.md - problem-solving knowledge base](../../Task.md) - original problem-pattern example (PP-BODY-001 source).
+- Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - repository map, ID rules, authoring rules, V-Model workflow.
+- Task.md - problem-solving knowledge base (`../../Task.md`, local-only) - original problem-pattern example (PP-BODY-001 source).
 - Body domain handbook: `book/02-domains/body/` (function pages, requirements, scenarios, diagnostics and failure modes) and the body ECU pages under `ecus/`.
 - Requirement and scenario catalogues: `book/02-domains/body/04-requirements/`, `book/02-domains/body/05-scenarios/`, `book/04-requirements/`, `book/05-scenarios/`.
 - Validation scripts: [scripts/check_repo.mjs](../../scripts/check_repo.mjs), [scripts/validate-mermaid.mjs](../../scripts/validate-mermaid.mjs).

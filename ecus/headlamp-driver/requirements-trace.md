@@ -165,7 +165,7 @@ External canonical bus interfaces `IF-BCM-LIGHT-001` (lamp requests) and `IF-BCM
 
 | Claim / value | Reality / source | Notes |
 |---|---|---|
-| Traceability structure and canonical ID blocks | [Spec Kit V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) section 3.1 and 7; [Requirement Decomposition Standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Repository convention; verified against function and deep-dive pages |
+| Traceability structure and canonical ID blocks | Spec Kit V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) section 3.1 and 7; [Requirement Decomposition Standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Repository convention; verified against function and deep-dive pages |
 | Automatic dipped-beam response and lamp-failure signalling | UN R48 Annex 13 ([EUR-Lex](https://eur-lex.europa.eu/eli/reg/2026/2595/oj/eng), accessed 2026-12-25); UN R148/R149 in [UNECE R141-R160](https://unece.org/transport/vehicle-regulations-wp29/standards/addenda-1958-agreement-regulations-141-160), accessed 2026-12-25 | Standard; 300 ms target is (illustrative) |
 | LED open-load false-DTC problem pattern | [PP-BODY-002](../../book/07-problem-patterns/PP-BODY-002-exterior-led-open-load-false-dtc.md); TI SLVAG33 ([TI](https://www.ti.com/lit/pdf/SLVAG33), accessed 2026-12-25) | Repository pattern and vendor claim; thresholds are (illustrative) |
 
@@ -180,5 +180,5 @@ External canonical bus interfaces `IF-BCM-LIGHT-001` (lamp requests) and `IF-BCM
 | 5 | Exterior lighting deep dive (repository) | [exterior-lighting.md](../../book/02-domains/body/deep-dives/exterior-lighting.md) | 2026-12-26 |
 | 6 | BCM architecture (repository) | [architecture.md](../bcm/architecture.md) | 2026-12-26 |
 | 7 | Problem pattern PP-BODY-002 (repository) | [PP-BODY-002](../../book/07-problem-patterns/PP-BODY-002-exterior-led-open-load-false-dtc.md) | 2026-12-26 |
-| 8 | Spec Kit V-Model Playbook (repository) | [SPEC_KIT_V_MODEL_PLAYBOOK.md](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) | 2026-12-26 |
+| 8 | Spec Kit V-Model Playbook (repository) | SPEC_KIT_V_MODEL_PLAYBOOK.md (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | 2026-12-26 |
 | 9 | Requirement Decomposition Standard (repository) | [REQUIREMENT_DECOMPOSITION_STANDARD.md](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | 2026-12-26 |

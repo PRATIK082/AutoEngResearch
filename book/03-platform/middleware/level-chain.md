@@ -461,4 +461,4 @@ void MW_AdaptiveHealth::OnServiceTimeout(std::size_t idx) noexcept
 38. [UK VCA Cyber Security and Software Updating](https://www.vehicle-certification-agency.gov.uk/connected-and-automated-vehicles/cyber-security-and-software-updating/) - accessed 2026-12-25
 
 ---
-*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) | [Middleware README](./README.md)*
+*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | [Middleware README](./README.md)*

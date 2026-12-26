@@ -378,7 +378,7 @@ boolean ConOtaVerify_IsActivationAllowed(uint32 u32_CandidateVersion,
 
 ## References
 1. [Requirement Decomposition Standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) (accessed 2026-12-26) - Standard (repository baseline).
-2. [Spec Kit + V-Model Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) (accessed 2026-12-26) - repository authoring rules.
+2. Spec Kit + V-Model Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) (accessed 2026-12-26) - repository authoring rules.
 3. [Connectivity Domain README](README.md) (accessed 2026-12-26) - canonical domain context, scenario IDs and illustrative `REQ-CONN-*` patterns.
 4. [OTA Software Update Platform](../../03-platform/ota/README.md) (accessed 2026-12-26) - canonical `REQ-OTA-*` and `SCN-OTA-*` records.
 5. [OTA Update Lifecycle](../../03-platform/ota/update-lifecycle.md) (accessed 2026-12-26) - campaign and A/B fallback lifecycle.
@@ -397,4 +397,4 @@ boolean ConOtaVerify_IsActivationAllowed(uint32 u32_CandidateVersion,
 18. [GSMA eSIM specifications](https://www.gsma.com/solutions-and-impact/technologies/esim/esim-specification) (accessed 2026-12-25) - Standard.
 
 ---
-*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)*
+*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)*

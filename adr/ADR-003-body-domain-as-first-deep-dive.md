@@ -10,7 +10,7 @@
 
 ADR-001 establishes a domain-first handbook with six vehicle domains. The first deep dive must produce a complete, evidence-backed vertical slice - narrative, functions, requirements, scenarios, deep dives, ECUs, and diagrams - that proves the templates, ID blocks, traceability, and review workflow before the pattern is repeated for other domains. Choosing the wrong first domain would either over-invest in a narrow safety argument or under-document the method.
 
-Candidates considered were the six domains in [Task.md](../Task.md): ADAS/AD, Body, Chassis, Powertrain, Infotainment, and Connectivity. A good first domain should:
+Candidates considered were the six domains in Task.md (`../Task.md`, local-only): ADAS/AD, Body, Chassis, Powertrain, Infotainment, and Connectivity. A good first domain should:
 
 - expose a broad set of observable functions with clear inputs and outputs that can be modeled as state machines and scenarios;
 - offer rich, realistic fault and degradation cases (sensor faults, actuator faults, network loss, low voltage, sleep/wake, diagnostics);
@@ -95,8 +95,8 @@ The **Body domain** is the first deep dive, located at `book/02-domains/body/`, 
 - [ADR-002](ADR-002-separate-requirements-scenarios-and-design-artifacts.md) - requirement, scenario, design, and traceability record separation
 - [ADR-004](ADR-004-adopt-spec-kit-and-v-model-extension.md) - feature-spec tooling referenced by the exit gate
 - [ADR-005](ADR-005-mermaid-and-sysml-v2-diagram-standard.md) - diagram standards for function, ECU, and cross-cutting views
-- [Task.md](../Task.md) - "Domain coverage" and "Body domain deep dive"
-- [Spec Kit + V-Model Playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - sections 1 and 3-9
+- Task.md (`../Task.md`, local-only) - "Domain coverage" and "Body domain deep dive"
+- Spec Kit + V-Model Playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - sections 1 and 3-9
 - [STMicroelectronics - Body Control Module (BCM)](https://www.st.com/en/applications/body-and-convenience/body-control-module-bcm.html) (accessed 2026-12-25)
 - [AUTOSAR Classic Platform](https://www.autosar.org/standards/classic-platform/) (accessed 2026-12-25)
 - [Zonal architecture overview, Promwad](https://promwad.com/news/zonal-architecture-vehicle-electronics) (accessed 2026-12-25)

@@ -866,7 +866,7 @@ All linked level-chain documents were present at the time of writing; if a targe
 
 ## References
 
-1. [Requirement Decomposition Standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) and [Spec Kit V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - accessed 2026-12-26, repo baseline (Standard).
+1. [Requirement Decomposition Standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) and Spec Kit V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - accessed 2026-12-26, repo baseline (Standard).
 2. [Reality Check Report](../../docs/reality-check/REALITY_CHECK_REPORT.md) and [Source Register](../../docs/reality-check/SOURCES.md) - accessed 2026-12-26, verified source register (Verified).
 3. [MISRA C](https://misra.org.uk/misra-c/) (MISRA C:2025 published March 2025) - accessed 2026-12-26, Standard.
 4. [SEI CERT C Coding Standard](https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/) with [MEM](https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/memory-management-mem/), [ARR](https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/arrays-arr/) and [INT](https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/integers-int/) rule catalogues - accessed 2026-12-26, Standard.

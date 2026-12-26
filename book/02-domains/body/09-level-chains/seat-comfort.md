@@ -566,4 +566,4 @@ SeatMem_ReturnType SeatMem_Cyclic_10ms(const VehStateType * const pst_VehState,
 17. Internal canonical sources: [Seat comfort function page](../03-functions/seat-comfort.md), [Seat and comfort deep dive](../deep-dives/seat-and-comfort.md), [SWC-SEAT-POS](../../../../ecus/seat-module/swcs/SWC-SEAT-POS.md), [SWC-SEAT-MEM](../../../../ecus/seat-module/swcs/SWC-SEAT-MEM.md), [SWC-SEAT-HVAC](../../../../ecus/seat-module/swcs/SWC-SEAT-HVAC.md), [SWC-SEAT-OCC](../../../../ecus/seat-module/swcs/SWC-SEAT-OCC.md), [Decomposition standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) - accessed 2026-12-26.
 
 ---
-*See also: [Decomposition standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Spec Kit V-Model Playbook](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)*
+*See also: [Decomposition standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Spec Kit V-Model Playbook (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)*

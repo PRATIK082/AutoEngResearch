@@ -574,7 +574,7 @@ static uint8 SeatDD_AuthorizeRecall(const uint16 u16_Kl30Mv,
 
 ## References
 1. [Requirement Decomposition Standard](../../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) - accessed 2026-12-26 (Standard / repo baseline)
-2. [Spec Kit + V-Model Playbook](../../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - accessed 2026-12-26 (Standard / repo baseline)
+2. Spec Kit + V-Model Playbook (`../../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - accessed 2026-12-26 (Standard / repo baseline)
 3. [ASPICE 4.1](https://www.automotivespice.com/) - accessed 2026-12-26 (Standard)
 4. [ISO 26262:2018](https://www.iso.org/standard/68383.html) and [ISO 26262-3:2018](https://www.iso.org/standard/68385.html) - accessed 2026-12-26 (Standard)
 5. [ISO 21448:2022 (SOTIF)](https://www.iso.org/standard/77490.html) - accessed 2026-12-26 (Standard)
@@ -597,4 +597,4 @@ static uint8 SeatDD_AuthorizeRecall(const uint16 u16_Kl30Mv,
 22. [Seat Comfort Feature-Level Chain](../../09-level-chains/seat-comfort.md) - accessed 2026-12-26 (canonical `REQ-BODY-SEAT-001`..`010` chain counterpart)
 
 ---
-*See also: [Decomposition standard](../../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) | [Seat and Comfort Deep Dive](../seat-and-comfort.md)*
+*See also: [Decomposition standard](../../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | [Seat and Comfort Deep Dive](../seat-and-comfort.md)*

@@ -10,7 +10,7 @@ Domain overview for the AutoEngResearch handbook (Layer 1). The chassis domain c
 - Numbers marked *(illustrative)* are teaching estimates, not measured values.
 - Vendor timings keep the vendor's own wording (for example "within milliseconds" or "in the order of milliseconds").
 - All web sources accessed **2026-12-25**; full URLs are in [References](#references).
-- ID conventions follow the [Spec Kit + V-Model Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md): `REQ-CHASSIS-<FUNC>-NNN`, `SCN-CHASSIS-<FUNC>-NNN`, `StR-CHASSIS-<AREA>-NNN`. This overview page reserves blocks `001..010` for each function code and `SYS-001..008`; chassis function pages should use separate sub-blocks (for example `011+`).
+- ID conventions follow the Spec Kit + V-Model Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only): `REQ-CHASSIS-<FUNC>-NNN`, `SCN-CHASSIS-<FUNC>-NNN`, `StR-CHASSIS-<AREA>-NNN`. This overview page reserves blocks `001..010` for each function code and `SYS-001..008`; chassis function pages should use separate sub-blocks (for example `011+`).
 
 ---
 
@@ -769,7 +769,7 @@ stateDiagram-v2
 
 - [Requirements traceability matrix](../../04-requirements/traceability-matrix.md) - links stakeholder needs, system requirements, scenarios, and verification.
 - [Scenario library conventions](../../05-scenarios/README.md) - handbook scenario format used in Section 7.
-- [Spec Kit + V-Model Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - authoring rules, ID patterns, V-model workflow.
+- Spec Kit + V-Model Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - authoring rules, ID patterns, V-model workflow.
 
 ---
 

@@ -98,7 +98,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .specify/extensions/v-model/
 - [ADR-001](ADR-001-domain-based-repository-taxonomy.md) - where each artifact type lives
 - [ADR-003](ADR-003-body-domain-as-first-deep-dive.md) - first domain applying these record formats
 - [ADR-004](ADR-004-adopt-spec-kit-and-v-model-extension.md) - tooling and validation for the V-Model layer
-- [Spec Kit + V-Model Playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - sections 3-5, 7-9
+- Spec Kit + V-Model Playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - sections 3-5, 7-9
 - [VDA QMC - Automotive SPICE](https://vda-qmc.de/en/automotive-spice/) (accessed 2026-12-25)
 - [ISO 26262-1:2018 - Road vehicles - Functional safety](https://www.iso.org/standard/68383.html) (accessed 2026-12-25)
 - [ISO/SAE 21434:2021 - Road vehicles - Cybersecurity engineering](https://www.iso.org/standard/70918.html) (accessed 2026-12-25)

@@ -418,7 +418,7 @@ All ASIL entries are illustrative allocations pending the vehicle HARA; they are
 | ADAS domain README sections 5.1, 5.3 and 5.4; ISO 14229-1:2026 | REQ-ADAS-PLAN-011 | SCN-ADAS-PLAN-002, SCN-ADAS-PLAN-004, SCN-ADAS-PLAN-006 | IT-PLAN-003, HIL-PLAN-004 |
 | ADAS domain README sections 5.2 and 5.4; ISO/SAE 21434:2021; UNECE R156 (EUR-Lex 2021/388) | REQ-ADAS-PLAN-012 | SCN-ADAS-PLAN-005, SCN-ADAS-PLAN-006 | HIL-PLAN-005, SEC-PLAN-001, UT-PLAN-005 |
 
-**V-model note.** No ADAS feature specification exists yet in `specs/NNN-*` (repository state checked 2026-12-25). When one is created, `REQ-ADAS-PLAN-NNN` should be mapped to the feature-level `REQ-NNN` -> `SYS-NNN` -> `ARCH-NNN` -> `MOD-NNN` chain and paired ATP/STP/ITP/UTP tests per [the playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md). The consolidated ECU trace is in [requirements-trace.md](../requirements-trace.md).
+**V-model note.** No ADAS feature specification exists yet in `specs/NNN-*` (repository state checked 2026-12-25). When one is created, `REQ-ADAS-PLAN-NNN` should be mapped to the feature-level `REQ-NNN` -> `SYS-NNN` -> `ARCH-NNN` -> `MOD-NNN` chain and paired ATP/STP/ITP/UTP tests per the playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only). The consolidated ECU trace is in [requirements-trace.md](../requirements-trace.md).
 
 ## 11. References
 

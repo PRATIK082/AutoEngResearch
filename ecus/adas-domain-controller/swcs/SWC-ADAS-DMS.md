@@ -410,7 +410,7 @@ All ASIL entries are illustrative allocations pending the vehicle HARA and SOTIF
 | ADAS domain README sections 5.2, 5.3 and 5.4; ISO/SAE 21434:2021; UNECE R155; UNECE R156; ISO 14229-1:2026; ISO 13400-2:2025 | REQ-ADAS-DMS-009, REQ-ADAS-DMS-010, REQ-ADAS-DMS-012 | SCN-ADAS-DMS-007, SCN-ADAS-DMS-005, SCN-ADAS-DMS-006 | SEC-DMS-001, HIL-DMS-006, IT-DMS-003, UT-DMS-005 |
 | ADAS domain README section 3 timing discussion; AUTOSAR Platform Health Management; engineering assumption | REQ-ADAS-DMS-011 | SCN-ADAS-DMS-005 | HIL-DMS-005, UT-DMS-004 |
 
-**V-model note.** No ADAS feature specification exists yet in `specs/NNN-*` (checked 2026-12-25). When one is created, map `REQ-ADAS-DMS-NNN` into the feature-level `REQ`/`SYS`/`ARCH`/`MOD` chain and paired ATP/STP/ITP/UTP tests per [the playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md). Consolidated trace: [requirements-trace.md](../requirements-trace.md).
+**V-model note.** No ADAS feature specification exists yet in `specs/NNN-*` (checked 2026-12-25). When one is created, map `REQ-ADAS-DMS-NNN` into the feature-level `REQ`/`SYS`/`ARCH`/`MOD` chain and paired ATP/STP/ITP/UTP tests per the playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only). Consolidated trace: [requirements-trace.md](../requirements-trace.md).
 
 ## 11. References
 

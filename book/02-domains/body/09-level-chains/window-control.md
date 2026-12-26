@@ -488,7 +488,7 @@ uint8 Win_MotorCtrl_1ms(const WinCmdType st_Cmd,
 
 ## References
 
-1. [Decomposition standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) and [Spec Kit + V-Model Playbook](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - accessed 2026-12-26.
+1. [Decomposition standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) and Spec Kit + V-Model Playbook (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - accessed 2026-12-26.
 2. [Window and sunroof control function page](../../../../book/02-domains/body/03-functions/window-control.md) - canonical `REQ-BODY-WIN-001..010`, `SCN-BODY-WIN-001..005`; accessed 2026-12-25.
 3. [SWC-DDM-WIN](../../../../ecus/door-module/swcs/SWC-DDM-WIN.md) - canonical `REQ-DDM-WIN-001..023`, ports, state machine, scheduling; accessed 2026-12-25.
 4. [ECU-BODY-DDM architecture](../../../../ecus/door-module/architecture.md) - LIN schedule, E2E, timeouts, FFI; accessed 2026-12-25.
@@ -507,4 +507,4 @@ uint8 Win_MotorCtrl_1ms(const WinCmdType st_Cmd,
 17. [Hyundai 2025 NE1N owner's manual](https://ownersmanual.hyundai.com/full_webhelp/NE1N/2025/en_UK/id0c17f2730d5.html) and [Ford Australia global open/close support](https://www.ford.com.au/support/how-tos/more-vehicle-topics/mirrors-and-windows/how-do-i-use-the-global-open-or-close-windows-feature) - vendor/OEM behaviour; accessed 2026-12-25.
 
 ---
-*See also: [Decomposition standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)*
+*See also: [Decomposition standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)*

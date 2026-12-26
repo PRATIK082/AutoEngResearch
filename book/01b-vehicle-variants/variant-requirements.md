@@ -99,7 +99,7 @@ Every `REQ-VAR-NNN` record in this page is a vehicle-level `DOM` or `SYS.1` stat
 
 1. [ADR-006: Vehicle-Variant, Network, Small-ECU and Visual Explorer Layers](../../adr/ADR-006-vehicle-variant-network-and-visual-explorer-layers.md) - accessed 2026-12-26 (Verified repository evidence).
 2. [Requirement Decomposition Standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) - accessed 2026-12-26 (Verified repository evidence).
-3. [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - accessed 2026-12-26 (Verified repository evidence).
+3. Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - accessed 2026-12-26 (Verified repository evidence).
 4. [Body Requirements Catalogue](../02-domains/body/04-requirements/requirements-catalogue.md), [Access and Security](../02-domains/body/03-functions/access-and-security.md), [Exterior Lighting](../02-domains/body/03-functions/exterior-lighting.md), [Window Control](../02-domains/body/03-functions/window-control.md) - accessed 2026-12-26 (Canonical handbook IDs).
 5. [ECU and SWC Catalogue](../../ecus/README.md), [SWC-BCM-DOOR](../../ecus/bcm/swcs/SWC-BCM-DOOR.md), [SWC-BCM-LIGHT](../../ecus/bcm/swcs/SWC-BCM-LIGHT.md), [SWC-DDM-LOCK](../../ecus/door-module/swcs/SWC-DDM-LOCK.md), [SWC-DDM-WIN](../../ecus/door-module/swcs/SWC-DDM-WIN.md) - accessed 2026-12-26 (Canonical ECU/SWC IDs).
 6. [Network Topology Layer](../03b-networks/README.md), [Power Modes](../01-vehicle-ee-architecture/power-modes.md), [Domain vs Zonal](../01-vehicle-ee-architecture/domain-vs-zonal.md) - accessed 2026-12-26 (Verified repository evidence).

@@ -81,7 +81,7 @@ Door-module software 2.1.0 to 2.3.4 **(Task.md example)**. Fix assumed in the ne
 
 ## Sources
 
-- [Task.md](../../Task.md) - problem-solving knowledge-base example (symptoms, root cause, 20 ms -> 80 ms debounce, 72 h sleep-current test, 500-cycle latch test, affected versions); accessed 2026-12-25.
+- Task.md (`../../Task.md`, local-only) - problem-solving knowledge-base example (symptoms, root cause, 20 ms -> 80 ms debounce, 72 h sleep-current test, 500-cycle latch test, affected versions); accessed 2026-12-25.
 - [OBD2-ELM327 - U0140 Lost Communication With Body Control Module](https://obd2-elm327.com/u0140-obd2-code-trouble-failure) - U0140 is a generic network DTC stored by receiving nodes (e.g., engine ECU, cluster, gateway), not by the BCM; accessed 2026-12-25.
 - [AUTOSAR SWS ECU State Manager (fixed state machine), R4.3.1](https://www.autosar.org/fileadmin/standards/R4.3.1/CP/AUTOSAR_SWS_ECUStateManagerFixed.pdf) - wake-up validation and sleep/shutdown behaviour; accessed 2026-12-25.
 - [AUTOSAR SWS Communication Manager, R21-11](https://www.autosar.org/fileadmin/standards/R21-11/CP/AUTOSAR_SWS_COMManager.pdf) - EcuM wake-up indication, communication allowed and channel life cycle; accessed 2026-12-25.

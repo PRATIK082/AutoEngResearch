@@ -495,4 +495,4 @@ ExtLight_ResultType ExtLight_MainFunction(const ExtLight_RlsInputType * const p_
 15. Repository baselines: [Decomposition standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md), [Function page](../03-functions/exterior-lighting.md), [Deep dive](../deep-dives/exterior-lighting.md), [SWC-BCM-LIGHT](../../../../ecus/bcm/swcs/SWC-BCM-LIGHT.md), [SWC-LIGHT-BEAM](../../../../ecus/lighting-driver/swcs/SWC-LIGHT-BEAM.md), [Reality-check report](../../../../docs/reality-check/REALITY_CHECK_REPORT.md) - accessed 2026-12-26 (Verified).
 
 ---
-*See also: [Decomposition standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)*
+*See also: [Decomposition standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)*

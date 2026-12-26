@@ -2,7 +2,7 @@
 
 **Layer:** `ecus/` (ECU -> SWC -> use cases -> working concept -> traceability)  
 **Status:** Draft baseline, 2026-12-25  
-**Related:** [Spec Kit + V-Model playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - [ECU template](../templates/ecu-template.md) - [SWC template](../templates/swc-template.md) - [Use-case template](../templates/use-case-template.md) - [Body requirements](../book/02-domains/body/04-requirements/requirements-catalogue.md)
+**Related:** Spec Kit + V-Model playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - [ECU template](../templates/ecu-template.md) - [SWC template](../templates/swc-template.md) - [Use-case template](../templates/use-case-template.md) - [Body requirements](../book/02-domains/body/04-requirements/requirements-catalogue.md)
 
 This catalogue is the entry point to the ECU layer. The [book](../book/02-domains/body/04-requirements/README.md) layer owns the domain-first narrative: vehicle features, system functions, body requirements (`REQ-BODY-*`), and body scenarios (`SCN-BODY-*`). The `ecus/` layer owns the ECU and software-component view: which ECU hosts which SWC, which ports and interfaces it exposes, how it behaves in normal and fault conditions, and how its requirements trace back to the body domain.
 
@@ -123,7 +123,7 @@ Vehicle feature (Task.md, book/02-domains/body/)
 | SWC use case | `UC-<ECU>-<SWC>-NNN` | `UC-BCM-LIGHT-001` |
 | Interface or signal group | `IF-<ECU>-<SWC>-NNN` | `IF-BCM-LIGHT-001` |
 
-Authoritative ID rules and validator expectations are in the [playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md). IDs are unique across `book/`, `ecus/` and `specs/`. `REQ-BODY-*` IDs are never redefined in `ecus/`; the ECU layer only references them.
+Authoritative ID rules and validator expectations are in the playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only). IDs are unique across `book/`, `ecus/` and `specs/`. `REQ-BODY-*` IDs are never redefined in `ecus/`; the ECU layer only references them.
 
 ### 3.5 Status and ownership
 

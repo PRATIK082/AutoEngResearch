@@ -440,7 +440,7 @@ static Std_ReturnType IntLight_QuiescentGuard(
 ## References
 
 1. [Decomposition Standard (repository)](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) - accessed 2026-12-26, Standard (repository)
-2. [Spec Kit + V-Model Playbook (repository)](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - accessed 2026-12-26, Standard (repository)
+2. Spec Kit + V-Model Playbook (repository) (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - accessed 2026-12-26, Standard (repository)
 3. [Interior Lighting function page (repository)](../03-functions/interior-lighting.md) - accessed 2026-12-26, Verified (repository)
 4. [Body Signal Catalogue (repository)](../06-interfaces/signal-catalogue.md) - accessed 2026-12-26, Verified (repository)
 5. [SWC-BCM-PWR (repository)](../../../../ecus/bcm/swcs/SWC-BCM-PWR.md) - accessed 2026-12-26, Verified (repository)
@@ -476,4 +476,4 @@ static Std_ReturnType IntLight_QuiescentGuard(
 35. [PP-BODY-006 - Quiescent current drain from LIN node not sleeping (repository)](../../../07-problem-patterns/PP-BODY-006-quiescent-current-drain-lin-sleep.md) - accessed 2026-12-26, Verified (repository)
 
 ---
-*See also: [Decomposition standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)*
+*See also: [Decomposition standard](../../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)*

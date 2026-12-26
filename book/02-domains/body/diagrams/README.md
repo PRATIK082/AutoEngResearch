@@ -12,7 +12,7 @@ This folder is the navigation point for body-domain diagrams. The handbook keeps
 Rules used here:
 
 - **One canonical source per concern.** A diagram lives in its owning page; other pages link to it.
-- **Mermaid first.** `flowchart LR/TD`, `stateDiagram-v2`, `sequenceDiagram` and `C4Context` are used where GitHub renders them; syntax follows [the playbook section 6](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+- **Mermaid first.** `flowchart LR/TD`, `stateDiagram-v2`, `sequenceDiagram` and `C4Context` are used where GitHub renders them; syntax follows the playbook section 6 (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 - **SysML v2 for formal models.** Typed structure, interface and use-case models live as `.sysml` files under [diagrams/sysml/](../../../../diagrams/sysml/) and are reviewed as text.
 - **Validation.** Every Mermaid block is parsed by `node scripts/validate-mermaid.mjs` (run from the repository root); links are checked by `node scripts/check_repo.mjs`.
 
@@ -66,7 +66,7 @@ When a body diagram is reused outside the body chapter, link to its canonical pa
 
 ## References
 
-1. [AutoEngResearch - Spec Kit + V-Model playbook](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - sections 6 (Mermaid rules) and 9 (quality checklist).
+1. AutoEngResearch - Spec Kit + V-Model playbook (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - sections 6 (Mermaid rules) and 9 (quality checklist).
 2. [ADR-005 - Mermaid and SysML v2 diagram standard](../../../../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md).
 3. [Repository diagrams README](../../../../diagrams/README.md) and [diagrams/sysml/](../../../../diagrams/sysml/).
 4. [Mermaid documentation](https://mermaid.js.org/intro/) (accessed 2026-12-25).

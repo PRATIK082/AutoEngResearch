@@ -1,6 +1,6 @@
 # Infotainment and Cockpit Domain
 
-This page describes the infotainment and cockpit domain of a software-defined vehicle: the cockpit domain controller (CDC), instrument cluster, center-stack HMI, audio system, navigation, phone integration and projection, media, rear-seat entertainment (RSE), display ECUs, and audio amplifiers. It follows [templates/domain-template.md](../../../templates/domain-template.md) and the [Spec Kit + V-Model playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+This page describes the infotainment and cockpit domain of a software-defined vehicle: the cockpit domain controller (CDC), instrument cluster, center-stack HMI, audio system, navigation, phone integration and projection, media, rear-seat entertainment (RSE), display ECUs, and audio amplifiers. It follows [templates/domain-template.md](../../../templates/domain-template.md) and the Spec Kit + V-Model playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 Evidence labels follow [Notation and Conventions](../../00-front-matter/notation-and-conventions.md): **(normative)** for standards and regulations, **(vendor)** for datasheets, OEM, Tier-1, and silicon-vendor statements, **(assumption)** for engineering estimates, and *(illustrative)* for example numbers that are not sourced. All requirement, scenario, and ECU identifiers on this page are illustrative patterns unless a later wave allocates an `INF` block in the playbook.
 
@@ -171,7 +171,7 @@ Related platform pages: [OS and Hypervisor](../../03-platform/os-and-hypervisor/
 
 ## 6. Key Requirement Categories
 
-The identifiers below are **illustrative patterns only**. A `REQ-INF-*` / `SCN-INF-*` block has not yet been allocated in the [playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), so this README defines no requirement records.
+The identifiers below are **illustrative patterns only**. A `REQ-INF-*` / `SCN-INF-*` block has not yet been allocated in the playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), so this README defines no requirement records.
 
 | Category | What belongs here | Example IDs (illustrative) |
 |---|---|---|
@@ -362,7 +362,7 @@ stateDiagram-v2
 - [Vehicle E/E Architecture](../../01-vehicle-ee-architecture/README.md) - domain versus zonal architecture, gateways and networks, power modes.
 - [Requirements overview](../../04-requirements/README.md) and [Requirements traceability](../../04-requirements/traceability-matrix.md).
 - [Scenarios overview](../../05-scenarios/README.md).
-- [Glossary](../../00-front-matter/glossary.md), [Notation and Conventions](../../00-front-matter/notation-and-conventions.md), [playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), [domain template](../../../templates/domain-template.md), [requirement template](../../../templates/requirement-template.md), [scenario template](../../../templates/scenario-template.md).
+- [Glossary](../../00-front-matter/glossary.md), [Notation and Conventions](../../00-front-matter/notation-and-conventions.md), playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), [domain template](../../../templates/domain-template.md), [requirement template](../../../templates/requirement-template.md), [scenario template](../../../templates/scenario-template.md).
 
 ## Reality Cross-Check
 

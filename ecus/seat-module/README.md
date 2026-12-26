@@ -6,7 +6,7 @@
 **Status:** Draft (working baseline for review, 2026-12-25)  
 **Sources accessed:** 2026-12-25
 
-**Related handbook pages:** [Seat Position, Memory and Comfort Control](../../book/02-domains/body/03-functions/seat-comfort.md) (function page, `REQ-BODY-SEAT-001..010`, `SCN-BODY-SEAT-001..005`), [Seat and Comfort Deep Dive](../../book/02-domains/body/deep-dives/seat-and-comfort.md) (deep dive, `REQ-BODY-SEAT-011..025`, `SCN-BODY-SEAT-011..020`), [Body Requirements Catalogue](../../book/02-domains/body/04-requirements/requirements-catalogue.md), [Body Stakeholder Needs](../../book/02-domains/body/04-requirements/stakeholder-needs.md), [Body Traceability](../../book/02-domains/body/04-requirements/traceability.md), and the [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+**Related handbook pages:** [Seat Position, Memory and Comfort Control](../../book/02-domains/body/03-functions/seat-comfort.md) (function page, `REQ-BODY-SEAT-001..010`, `SCN-BODY-SEAT-001..005`), [Seat and Comfort Deep Dive](../../book/02-domains/body/deep-dives/seat-and-comfort.md) (deep dive, `REQ-BODY-SEAT-011..025`, `SCN-BODY-SEAT-011..020`), [Body Requirements Catalogue](../../book/02-domains/body/04-requirements/requirements-catalogue.md), [Body Stakeholder Needs](../../book/02-domains/body/04-requirements/stakeholder-needs.md), [Body Traceability](../../book/02-domains/body/04-requirements/traceability.md), and the Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 ## 1. Role and Scope
 

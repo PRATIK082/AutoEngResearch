@@ -554,7 +554,7 @@ void Var_SafetySupervisorRunnable(uint16 u16_Lux,
 
 ## References
 
-1. [Requirement Decomposition Standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md), [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), [ADR-006](../../adr/ADR-006-vehicle-variant-network-and-visual-explorer-layers.md) - accessed 2026-12-26 (Verified repository evidence).
+1. [Requirement Decomposition Standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md), Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), [ADR-006](../../adr/ADR-006-vehicle-variant-network-and-visual-explorer-layers.md) - accessed 2026-12-26 (Verified repository evidence).
 2. [Variant Requirements](variant-requirements.md), [Body Domain Level Chain](../02-domains/body/level-chain.md), [Network Topology Layer](../03b-networks/README.md) - accessed 2026-12-26 (Verified repository evidence).
 3. [Access and Security](../02-domains/body/03-functions/access-and-security.md), [Exterior Lighting](../02-domains/body/03-functions/exterior-lighting.md), [Window Control](../02-domains/body/03-functions/window-control.md), [Window Control Level Chain](../02-domains/body/09-level-chains/window-control.md) - accessed 2026-12-26 (Canonical handbook IDs).
 4. [SWC-BCM-DOOR](../../ecus/bcm/swcs/SWC-BCM-DOOR.md), [SWC-BCM-LIGHT](../../ecus/bcm/swcs/SWC-BCM-LIGHT.md), [SWC-DDM-LOCK](../../ecus/door-module/swcs/SWC-DDM-LOCK.md), [SWC-DDM-WIN](../../ecus/door-module/swcs/SWC-DDM-WIN.md) - accessed 2026-12-26 (Canonical ECU/SWC IDs).

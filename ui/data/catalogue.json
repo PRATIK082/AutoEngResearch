@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T10:46:18.780Z",
+  "generatedAt": "2026-12-26T14:30:07.778Z",
   "counts": {
     "files": 300,
     "variants": 14,
@@ -9,8 +9,8 @@
     "swcs": 43,
     "specs": 3,
     "diagrams": 603,
-    "ids": 14385,
-    "links": 2849,
+    "ids": 14399,
+    "links": 2870,
     "chains": 28,
     "mermaidBlocks": 603
   },
@@ -7100,6 +7100,11 @@
     {
       "id": "ECU-BODY-HLD",
       "kind": "ECU",
+      "path": "ecus/README.md"
+    },
+    {
+      "id": "ECU-BODY-HLD",
+      "kind": "ECU",
       "path": "ecus/headlamp-driver/README.md"
     },
     {
@@ -7166,6 +7171,11 @@
       "id": "ECU-BODY-HVAC",
       "kind": "ECU",
       "path": "diagrams/variant-to-network-overview.md"
+    },
+    {
+      "id": "ECU-BODY-HVAC",
+      "kind": "ECU",
+      "path": "ecus/README.md"
     },
     {
       "id": "ECU-BODY-HVAC",
@@ -7435,6 +7445,11 @@
     {
       "id": "ECU-BODY-LWD",
       "kind": "ECU",
+      "path": "ecus/README.md"
+    },
+    {
+      "id": "ECU-BODY-LWD",
+      "kind": "ECU",
       "path": "ecus/latch-window-driver/README.md"
     },
     {
@@ -7496,6 +7511,11 @@
       "id": "ECU-BODY-RLS",
       "kind": "ECU",
       "path": "diagrams/variant-to-network-overview.md"
+    },
+    {
+      "id": "ECU-BODY-RLS",
+      "kind": "ECU",
+      "path": "ecus/README.md"
     },
     {
       "id": "ECU-BODY-RLS",
@@ -69600,6 +69620,11 @@
     {
       "id": "SWC-HL-BEAM",
       "kind": "SWC",
+      "path": "ecus/README.md"
+    },
+    {
+      "id": "SWC-HL-BEAM",
+      "kind": "SWC",
       "path": "ecus/headlamp-driver/README.md"
     },
     {
@@ -69631,6 +69656,11 @@
       "id": "SWC-HL-DIAG",
       "kind": "SWC",
       "path": "book/01b-vehicle-variants/variant-to-ecu-allocation.md"
+    },
+    {
+      "id": "SWC-HL-DIAG",
+      "kind": "SWC",
+      "path": "ecus/README.md"
     },
     {
       "id": "SWC-HL-DIAG",
@@ -69666,6 +69696,11 @@
       "id": "SWC-HVAC-CTRL",
       "kind": "SWC",
       "path": "book/01b-vehicle-variants/variant-to-ecu-allocation.md"
+    },
+    {
+      "id": "SWC-HVAC-CTRL",
+      "kind": "SWC",
+      "path": "ecus/README.md"
     },
     {
       "id": "SWC-HVAC-CTRL",
@@ -69711,6 +69746,11 @@
       "id": "SWC-HVAC-DIAG",
       "kind": "SWC",
       "path": "book/01b-vehicle-variants/variant-to-ecu-allocation.md"
+    },
+    {
+      "id": "SWC-HVAC-DIAG",
+      "kind": "SWC",
+      "path": "ecus/README.md"
     },
     {
       "id": "SWC-HVAC-DIAG",
@@ -69756,6 +69796,11 @@
       "id": "SWC-HVAC-HMI",
       "kind": "SWC",
       "path": "book/01b-vehicle-variants/variant-to-ecu-allocation.md"
+    },
+    {
+      "id": "SWC-HVAC-HMI",
+      "kind": "SWC",
+      "path": "ecus/README.md"
     },
     {
       "id": "SWC-HVAC-HMI",
@@ -70280,6 +70325,11 @@
     {
       "id": "SWC-LWD-DIAG",
       "kind": "SWC",
+      "path": "ecus/README.md"
+    },
+    {
+      "id": "SWC-LWD-DIAG",
+      "kind": "SWC",
       "path": "ecus/latch-window-driver/README.md"
     },
     {
@@ -70316,6 +70366,11 @@
       "id": "SWC-LWD-LATCH",
       "kind": "SWC",
       "path": "book/01b-vehicle-variants/variant-to-ecu-allocation.md"
+    },
+    {
+      "id": "SWC-LWD-LATCH",
+      "kind": "SWC",
+      "path": "ecus/README.md"
     },
     {
       "id": "SWC-LWD-LATCH",
@@ -70361,6 +70416,11 @@
       "id": "SWC-LWD-WIN",
       "kind": "SWC",
       "path": "book/01b-vehicle-variants/variant-to-ecu-allocation.md"
+    },
+    {
+      "id": "SWC-LWD-WIN",
+      "kind": "SWC",
+      "path": "ecus/README.md"
     },
     {
       "id": "SWC-LWD-WIN",
@@ -70425,6 +70485,11 @@
     {
       "id": "SWC-RLS-DIAG",
       "kind": "SWC",
+      "path": "ecus/README.md"
+    },
+    {
+      "id": "SWC-RLS-DIAG",
+      "kind": "SWC",
       "path": "ecus/rain-light-sensor/README.md"
     },
     {
@@ -70461,6 +70526,11 @@
       "id": "SWC-RLS-SENSE",
       "kind": "SWC",
       "path": "book/01b-vehicle-variants/variant-to-ecu-allocation.md"
+    },
+    {
+      "id": "SWC-RLS-SENSE",
+      "kind": "SWC",
+      "path": "ecus/README.md"
     },
     {
       "id": "SWC-RLS-SENSE",
@@ -80838,6 +80908,10 @@
     },
     {
       "from": "book/06-design/level-chain-index.md",
+      "to": "book/01b-vehicle-variants/level-chain.md"
+    },
+    {
+      "from": "book/06-design/level-chain-index.md",
       "to": "book/02-domains/adas/level-chain.md"
     },
     {
@@ -80926,6 +81000,10 @@
     },
     {
       "from": "book/06-design/level-chain-index.md",
+      "to": "book/03b-networks/level-chain.md"
+    },
+    {
+      "from": "book/06-design/level-chain-index.md",
       "to": "book/05-scenarios/chains/EPB_electric-parking-brake.md"
     },
     {
@@ -80962,7 +81040,23 @@
     },
     {
       "from": "book/06-design/level-chain-index.md",
+      "to": "ecus/headlamp-driver/level-chain.md"
+    },
+    {
+      "from": "book/06-design/level-chain-index.md",
+      "to": "ecus/hvac-panel/level-chain.md"
+    },
+    {
+      "from": "book/06-design/level-chain-index.md",
+      "to": "ecus/latch-window-driver/level-chain.md"
+    },
+    {
+      "from": "book/06-design/level-chain-index.md",
       "to": "ecus/lighting-driver/level-chain.md"
+    },
+    {
+      "from": "book/06-design/level-chain-index.md",
+      "to": "ecus/rain-light-sensor/level-chain.md"
     },
     {
       "from": "book/06-design/level-chain-index.md",
@@ -81670,6 +81764,10 @@
     },
     {
       "from": "ecus/README.md",
+      "to": "diagrams/variant-to-network-overview.md"
+    },
+    {
+      "from": "ecus/README.md",
       "to": "docs/SPEC_KIT_V_MODEL_PLAYBOOK.md"
     },
     {
@@ -81722,7 +81820,63 @@
     },
     {
       "from": "ecus/README.md",
+      "to": "ecus/headlamp-driver/README.md"
+    },
+    {
+      "from": "ecus/README.md",
+      "to": "ecus/headlamp-driver/swcs/SWC-HL-BEAM.md"
+    },
+    {
+      "from": "ecus/README.md",
+      "to": "ecus/headlamp-driver/swcs/SWC-HL-DIAG.md"
+    },
+    {
+      "from": "ecus/README.md",
+      "to": "ecus/hvac-panel/README.md"
+    },
+    {
+      "from": "ecus/README.md",
+      "to": "ecus/hvac-panel/swcs/SWC-HVAC-CTRL.md"
+    },
+    {
+      "from": "ecus/README.md",
+      "to": "ecus/hvac-panel/swcs/SWC-HVAC-DIAG.md"
+    },
+    {
+      "from": "ecus/README.md",
+      "to": "ecus/hvac-panel/swcs/SWC-HVAC-HMI.md"
+    },
+    {
+      "from": "ecus/README.md",
+      "to": "ecus/latch-window-driver/README.md"
+    },
+    {
+      "from": "ecus/README.md",
+      "to": "ecus/latch-window-driver/swcs/SWC-LWD-DIAG.md"
+    },
+    {
+      "from": "ecus/README.md",
+      "to": "ecus/latch-window-driver/swcs/SWC-LWD-LATCH.md"
+    },
+    {
+      "from": "ecus/README.md",
+      "to": "ecus/latch-window-driver/swcs/SWC-LWD-WIN.md"
+    },
+    {
+      "from": "ecus/README.md",
       "to": "ecus/lighting-driver/README.md"
+    },
+    {
+      "from": "ecus/README.md",
+      "to": "ecus/rain-light-sensor/README.md"
+    },
+    {
+      "from": "ecus/README.md",
+      "to": "ecus/rain-light-sensor/swcs/SWC-RLS-DIAG.md"
+    },
+    {
+      "from": "ecus/README.md",
+      "to": "ecus/rain-light-sensor/swcs/SWC-RLS-SENSE.md"
     },
     {
       "from": "ecus/README.md",

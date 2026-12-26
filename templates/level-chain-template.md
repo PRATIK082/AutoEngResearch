@@ -188,4 +188,4 @@ else
 3. <additional standard / datasheet / public documentation URLs>
 
 ---
-*See also: [Decomposition standard](../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)*
+*See also: [Decomposition standard](../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)*

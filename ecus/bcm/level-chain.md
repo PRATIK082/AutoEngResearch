@@ -770,7 +770,7 @@ uint8_t BcmDiag_CheckRoutine(const uint16_t u16_RoutineId, const uint8_t u8_Auth
 
 ## References
 1. [Requirement Decomposition Standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) - accessed 2026-12-26 (repository normative basis)
-2. [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - accessed 2026-12-26 (authoring and ID rules)
+2. Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - accessed 2026-12-26 (authoring and ID rules)
 3. [Reality Check Source Register](../../docs/reality-check/SOURCES.md) and [Reality Check Report](../../docs/reality-check/REALITY_CHECK_REPORT.md) - accessed 2026-12-25/26 (verified sources)
 4. [BCM README](README.md), [BCM Architecture](architecture.md), [BCM Working Concept](working-concept.md), [BCM Requirements Trace](requirements-trace.md) - accessed 2026-12-26 (canonical ECU IDs and interfaces)
 5. [SWC-BCM-LIGHT](swcs/SWC-BCM-LIGHT.md), [SWC-BCM-DOOR](swcs/SWC-BCM-DOOR.md), [SWC-BCM-WIPER](swcs/SWC-BCM-WIPER.md), [SWC-BCM-PWR](swcs/SWC-BCM-PWR.md), [SWC-BCM-DIAG](swcs/SWC-BCM-DIAG.md) - accessed 2026-12-26 (canonical `REQ-BCM-*` and scenario IDs)
@@ -787,4 +787,4 @@ uint8_t BcmDiag_CheckRoutine(const uint16_t u16_RoutineId, const uint8_t u8_Auth
 16. [Mermaid flowchart syntax](https://mermaid.js.org/syntax/flowchart.html), [Mermaid state diagram syntax](https://mermaid.js.org/syntax/stateDiagram.html), [GitHub diagram docs](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) - accessed 2026-12-25 (Verified)
 
 ---
-*See also: [Decomposition standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)*
+*See also: [Decomposition standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)*

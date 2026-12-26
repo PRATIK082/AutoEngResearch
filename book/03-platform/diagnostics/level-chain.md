@@ -5,7 +5,7 @@
 **Level chain:** DOM -> SYS.1 -> SYS.2 -> HWE -> SWE.1 -> SWE.2 -> SWE.3 -> SWE.4  
 **Chain records:** `CH-PLAT-DIAG-001` (Functional / Algorithmic Chain), `CH-PLAT-DIAG-002` (Safety Chain), `CH-PLAT-DIAG-003` (Non-Functional / Interface Chain), `CH-PLAT-DIAG-004` (Hardware and Domain Chain)  
 **Canonical anchors:** `REQ-BODY-SYS-012`, `REQ-BODY-SYS-013`, `REQ-BODY-SYS-014`, `REQ-BODY-SYS-015`, `REQ-BODY-SYS-020`, `REQ-BODY-SYS-022`, `REQ-BODY-SYS-027`, `REQ-BODY-SYS-029`, `REQ-BODY-SYS-030`, `REQ-BCM-DIAG-001`..`REQ-BCM-DIAG-009`, `REQ-DDM-DIAG-001`..`REQ-DDM-DIAG-020`, `SWC-BCM-DIAG`, `SWC-DDM-DIAG`, `SWC-ZC-GATEWAY`, `PP-BODY-001`  
-**Normative basis:** [Requirement Decomposition Standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md), [Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), [Reality-check sources](../../../docs/reality-check/SOURCES.md) (ASPICE 4.1, ISO 26262:2018, ISO 21448, ISO/SAE 21434, MISRA C:2025, CERT C, AUTOSAR Classic/Adaptive, ISO 14229, ISO 15765-2, ISO 11898, ISO 17987, ISO 13400-2, ISO 24089)
+**Normative basis:** [Requirement Decomposition Standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md), Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), [Reality-check sources](../../../docs/reality-check/SOURCES.md) (ASPICE 4.1, ISO 26262:2018, ISO 21448, ISO/SAE 21434, MISRA C:2025, CERT C, AUTOSAR Classic/Adaptive, ISO 14229, ISO 15765-2, ISO 11898, ISO 17987, ISO 13400-2, ISO 24089)
 
 ## 1. Feature scope and assumptions
 
@@ -434,7 +434,7 @@ Std_ReturnType Diag_ReportLostComm(uint16 u16_FrameAge_ms,
 
 ## References
 1. [Requirement Decomposition Standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) - accessed 2026-12-26, Standard (repo baseline).
-2. [Spec Kit + V-Model Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - accessed 2026-12-26, Standard (repo baseline).
+2. Spec Kit + V-Model Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - accessed 2026-12-26, Standard (repo baseline).
 3. [Reality-check report](../../../docs/reality-check/REALITY_CHECK_REPORT.md) and [SOURCES.md](../../../docs/reality-check/SOURCES.md) - accessed 2026-12-25, Verified source register.
 4. [ASPICE 4.1](https://www.automotivespice.com/) - accessed 2026-12-25, Standard.
 5. [ISO 26262-1:2018](https://www.iso.org/standard/68383.html) - accessed 2026-12-25, Standard.
@@ -455,4 +455,4 @@ Std_ReturnType Diag_ReportLostComm(uint16 u16_FrameAge_ms,
 20. MISRA C:2025 and CERT C coding standards - accessed 2026-12-26, Standard (titles and practice per [Requirement Decomposition Standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md); normative clauses not reproduced).
 
 ---
-*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) | [UDS Services](uds-services.md) | [DTC and DEM/DCM](dtc-and-dem.md)*
+*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | [UDS Services](uds-services.md) | [DTC and DEM/DCM](dtc-and-dem.md)*

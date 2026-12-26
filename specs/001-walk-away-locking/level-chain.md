@@ -484,7 +484,7 @@ static Std_ReturnType Wa_EvaluateWalkAway(const Wa_FobSampleType *samples,
 
 | Claim / value | Source (accessed 2026-12-25/26) | Status |
 |---|---|---|
-| Walk-away locking within 2 s, ASIL QM, `StR-BODY-ACCESS-003`, `SCN-BODY-DOOR-021`/`022` | [Task.md](../../Task.md), [access-and-security.md](../../book/02-domains/body/03-functions/access-and-security.md), [requirements.md](./v-model/requirements.md) | Verified / (illustrative) - OEM project target, not a regulation |
+| Walk-away locking within 2 s, ASIL QM, `StR-BODY-ACCESS-003`, `SCN-BODY-DOOR-021`/`022` | Task.md (`../../Task.md`, local-only), [access-and-security.md](../../book/02-domains/body/03-functions/access-and-security.md), [requirements.md](./v-model/requirements.md) | Verified / (illustrative) - OEM project target, not a regulation |
 | QM allocation and ISO 26262:2018 concept and software development context | [ISO 26262-1:2018](https://www.iso.org/standard/68383.html), [ISO 26262-3:2018](https://www.iso.org/standard/68385.html), [ISO 26262-6:2018](https://www.iso.org/standard/68388.html) - accessed 2026-12-25 | Standard / Verified; ASIL labels pending project HARA |
 | Production PEPS wakes a sleeping fob via 125 kHz LF antennas, typically seven to nine antennas, UHF response | [Microchip/Atmel LF driver article](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/SupportingCollateral/article_ac9_how-to-define-the-lf-drivers-key.pdf) - accessed 2026-12-25 | Vendor claim |
 | Relay attacks on passive keyless entry demonstrated on ten vehicles from eight manufacturers up to 50 m non-line-of-sight | [Francillon, Danev, Capkun, IACR ePrint 2010/332](https://eprint.iacr.org/2010/332.pdf) - accessed 2026-12-25 | Verified (Reference) |
@@ -498,9 +498,9 @@ static Std_ReturnType Wa_EvaluateWalkAway(const Wa_FobSampleType *samples,
 
 ## References
 
-1. [Requirement Decomposition Standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md), [Level-Chain Template](../../templates/level-chain-template.md), [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - accessed 2026-12-26 (Standard / Repository process).
+1. [Requirement Decomposition Standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md), [Level-Chain Template](../../templates/level-chain-template.md), Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - accessed 2026-12-26 (Standard / Repository process).
 2. [Source Register](../../docs/reality-check/SOURCES.md) and [Reality Check Report](../../docs/reality-check/REALITY_CHECK_REPORT.md) - accessed 2026-12-25/26 (Verified corpus).
-3. [Task.md](../../Task.md), [access-and-security.md](../../book/02-domains/body/03-functions/access-and-security.md), [SWC-BCM-DOOR](../../ecus/bcm/swcs/SWC-BCM-DOOR.md), [SWC-DDM-LOCK](../../ecus/door-module/swcs/SWC-DDM-LOCK.md) - accessed 2026-12-26 (Verified canonical IDs).
+3. Task.md (`../../Task.md`, local-only), [access-and-security.md](../../book/02-domains/body/03-functions/access-and-security.md), [SWC-BCM-DOOR](../../ecus/bcm/swcs/SWC-BCM-DOOR.md), [SWC-DDM-LOCK](../../ecus/door-module/swcs/SWC-DDM-LOCK.md) - accessed 2026-12-26 (Verified canonical IDs).
 4. [spec.md](./spec.md), [v-model/requirements.md](./v-model/requirements.md), [v-model/system-design.md](./v-model/system-design.md), [v-model/architecture-design.md](./v-model/architecture-design.md), [v-model/module-design.md](./v-model/module-design.md) - accessed 2026-12-26 (Verified V-Model baseline).
 5. [ASPICE 4.1](https://www.automotivespice.com/) - accessed 2026-12-25 (Standard).
 6. [ISO 26262-1:2018](https://www.iso.org/standard/68383.html), [ISO 26262-3:2018](https://www.iso.org/standard/68385.html), [ISO 26262-6:2018](https://www.iso.org/standard/68388.html), [ISO 26262-9:2018](https://www.iso.org/standard/68391.html), [ISO 21448:2022](https://www.iso.org/standard/77490.html) - accessed 2026-12-25 (Standard).

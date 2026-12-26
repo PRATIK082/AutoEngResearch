@@ -10,7 +10,7 @@
 
 AutoEngResearch started as a topic-first research corpus under `research/`: a 289-record collection organized by workstream (`W1`-`W7`), theme (`G1`-`G11`), next-generation topic (`NG0`-`NG10`), and a `book/` of chapters arranged by lifecycle part. That layout suits literature collection and evidence tracing, but it scatters one automotive domain across many folders. Answering a question such as "how does body exterior lighting behave from requirement to ECU?" requires visiting several unrelated workstream and theme files.
 
-[Task.md](../Task.md) sets a different direction: keep the existing `book/` content, but make the repository **domain-first** rather than topic-first, with a repeatable structure for every automotive domain covering requirements, scenarios, interfaces, diagrams, failure modes, and traceability. The [Spec Kit + V-Model Playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) extends that structure with an ECU catalogue and a feature-spec layer.
+Task.md (`../Task.md`, local-only) sets a different direction: keep the existing `book/` content, but make the repository **domain-first** rather than topic-first, with a repeatable structure for every automotive domain covering requirements, scenarios, interfaces, diagrams, failure modes, and traceability. The Spec Kit + V-Model Playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) extends that structure with an ECU catalogue and a feature-spec layer.
 
 Forcing functions and constraints:
 
@@ -94,8 +94,8 @@ Supporting locations stay outside the handbook taxonomy: `docs/` (playbook, real
 - [ADR-003](ADR-003-body-domain-as-first-deep-dive.md) - first domain populated under `book/02-domains/body/`
 - [ADR-004](ADR-004-adopt-spec-kit-and-v-model-extension.md) - tooling for the `specs/` layer
 - [ADR-005](ADR-005-mermaid-and-sysml-v2-diagram-standard.md) - diagram formats for `diagrams/` and page-local diagrams
-- [Task.md](../Task.md) - "Recommended repo direction", "Domain coverage", and "Body domain deep dive"
-- [Spec Kit + V-Model Playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - sections 1-3 (repository map, authoring rules, ID rules)
+- Task.md (`../Task.md`, local-only) - "Recommended repo direction", "Domain coverage", and "Body domain deep dive"
+- Spec Kit + V-Model Playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - sections 1-3 (repository map, authoring rules, ID rules)
 - [Zonal architecture overview, Promwad](https://promwad.com/news/zonal-architecture-vehicle-electronics) (accessed 2026-12-25)
 - [STMicroelectronics - Body Control Module (BCM)](https://www.st.com/en/applications/body-and-convenience/body-control-module-bcm.html) (accessed 2026-12-25)
 - [AUTOSAR Classic Platform](https://www.autosar.org/standards/classic-platform/) (accessed 2026-12-25)

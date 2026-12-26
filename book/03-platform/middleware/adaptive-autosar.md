@@ -256,7 +256,7 @@ stateDiagram-v2
 - [Service-Oriented Communication](service-oriented-communication.md)
 - [Execution, Health Management, and Update](execution-and-health-management.md)
 - [Coexistence in Zonal and Central-HPC Architectures](coexistence-in-zonal.md)
-- [Spec Kit + V-Model Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
+- Spec Kit + V-Model Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
 
 ## Reality Cross-Check
 

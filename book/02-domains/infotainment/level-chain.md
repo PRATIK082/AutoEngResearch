@@ -419,4 +419,4 @@ static uint8 InfotaleArb_Step(const VehicleState_T * const pst_State,
 14. [Reality-check source register](../../../docs/reality-check/SOURCES.md) and [Reality-check report](../../../docs/reality-check/REALITY_CHECK_REPORT.md) - accessed 2026-12-26.
 
 ---
-*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)*
+*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)*

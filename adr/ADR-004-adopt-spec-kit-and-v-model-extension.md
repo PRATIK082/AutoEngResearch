@@ -122,9 +122,9 @@ All five coverage validators must exit 0; `validate-artifact-status.ps1` verifie
 - [ADR-005](ADR-005-mermaid-and-sysml-v2-diagram-standard.md) - diagram sources referenced from design artifacts
 - [ADR-001](ADR-001-domain-based-repository-taxonomy.md) - `specs/` placement in the repository taxonomy
 - [ADR-003](ADR-003-body-domain-as-first-deep-dive.md) - first feature spec used to prove the toolchain
-- [Spec Kit + V-Model Playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - sections 3.2 and 8
-- [Repository constitution](../.specify/memory/constitution.md)
-- [Spec Kit init options](../.specify/init-options.json), [integration state](../.specify/integration.json), [V-Model extension manifest](../.specify/extensions/v-model/extension.yml), and [extension config](../.specify/extensions/v-model/v-model-config.yml)
+- Spec Kit + V-Model Playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - sections 3.2 and 8
+- Repository constitution (`../.specify/memory/constitution.md`, local-only)
+- Spec Kit init options (`../.specify/init-options.json`, local-only), integration state (`../.specify/integration.json`, local-only), V-Model extension manifest (`../.specify/extensions/v-model/extension.yml`, local-only), and extension config (`../.specify/extensions/v-model/v-model-config.yml`, local-only)
 - [GitHub Spec Kit](https://github.com/github/spec-kit) (accessed 2026-12-25)
 - [spec-kit-v-model](https://github.com/leocamello/spec-kit-v-model) (accessed 2026-12-25)
 - [VDA QMC - Automotive SPICE](https://vda-qmc.de/en/automotive-spice/) (accessed 2026-12-25)

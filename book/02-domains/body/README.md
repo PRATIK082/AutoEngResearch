@@ -131,7 +131,7 @@ Related platform and architecture pages: [Middleware platform](../../03-platform
 
 ## 6. Key Requirement Categories
 
-The body requirement chain is `StR-BODY-<AREA>-NNN` -> `REQ-BODY-SYS-NNN` or `REQ-BODY-<FUNC>-NNN` -> `SCN-BODY-<FUNC>-NNN` -> verification. All records follow the nine-field format in [templates/requirement-template.md](../../../templates/requirement-template.md) and the ID rules in [the playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+The body requirement chain is `StR-BODY-<AREA>-NNN` -> `REQ-BODY-SYS-NNN` or `REQ-BODY-<FUNC>-NNN` -> `SCN-BODY-<FUNC>-NNN` -> verification. All records follow the nine-field format in [templates/requirement-template.md](../../../templates/requirement-template.md) and the ID rules in the playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 | Category | What belongs here | Example IDs |
 |---|---|---|
@@ -288,7 +288,7 @@ All body diagrams, their canonical locations and ownership are listed in [diagra
 - [Vehicle E/E architecture](../../01-vehicle-ee-architecture/README.md) - [domain vs zonal](../../01-vehicle-ee-architecture/domain-vs-zonal.md), [gateways and networks](../../01-vehicle-ee-architecture/gateways-and-networks.md), [power modes](../../01-vehicle-ee-architecture/power-modes.md), [central HPC](../../01-vehicle-ee-architecture/central-hpc.md).
 - [Platform middleware](../../03-platform/middleware/README.md), [Diagnostics platform](../../03-platform/diagnostics/README.md), [OTA platform](../../03-platform/ota/README.md), [OS and hypervisor](../../03-platform/os-and-hypervisor/README.md), [HPC platform](../../03-platform/hpc/README.md).
 - [Central traceability matrix](../../04-requirements/traceability-matrix.md), [requirements engineering](../../04-requirements/README.md), [scenario library](../../05-scenarios/README.md).
-- [Spec Kit + V-Model playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), [domain template](../../../templates/domain-template.md), [ADR-001](../../../adr/ADR-001-domain-based-repository-taxonomy.md), [ADR-003](../../../adr/ADR-003-body-domain-as-first-deep-dive.md), [ADR-005](../../../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md).
+- Spec Kit + V-Model playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), [domain template](../../../templates/domain-template.md), [ADR-001](../../../adr/ADR-001-domain-based-repository-taxonomy.md), [ADR-003](../../../adr/ADR-003-body-domain-as-first-deep-dive.md), [ADR-005](../../../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md).
 
 **Body chapter and implementations**
 
@@ -343,4 +343,4 @@ All body diagrams, their canonical locations and ownership are listed in [diagra
 27. [FMVSS No. 118](https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.118); [FMVSS No. 206](https://www.ecfr.gov/current/title-49/section-571.206) (accessed 2026-12-25).
 28. [UN Regulation No. 155](https://unece.org/transport/documents/2021/03/standards/un-regulation-no-155-cyber-security-and-cyber-security) and [consolidated R155 text with Annex 5](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202500005); [UN Regulation No. 156](https://unece.org/transport/documents/2021/03/standards/un-regulation-no-156-software-update-and-software-update); [UNECE press release](https://unece.org/media/transport/Vehicle-Regulations/press/352397) (accessed 2026-12-25).
 29. [Infineon - Continental and Infineon collaborate on zone control units](https://www.infineon.com/press-release/2023/infatv202303-080); [Bosch - The next step in E/E architectures](https://www.bosch-mobility.com/media/global/mobility-topics/connected-mobility/iot-device-on-wheels/e-e-architecture/whitepaper/230831-bosch-xc-whitepaper-ee-architektur-en.pdf) (accessed 2026-12-25).
-30. [AutoEngResearch - Spec Kit + V-Model playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) and [domain template](../../../templates/domain-template.md).
+30. AutoEngResearch - Spec Kit + V-Model playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) and [domain template](../../../templates/domain-template.md).

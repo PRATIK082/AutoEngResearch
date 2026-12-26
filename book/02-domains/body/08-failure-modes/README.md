@@ -4,7 +4,7 @@
 **Scope:** Failure-mode method, illustrative FMEA rating scales, ISO 26262 and ISO 21448 (SOTIF) linkage, degradation taxonomy and fault-handling path for body-domain functions.  
 **Companion register:** [fmea-body.md](fmea-body.md) - 27 illustrative failure modes (`FM-BODY-001` to `FM-BODY-027`).  
 **Status:** Draft (working baseline, 2026-12-25).  
-**Playbook:** [`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
+**Playbook:** `docs/SPEC_KIT_V_MODEL_PLAYBOOK.md` (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
 
 This page is the method and navigation layer for body-domain failure analysis. The row-by-row body FMEA register is in [fmea-body.md](fmea-body.md). Function-specific behaviour and fault flows remain owned by the nine function pages under [`../03-functions/`](../03-functions/); requirements are owned by the function pages and the [body requirements catalogue](../04-requirements/requirements-catalogue.md); recurring field problems are owned by the [problem-pattern library](../../../07-problem-patterns/README.md).
 

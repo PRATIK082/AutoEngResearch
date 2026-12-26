@@ -123,4 +123,4 @@ Run `node scripts/validate-level-chains.mjs` (when present) to check rules 1–4
 
 ---
 
-*End of standard. See also: [Playbook](./SPEC_KIT_V_MODEL_PLAYBOOK.md) | [Level-chain template](../templates/level-chain-template.md) | [Reality-check report](./reality-check/REALITY_CHECK_REPORT.md)*
+*End of standard. See also: Playbook (`./SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | [Level-chain template](../templates/level-chain-template.md) | [Reality-check report](./reality-check/REALITY_CHECK_REPORT.md)*

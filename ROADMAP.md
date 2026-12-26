@@ -3,9 +3,9 @@
 **Version:** 1.0.0 (2026-12-25)  
 **Status:** Living plan - Phase 0 complete, Phase 1 in progress  
 **Owner:** AutoEngResearch maintainer (Pratik Patil)  
-**Companion documents:** [Spec Kit + V-Model Playbook](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), [Constitution](.specify/memory/constitution.md), [Task.md](Task.md), [ADR index](adr/README.md), [CONTRIBUTING.md](CONTRIBUTING.md), [Problem patterns](book/07-problem-patterns/README.md)
+**Companion documents:** Spec Kit + V-Model Playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), Constitution (`.specify/memory/constitution.md`, local-only), Task.md (`Task.md`, local-only), [ADR index](adr/README.md), [CONTRIBUTING.md](CONTRIBUTING.md), [Problem patterns](book/07-problem-patterns/README.md)
 
-This roadmap turns the repository direction in [Task.md](Task.md) and the [Spec Kit + V-Model Playbook](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) into phased, reviewable delivery. It covers both working layers described in the playbook: the domain and ECU handbook (`book/`, `ecus/`) and the Spec Kit / V-Model feature specs (`specs/`).
+This roadmap turns the repository direction in Task.md (`Task.md`, local-only) and the Spec Kit + V-Model Playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) into phased, reviewable delivery. It covers both working layers described in the playbook: the domain and ECU handbook (`book/`, `ecus/`) and the Spec Kit / V-Model feature specs (`specs/`).
 
 The phase sequence, target dates and role assignments are an engineering plan (**assumption**), not an external standard. Facts the plan depends on - standards, tool versions, domain scope - are cited inline and listed in [Sources and references](#13-sources-and-references).
 
@@ -29,7 +29,7 @@ The phase sequence, target dates and role assignments are an engineering plan (*
 
 Each phase states its objective, deliverables, success criteria, lead roles and dependencies. A phase is complete only when its success criteria are evidenced by links to merged files or validation output in the repository.
 
-Every factual claim in this repository must be traceable to a source, and safety, security and traceability are non-negotiable principles ([Constitution](.specify/memory/constitution.md)). The roadmap follows the same evidence rules: values such as phase durations or team sizes are deliberately omitted rather than guessed.
+Every factual claim in this repository must be traceable to a source, and safety, security and traceability are non-negotiable principles (Constitution (`.specify/memory/constitution.md`, local-only)). The roadmap follows the same evidence rules: values such as phase durations or team sizes are deliberately omitted rather than guessed.
 
 ### Status markers
 
@@ -57,12 +57,12 @@ Every factual claim in this repository must be traceable to a source, and safety
 
 | Area | Delivered | Evidence | Status |
 |---|---|---|---|
-| Repository taxonomy | Domain-first top-level layout (`book/`, `ecus/`, `specs/`, `diagrams/`, `templates/`, `adr/`) with `research/` kept frozen as an evidence corpus | [ADR-001](adr/ADR-001-domain-based-repository-taxonomy.md), [Playbook section 1](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) | `Done` |
+| Repository taxonomy | Domain-first top-level layout (`book/`, `ecus/`, `specs/`, `diagrams/`, `templates/`, `adr/`) with `research/` kept frozen as an evidence corpus | [ADR-001](adr/ADR-001-domain-based-repository-taxonomy.md), Playbook section 1 (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | `Done` |
 | Decision log | ADR-001 to ADR-005 accepted and indexed | [ADR index](adr/README.md) | `Done` |
-| Constitution | Version 1.0.0: evidence before assertion, safety and security by design, traceability and V-Model pairing, domain-first decomposition, GitHub-renderable diagrams, small reviewable contributions | [Constitution](.specify/memory/constitution.md) | `Done` |
+| Constitution | Version 1.0.0: evidence before assertion, safety and security by design, traceability and V-Model pairing, domain-first decomposition, GitHub-renderable diagrams, small reviewable contributions | Constitution (`.specify/memory/constitution.md`, local-only) | `Done` |
 | Handbook templates | 9 reusable templates: domain, function, requirement, scenario, problem-pattern, ADR, ECU, SWC, use-case | [templates/](templates/) (for example [domain-template.md](templates/domain-template.md)) | `Done` |
-| Operational playbook | Version 1.0.0: repository map, authoring rules, ID rules for both layers, requirement and scenario formats, Mermaid rules, ECU/SWC conventions, V-Model order and validator commands | [Playbook](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) | `Done` |
-| Spec Kit + V-Model tooling | GitHub Spec Kit 1.5.1, `spec-kit-v-model` 0.7.2, OpenCode integration, ISO 26262 domain overlay, paired artifact templates under `.specify/extensions/v-model/templates/` | [ADR-004](adr/ADR-004-adopt-spec-kit-and-v-model-extension.md), [V-Model config](.specify/extensions/v-model/v-model-config.yml) | `Done` |
+| Operational playbook | Version 1.0.0: repository map, authoring rules, ID rules for both layers, requirement and scenario formats, Mermaid rules, ECU/SWC conventions, V-Model order and validator commands | Playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | `Done` |
+| Spec Kit + V-Model tooling | GitHub Spec Kit 1.5.1, `spec-kit-v-model` 0.7.2, OpenCode integration, ISO 26262 domain overlay, paired artifact templates under `.specify/extensions/v-model/templates/` | [ADR-004](adr/ADR-004-adopt-spec-kit-and-v-model-extension.md), V-Model config (`.specify/extensions/v-model/v-model-config.yml`, local-only) | `Done` |
 | Repository validation | `scripts/check_repo.mjs` (relative links, duplicate handbook IDs, counts) and `scripts/validate-mermaid.mjs` (parses every Mermaid block with the Mermaid parser) | [check_repo.mjs](scripts/check_repo.mjs), [validate-mermaid.mjs](scripts/validate-mermaid.mjs) | `Done` |
 
 **Success criteria (met):**
@@ -76,7 +76,7 @@ Every factual claim in this repository must be traceable to a source, and safety
 
 ## 4. Phase 1 - Body domain deep dive and flagship V-Model specs (In progress)
 
-**Objective:** prove the full method on one domain. Body is the first deep-dive domain because it has many customer-visible functions, clear inputs and outputs, and rich fault scenarios; a body control module commonly handles lighting, locking, wipers, mirrors, windows, seats and convenience functions ([Task.md](Task.md); [STMicroelectronics BCM overview](https://www.st.com/en/applications/body-and-convenience/body-control-module-bcm.html), accessed 2026-12-25). The decision is recorded in [ADR-003](adr/ADR-003-body-domain-as-first-deep-dive.md).
+**Objective:** prove the full method on one domain. Body is the first deep-dive domain because it has many customer-visible functions, clear inputs and outputs, and rich fault scenarios; a body control module commonly handles lighting, locking, wipers, mirrors, windows, seats and convenience functions (Task.md (`Task.md`, local-only); [STMicroelectronics BCM overview](https://www.st.com/en/applications/body-and-convenience/body-control-module-bcm.html), accessed 2026-12-25). The decision is recorded in [ADR-003](adr/ADR-003-body-domain-as-first-deep-dive.md).
 
 ### Deliverables
 
@@ -98,13 +98,13 @@ Every factual claim in this repository must be traceable to a source, and safety
 
 - [ ] `book/02-domains/body/README.md` contains all 10 sections of [templates/domain-template.md](templates/domain-template.md) in order, plus Reality cross-check and References.
 - [ ] Each of the 9 function pages has at least 5 requirements with the nine handbook fields (`ID`, `Title`, `Requirement`, `Rationale`, `ASIL`, `Source`, `Verification`, `Linked Scenarios`, `Status`), at least 3 Given/When/Then scenarios with `Fault Injection` and `Recovery` fields, at least one Mermaid state machine, diagnostics (DTC/UDS), safety and security considerations, and failure modes with degradation.
-- [ ] Deep dives cover the [Task.md](Task.md) feature lists:
+- [ ] Deep dives cover the Task.md (`Task.md`, local-only) feature lists:
   - exterior lighting: low beam, high beam, DRL, position lamp, turn indicator, brake lamp, reverse lamp, rear fog lamp, hazard, welcome and goodbye lighting, automatic light control, bulb/LED failure detection, limp-home behaviour, telltales;
   - seat and comfort: position adjustment, memory, heating, ventilation, massage, lumbar support, easy entry, occupant detection, anti-pinch where applicable;
   - door and access: central locking, remote locking, keyless entry, walk-away locking, child lock, soft close, power sliding door, obstacle detection, door ajar detection, theft alarm.
-- [ ] All body IDs are unique across `book/`, `ecus/` and `specs/`, stay inside the owner blocks in [Playbook section 3.1](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), and the mandatory examples (`REQ-BODY-DOOR-014`, `SCN-BODY-DOOR-021`, `SCN-BODY-DOOR-022`, `SCN-BODY-EXT-012`) exist.
+- [ ] All body IDs are unique across `book/`, `ecus/` and `specs/`, stay inside the owner blocks in Playbook section 3.1 (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), and the mandatory examples (`REQ-BODY-DOOR-014`, `SCN-BODY-DOOR-021`, `SCN-BODY-DOOR-022`, `SCN-BODY-EXT-012`) exist.
 - [ ] [book/04-requirements/traceability-matrix.md](book/04-requirements/traceability-matrix.md) links stakeholder needs, system requirements, software requirements, scenarios and verification methods with worked examples.
-- [ ] The body ECU map covers all 11 elements (BCM, door module, seat module, lighting driver, rain and light sensor, latch switch, window motor, mirror motor, seat motor, HVAC panel, zone controller); each body ECU traceability table references at least one `REQ-BODY-*` requirement and one `SCN-BODY-*` scenario ([Playbook section 7](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)).
+- [ ] The body ECU map covers all 11 elements (BCM, door module, seat module, lighting driver, rain and light sensor, latch switch, window motor, mirror motor, seat motor, HVAC panel, zone controller); each body ECU traceability table references at least one `REQ-BODY-*` requirement and one `SCN-BODY-*` scenario (Playbook section 7 (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)).
 - [ ] At least 5 problem patterns use the [problem-pattern template](templates/problem-pattern-template.md), cite sources, and label illustrative numbers.
 - [ ] Each flagship spec passes `validate-artifact-status.ps1` and the five coverage validators (`validate-requirement-coverage.ps1`, `validate-system-coverage.ps1`, `validate-architecture-coverage.ps1`, `validate-module-coverage.ps1`, `validate-hazard-coverage.ps1`) with exit code 0 for all five coverage checks, and its `traceability-matrix.md` is regenerated with `build-matrix.ps1`.
 - [ ] `node scripts/check_repo.mjs`, `node scripts/validate-mermaid.mjs`, and `node scripts/validate-level-chains.mjs` pass from the repository root.
@@ -141,9 +141,9 @@ Some domain READMEs (`adas`, `chassis`, `powertrain`, `connectivity`) and platfo
 
 - [ ] `adas`, `chassis`, `powertrain`, `infotainment` and `connectivity` each have a README with all 10 sections of the domain template, a Reality cross-check table, and at least two independent public sources.
 - [ ] Each domain has at least one detailed function or feature deep dive with requirements, Given/When/Then scenarios, a Mermaid state machine, diagnostics, and failure modes, following the Phase 1 body pattern.
-- [ ] Domain ID prefixes and number blocks are agreed in [Playbook section 3.1](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) before authoring starts, so IDs stay unique across `book/`, `ecus/` and `specs/`.
-- [ ] The platform section covers every middleware topic listed in [Task.md](Task.md) and includes an explicit Classic versus Adaptive AUTOSAR decision table; AUTOSAR Classic and Adaptive are described from public AUTOSAR sources ([AUTOSAR Classic Platform](https://www.autosar.org/standards/classic-platform/), [AUTOSAR Adaptive Platform](https://www.autosar.org/standards/adaptive-platform/), accessed 2026-12-25).
-- [ ] ADAS/AD content includes SOTIF considerations referencing ISO 21448; chassis content states ASIL-D deterministic-control and fault-degradation concerns; powertrain content covers torque coordination and diagnostics ([Task.md](Task.md); [ISO 21448:2022](https://www.iso.org/standard/77490.html), [ISO 26262-1:2018](https://www.iso.org/standard/68383.html), accessed 2026-12-25).
+- [ ] Domain ID prefixes and number blocks are agreed in Playbook section 3.1 (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) before authoring starts, so IDs stay unique across `book/`, `ecus/` and `specs/`.
+- [ ] The platform section covers every middleware topic listed in Task.md (`Task.md`, local-only) and includes an explicit Classic versus Adaptive AUTOSAR decision table; AUTOSAR Classic and Adaptive are described from public AUTOSAR sources ([AUTOSAR Classic Platform](https://www.autosar.org/standards/classic-platform/), [AUTOSAR Adaptive Platform](https://www.autosar.org/standards/adaptive-platform/), accessed 2026-12-25).
+- [ ] ADAS/AD content includes SOTIF considerations referencing ISO 21448; chassis content states ASIL-D deterministic-control and fault-degradation concerns; powertrain content covers torque coordination and diagnostics (Task.md (`Task.md`, local-only); [ISO 21448:2022](https://www.iso.org/standard/77490.html), [ISO 26262-1:2018](https://www.iso.org/standard/68383.html), accessed 2026-12-25).
 - [ ] Each new domain page links up to the E/E architecture section and out to ECUs and platform pages; `node scripts/check_repo.mjs` and `node scripts/validate-mermaid.mjs` pass.
 
 **Lead roles:** Domain Architects for each domain, SW Architects for platform chapters, Requirements Engineer, Safety Engineer (chassis/powertrain/ADAS), Security Engineer (connectivity/infotainment), Verification Engineer.
@@ -152,13 +152,13 @@ Some domain READMEs (`adas`, `chassis`, `powertrain`, `connectivity`) and platfo
 
 ## 6. Phase 3 - Zone controller and ECU catalogue expansion (Planned)
 
-**Objective:** deepen the ECU / SWC layer and investigate zone controllers as a concrete architecture option. Body, chassis and powertrain are the strongest candidates for zonal consolidation, while ADAS and infotainment require higher compute ([Task.md](Task.md); [McKinsey zonal compute analysis](https://www.mckinsey.com/industries/semiconductors/our-insights/getting-ready-for-next-generation-ee-architecture-with-zonal-compute), [Bosch E/E architecture](https://www.bosch-mobility.com/en/mobility-topics/ee-architecture/), accessed 2026-12-25). The taxonomy itself treats domain grouping as functional rather than topological ([ADR-001](adr/ADR-001-domain-based-repository-taxonomy.md), rule 3).
+**Objective:** deepen the ECU / SWC layer and investigate zone controllers as a concrete architecture option. Body, chassis and powertrain are the strongest candidates for zonal consolidation, while ADAS and infotainment require higher compute (Task.md (`Task.md`, local-only); [McKinsey zonal compute analysis](https://www.mckinsey.com/industries/semiconductors/our-insights/getting-ready-for-next-generation-ee-architecture-with-zonal-compute), [Bosch E/E architecture](https://www.bosch-mobility.com/en/mobility-topics/ee-architecture/), accessed 2026-12-25). The taxonomy itself treats domain grouping as functional rather than topological ([ADR-001](adr/ADR-001-domain-based-repository-taxonomy.md), rule 3).
 
 ### Deliverables
 
 | Workstream | Deliverables | Status |
 |---|---|---|
-| Zone controller deep dive | Complete `ecus/zone-controller/` entry: README, architecture, SWCs, requirements trace, `design.md` and `working-concept.md` (power budget, pin/interface list, startup/shutdown timing, diagnostics, degradation) per [Playbook section 7](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) | `Planned` |
+| Zone controller deep dive | Complete `ecus/zone-controller/` entry: README, architecture, SWCs, requirements trace, `design.md` and `working-concept.md` (power budget, pin/interface list, startup/shutdown timing, diagnostics, degradation) per Playbook section 7 (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | `Planned` |
 | Body component coverage | Every element of the body ECU/component map is documented: ECUs as ECU folders (BCM, door module, seat module, lighting driver, zone controller) and non-ECU components (rain and light sensor, latch switch, window motor, mirror motor, seat motor, HVAC panel) as component or interface sections linked from the body ECU map | `Planned` |
 | Cross-domain ECU catalogue | Representative ECUs for each Phase 2 domain (for example camera/radar/lidar/ultrasonic sensors and ADAS domain controller; EPS, ESC, EPB; ECM, TCU, MCU, BMS, thermal controller; cockpit domain controller, display ECU, audio amplifier; telematics unit), starting from the `ecus/` seeds | `Planned` |
 | SWC detail | SWC pages with purpose, ports, data types, state machines, sequence diagrams, use cases, requirements, scenarios and error handling; `requirements-trace.md` per ECU linking SWC requirements to body or domain requirements and scenarios | `Planned` |
@@ -178,7 +178,7 @@ Some domain READMEs (`adas`, `chassis`, `powertrain`, `connectivity`) and platfo
 
 ## 7. Phase 4 - Reality cross-check, validation automation, and community review (Planned)
 
-**Objective:** test the handbook against real automotive practice and make the validation gates reliable. Reality cross-checks are already required on major pages ([Playbook section 2](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)); this phase turns that into a tracked programme, hardens the baseline CI workflow, and opens the repository to structured external review.
+**Objective:** test the handbook against real automotive practice and make the validation gates reliable. Reality cross-checks are already required on major pages (Playbook section 2 (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)); this phase turns that into a tracked programme, hardens the baseline CI workflow, and opens the repository to structured external review.
 
 ### Deliverables
 
@@ -229,7 +229,7 @@ Some domain READMEs (`adas`, `chassis`, `powertrain`, `connectivity`) and platfo
 
 ## 9. Roles and ownership
 
-One contributor may hold several roles on a small team. To keep safety and security evidence honest, the reviewer of a hazard analysis, security requirement or ASIL assignment should not be its sole author. Role definitions follow the artifact responsibilities in the [playbook](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) and [constitution](.specify/memory/constitution.md).
+One contributor may hold several roles on a small team. To keep safety and security evidence honest, the reviewer of a hazard analysis, security requirement or ASIL assignment should not be its sole author. Role definitions follow the artifact responsibilities in the playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) and constitution (`.specify/memory/constitution.md`, local-only).
 
 | Role | Accountability | Key artefacts | Phase focus |
 |---|---|---|---|
@@ -289,9 +289,9 @@ All web sources were accessed 2026-12-25. Standards are paywalled; links point t
 
 | Source | Used for |
 |---|---|
-| [Task.md](Task.md) | Repository direction, domain coverage table, body deep-dive scope, middleware and architecture scope, problem-pattern knowledge base, definition of done. |
-| [Spec Kit + V-Model Playbook](docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) | Repository map, authoring rules, ID rules, ECU/SWC conventions, V-Model artifact order and validator commands. |
-| [Constitution](.specify/memory/constitution.md) | Non-negotiable principles and quality gates. |
+| Task.md (`Task.md`, local-only) | Repository direction, domain coverage table, body deep-dive scope, middleware and architecture scope, problem-pattern knowledge base, definition of done. |
+| Spec Kit + V-Model Playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) | Repository map, authoring rules, ID rules, ECU/SWC conventions, V-Model artifact order and validator commands. |
+| Constitution (`.specify/memory/constitution.md`, local-only) | Non-negotiable principles and quality gates. |
 | [ADR index](adr/README.md), [ADR-001](adr/ADR-001-domain-based-repository-taxonomy.md), [ADR-003](adr/ADR-003-body-domain-as-first-deep-dive.md), [ADR-004](adr/ADR-004-adopt-spec-kit-and-v-model-extension.md), [ADR-005](adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md) | Taxonomy, body-first decision, pinned tooling and validator invocation, diagram standards. |
 | [ADR-002](adr/ADR-002-separate-requirements-scenarios-and-design-artifacts.md) | Separation and pairing of requirements, scenarios, design and test artifacts. |
 | [check_repo.mjs](scripts/check_repo.mjs), [validate-mermaid.mjs](scripts/validate-mermaid.mjs) | Repository validation gates. |

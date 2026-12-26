@@ -499,4 +499,4 @@ static OtaResult_t Ota_VerifyAndActivate(uint32_t u32SupplyMv,
 13. [Tesla Software Updates](https://www.tesla.com/support/software-updates), [NHTSA Tesla Service Bulletin SB-20-00-001](https://static.nhtsa.gov/odi/tsbs/2020/MC-10172384-9999.pdf) - accessed 2026-12-25 (Vendor claim).
 
 ---
-*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Spec Kit V-Model Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)*
+*See also: [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Spec Kit V-Model Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)*

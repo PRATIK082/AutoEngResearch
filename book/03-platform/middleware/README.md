@@ -196,7 +196,7 @@ Each page in this folder contains at least one further Mermaid block or sequence
 
 **Handbook process and external entry points**
 
-- [Spec Kit + V-Model Playbook](../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
+- Spec Kit + V-Model Playbook (`../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
 - [AUTOSAR Classic Platform](https://www.autosar.org/standards/classic-platform)
 - [AUTOSAR Adaptive Platform](https://www.autosar.org/standards/adaptive-platform)
 - [AUTOSAR Release Event and R26-11 Q&A](https://www.autosar.org/news-events/release-event)

@@ -10,7 +10,7 @@ The explorer is driven by a generated [catalogue](data/catalogue.json) and uses 
 
 All engineering content is authored as committed Markdown, Mermaid blocks, SysML v2 models, and JSON under `book/`, `ecus/`, `specs/`, `diagrams/`, and `adr/`. Examples of authoritative entry points are the [repository map](../README.md), [vehicle E/E architecture](../book/01-vehicle-ee-architecture/README.md), [body domain](../book/02-domains/body/README.md), [requirements and traceability](../book/04-requirements/README.md), and the [level-chain index](../book/06-design/level-chain-index.md).
 
-The UI never edits or authors requirements. It resolves canonical repository IDs such as `REQ-BODY-*`, `SCN-BODY-*`, `ECU-*`, `SWC-*`, `CH-*`, `StR-*`, and `REQ-*-*`, and every diagram links back to its source Markdown path. Diagram syntax and authoring rules are defined by [ADR-005: Mermaid and SysML v2 Diagram Standard](../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md) and the [Spec Kit + V-Model Playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+The UI never edits or authors requirements. It resolves canonical repository IDs such as `REQ-BODY-*`, `SCN-BODY-*`, `ECU-*`, `SWC-*`, `CH-*`, `StR-*`, and `REQ-*-*`, and every diagram links back to its source Markdown path. Diagram syntax and authoring rules are defined by [ADR-005: Mermaid and SysML v2 Diagram Standard](../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md) and the Spec Kit + V-Model Playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 ## Regenerate the catalogue
 

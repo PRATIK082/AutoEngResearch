@@ -4,7 +4,7 @@
 **Register:** 27 failure modes, `FM-BODY-001` to `FM-BODY-027`, covering 9 body functions and 4 cross-cutting rows (networks, power supply, sleep/wake, BCM software).  
 **Method and rating scales:** [README.md](README.md)  
 **Status:** Draft (working baseline, 2026-12-25).  
-**Playbook:** [`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`](../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
+**Playbook:** `docs/SPEC_KIT_V_MODEL_PLAYBOOK.md` (`../../../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
 
 > **Numeric ratings are illustrative engineering estimates.** Every Severity (S), Occurrence (O), Detection (D) and RPN value in this table is an **illustrative engineering estimate** prepared for teaching and review planning. The values are not measured field data, not supplier failure rates, not HARA severity/exposure/controllability ratings and not official AIAG & VDA or IEC 60812 rating-table entries. `RPN = S x O x D` is an ordering index only. **ASIL / fault class entries are provisional (illustrative)** and must be confirmed by a vehicle-level HARA (ISO 26262-3, `REQ-BODY-SYS-024`) and, for security-relevant rows, a TARA (ISO/SAE 21434, `REQ-BODY-SYS-016`).
 

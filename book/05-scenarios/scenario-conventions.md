@@ -2,7 +2,7 @@
 
 **Section:** `book/05-scenarios/`  
 **Baseline:** 1.0.0 (2026-12-25)  
-**Companion documents:** [Scenario library README](README.md), [Traceability matrix](../04-requirements/traceability-matrix.md), [Scenario template](../../templates/scenario-template.md), [SPEC_KIT_V_MODEL_PLAYBOOK.md](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
+**Companion documents:** [Scenario library README](README.md), [Traceability matrix](../04-requirements/traceability-matrix.md), [Scenario template](../../templates/scenario-template.md), SPEC_KIT_V_MODEL_PLAYBOOK.md (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
 
 ## Purpose and scope
 
@@ -11,7 +11,7 @@ These conventions are the authoring and review rules for every scenario in AutoE
 - **Handbook scenarios** on body function pages, in the body scenarios catalogue, and on ECU/SWC pages (`SCN-BODY-<FUNC>-NNN`, `SCN-BODY-SYS-NNN`, `SCN-<ECU>-<SWC>-NNN`).
 - **V-Model feature scenarios** inside `specs/NNN-feature/v-model/` (`SCN-NNN-X#`, paired with `ATP-NNN-X`).
 
-They implement the scenario record and coverage requirements of the [playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) (sections 3 and 5) and the [scenario template](../../templates/scenario-template.md), and align with ISO 26262-8 Clause 9 test-case specification, ASPICE SWE.6 verification measures, ISO/IEC/IEEE 29148 verification methods, and ISO/SAE 21434 for misuse/abuse coverage.
+They implement the scenario record and coverage requirements of the playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) (sections 3 and 5) and the [scenario template](../../templates/scenario-template.md), and align with ISO 26262-8 Clause 9 test-case specification, ASPICE SWE.6 verification measures, ISO/IEC/IEEE 29148 verification methods, and ISO/SAE 21434 for misuse/abuse coverage.
 
 ## Record fields
 
@@ -267,7 +267,7 @@ Verification: HIL test, vehicle test, key-fob range test. V-Model feature: [spec
 
 ## References
 
-1. AutoEngResearch, [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - sections 3 (ID rules), 5 (scenario record), 8 (Spec Kit + V-Model workflow).
+1. AutoEngResearch, Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - sections 3 (ID rules), 5 (scenario record), 8 (Spec Kit + V-Model workflow).
 2. AutoEngResearch, [Scenario template](../../templates/scenario-template.md).
 3. AutoEngResearch, [Scenario library README](README.md) and [Requirements traceability matrix](../04-requirements/traceability-matrix.md).
 4. VDA QMC, [Automotive SPICE Process Assessment Model v4.0](https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf) - accessed 2026-12-25.

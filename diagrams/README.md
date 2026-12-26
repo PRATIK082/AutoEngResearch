@@ -2,9 +2,9 @@
 
 **Status:** Draft working catalogue, 2026-12-25.  
 **Scope:** Repository-wide map of required diagrams, cross-cutting SysML v2 models, authoring conventions and validation commands.  
-**Rules:** [ADR-005](../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md) - [Spec Kit + V-Model playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - [Notation and conventions](../book/00-front-matter/notation-and-conventions.md)
+**Rules:** [ADR-005](../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md) - Spec Kit + V-Model playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - [Notation and conventions](../book/00-front-matter/notation-and-conventions.md)
 
-This catalogue tracks the diagrams required by [Task.md](../Task.md), the formal SysML v2 models stored in [diagrams/sysml/](sysml/README.md), and the conventions that keep every diagram GitHub-safe and reviewable. Page-local Mermaid diagrams stay in the Markdown page that owns their subject; the domain indexes (for example the [body diagram index](../book/02-domains/body/diagrams/README.md)) list the rest of the per-domain diagrams.
+This catalogue tracks the diagrams required by Task.md (`../Task.md`, local-only), the formal SysML v2 models stored in [diagrams/sysml/](sysml/README.md), and the conventions that keep every diagram GitHub-safe and reviewable. Page-local Mermaid diagrams stay in the Markdown page that owns their subject; the domain indexes (for example the [body diagram index](../book/02-domains/body/diagrams/README.md)) list the rest of the per-domain diagrams.
 
 ## 1. How diagram sources are organised
 
@@ -98,9 +98,9 @@ When adding or changing a diagram:
 
 ## 7. References
 
-1. [Task.md](../Task.md) - required diagrams and body-domain scope.
+1. Task.md (`../Task.md`, local-only) - required diagrams and body-domain scope.
 2. [ADR-005: Mermaid and SysML v2 Diagram Standard](../adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md).
-3. [Spec Kit + V-Model playbook](../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) - sections 6 and 9.
+3. Spec Kit + V-Model playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) - sections 6 and 9.
 4. [Notation and conventions](../book/00-front-matter/notation-and-conventions.md) - section 7.
 5. [Mermaid documentation](https://mermaid.js.org/) - accessed 2026-12-25.
 6. [GitHub Docs - Creating diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) - accessed 2026-12-25.

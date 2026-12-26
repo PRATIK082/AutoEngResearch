@@ -244,7 +244,7 @@ This page is the BCM-level traceability chain required by the playbook: **SWC re
 
 ## 9. References
 
-- [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md) (ID rules, requirement and scenario formats, traceability expectations).
+- Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) (ID rules, requirement and scenario formats, traceability expectations).
 - [Body requirements catalogue](../../book/02-domains/body/04-requirements/requirements-catalogue.md), [body traceability](../../book/02-domains/body/04-requirements/traceability.md), [central traceability matrix](../../book/04-requirements/traceability-matrix.md).
 - [BCM README](README.md), [BCM architecture](architecture.md), [BCM working concept](working-concept.md).
 - SWC pages: [SWC-BCM-LIGHT](swcs/SWC-BCM-LIGHT.md), [SWC-BCM-DOOR](swcs/SWC-BCM-DOOR.md), [SWC-BCM-WIPER](swcs/SWC-BCM-WIPER.md), [SWC-BCM-PWR](swcs/SWC-BCM-PWR.md), [SWC-BCM-DIAG](swcs/SWC-BCM-DIAG.md).

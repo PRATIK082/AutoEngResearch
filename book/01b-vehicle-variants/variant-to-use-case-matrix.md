@@ -101,7 +101,7 @@ flowchart LR
 
 - `UC-VEH-NNN` is a coverage index only. Any change to a requirement or scenario must be made on the owning body function page, the [requirements catalogue](../02-domains/body/04-requirements/requirements-catalogue.md), or the owning spec package, then reflected here.
 - Feature-level specs keep their own V-Model IDs (`REQ-001`, `REQ-NF-001`, `REQ-IF-001`, `REQ-CN-001`, `FR-*`); this page links to them without renumbering them.
-- For `UC-VEH-001`, the mandatory walk-away locking chain is `StR-BODY-ACCESS-003` -> `REQ-BODY-DOOR-014` -> `SCN-BODY-DOOR-021` / `SCN-BODY-DOOR-022` -> [specs/001](../../specs/001-walk-away-locking/spec.md) `FR-002` (`REQ-002`) and `FR-003` (`REQ-003`), as recorded in the [V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+- For `UC-VEH-001`, the mandatory walk-away locking chain is `StR-BODY-ACCESS-003` -> `REQ-BODY-DOOR-014` -> `SCN-BODY-DOOR-021` / `SCN-BODY-DOOR-022` -> [specs/001](../../specs/001-walk-away-locking/spec.md) `FR-002` (`REQ-002`) and `FR-003` (`REQ-003`), as recorded in the V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 - For `UC-VEH-002`, `REQ-BODY-EXT-011` and `SCN-BODY-EXT-012` feed [specs/002](../../specs/002-auto-light-control/spec.md) `FR-001` (`REQ-001`) and `FR-004` (`REQ-005`).
 - For `UC-VEH-003`, `REQ-BODY-WIN-001` / `REQ-BODY-WIN-002` and `SCN-BODY-WIN-001` / `SCN-BODY-WIN-002` feed [specs/003](../../specs/003-anti-pinch-window/spec.md) `FR-001`..`FR-005`; the 100 N force limit is a regulatory test target under FMVSS No. 118 and UN R21 (see [Source Register T3](../../docs/reality-check/SOURCES.md)).
 

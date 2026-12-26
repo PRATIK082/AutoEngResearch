@@ -4,7 +4,7 @@ This page is the requirements-engineering companion to [book/04-requirements/REA
 
 ## 1. Scope and source documents
 
-- **Normative repository rules:** [Spec Kit + V-Model Playbook sections 3, 4 and 8](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), [Constitution Principle III](../../.specify/memory/constitution.md), [requirement template](../../templates/requirement-template.md).
+- **Normative repository rules:** Spec Kit + V-Model Playbook sections 3, 4 and 8 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), Constitution Principle III (`../../.specify/memory/constitution.md`, local-only), [requirement template](../../templates/requirement-template.md).
 - **Handbook layer:** requirement records and scenarios in `book/` and `ecus/` (nine-field record, IDs such as `REQ-BODY-DOOR-014`).
 - **Feature layer:** `specs/NNN-feature/v-model/requirements.md` and its paired `acceptance-plan.md`, validated by `spec-kit-v-model` (IDs `REQ-001`, `REQ-NF-001`, `REQ-IF-001`, `REQ-CN-001`). See [v-model-and-spec-kit.md](v-model-and-spec-kit.md).
 
@@ -30,7 +30,7 @@ The two layers use separate namespaces. Handbook IDs are allocated per domain/fu
 
 ### 2.2 ID rules
 
-**Handbook layer** ([playbook section 3.1](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md); [notation and conventions](../00-front-matter/notation-and-conventions.md)):
+**Handbook layer** (playbook section 3.1 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only); [notation and conventions](../00-front-matter/notation-and-conventions.md)):
 
 | Entity | Pattern | Example |
 |---|---|---|
@@ -46,7 +46,7 @@ The two layers use separate namespaces. Handbook IDs are allocated per domain/fu
 
 Body `<FUNC>` codes: `EXT` exterior lighting, `INT` interior lighting, `DOOR` door control, `WIN` windows/sunroof, `MIR` mirrors, `SEAT` seat/comfort, `CLI` climate, `WIP` wipers/washers, `ACC` access and security, `SYS` body cross-cutting. Each owner writes only inside its allocated number block (for example the door-control page owns `REQ-BODY-DOOR-001..010`, the access-and-security page owns `REQ-BODY-DOOR-011..030` and `REQ-BODY-ACC-001..010`); the full block table is in the playbook section 3.1. Mandatory worked examples include `REQ-BODY-DOOR-014`, `SCN-BODY-DOOR-021`, `SCN-BODY-DOOR-022` and `SCN-BODY-EXT-012`.
 
-**Feature layer** (validator regexes; [playbook section 3.2](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)):
+**Feature layer** (validator regexes; playbook section 3.2 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)):
 
 | Category | Requirement | Acceptance test case | Scenario |
 |---|---|---|---|
@@ -104,7 +104,7 @@ The V-Model template uses a five-column table per category: `| ID | Description 
 | REQ-CN-001 | The lighting SWC MUST use only the qualified platform runtime and MISRA-compliant C | P1 | Platform constraint | Inspection |
 ```
 
-Status for canonical V-model artifacts is the first `**Status**:` line in the header block; set it to `Approved` once the artifact is a working baseline approved for review ([playbook section 8](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)).
+Status for canonical V-model artifacts is the first `**Status**:` line in the header block; set it to `Approved` once the artifact is a working baseline approved for review (playbook section 8 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)).
 
 ## 3. Requirement Types
 
@@ -125,7 +125,7 @@ Classification matters for pairing: a `REQ-IF-001` needs `ATP-IF-001-*` and `SCN
 
 ## 4. ISO/IEC/IEEE 29148:2018 Quality Characteristics
 
-ISO/IEC/IEEE 29148:2018 ("Systems and software engineering - Life cycle processes - Requirements engineering") defines individual requirement characteristics in Clause 5.2.5, characteristics of a set of requirements in Clause 5.2.6, and requirement language criteria in Clause 5.2.7 ([ISO/IEC/IEEE 29148:2018](https://www.iso.org/standard/72089.html), accessed 2026-12-25). The V-Model extension's requirements command states that it enforces eight quality criteria - Unambiguous, Testable, Atomic, Complete, Consistent, Traceable, Feasible, Necessary ([compliance-guide.md](../../.specify/extensions/v-model/docs/compliance-guide.md)); the table below follows the standard itself.
+ISO/IEC/IEEE 29148:2018 ("Systems and software engineering - Life cycle processes - Requirements engineering") defines individual requirement characteristics in Clause 5.2.5, characteristics of a set of requirements in Clause 5.2.6, and requirement language criteria in Clause 5.2.7 ([ISO/IEC/IEEE 29148:2018](https://www.iso.org/standard/72089.html), accessed 2026-12-25). The V-Model extension's requirements command states that it enforces eight quality criteria - Unambiguous, Testable, Atomic, Complete, Consistent, Traceable, Feasible, Necessary (compliance-guide.md (`../../.specify/extensions/v-model/docs/compliance-guide.md`, local-only)); the table below follows the standard itself.
 
 ### 4.1 Individual requirement characteristics (Clause 5.2.5)
 
@@ -168,7 +168,7 @@ Each assumption should be recorded in an attribute such as Rationale or a declar
 Automotive Safety Integrity Levels are assigned through the hazard analysis and risk assessment (HARA). ISO 26262-3:2018 Clause 6.4 classifies hazardous events by **Severity** (S0-S3), **Exposure** (E0-E4) and **Controllability** (C0-C3), and Table 4 derives **QM, ASIL A, ASIL B, ASIL C or ASIL D** (ASIL D is the highest integrity) ([ISO 26262-3:2018](https://www.iso.org/standard/68385.html), accessed 2026-12-25). The overlay's "Part 3 section 7" label is an older/extension numbering; use Clause 6.4 for the 2018 edition.
 
 - **S0, E0 and C0** mean no ASIL assignment; **QM** means quality management processes are sufficient for the identified risk (ISO 26262-3:2018, 6.4.3.4, 6.4.3.7, 6.4.3.9).
-- A **safety goal** carries the ASIL and is refined into functional safety requirements (Part 3 Clause 7 functional safety concept), technical safety requirements (Part 4) and **software safety requirements** (ISO 26262-6 Clause 6) ([compliance-guide.md](../../.specify/extensions/v-model/docs/compliance-guide.md)).
+- A **safety goal** carries the ASIL and is refined into functional safety requirements (Part 3 Clause 7 functional safety concept), technical safety requirements (Part 4) and **software safety requirements** (ISO 26262-6 Clause 6) (compliance-guide.md (`../../.specify/extensions/v-model/docs/compliance-guide.md`, local-only)).
 - Software safety requirements are allocated hierarchically to components and units; each software component is developed to the highest ASIL of any requirement allocated to it unless freedom from interference or decomposition argues otherwise (ISO 26262-6 architectural design; see [book/04-requirements ASIL section](../04-requirements/README.md)).
 
 ### 5.2 Allocation and decomposition rules in this repository
@@ -224,7 +224,7 @@ SWE.3 Software Detailed Design and Unit Construction maps to `module-design.md` 
 
 ## 7. Verification Methods
 
-**Verification** provides objective evidence that a system element fulfils its specified requirements ("building the product right"); **validation** provides evidence that the system satisfies stakeholder needs ("building the right product") ([V-Model overview](../../.specify/extensions/v-model/docs/v-model-overview.md); [SEBoK: System Verification](https://sebokwiki.org/wiki/System_Verification), accessed 2026-12-25). Verification methods are attached to a requirement when it is written, not after implementation (ISO/IEC/IEEE 29148 treats the verification method as a requirement attribute; the four-method taxonomy below is the verification guidance summarized in SEBoK and the INCOSE Systems Engineering Handbook for the ISO/IEC/IEEE 15288 verification process).
+**Verification** provides objective evidence that a system element fulfils its specified requirements ("building the product right"); **validation** provides evidence that the system satisfies stakeholder needs ("building the right product") (V-Model overview (`../../.specify/extensions/v-model/docs/v-model-overview.md`, local-only); [SEBoK: System Verification](https://sebokwiki.org/wiki/System_Verification), accessed 2026-12-25). Verification methods are attached to a requirement when it is written, not after implementation (ISO/IEC/IEEE 29148 treats the verification method as a requirement attribute; the four-method taxonomy below is the verification guidance summarized in SEBoK and the INCOSE Systems Engineering Handbook for the ISO/IEC/IEEE 15288 verification process).
 
 | Method | Definition (SEBoK / INCOSE summary) | Automotive application | Typical requirement types | Feature column value |
 |---|---|---|---|---|
@@ -283,16 +283,16 @@ Practical review habit: for every requirement, ask what a test would measure, un
 | ISO/IEC/IEEE 29148:2018 Clause 5.2.5 lists nine individual requirement characteristics: Necessary, Appropriate, Unambiguous, Complete, Singular, Feasible, Verifiable, Correct, Conforming | [ISO/IEC/IEEE 29148:2018](https://www.iso.org/standard/72089.html) (accessed 2026-12-25) | Clause 5.2.6 adds set-level characteristics; Clause 5.2.7 lists language criteria. The extension's "8 criteria" list is similar but not identical wording. |
 | ASIL is determined from Severity x Exposure x Controllability per ISO 26262-3:2018 Clause 6.4 and Table 4; ASIL decomposition is governed by ISO 26262-9:2018 Clause 5 | [ISO 26262-3:2018](https://www.iso.org/standard/68385.html), [ISO 26262-9:2018](https://www.iso.org/standard/68391.html) (accessed 2026-12-25) | ISO pages note editions under revision (DIS drafts); the extension overlay's "Part 3 section 7" HARA label does not match the 2018 clause numbering. |
 | Automotive SPICE 4.0 SWE.1 is Software Requirements Analysis and SWE.2 is Software Architectural Design, with the outcomes and base practices quoted | [VDA QMC Automotive SPICE PAM 4.0](https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf) (2023-11-29, accessed 2026-12-25) | This page paraphrases the PAM; an assessment requires an accredited assessor and evidence of competence/process performance. |
-| The four verification methods Inspection, Analysis, Demonstration and Test are the taxonomy used by the repository templates | [requirement template](../../templates/requirement-template.md); [v-model-config.yml](../../.specify/extensions/v-model/v-model-config.yml); [SEBoK: System Verification](https://sebokwiki.org/wiki/System_Verification) (accessed 2026-12-25) | SEBoK describes these techniques in verification guidance linked to ISO/IEC/IEEE 15288 and IEEE 1012; ISO 29148 treats verification method as a requirement attribute. Confirm terminology in the project's tailor plan. |
+| The four verification methods Inspection, Analysis, Demonstration and Test are the taxonomy used by the repository templates | [requirement template](../../templates/requirement-template.md); v-model-config.yml (`../../.specify/extensions/v-model/v-model-config.yml`, local-only); [SEBoK: System Verification](https://sebokwiki.org/wiki/System_Verification) (accessed 2026-12-25) | SEBoK describes these techniques in verification guidance linked to ISO/IEC/IEEE 15288 and IEEE 1012; ISO 29148 treats verification method as a requirement attribute. Confirm terminology in the project's tailor plan. |
 | ISO 26262-6:2018 defines ASIL-dependent verification methods, including requirements-based and interface tests, fault injection, resource usage evaluation and structural coverage | [ISO 26262-6:2018](https://www.iso.org/standard/68388.html) (accessed 2026-12-25) | Method selection by ASIL is in Tables 7, 10, 11 and 12 of Part 6; the overlay summarises but does not replace them. |
-| The repository's canonical walk-away locking requirement uses a 2 s lock time | [playbook section 4](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md); [body requirements catalogue](../02-domains/body/04-requirements/requirements-catalogue.md) | The value is an illustrative worked-example threshold until an owning page attaches a timing source. |
+| The repository's canonical walk-away locking requirement uses a 2 s lock time | playbook section 4 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only); [body requirements catalogue](../02-domains/body/04-requirements/requirements-catalogue.md) | The value is an illustrative worked-example threshold until an owning page attaches a timing source. |
 
 ## 11. References
 
-1. AutoEngResearch, [Spec Kit + V-Model Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), sections 3, 4, 8 - accessed 2026-12-25.
+1. AutoEngResearch, Spec Kit + V-Model Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), sections 3, 4, 8 - accessed 2026-12-25.
 2. AutoEngResearch, [Requirements Engineering (book/04-requirements)](../04-requirements/README.md) and [Requirements Traceability Matrix](../04-requirements/traceability-matrix.md) - accessed 2026-12-25.
 3. AutoEngResearch, [Requirement template](../../templates/requirement-template.md), [Scenario template](../../templates/scenario-template.md), [Notation and conventions](../00-front-matter/notation-and-conventions.md) - accessed 2026-12-25.
-4. AutoEngResearch, [V-Model overview](../../.specify/extensions/v-model/docs/v-model-overview.md), [compliance guide](../../.specify/extensions/v-model/docs/compliance-guide.md), [requirements template (V-Model)](../../.specify/extensions/v-model/templates/requirements-template.md), [ISO 26262 requirements overlay](../../.specify/extensions/v-model/commands/overlays/iso_26262/requirements.md) - accessed 2026-12-25.
+4. AutoEngResearch, V-Model overview (`../../.specify/extensions/v-model/docs/v-model-overview.md`, local-only), compliance guide (`../../.specify/extensions/v-model/docs/compliance-guide.md`, local-only), requirements template (V-Model) (`../../.specify/extensions/v-model/templates/requirements-template.md`, local-only), ISO 26262 requirements overlay (`../../.specify/extensions/v-model/commands/overlays/iso_26262/requirements.md`, local-only) - accessed 2026-12-25.
 5. ISO, [ISO/IEC/IEEE 29148:2018 - Systems and software engineering - Life cycle processes - Requirements engineering](https://www.iso.org/standard/72089.html) - accessed 2026-12-25.
 6. ISO, [ISO 26262-3:2018](https://www.iso.org/standard/68385.html), [ISO 26262-6:2018](https://www.iso.org/standard/68388.html), [ISO 26262-9:2018](https://www.iso.org/standard/68391.html) - accessed 2026-12-25.
 7. VDA QMC, [Automotive SPICE Process Assessment / Reference Model v4.0](https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf), 2023-11-29 - accessed 2026-12-25.

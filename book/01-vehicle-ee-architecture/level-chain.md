@@ -474,4 +474,4 @@ void Eea_PowerRoute_Main(const uint8_t * const pu8_RxPdu,
 20. Repository chapter evidence: [domain-vs-zonal.md](domain-vs-zonal.md), [central-hpc.md](central-hpc.md), [gateways-and-networks.md](gateways-and-networks.md), [power-modes.md](power-modes.md) - accessed 2026-12-25; Verified repository baseline.
 
 ---
-*See also: [Decomposition standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | [Playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)*
+*See also: [Decomposition standard](../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) | Playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)*

@@ -8,7 +8,7 @@ This page covers:
 
 - the 12 parts, their one-line roles and typical work products;
 - how the parts map to the repository V-model and its artefacts;
-- ASIL context and the [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md);
+- ASIL context and the Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only);
 - the relationship to SOTIF (ISO 21448), cybersecurity (ISO/SAE 21434), ASPICE, software update (ISO 24089) and UNECE R155/R156.
 
 > **Reading note.** **Normative** statements below come from the public ISO catalogue abstracts, tables of contents and official ISO news. **Assumption** marks repository conventions. Clause numbers and work-product IDs are intentionally not reproduced: obtain the licensed standard from ISO or a national member body before citing a clause in a requirement `Source:` field.
@@ -39,7 +39,7 @@ Notes on the table:
 
 ## 2. Relationship to the V-model
 
-ISO 26262 structures development as a V: the concept phase and system, hardware and software development on the left; integration, verification, validation and confirmation on the right; and supporting processes around both. The repository's [spec-kit-v-model extension](../../.specify/extensions/v-model/v-model-config.yml) implements the same idea with four paired levels plus a hazard analysis artefact ([playbook section 8](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)).
+ISO 26262 structures development as a V: the concept phase and system, hardware and software development on the left; integration, verification, validation and confirmation on the right; and supporting processes around both. The repository's spec-kit-v-model extension (`../../.specify/extensions/v-model/v-model-config.yml`, local-only) implements the same idea with four paired levels plus a hazard analysis artefact (playbook section 8 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)).
 
 | V-model level | Design-side artefact | Test-side artefact | ISO 26262 anchor | What ISO 26262 adds beyond the repository template |
 |---|---|---|---|---|
@@ -52,7 +52,7 @@ ISO 26262 structures development as a V: the concept phase and system, hardware 
 
 **Assumption:** the repository V-model is an evidence *skeleton*. The validators enforce ID pairing, coverage, status and traceability; they do not determine ASIL, judge test adequacy, or replace confirmation reviews, audits and assessments required by ISO 26262-2. A feature in `specs/` that passes all validators is structurally consistent, not automatically ISO 26262 compliant.
 
-Commands to run the inner validators are in [playbook section 8.1](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md); all five coverage validators must exit 0 before a feature is treated as the completed baseline. Note that the extension itself carries `domain: iso_26262`; the playbook notes that `validate-domain-profile.ps1` prints `DOMAIN: SKIP` when there is no repository-root `v-model-config.yml`.
+Commands to run the inner validators are in playbook section 8.1 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only); all five coverage validators must exit 0 before a feature is treated as the completed baseline. Note that the extension itself carries `domain: iso_26262`; the playbook notes that `validate-domain-profile.ps1` prints `DOMAIN: SKIP` when there is no repository-root `v-model-config.yml`.
 
 ## 3. ASIL context
 
@@ -68,7 +68,7 @@ ASILs are the automotive integrity levels used by ISO 26262. The concept phase d
 
 How the concepts land in the repository:
 
-- **Requirement ASIL field.** Every handbook requirement record carries an `ASIL:` field with `QM`, `A`, `B`, `C` or `D` ([Notation and Conventions section 5](../00-front-matter/notation-and-conventions.md)); the V-model `hazard-analysis.md` uses 10-column FMEA-style rows (`HAZ-NNN`, affected `SYS`, failure description, operational state, system-level effect, severity, likelihood, risk level, mitigation reference, residual risk) as defined in [playbook section 3.2](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+- **Requirement ASIL field.** Every handbook requirement record carries an `ASIL:` field with `QM`, `A`, `B`, `C` or `D` ([Notation and Conventions section 5](../00-front-matter/notation-and-conventions.md)); the V-model `hazard-analysis.md` uses 10-column FMEA-style rows (`HAZ-NNN`, affected `SYS`, failure description, operational state, system-level effect, severity, likelihood, risk level, mitigation reference, residual risk) as defined in playbook section 3.2 (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 - **ASIL inheritance.** An ASIL is assigned to a safety goal, not to a component. Requirements derived from a safety goal inherit its ASIL unless ASIL decomposition is applied.
 - **ASIL decomposition.** ISO 26262-9 covers "requirements decomposition with respect to ASIL tailoring", "criteria for coexistence of elements", "analysis of dependent failures" and "safety analyses" ([ISO 26262-9:2018](https://www.iso.org/standard/68391.html), accessed 2026-12-25). A decomposed safety goal may be split across sufficiently independent elements; the independence argument and resulting ASILs must be recorded rather than assumed.
 - **Coexistence and freedom from interference.** Mixing QM and ASIL-rated elements on one ECU or SoC is permitted only with a documented coexistence and freedom-from-interference argument (ISO 26262-9; see [HPC platform](../03-platform/hpc/README.md) and [hypervisor and mixed criticality](../03-platform/os-and-hypervisor/hypervisor-and-mixed-criticality.md)).
@@ -80,7 +80,7 @@ How the concepts land in the repository:
 |---|---|---|---|
 | [Function pages](../02-domains/body/03-functions/) and [requirement template](../../templates/requirement-template.md) | Nine-field requirement records (`ID`, `Title`, `Requirement`, `Rationale`, `ASIL`, `Source`, `Verification`, `Scenarios`, `Status`) and Given/When/Then scenarios | Parts 3, 4, 6 and 8 | Handbook layer; not parsed by the `spec-kit-v-model` validators |
 | [Requirements catalogue](../02-domains/body/04-requirements/requirements-catalogue.md) and [stakeholder needs](../02-domains/body/04-requirements/stakeholder-needs.md) | System requirements (`REQ-BODY-SYS-*`) and stakeholder needs (`StR-BODY-*`) | Part 3 (item definition inputs, FSC), Part 8 (requirements management) | Traceability completeness must be checked separately (see [traceability matrix](../04-requirements/traceability-matrix.md)) |
-| V-model templates in [.specify/extensions/v-model/templates/](../../.specify/extensions/v-model/templates/) | `requirements.md`, `acceptance-plan.md`, `system-design.md`, `system-test.md`, `hazard-analysis.md`, `architecture-design.md`, `integration-test.md`, `module-design.md`, `unit-test.md`, `traceability-matrix.md` | Parts 4, 6, 8 and 9 by artefact type | The extension overlay content (severity scales, coverage techniques) is configured through `domain: iso_26262`; verify overlay wording against the licensed standard |
+| V-model templates in .specify/extensions/v-model/templates/ (`../../.specify/extensions/v-model/templates/`, local-only) | `requirements.md`, `acceptance-plan.md`, `system-design.md`, `system-test.md`, `hazard-analysis.md`, `architecture-design.md`, `integration-test.md`, `module-design.md`, `unit-test.md`, `traceability-matrix.md` | Parts 4, 6, 8 and 9 by artefact type | The extension overlay content (severity scales, coverage techniques) is configured through `domain: iso_26262`; verify overlay wording against the licensed standard |
 | `hazard-analysis.md` | `HAZ-NNN` rows with severity, likelihood, risk level, mitigation references and residual risk | Part 3 HARA outputs and Part 9 safety analyses | It is a lightweight FMEA-style record; it does not record S/E/C ratings or derive ASILs, so a full HARA is still required |
 | `traceability-matrix.md` (built by `build-matrix.ps1`) | Bidirectional links between requirements, tests, scenarios, systems, architectures, modules and hazards | Part 8 safety requirements management and configuration/change management; ASPICE traceability | Coverage and pairing checks only; no adequacy judgement |
 | `.specify/extensions/v-model/v-model-config.yml` | `domain: iso_26262`, output directory, ID prefixes, coverage threshold 100, categories and verification methods | Selects ISO 26262 enrichment in the extension | No repository-root `v-model-config.yml` is present in this wave, so the domain-profile validator reports `DOMAIN: SKIP` per the playbook |
@@ -107,7 +107,7 @@ How the concepts land in the repository:
 - **Normative (issuing body: VDA QMC, Working Group 13):** Automotive SPICE is a process reference and assessment model for the development of embedded automotive systems, developed in accordance with ISO/IEC 33004 and based on the ISO/IEC 330xx series ([VDA QMC, Automotive SPICE](https://vda-qmc.de/en/automotive-spice/), accessed 2026-12-25). The VDA QMC publications page lists **Automotive SPICE 4.1, Version 4.1 / August 2026** and the **Automotive SPICE Guidelines, 3rd edition / July 2026**; version **4.0 (29.11.2023)** is listed under legacy versions; **Automotive SPICE for Cybersecurity 2.0 (March 2025)** is the security extension ([VDA QMC publications](https://vda-qmc.de/en/automotive-spice/automotive-spice-veroeffentlichungen/), accessed 2026-12-25).
 - **What it is and is not:** it assesses process capability of organisations and suppliers; it is not a product safety standard and does not by itself demonstrate ISO 26262 or ISO/SAE 21434 conformity.
 - **Relationship to ISO 26262:** ASPICE provides the process maturity and traceability evidence (requirements, design, verification, configuration and change management, supplier monitoring) that a functional-safety or cybersecurity management system relies on. Bidirectional traceability from requirements through testing is a shared expectation.
-- **Repository usage:** [traceability matrix](../04-requirements/traceability-matrix.md), [body traceability](../02-domains/body/04-requirements/traceability.md), `specs/*/plan.md` and `tasks.md`, and the [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md).
+- **Repository usage:** [traceability matrix](../04-requirements/traceability-matrix.md), [body traceability](../02-domains/body/04-requirements/traceability.md), `specs/*/plan.md` and `tasks.md`, and the Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 ### 5.4 ISO 24089:2023 - Software update engineering
 
@@ -142,7 +142,7 @@ Further facts:
 | ISO/SAE 21434 is the same as UNECE R155 compliance | ISO/SAE 21434:2021 is a joint ISO/SAE engineering standard; UNECE R155 requires a CSMS certificate from an approval authority after audit ([ISO/SAE 21434:2021](https://www.iso.org/standard/70918.html), [UNECE R155](https://unece.org/transport/documents/2021/03/standards/un-regulation-no-155-cyber-security-and-cyber-security), accessed 2026-12-25) | Use ISO/SAE 21434 to generate the evidence, R155 for the legal requirement |
 | ISO 24089:2023 and UNECE R156 are identical | ISO 24089 is an ISO standard for software update engineering at organisational and project level; R156 is a UN regulation requiring a SUMS for type approval ([ISO 24089:2023](https://www.iso.org/standard/77796.html), [UNECE R156](https://unece.org/transport/documents/2021/03/standards/un-regulation-no-156-software-update-and-software-update), accessed 2026-12-25) | Complementary instruments with different legal force |
 | ASPICE 4.0 is the current model | VDA QMC lists Automotive SPICE 4.1 (August 2026) and the Guidelines 3rd edition (July 2026); 4.0 (29.11.2023) is legacy ([VDA QMC publications](https://vda-qmc.de/en/automotive-spice/automotive-spice-veroeffentlichungen/), accessed 2026-12-25) | ASPICE assesses process capability, not product safety |
-| Passing the repository validators makes a feature ISO 26262 compliant | The validators check status, pairing and coverage; ISO 26262-2 requires a safety plan, safety case and confirmation measures, and ISO 26262-4 requires safety validation ([playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md), [ISO 26262 package](https://www.iso.org/publication/PUB200262.html), accessed 2026-12-25) | Treat repo artefacts as evidence inputs to a tailored safety case |
+| Passing the repository validators makes a feature ISO 26262 compliant | The validators check status, pairing and coverage; ISO 26262-2 requires a safety plan, safety case and confirmation measures, and ISO 26262-4 requires safety validation (playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), [ISO 26262 package](https://www.iso.org/publication/PUB200262.html), accessed 2026-12-25) | Treat repo artefacts as evidence inputs to a tailored safety case |
 
 ## 7. Related pages
 
@@ -160,8 +160,8 @@ Further facts:
 - [Diagnostics platform](../03-platform/diagnostics/README.md)
 - [Middleware coexistence in zonal architectures](../03-platform/middleware/coexistence-in-zonal.md)
 - [Feature specs](../../specs/)
-- [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md)
-- [V-Model extension configuration](../../.specify/extensions/v-model/v-model-config.yml)
+- Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only)
+- V-Model extension configuration (`../../.specify/extensions/v-model/v-model-config.yml`, local-only)
 
 ## 8. References (official pages, accessed 2026-12-25)
 
@@ -174,4 +174,4 @@ Further facts:
 7. VDA QMC. [Automotive SPICE publications](https://vda-qmc.de/en/automotive-spice/automotive-spice-veroeffentlichungen/); [Automotive SPICE](https://vda-qmc.de/en/automotive-spice/). Accessed 2026-12-25.
 8. UNECE. [UN Regulation No. 155](https://unece.org/transport/documents/2021/03/standards/un-regulation-no-155-cyber-security-and-cyber-security); [UN Regulation No. 155 Amendment 3](https://unece.org/sites/default/files/2025-04/R155am3e.pdf); [UN Regulation No. 156](https://unece.org/transport/documents/2021/03/standards/un-regulation-no-156-software-update-and-software-update); [R156 regulation text](https://unece.org/sites/default/files/2024-03/R156e%20%282%29.pdf). Accessed 2026-12-25.
 9. UNECE. [UN Regulations on Cybersecurity and Software Updates to pave the way for mass roll out of connected vehicles (2020-06-24)](https://unece.org/press/un-regulations-cybersecurity-and-software-updates-pave-way-mass-roll-out-connected-vehicles); [Three landmark UN vehicle regulations enter into force (2021-02-05)](https://unece.org/sustainable-development/press/three-landmark-un-vehicle-regulations-enter-force). Accessed 2026-12-25.
-10. Repository: [Spec Kit + V-Model playbook](../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md); [Notation and conventions](../00-front-matter/notation-and-conventions.md); [V-Model extension configuration](../../.specify/extensions/v-model/v-model-config.yml).
+10. Repository: Spec Kit + V-Model playbook (`../../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only); [Notation and conventions](../00-front-matter/notation-and-conventions.md); V-Model extension configuration (`../../.specify/extensions/v-model/v-model-config.yml`, local-only).
