@@ -1,0 +1,14 @@
+{
+  "name": "autoengresearch-checks",
+  "private": true,
+  "type": "module",
+  "description": "Documentation quality checks for AutoEngResearch (Mermaid parsing, links, IDs).",
+  "scripts": {
+    "check": "node check_repo.mjs",
+    "check:mermaid": "node validate-mermaid.mjs"
+  },
+  "dependencies": {
+    "jsdom": "31.3.0",
+    "mermaid": "11.17.2"
+  }
+}
