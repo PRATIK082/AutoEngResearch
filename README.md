@@ -67,19 +67,17 @@ Legacy and supporting folders (preserved):
 - `research/book/` — 45-chapter research book
 - `research/artefacts/` — 13 supporting artefacts (plus `research/DOMAIN_MAP.md`)
 - `research/domain_engineering/` — feature-to-ECU engineering handbook and reusable design templates
-- `engineering/` — Rust AUTOSAR tooling and templates
 - `docs/` — supporting documentation
 - `assets/` — branding and diagrams
 
 Domain-first handbook and specification structure (new):
 
 - `book/` — domain-first handbook with sections `00-front-matter/`, `01-vehicle-ee-architecture/`, `02-domains/` (`adas/`, `body/`, `chassis/`, `powertrain/`, `infotainment/`, `connectivity/`), `03-platform/` (`middleware/`, `os-and-hypervisor/`, `hpc/`, `diagnostics/`, `ota/`), `04-requirements/`, `05-scenarios/`, `06-design/`, `07-problem-patterns/`, `08-standards/`
-- `ecus/` — ECU and software-component catalogue, one folder per ECU (`bcm/`, `door-module/`, `seat-module/`, `lighting-driver/`, `zone-controller/`, `adas-domain-controller/`, `vehicle-control-unit/`, `cockpit-domain-controller/`)
+- `ecus/` — ECU and software-component catalogue, 12 folders (`bcm/`, `door-module/`, `seat-module/`, `lighting-driver/`, `zone-controller/`, `adas-domain-controller/`, `vehicle-control-unit/`, `cockpit-domain-controller/`, `headlamp-driver/`, `hvac-panel/`, `rain-light-sensor/`, `latch-window-driver/`)
 - `specs/` — Spec Kit features (`specs/NNN-feature/` with `spec.md`, `plan.md`, `tasks.md`, and paired `v-model/` artifacts)
 - `templates/` — reusable authoring templates
 - `diagrams/` — cross-cutting Mermaid and SysML v2 sources (`diagrams/sysml/`)
 - `adr/` — Architecture Decision Records and index
-- `.specify/` — Spec Kit templates, constitution, and the installed `spec-kit-v-model` extension with its templates and validators
 - `.github/` — issue templates, pull request template, and documentation validation workflow
 - `scripts/` — repository validation scripts
 - `docs/reality-check/` — reality cross-check reports and sources
@@ -113,7 +111,6 @@ Domain-first handbook and specification structure (new):
 | `research/` | Legacy 289-record research corpus, research book, and artefacts; frozen evidence corpus, not rewritten | [research/](research/README.md), [book index](research/book/INDEX.md) |
 | `research/book/` | 45-chapter legacy research book (frozen evidence corpus) | [Book index](research/book/INDEX.md) |
 | `research/artefacts/` | 13 supporting research artefacts (frozen evidence corpus) | [research/artefacts/](research/artefacts/) |
-| `engineering/` | Rust AUTOSAR tooling and templates | `engineering/` |
 | `assets/` | Branding and diagrams | `assets/` |
 | Root guides | Mission, roadmap, contribution rules, changelog, original task baseline, copyright | [CONTRIBUTING.md](CONTRIBUTING.md), [ROADMAP.md](ROADMAP.md), [CHANGELOG.md](CHANGELOG.md), Task.md (`Task.md`, local-only), [COPYRIGHT.md](COPYRIGHT.md) |
 
@@ -211,8 +208,9 @@ Branch from an up-to-date `main`, use lowercase kebab-case after the prefix, and
 | `feat/<spec-slug>` | Spec Kit and V-Model feature under `specs/NNN-feature/` | `feat/walk-away-locking` |
 | `docs/<scope>` | Playbook, templates, contributing guides, ADRs, and other docs-only changes | `docs/v-model-validator-guide` |
 | `research/<theme>` | Source gathering, reality-check reports, and exploratory studies | `research/domain-ecu-taxonomy` |
+| `pr/<NN>-<scope>` | Sequential, manually merged PR series built on the current handbook update | `pr/01-housekeeping-governance` |
 
-Rebase or merge `main` into your branch before requesting final review, and do not reuse a branch after its pull request is merged.
+Rebase or merge `main` into your branch before requesting final review, and do not reuse a branch after its pull request is merged. The current 6-PR series is documented in [Two-Book Strategy and Improvement Plan](docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md) and is merged one by one from `pr/01-...` to `pr/06-...`.
 
 ### Commit conventions
 

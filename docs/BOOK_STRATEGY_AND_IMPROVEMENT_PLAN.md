@@ -2,7 +2,7 @@
 
 **Status:** Recommendation (Accepted direction for the current local branch)  
 **Date:** 2026-12-26  
-**Applies to:** Local branch `research/domain-ecu-taxonomy` (local-only; no remote branch)  
+**Applies to:** Handbook work on `research/domain-ecu-taxonomy` and the sequential `pr/01-...`–`pr/06-...` PR branches (merged manually one by one)  
 **Related decisions:** [ADR-006](../adr/ADR-006-vehicle-variant-network-and-visual-explorer-layers.md), [ADR-001](../adr/ADR-001-domain-based-repository-taxonomy.md), [ADR-004](../adr/ADR-004-adopt-spec-kit-and-v-model-extension.md)
 
 ---
@@ -77,7 +77,7 @@ This gives a verifiable chain: **research problem record -> stakeholder/domain n
 - [x] Replace links to local-only files in public Markdown with plain-code references so GitHub has no dead links.
 - [x] Gate V-Model PowerShell steps in `.github/workflows/docs-quality.yml` on local tooling presence; add level-chain and UI checks to CI.
 - [ ] Add forbidden exact-token check to CI so proprietary organisation names can never be reintroduced.
-- [ ] Commit the housekeeping change locally and keep the branch local-only (user creates and merges PRs manually).
+- [x] Publish the PR-based remote branches (`pr/01-...`–`pr/06-...`) with full PR descriptions; user merges them one by one manually.
 
 ### P1 — Bridge and calibration (highest engineering value)
 - [ ] Add `book/00-front-matter/research-evidence-bridge.md` and `scripts/build-evidence-bridge.mjs` (Section 4).
@@ -152,7 +152,7 @@ That is 6 core PRs + 1 optional calibration/bridge PR (within the requested 5–
 - `research/` and `research/book/` remain a frozen evidence corpus; the living handbook is top-level `book/` with `ecus/`, `specs/`, `diagrams/`, and `ui/`.
 - `.opencode/`, `.specify/`, `Task.md`, and `docs/SPEC_KIT_V_MODEL_PLAYBOOK.md` stay **local-only** and are never pushed.
 - `engineering/` is removed from the repository.
-- Branch `research/domain-ecu-taxonomy` stays local-only; the user creates the 5–8 PRs and merges them one by one manually.
+- `research/domain-ecu-taxonomy` is the cumulative handbook branch; the 6 sequential PR branches (`pr/01-housekeeping-governance` .. `pr/06-visual-ui-explorer`) are pushed to remote with PRs that the user merges one by one manually (PR-7 evidence bridge remains optional follow-up).
 - Zero proprietary organisation/vendor names anywhere in the repository.
 
 ---

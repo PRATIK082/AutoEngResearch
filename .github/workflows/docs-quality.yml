@@ -41,6 +41,7 @@ jobs:
         run: node scripts/validate-level-chains.mjs
 
       - name: Validate visual UI catalogue
+        if: hashFiles('ui/index.html') != ''
         run: node ui/tests/validate-ui.mjs
 
       # NOTE: .opencode/ and .specify/ (Spec Kit + v-model tooling and prompts)
