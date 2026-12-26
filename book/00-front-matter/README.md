@@ -67,6 +67,9 @@ It does not replace a standard or a supplier specification. It shows how to turn
 |---|---|---|
 | 00 | [00-front-matter](README.md) | This reading guide, notation and conventions, glossary, and contributing pointer. |
 | 01 | [01-vehicle-ee-architecture](../01-vehicle-ee-architecture/) | Domain-based vs zonal vs central-HPC architecture, central HPC, gateways and networks, power modes. |
+| 01b | [01b-vehicle-variants](../01b-vehicle-variants/) | Vehicle families, variant matrix and variant-to-ECU/use-case allocation. |
+| 01c | [01c-sdv-zonal-architecture](../01c-sdv-zonal-architecture/) | SDV zonal derivation: 153 canonical ECU/vECU entries, 4 zones + HPC hosts, placement gates G1–G5, 8 domain deep dives, 9 modules / 35 applications, protocols, SoCs, flows and audits. |
+| 03b | [03b-networks](../03b-networks/) | Network topology catalogue, gateway routing, timing/load budgets, security zones and diagnostics over network. |
 | 02 | [02-domains](../02-domains/) | Domain chapters; the first deep dive is [body](../02-domains/body/) with functions, requirements, scenarios, interfaces, diagnostics, failure modes, diagrams and deep dives. |
 | 03 | [03-platform](../03-platform/) | Middleware (Classic/Adaptive AUTOSAR, SOME/IP, DDS), OS and hypervisor, HPC, diagnostics, OTA. |
 | 04 | [04-requirements](../04-requirements/) | Traceability matrix and requirement conventions. |
@@ -90,6 +93,7 @@ In practice: start with the vehicle feature in `book/`, allocate it to ECUs and 
 ## Where to go next
 
 - [Repository root README](../../README.md) - project purpose, repository map and contribution workflow.
+- [SDV Zonal ECU Research Scope](../../docs/SDV_ZONAL_ECU_RESEARCH_SCOPE.md) - orchestration, ID contract, placement gates G1–G5, and cross-verification protocol for the `book/01c-sdv-zonal-architecture/` derivation.
 - [Research corpus](../../research/README.md) - legacy research corpus, frozen: do not rewrite it. Background reading only.
 - [Contributing to the book](contributing-to-the-book.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) - how to add domains, functions, ECUs, requirements and scenarios.
 - [Notation and conventions](notation-and-conventions.md) - IDs, record formats, ASIL/QM, evidence labels, diagram rules.
