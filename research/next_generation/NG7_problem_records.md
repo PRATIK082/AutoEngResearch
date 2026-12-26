@@ -15,7 +15,7 @@ last_reviewed: "2026-12-20"
 
 ## Introduction
 
-This document contains fifteen **full-field (24-field) problem records** for the next-generation open automotive software topic. They follow the canonical record definition in [Task.md §11](../../Task.md) and the evidence rules in [NG0](./NG0_scope_method.md): primary sources first, facts separated from roadmap/vendor claims, OEM / Tier-1 / Tier-2 role language in prose, and `TODO(author)` where a source is absent or a figure is unquantified.
+This document contains fifteen **full-field (24-field) problem records** for the next-generation open automotive software topic. They follow the canonical record definition in Task.md §11 (`../../Task.md`, local-only) and the evidence rules in [NG0](./NG0_scope_method.md): primary sources first, facts separated from roadmap/vendor claims, OEM / Tier-1 / Tier-2 role language in prose, and `TODO(author)` where a source is absent or a figure is unquantified.
 
 **Identifier note.** The `NG-001`…`NG-015` identifiers introduced here are **new** and do **not** collide with the `W*` / `G*` problem IDs catalogued in [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md). They identify next-generation open-stack gaps only; records such as [W4-025](../W4_toolchain_standards.md#w4-025), [W2-003](../W2_autosar_middleware.md#w2-003) and [W2-021](../W2_autosar_middleware.md#w2-021) remain the authoritative book IDs and are cited here as evidence, not restated.
 
@@ -508,4 +508,4 @@ This document contains fifteen **full-field (24-field) problem records** for the
 
 ---
 
-*End of NG7.* See also: [Next-generation research index](./README.md) | [NG0 scope and method](./NG0_scope_method.md) | [NG1 OpenBSW](./NG1_openbsw.md) | [NG2 S-CORE](./NG2_score.md) | [NG3 AUTOSAR CP/AP](./NG3_autosar_cp_ap.md) | [NG4 Automotive Linux](./NG4_automotive_linux.md) | [NG5 Open toolchain](./NG5_open_toolchain.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md) | [Task.md §11 — canonical record fields](../../Task.md)
+*End of NG7.* See also: [Next-generation research index](./README.md) | [NG0 scope and method](./NG0_scope_method.md) | [NG1 OpenBSW](./NG1_openbsw.md) | [NG2 S-CORE](./NG2_score.md) | [NG3 AUTOSAR CP/AP](./NG3_autosar_cp_ap.md) | [NG4 Automotive Linux](./NG4_automotive_linux.md) | [NG5 Open toolchain](./NG5_open_toolchain.md) | [KNOWLEDGE_INDEX.md](../KNOWLEDGE_INDEX.md) | Task.md §11 — canonical record fields (`../../Task.md`, local-only)
