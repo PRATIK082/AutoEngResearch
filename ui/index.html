@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Static visual explorer for AutoEngResearch vehicle variants, domains, ECUs, use cases and networks.">
+  <title>Vehicle E/E Visual Explorer - AutoEngResearch</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-catalogue="./data/catalogue.json" data-github-base="https://github.com/PRATIK082/AutoEngResearch/blob/main/">
+  <a class="skip-link" href="#diagram-panel">Skip to diagram</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <p class="eyebrow">AutoEngResearch / Living Handbook</p>
+      <h1>Vehicle E/E Visual Explorer</h1>
+      <p class="tagline">Read-only view of committed Markdown, Mermaid diagrams and generated catalogue JSON.</p>
+    </div>
+    <div class="header-actions">
+      <label class="inline-field" for="theme-toggle">
+        <span>Theme</span>
+        <select id="theme-toggle" name="theme">
+          <option value="auto" selected>Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <button id="diagram-expand" class="button" type="button" aria-pressed="false">Expand diagram</button>
+      <button id="print-button" class="button" type="button">Print diagram</button>
+      <a class="button button-subtle" href="../README.md">Repository README</a>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Explorer navigation">
+      <form class="sidebar-controls" id="explorer-filters" role="search" aria-label="Filter diagrams">
+        <div class="field">
+          <label for="search-input">Search</label>
+          <input id="search-input" type="search" name="q" autocomplete="off"
+                 placeholder="ID, title, tag or bus (e.g. ECU-BODY-BCM)">
+        </div>
+        <div class="field">
+          <label for="trace-filter">Traceability filter</label>
+          <select id="trace-filter" name="trace">
+            <option value="all" selected>All artefacts</option>
+            <option value="requirements">Requirements (DOM / SYS / SWE / REQ)</option>
+            <option value="scenarios">Scenarios (SCN / UC)</option>
+            <option value="interfaces">Interfaces (IF / CH)</option>
+            <option value="safety">Safety (ISO 26262 / ASIL)</option>
+            <option value="security">Security (ISO/SAE 21434)</option>
+            <option value="verification">Verification (STP / STS / TEST)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="category-filter">Diagram category</label>
+          <select id="category-filter" name="category">
+            <option value="all" selected>All categories</option>
+          </select>
+        </div>
+      </form>
+
+      <nav class="switchers" aria-label="Layer switchers">
+        <section class="switcher" data-layer="variant" aria-labelledby="nav-variant-title">
+          <h2 id="nav-variant-title">Vehicle Variant</h2>
+          <div class="field">
+            <label for="variant-select">Select vehicle variant</label>
+            <select id="variant-select" name="variant">
+              <option value="all" selected>All variants</option>
+            </select>
+          </div>
+        </section>
+        <section class="switcher" data-layer="domain" aria-labelledby="nav-domain-title">
+          <h2 id="nav-domain-title">Domain</h2>
+          <div class="field">
+            <label for="domain-select">Select domain</label>
+            <select id="domain-select" name="domain">
+              <option value="all" selected>All domains</option>
+            </select>
+          </div>
+        </section>
+        <section class="switcher" data-layer="ecu" aria-labelledby="nav-ecu-title">
+          <h2 id="nav-ecu-title">ECU</h2>
+          <div class="field">
+            <label for="ecu-select">Select ECU</label>
+            <select id="ecu-select" name="ecu">
+              <option value="all" selected>All ECUs</option>
+            </select>
+          </div>
+        </section>
+        <section class="switcher" data-layer="use-case" aria-labelledby="nav-use-case-title">
+          <h2 id="nav-use-case-title">Use Case / Spec</h2>
+          <div class="field">
+            <label for="use-case-select">Select use case or spec</label>
+            <select id="use-case-select" name="useCase">
+              <option value="all" selected>All use cases</option>
+            </select>
+          </div>
+        </section>
+        <section class="switcher" data-layer="network" aria-labelledby="nav-network-title">
+          <h2 id="nav-network-title">Network</h2>
+          <div class="field">
+            <label for="network-select">Select network</label>
+            <select id="network-select" name="network">
+              <option value="all" selected>All networks</option>
+            </select>
+          </div>
+        </section>
+      </nav>
+
+      <section class="switcher diagrams-switcher" aria-labelledby="nav-diagrams-title">
+        <h2 id="nav-diagrams-title">Diagrams</h2>
+        <div id="diagram-list" class="diagram-list" aria-label="Matching diagrams"></div>
+        <p id="trace-filter-note" class="sidebar-status" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <p id="status" class="sidebar-status" role="status" aria-live="polite">Loading catalogue...</p>
+    </aside>
+
+    <main class="content" id="main-content">
+      <section class="panel diagram-panel" id="diagram-panel" aria-labelledby="diagram-title">
+        <header class="panel-header">
+          <div class="panel-heading">
+            <p class="eyebrow" id="diagram-context">Explorer</p>
+            <h2 id="diagram-title">Diagram view</h2>
+          </div>
+          <div class="panel-actions">
+            <a id="source-link" class="button button-subtle" href="../README.md"
+               data-owner-md="README.md" target="_blank" rel="noopener">Owning Markdown</a>
+          </div>
+        </header>
+
+        <p id="diagram-caption" class="caption">Select an artefact in the sidebar to inspect its diagram and traceability chain.</p>
+        <p id="mermaid-status" class="status" role="status" aria-live="polite" hidden></p>
+
+        <div id="diagram-fallback" class="fallback" hidden></div>
+
+        <div id="mermaid-fallback" class="fallback" hidden>
+          <p class="fallback-title">Interactive diagram rendering is unavailable</p>
+          <p>The Mermaid engine could not be loaded from the CDN (for example, when viewing offline).
+             The diagram is still available as text in the owning Markdown file on GitHub:</p>
+          <p><a id="github-fallback-link" href="https://github.com/PRATIK082/AutoEngResearch/blob/main/README.md"
+                 target="_blank" rel="noopener">Open owning Markdown on GitHub</a></p>
+        </div>
+
+        <div id="diagram-stage" class="diagram-stage">
+          <div id="diagram-view" class="mermaid-host" data-slot="diagram-view" aria-label="Rendered Mermaid diagram">
+            <p class="empty-state">No diagram selected yet.</p>
+          </div>
+          <pre id="diagram-source" class="diagram-source" hidden><code></code></pre>
+        </div>
+
+        <footer class="panel-footer">
+          <span id="diagram-meta">Source of truth: committed Markdown and catalogue JSON.</span>
+        </footer>
+      </section>
+
+      <section class="panel detail-panel" id="detail-panel" aria-labelledby="detail-panel-title">
+        <header class="panel-header">
+          <div class="panel-heading">
+            <p class="eyebrow">Traceability</p>
+            <h2 id="detail-panel-title">Details and links</h2>
+          </div>
+        </header>
+        <div id="traceability-panel" class="detail-content" data-slot="detail">
+          <p class="empty-state">Artefact metadata, linked IDs and owning documents appear here.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>Static read-only explorer. All content comes from committed Markdown, Mermaid diagrams and
+       <code>./data/catalogue.json</code>; no backend is used.</p>
+    <p><a href="https://github.com/PRATIK082/AutoEngResearch/blob/main/README.md" target="_blank" rel="noopener">Repository README on GitHub</a></p>
+  </footer>
+
+  <noscript>
+    <div class="noscript-note">
+      <p>JavaScript is required to render the visual explorer. Read the source documents directly in
+         <a href="../README.md">the repository README</a> or
+         <a href="https://github.com/PRATIK082/AutoEngResearch/blob/main/README.md" target="_blank" rel="noopener">on GitHub</a>.</p>
+    </div>
+  </noscript>
+
+  <!--
+    DOM contract shared with ./app.js (all dynamic content comes from ./data/catalogue.json):
+      body[data-catalogue]            : catalogue JSON URL (default ./data/catalogue.json)
+      body[data-github-base]          : GitHub blob base URL for Markdown fallback links
+      #status                         : catalogue load status
+      #search-input                   : free-text filter input
+      #trace-filter                   : traceability category filter (shell-side enhancement)
+      #category-filter                : diagram category select (populated by app.js)
+      #variant-select / #domain-select / #ecu-select / #use-case-select / #network-select
+        : layer switchers populated by app.js from catalogue entities
+      #diagram-list                   : container for .diagram-item buttons rendered by app.js
+      #diagram-title / #diagram-meta  : selected diagram title and metadata
+      #diagram-view                   : Mermaid SVG host (also exposes window.mermaid for app.js)
+      #diagram-fallback               : per-diagram fallback populated by app.js
+      #mermaid-fallback / #github-fallback-link / #source-link
+        : CDN failure fallback linking to the owning Markdown on GitHub
+      #traceability-panel             : detail and traceability container populated by app.js
+      #theme-toggle / #diagram-expand / #print-button : header controls
+
+    window.AutoEngExplorer API (installed by the Mermaid bootstrap script below):
+      .mermaidReady                   : Promise<boolean> resolving true on load, false on failure
+      .getMermaid()                   : initialized Mermaid v11 module or null
+      .onMermaidReady(callback)       : callback(mermaid|null), fires immediately if already settled
+      .setSourceLink(markdownPath, label) : updates #source-link and #github-fallback-link
+      .showFallback(message)          : reveals the GitHub Markdown fallback notice
+      .render(graphText, diagramId?)  : renders Mermaid text into #diagram-view
+      .renderSource(graphText)        : shows raw Mermaid text in #diagram-source
+      Events dispatched on window:
+        ui:mermaid-ready (detail.mermaid), ui:mermaid-unavailable,
+        ui:source-change (detail.markdownPath), ui:theme-change (detail.theme)
+  -->
+
+  <script type="module">
+    // Load Mermaid v11 from CDN with a second CDN and a Markdown-on-GitHub fallback.
+    const CDN_URLS = [
+      "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs",
+      "https://unpkg.com/mermaid@11/dist/mermaid.esm.min.mjs"
+    ];
+    const body = document.body;
+    const githubBase = body.dataset.githubBase || "https://github.com/PRATIK082/AutoEngResearch/blob/main/";
+    const els = {
+      sourceLink: document.getElementById("source-link"),
+      githubFallbackLink: document.getElementById("github-fallback-link"),
+      fallback: document.getElementById("mermaid-fallback"),
+      status: document.getElementById("mermaid-status"),
+      container: document.getElementById("diagram-view"),
+      source: document.getElementById("diagram-source"),
+      meta: document.getElementById("diagram-meta"),
+      themeToggle: document.getElementById("theme-toggle")
+    };
+
+    let ownerMd = els.sourceLink?.dataset.ownerMd || "README.md";
+    let mermaidModule = null;
+    let settled = false;
+    const readyCallbacks = [];
+
+    function mermaidTheme() {
+      const mode = document.documentElement.dataset.theme || "auto";
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      return (mode === "dark" || (mode === "auto" && prefersDark)) ? "dark" : "default";
+    }
+
+    function initMermaid(mod) {
+      mod.initialize({
+        startOnLoad: false,
+        securityLevel: "strict",
+        theme: mermaidTheme(),
+        fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif",
+        flowchart: { htmlLabels: false, useMaxWidth: true },
+        sequence: { useMaxWidth: true }
+      });
+      return mod;
+    }
+
+    function setStatus(message) {
+      if (!els.status) return;
+      if (!message) {
+        els.status.hidden = true;
+        els.status.textContent = "";
+      } else {
+        els.status.hidden = false;
+        els.status.textContent = message;
+      }
+    }
+
+    function showFallback(message) {
+      if (els.fallback) els.fallback.hidden = false;
+      if (message) setStatus(message);
+    }
+
+    function renderSource(graphText) {
+      if (!els.source) return;
+      els.source.hidden = false;
+      const code = els.source.querySelector("code");
+      if (code) code.textContent = graphText;
+    }
+
+    function setSourceLink(markdownPath, label) {
+      ownerMd = String(markdownPath || "README.md").replace(/^\/+/, "");
+      const gitHubUrl = githubBase.replace(/\/?$/, "/") + ownerMd.split("/").map(encodeURIComponent).join("/");
+      if (els.sourceLink) {
+        els.sourceLink.href = "../" + ownerMd;
+        if (label) els.sourceLink.textContent = label;
+      }
+      if (els.githubFallbackLink) els.githubFallbackLink.href = gitHubUrl;
+      window.dispatchEvent(new CustomEvent("ui:source-change", { detail: { markdownPath: ownerMd, gitHubUrl } }));
+    }
+
+    let renderSeq = 0;
+    async function render(graphText, diagramId) {
+      const graph = String(graphText || "");
+      if (!graph) return false;
+      if (!mermaidModule) {
+        renderSource(graph);
+        showFallback("Mermaid engine unavailable; showing diagram source and owning Markdown link.");
+        return false;
+      }
+      const token = ++renderSeq;
+      try {
+        const id = "ui-mermaid-" + String(diagramId || "diagram").replace(/[^A-Za-z0-9_-]/g, "-") + "-" + token;
+        const result = await mermaidModule.render(id, graph);
+        if (token !== renderSeq) return false;
+        if (els.fallback) els.fallback.hidden = true;
+        setStatus("");
+        if (els.container) els.container.innerHTML = result.svg;
+        if (els.source) els.source.hidden = true;
+        return true;
+      } catch (error) {
+        if (token !== renderSeq) return false;
+        renderSource(graph);
+        showFallback("Diagram could not be rendered; showing source and owning Markdown link.");
+        return false;
+      }
+    }
+
+    function settle(mod) {
+      if (settled) return;
+      settled = true;
+      mermaidModule = mod;
+      if (mod) {
+        initMermaid(mod);
+        window.mermaid = mod; // app.js renders through window.mermaid
+        setStatus("");
+        window.dispatchEvent(new CustomEvent("ui:mermaid-ready", { detail: { mermaid: mod } }));
+      } else {
+        showFallback("Mermaid engine unavailable; use the owning Markdown on GitHub.");
+        window.dispatchEvent(new Event("ui:mermaid-unavailable"));
+      }
+      for (const cb of readyCallbacks) {
+        try { cb(mod); } catch (error) { console.error("Mermaid ready callback failed:", error); }
+      }
+      readyCallbacks.length = 0;
+    }
+
+    const mermaidReady = (async () => {
+      for (const url of CDN_URLS) {
+        try {
+          const mod = await import(url);
+          const api = mod && (mod.default || mod);
+          if (api && typeof api.initialize === "function" && typeof api.render === "function") {
+            settle(api);
+            return true;
+          }
+        } catch (error) {
+          console.warn("Mermaid CDN load failed:", url, error);
+        }
+      }
+      settle(null);
+      return false;
+    })();
+
+    window.AutoEngExplorer = {
+      mermaidReady,
+      getMermaid: () => mermaidModule,
+      onMermaidReady(callback) {
+        if (settled) callback(mermaidModule);
+        else readyCallbacks.push(callback);
+      },
+      setSourceLink,
+      showFallback,
+      render,
+      renderSource
+    };
+
+    setSourceLink(ownerMd);
+
+    // Avoid two fallback notices when the CDN is unavailable (GitHub notice wins).
+    const diagramFallback = document.getElementById("diagram-fallback");
+    if (diagramFallback && els.fallback && window.MutationObserver) {
+      new MutationObserver(() => {
+        if (!els.fallback.hidden && !diagramFallback.hidden) diagramFallback.hidden = true;
+      }).observe(diagramFallback, { attributes: true, attributeFilter: ["hidden"] });
+    }
+
+    // Keep the GitHub fallback link in sync with the diagram source recorded by app.js.
+    if (els.meta && window.MutationObserver) {
+      new MutationObserver(() => {
+        const match = String(els.meta.textContent || "").match(/\|?\s*([A-Za-z0-9_./-]+\.md)\b/);
+        if (match && match[1] !== ownerMd) setSourceLink(match[1]);
+      }).observe(els.meta, { childList: true, characterData: true, subtree: true });
+    }
+
+    // Traceability filter narrows the diagram picker rendered by app.js.
+    const TRACE_TOKENS = {
+      requirements: ["req-", "dom-", "sys.1", "sys.2", "swe.1", "swe.2", "swe.3", "swe.4", "hwe", "requirement"],
+      scenarios: ["scn-", "uc-", "use-case", "use case", "scenario", "story"],
+      interfaces: ["if-", "ch-", "interface", "channel", "signal", "service"],
+      safety: ["asil", "iso 26262", "safety", "hazard", "fmea", "fmeda"],
+      security: ["21434", "tara", "security", "cyber", "r155", "r156"],
+      verification: ["stp-", "sts-", "test", "verification", "hil", "sil", "pil"]
+    };
+    const traceFilter = document.getElementById("trace-filter");
+    const diagramList = document.getElementById("diagram-list");
+    const traceNote = document.getElementById("trace-filter-note");
+
+    function applyTraceFilter() {
+      if (!diagramList || !traceFilter) return;
+      const mode = traceFilter.value;
+      const tokens = TRACE_TOKENS[mode] || [];
+      const items = diagramList.querySelectorAll(".diagram-item");
+      let visible = 0;
+      for (const item of items) {
+        const haystack = (item.textContent + " " + (item.dataset.diagramId || "")).toLowerCase();
+        const show = !tokens.length || tokens.some((t) => haystack.includes(t));
+        item.hidden = !show;
+        if (show) visible++;
+      }
+      if (traceNote) {
+        traceNote.hidden = !tokens.length || visible > 0;
+        traceNote.textContent = tokens.length && visible === 0
+          ? "No visible diagram labels match this traceability filter."
+          : "";
+      }
+    }
+
+    if (traceFilter) traceFilter.addEventListener("change", applyTraceFilter);
+    if (diagramList && window.MutationObserver) {
+      new MutationObserver(applyTraceFilter).observe(diagramList, { childList: true });
+    }
+
+    if (els.themeToggle) {
+      els.themeToggle.addEventListener("change", () => {
+        const theme = els.themeToggle.value;
+        document.documentElement.dataset.theme = theme;
+        window.dispatchEvent(new CustomEvent("ui:theme-change", { detail: { theme } }));
+        if (mermaidModule) initMermaid(mermaidModule);
+      });
+    }
+
+    const expandButton = document.getElementById("diagram-expand");
+    if (expandButton) {
+      expandButton.addEventListener("click", () => {
+        const expanded = document.body.classList.toggle("is-diagram-expanded");
+        expandButton.setAttribute("aria-pressed", String(expanded));
+        expandButton.textContent = expanded ? "Restore layout" : "Expand diagram";
+      });
+    }
+
+    const printButton = document.getElementById("print-button");
+    if (printButton) {
+      printButton.addEventListener("click", () => window.print());
+    }
+  </script>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
