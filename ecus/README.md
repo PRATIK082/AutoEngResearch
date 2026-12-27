@@ -180,3 +180,13 @@ All twelve ECU folders have a published `README.md` and level-chain document.
 | Body features need ASIL allocation per function, not per ECU | ISO 26262-3 requires HARA and ASIL assignment per hazardous event, and ISO 26262-9 covers ASIL-tailored decomposition and coexistence of elements ([ISO 26262-3:2018](https://www.iso.org/standard/68385.html), [ISO 26262-9:2018](https://www.iso.org/standard/68391.html), accessed 2026-12-25) | The "QM to B" range in the table is an illustrative planning envelope; the authoritative allocation is in each body function's HARA |
 | Zonal controllers own power distribution and gateway functions | The repository's [domain vs zonal](../book/01-vehicle-ee-architecture/domain-vs-zonal.md) page compares both architectures; OEM/industry sources cited there describe zonal aggregation of power and I/O | The reference context diagram is one illustrative topology; production vehicles differ in how many zone controllers they use and where the BCM sits |
 | Automotive cybersecurity and software updates need a managed process | UNECE R155 and R156 require a certified CSMS and SUMS; ISO/SAE 21434 defines the engineering process ([UNECE R155](https://unece.org/transport/documents/2021/03/standards/un-regulation-no-155-cyber-security-and-cyber-security), [UNECE R156](https://unece.org/transport/documents/2021/03/standards/un-regulation-no-156-software-update-and-software-update), [ISO/SAE 21434:2021](https://www.iso.org/standard/70918.html), accessed 2026-12-25) | Each ECU page that touches external interfaces carries its own TARA/security section |
+
+## 5. Canonical 172-ID coverage (post-2026-12-27 expansion)
+
+The 12 packages above are the frozen pre-canonical rich-package examples. The complete canonical 172-ID ECU/vECU/ZCU/HPC set is covered by 01d single-file V-cycle dossiers:
+
+- Coverage audit and per-ID matrix: [ECU_PACKAGE_VCYCLE_COVERAGE_AUDIT.md](../docs/ECU_PACKAGE_VCYCLE_COVERAGE_AUDIT.md)
+- Authoritative 172-ID dossiers: [book/01d-domain-ecu-vmodel/ecus/](../book/01d-domain-ecu-vmodel/ecus/README.md)
+- Canonical catalogue: [ecu-master-catalogue.md](../book/01c-sdv-zonal-architecture/ecu-master-catalogue.md) + [addendum 2026](../book/01c-sdv-zonal-architecture/ecu-master-catalogue-addendum-2026.md)
+- Vehicle-program concepts (homologation, safety/cyber case, manufacturing/EOL, calibration/release, APQP/PPAP, service): [VEHICLE_PROGRAM_CONCEPTS.md](../docs/VEHICLE_PROGRAM_CONCEPTS.md)
+- Deterministic package skeleton generator (lighting-driver structure from a 01d dossier): `node scripts/generate-ecu-package-skeleton.mjs <canonical-id>`
