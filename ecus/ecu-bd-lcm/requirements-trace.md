@@ -1,0 +1,73 @@
+# ECU-BD-LCM Requirements Trace
+
+> Canonical package generated from 01d dossier. Source of truth: [ecu-bd-lcm.md](../../book/01d-domain-ecu-vmodel/ecus/ecu-bd-lcm.md).
+
+## 3. Mandatory Requirement Types (8 structured tables, 24 rows)
+
+Every row follows the eight-column contract of [Requirement Decomposition Standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) and cites canonical existing IDs. `REQ-LCM-*` IDs are dossier-local derivations that **trace to** (never replace) canonical `REQ-BODY-EXT-*`, `REQ-BD-*` and `REQ-BODY-SYS-*` IDs.
+
+### 3.1 Functional requirements
+
+| ID | Level | Requirement statement | Rationale | ASIL / Priority | Source / Trace to existing ID | Verification method | Linked scenarios |
+|---|---|---|---|---|---|---|---|
+| `REQ-LCM-FN-001` | SYS.1 | The LCM shall flash direction indicators and hazard lamps in phase at **90 ± 30 flashes/min**, emit light within **≤1 s** of control operation and reach first extinction within **≤1.5 s**, and on single-lamp failure (other than short circuit) keep remaining lamps flashing and extinguish/stop/change the frequency of the operating tell-tale [Ref 1]. | Regulatory signalling and failure indication. | ASIL-B *(illustrative)* | `REQ-BODY-EXT-016`, `REQ-BODY-EXT-017`, `REQ-BODY-EXT-041` | HIL flash-rate and activation-timing test, bench fault injection, vehicle witness | `UC-LCM-02` |
+| `REQ-LCM-FN-002` | SWE.1 | With switch AUTO and valid RLS data, the LCM shall switch low beam ON within **≤2 s below 1,000 lx** and OFF after **>5 s and ≤300 s above 7,000 lx** (UN R48 Annex 13); on RLS fault exceeding the coded frame-age supervision timeout (60 ms in the 20 ms / 60 ms profile or 1 s in the 100 ms / 1 s profile, selected by `REQ-RLS-CF-002` in [ECU-BD-RLS](./ecu-bd-rls.md)) it shall fail-to-ON low beam in AUTO while manual LOW/OFF and AUTO re-engagement remain possible at all times [Ref 1, Ref 4]. | Preserve legal visibility and fail safe rather than dark. | ASIL-B *(illustrative output)* / QM auto | `REQ-BODY-EXT-011`, `REQ-BODY-EXT-012`, `REQ-BODY-EXT-036`, `REQ-BODY-EXT-037` | Light-chamber and tunnel test, HIL RLS timeout injection | `UC-LCM-01` |
+| `REQ-LCM-FN-003` | SWE.1 | The LCM shall switch all stop lamps ON simultaneously, activate ESS **4.0 ± 1.0 Hz in phase only above 50 km/h** with an emergency braking signal and suppress ESS when hazard is active; where ADB is fitted it shall switch adaptive main beam OFF above **7,000 lx** and on E2E/control-signal loss fall back to basic passing beam [Ref 1, Ref 2, Ref 3]. | Timely deceleration signalling and glare prevention. | ASIL-B *(illustrative)* | `REQ-BODY-EXT-019`, `REQ-BODY-EXT-041`, `REQ-BODY-EXT-043`, `REQ-BD-FN-005` | Track braking witness, HIL speed/signal sweep, ADB E2E fault test | `UC-LCM-03`, `UC-LCM-04` |
+
+### 3.2 Performance and timing requirements
+
+| ID | Level | Requirement statement | Rationale | ASIL / Priority | Source / Trace to existing ID | Verification method | Linked scenarios |
+|---|---|---|---|---|---|---|---|
+| `REQ-LCM-PT-001` | SYS.2 | ADB control-plane cycle 20 ms and E2E timeout 100 ms → fail to low beam, lamp fault detection ≤200 ms, telltale request ≤200 ms and node discovery ≤500 ms are *(illustrative engineering budgets)* distinct from seconds-scale UN R48 / SAE J3069 regulatory adaptation (≤2.5 s sudden appearance; ~1.1 s typical) [Ref 1, Ref 2, Ref 3, Ref 4]. | Separate control-plane timing from homologation timing. | ASIL-B *(illustrative)* | `REQ-BODY-EXT-022`, `REQ-BODY-EXT-031`, `REQ-BODY-EXT-035`, `HAZ-BD-001` | HIL fault-injection latency trace and SAE J3069 target-appearance bench | `UC-LCM-04`, `UC-LCM-05` |
+| `REQ-LCM-PT-002` | SWE.2 | `SWC-LCM-TURN-HAZ` shall run in a 5 ms cyclic task and `SWC-LCM-LAMP-CTRL` / `SWC-LCM-ADB-ROUTE` / `SWC-LCM-DIAG` in a 10 ms task, WCET <= 30 % of each period *(illustrative)*; LIN 2.2A commander 19.2 kbit/s typical [Ref 5]. | Deterministic flash timing and ADB supervision. | ASIL-B *(illustrative)* | `REQ-BD-PT-003`, `REQ-BODY-EXT-016` | WCET measurement on target and LIN schedule audit | `UC-LCM-02`, `UC-LCM-04` |
+| `REQ-LCM-PT-003` | NFR | LCM-attributable parked current shall target <100 µA per 12 V always-on ECU *(sourced target)* and LV 124 E-19 ≤ 0.1 mA averaged over 12 h at `T <= 40 °C` [Ref 12]; exterior lamp outputs OFF within 2 s *(illustrative)* of sleep entry [Ref 4]. | Prevent battery discharge with always-connected lamp nodes. | QM / P2 | `REQ-BODY-EXT-025`, `REQ-BODY-EXT-044`, `REQ-BD-PT-004` | LV 124 E-19 12 h soak and sleep-output trace | `UC-LCM-06` |
+
+### 3.3 Safety requirements (ISO 26262 / SOTIF)
+
+| ID | Level | Requirement statement | Rationale | ASIL / Priority | Source / Trace to existing ID | Verification method | Linked scenarios |
+|---|---|---|---|---|---|---|---|
+| `REQ-LCM-SF-001` | HAZ / SYS.1 | Safety Goal: prevent loss of legal exterior lighting and signalling and prevent ADB glare under single-point faults; catalogue ASIL-B is *(illustrative pending OEM HARA)* [Ref 8, Ref 9]. | ISO 26262 concept-phase safety goal for visibility and glare. | ASIL-B *(illustrative)* | `HAZ-BD-001`, `REQ-BD-SF-001`, `REQ-BODY-EXT-013` | HARA/FTA/FMEA and ISO 26262-9 DFA review | `UC-LCM-01`, `UC-LCM-04` |
+| `REQ-LCM-SF-002` | SYS.2 | TSR: lamp enable commands shall use dual-inverted storage with E2E CRC + counter + Data-ID verification before actuation, and an SBC/hardware cut-off path; safe state = compliant position/low beam where supply permits, remaining lamps operational on single-channel failure [Ref 4, Ref 9]. | Detect random/systematic faults and ensure FFI from QM comfort runnables [Ref 8]. | ASIL-B *(illustrative)* | `REQ-BD-SF-002`, `REQ-BODY-EXT-023`, `REQ-BODY-EXT-032` | Fault injection on E2E, dual-word, watchdog and lamp channel | `UC-LCM-02`, `UC-LCM-05` |
+| `REQ-LCM-SF-003` | SWE.1 | SSR: absent ADB or sensor heartbeat shall **not** command high beam; a driver limp-home fail-safe pattern shall engage within 100 ms *(illustrative)* on SPI/UART or supply loss above 6.5 V keep-alive, and ISO 21448:2022 SOTIF shall cover ADB glare and automatic-light misclassification [Ref 4, Ref 9]. | Fail-safe rather than fail-dark or fail-glare. | ASIL-B *(illustrative)* / SOTIF | `REQ-BODY-EXT-023`, `REQ-BODY-EXT-032`, `REQ-BODY-EXT-043` | HIL bus/supply loss, light-chamber and SOTIF glare matrix | `UC-LCM-01`, `UC-LCM-04` |
+
+### 3.4 Security requirements (ISO/SAE 21434 / UN R155 / R156)
+
+| ID | Level | Requirement statement | Rationale | ASIL / Priority | Source / Trace to existing ID | Verification method | Linked scenarios |
+|---|---|---|---|---|---|---|---|
+| `REQ-LCM-SE-001` | SYS.2 | CAN FD lamp, shutdown and ADB shading command I-PDUs shall be protected by SecOC MAC + freshness via PduR/CSM and E2EXf via RTE; replay, MAC mismatch or freshness rollback shall be rejected without extinguishing required lamps [Ref 7]. | Prevent spoofed lamp-off or dazzling high-beam commands. | Security P1 *(assumption)* | `REQ-BD-SE-002`, `REQ-BODY-EXT-029` | SecOC replay and truncated-MAC negative test | `UC-LCM-01`, `UC-LCM-04` |
+| `REQ-LCM-SE-002` | SWE.1 | Protected diagnostic writes (`0x2E` coding, `0x2F` output override, `0x31` self-test) and LIN auto-addressing/configuration frames shall require `0x27` SecurityAccess or `0x29` Authentication plus standstill below 5 km/h *(illustrative)*; diagnostic lamp override inhibited while moving [Ref 6]. | Prevent unauthorised lamp addressing, calibration or override. | Security P1 *(assumption)* | `REQ-BODY-EXT-031`, `REQ-BODY-EXT-045`, `REQ-BD-SE-003` | UDS negative-security and speed-interlock tests | `UC-LCM-06` |
+| `REQ-LCM-SE-003` | SWE.2 | A/B software updates shall be signature-verified, preserve fail-safe lamp defaults on rollback, and verify RXSWIN compatibility where type-approval-relevant software changes (UN R156 01 series) [Ref 10]. | Secure update lifecycle and regulatory integrity. | Security P1 *(assumption)* | `REQ-SY-OTA-SEC-003`, `REQ-BD-CF-004` | Signed-rollback test and RXSWIN integrity audit | `UC-LCM-06` |
+
+### 3.5 Diagnostics requirements (UDS ISO 14229 / DoIP / DTC / DID / RID)
+
+| ID | Level | Requirement statement | Rationale | ASIL / Priority | Source / Trace to existing ID | Verification method | Linked scenarios |
+|---|---|---|---|---|---|---|---|
+| `REQ-LCM-DI-001` | SYS.2 | The LCM shall support UDS `0x10`, `0x3E`, `0x28`, `0x85`, `0x22`, `0x2E`, `0x2F`, `0x31`, `0x19`, `0x14` over DoIP/CAN FD with `Dcm` at OSI layers 5–7 and `Dem` event/snapshot storage; P2Server 50 ms, P2* 5000 ms, S3Server 5000 ms *(illustrative)* [Ref 6, Ref 7]. | Common EOL and service diagnostic baseline. | QM / P1 | `REQ-BODY-EXT-028`, `REQ-BD-DI-001` | UDS conformance suite and timing measurement | `UC-LCM-06` |
+| `REQ-LCM-DI-002` | SWE.2 | LIN lamp nodes shall be reachable via UDSonLIN `0x3C` master request / `0x3D` slave response with classic checksum, physical NAD `0x01`–`0x7D`, functional NAD `0x7E` single-frame only, `0x7F` broadcast and `0x00` go-to-sleep; daisy-chained nodes use ISO 17987-1 auto-addressing [Ref 5, Ref 6]. | Reach and address interchangeable lamp satellites deterministically. | QM / P1 | `REQ-BODY-EXT-031`, `REQ-BD-DI-002` | Node-swap discovery, segmentation and starvation tests | `UC-LCM-06` |
+| `REQ-LCM-DI-003` | SWE.3 | DTCs shall store supply voltage, channel current, junction temperature, lamp fault bitmap, ambient lux, E2E/SecOC counters and telltale state; `0x31` RoutineControl shall cover lamp self-test, blink-code check and node discovery with checksummed NVM result *(DTC hex codes illustrative)* [Ref 6]. | Traceable diagnosis, EOL validation and 40-cycle healing *(illustrative)* [Ref 4]. | QM / P2 | `REQ-BODY-EXT-022`, `REQ-BODY-EXT-028` | Fault injection plus `0x19` snapshot readback | `UC-LCM-05`, `UC-LCM-06` |
+
+### 3.6 Configuration and variant requirements
+
+| ID | Level | Requirement statement | Rationale | ASIL / Priority | Source / Trace to existing ID | Verification method | Linked scenarios |
+|---|---|---|---|---|---|---|---|
+| `REQ-LCM-CF-001` | SYS.1 | Authenticated NVM variant coding shall select `VAR-CEV-001`, `VAR-PSUV-001` or `VAR-CVAN-001`, enable ADB/ESS/auto-light only where fitted, and default to basic manual/position-lamp safe coding on invalid CRC. | One binary across variants with deterministic safe fallback. | QM / P1 | `REQ-BD-CF-001`, `REQ-BD-CF-003` | Variant matrix test and NVM CRC corruption test | `UC-LCM-01`, `UC-LCM-04` |
+| `REQ-LCM-CF-002` | SWE.2 | LDF, NAD/auto-address map, flash-rate generator constants, ESS gate, Annex 13 thresholds, ADB cut-off and telltale matrix shall be generated from the canonical D4 topology with CRC-protected calibration sets [Ref 1, Ref 5, Ref 6]. | Avoid frame collision and regulatory calibration drift. | ASIL-B *(illustrative)* / QM | `REQ-BD-CF-002`, `REQ-BD-CF-004` | LDF static audit and regulatory timing regression | `UC-LCM-02`, `UC-LCM-04` |
+| `REQ-LCM-CF-003` | SWE.3 | Market coding shall select UN R48 / UN R121 telltale and ESS/ADB policy versus FMVSS 108 ADB adaptation (≤2.5 s, SAE J3069) by data without forking safety mechanism source code; `VAR-CVAN-001` shall select ISO 16750-2 code E limits [Ref 1, Ref 2, Ref 3, Ref 11]. | Regulatory compliance by configuration. | QM / ASIL-B *(illustrative)* | `REQ-BD-CF-003`, `REQ-BD-CF-004` | Market-coding regression, ADB adaptation witness and 24 V bench test | `UC-LCM-03`, `UC-LCM-04` |
+
+### 3.7 Interface requirements (signals, services, units, byte order, E2E)
+
+| ID | Level | Requirement statement | Rationale | ASIL / Priority | Source / Trace to existing ID | Verification method | Linked scenarios |
+|---|---|---|---|---|---|---|---|
+| `REQ-LCM-IF-001` | SYS.2 | CAN FD I-PDUs shall use ISO 11898-1/-2 frames, little-endian byte order unless a service contract states otherwise, `E2EXf` via RTE and SecOC MAC + freshness on lamp, brake, speed and ADB shading commands [Ref 7]. | Interoperable, tamper-evident zone communication. | ASIL-B *(illustrative)* | `REQ-BD-IF-001`, `REQ-BODY-EXT-029` | Bus trace with CRC/counter/MAC fault injection | `UC-LCM-01`, `UC-LCM-04` |
+| `REQ-LCM-IF-002` | SWE.2 | LIN 2.2A signal frames shall carry 1–8 data bytes with PID parity, enhanced checksum for 2.x responders, classic checksum for `0x3C`/`0x3D`, and a payload counter on lamp command/status frames *(illustrative)* [Ref 5, Ref 6]. | Detect corrupted or stale lamp node data. | QM / P1 | `REQ-BD-IF-003`, `REQ-BODY-EXT-031` | LIN conformance and checksum/counter fault injection | `UC-LCM-05`, `UC-LCM-06` |
+| `REQ-LCM-IF-003` | SWE.1 | `AdbShadingMask`, `HazardCmd`, `BrakeRequest` and `AmbientLux` over CAN FD / SOME-IP + SD shall carry a sequence counter; timeout *(illustrative 100 ms ADB, 200 ms LIN, 300 ms CAN FD; SD TTL 3 s assumption)* shall hold last safe state or fail to passing beam [Ref 7]. | Safe degradation on service loss. | ASIL-B *(illustrative)* | `REQ-BD-IF-002`, `REQ-BD-IF-004`, `REQ-BODY-EXT-027` | Network fault injection and E2E status check | `UC-LCM-01`, `UC-LCM-04` |
+
+### 3.8 Environmental, EMC, thermal and power requirements
+
+| ID | Level | Requirement statement | Rationale | ASIL / Priority | Source / Trace to existing ID | Verification method | Linked scenarios |
+|---|---|---|---|---|---|---|---|
+| `REQ-LCM-EN-001` | HWE | Hardware shall meet ISO 16750-2:2023 code A 6–16 V DC, 18 V / 60 min overvoltage, 26 V / `60 ± 6` s jump start, 18 V / 400 ms transient overvoltage and load-dump class A or B per vehicle architecture; 24 V variant uses code E 10–32 V [Ref 11]. | Electrical stress survival without unsafe lamp state. | ASIL-B *(illustrative)* | `REQ-BD-EN-001`, `REQ-BODY-EXT-026` | ISO 16750-2 lab qualification and functional status check | `UC-LCM-01`, `UC-LCM-05` |
+| `REQ-LCM-EN-002` | HWE | Qualification shall apply OEM-derived LV 124 E-01..E-23 (E-17 short circuit, E-19 closed-circuit current, E-22 overcurrent) [Ref 12]; EMC shall be qualified separately under CISPR 25, ISO 11452 and UN R10 because ISO 16750-2 excludes EMC [Ref 11]. | Correct split of electrical and EMC test scopes. | QM / P1 | `REQ-BD-EN-002` | LV 124 and EMC test reports | `UC-LCM-05` |
+| `REQ-LCM-EN-003` | HWE | Lamp drivers shall shed welcome/goodbye then DRL first below 9 V *(illustrative)*, retain brake, indicator, position and required low beam above 6.5 V keep-alive *(illustrative)*, and derate or isolate LED channels on overtemperature [Ref 4]. | Preserve regulated signalling under crank dip and thermal stress. | ASIL-B *(illustrative)* | `REQ-BODY-EXT-026`, `REQ-BODY-EXT-032`, `REQ-BODY-EXT-034` | Voltage ramp, brown-out and thermal chamber bench | `UC-LCM-05` |
+
+---
