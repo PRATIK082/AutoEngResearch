@@ -5,7 +5,7 @@ Three cross-domain feature specifications demonstrate the complete local [Spec K
 | Spec | Scope | Canonical ECU anchors | Primary regulatory / standard anchor |
 |---|---|---|---|
 | [101-hv-battery-thermal-safety](./101-hv-battery-thermal-safety/specification.md) | HV battery thermal runaway detection, isolation, contactor opening and cooling escalation | `ECU-PT-BMS`, `ECU-PT-MCU`, `ECU-EN-DCDC`, `ECU-EN-CTHERM`, `ECU-CH-BBW` | UN R100 05 series, ISO 26262-9:2018, ISO 15118-20 |
-| [102-sdv-ota-rollback-campaign](./102-sdv-ota-rollback-campaign/specification.md) | OTA campaign orchestration, A/B slot activation, RXSWIN and safe rollback | `ECU-SY-OTA`, `ECU-SY-SEC`, `ECU-NW-CGW`, `ZCU-FL`, `HPC-CENTRAL` | UN R156 **01 series**, ISO 24089:2023, AUTOSAR AP R24-11 UCM |
+| [102-sdv-ota-rollback-campaign](./102-sdv-ota-rollback-campaign/specification.md) | OTA campaign orchestration, A/B slot activation, RXSWIN and safe rollback | `ECU-SY-OTA`, `ECU-SY-SEC`, `ECU-NW-CGW`, `ZCU-FL`, `HPC-CENTRAL` | UN R156 **01 series**, ISO 24089:2023, AUTOSAR AP R26-11 UCM/V-UCM |
 | [103-adas-fail-operational-mrm](./103-adas-fail-operational-mrm/specification.md) | ADAS/ADS fault detection, minimal-risk manoeuvre, braking and steering fallback | `ECU-AD-*`, `ECU-CH-BBW`, `ECU-CH-EPS`, `ECU-SY-SAFE` | ISO 21448:2022 (SOTIF), ISO 26262, UN R152 |
 
 ## Spec Kit + v-model conventions used

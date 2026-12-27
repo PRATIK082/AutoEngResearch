@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Static visual explorer for AutoEngResearch vehicle variants, domains, ECUs, use cases and networks.">
+  <meta name="description" content="Static visual explorer for AutoEngResearch vehicle variants, domains, ECUs, use cases, networks and the 01d domain/ECU V-model layer.">
   <title>Vehicle E/E Visual Explorer - AutoEngResearch</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -15,7 +15,7 @@
     <div class="brand">
       <p class="eyebrow">AutoEngResearch / Living Handbook</p>
       <h1>Vehicle E/E Visual Explorer</h1>
-      <p class="tagline">Read-only view of committed Markdown, Mermaid diagrams and generated catalogue JSON.</p>
+      <p class="tagline">Read-only view of committed Markdown, Mermaid diagrams, canonical IDs and generated catalogue JSON.</p>
     </div>
     <div class="header-actions">
       <label class="inline-field" for="theme-toggle">
@@ -36,9 +36,21 @@
     <aside class="sidebar" aria-label="Explorer navigation">
       <form class="sidebar-controls" id="explorer-filters" role="search" aria-label="Filter diagrams">
         <div class="field">
-          <label for="search-input">Search</label>
+          <span class="field-label" id="layer-tabs-label">Handbook layer</span>
+          <div id="layer-tabs" class="tab-list" role="tablist" aria-labelledby="layer-tabs-label">
+            <button type="button" class="tab is-active" data-layer-tab="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="tab" data-layer-tab="variant" role="tab" aria-selected="false">Variants</button>
+            <button type="button" class="tab" data-layer-tab="domain" role="tab" aria-selected="false">Domains</button>
+            <button type="button" class="tab" data-layer-tab="ecu" role="tab" aria-selected="false">ECUs</button>
+            <button type="button" class="tab" data-layer-tab="use-case" role="tab" aria-selected="false">Use cases</button>
+            <button type="button" class="tab" data-layer-tab="network" role="tab" aria-selected="false">Networks</button>
+            <button type="button" class="tab" data-layer-tab="vmodel" role="tab" aria-selected="false">01d V-Model</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="search-input">Search IDs, titles or paths</label>
           <input id="search-input" type="search" name="q" autocomplete="off"
-                 placeholder="ID, title, tag or bus (e.g. ECU-BODY-BCM)">
+                 placeholder="ECU-PT-BMS, SWC-*, REQ-*, W6-014, title...">
         </div>
         <div class="field">
           <label for="trace-filter">Traceability filter</label>
@@ -69,6 +81,7 @@
               <option value="all" selected>All variants</option>
             </select>
           </div>
+          <ul id="variant-list" class="item-list compact-list" aria-label="Variant artefacts"></ul>
         </section>
         <section class="switcher" data-layer="domain" aria-labelledby="nav-domain-title">
           <h2 id="nav-domain-title">Domain</h2>
@@ -78,6 +91,7 @@
               <option value="all" selected>All domains</option>
             </select>
           </div>
+          <ul id="domain-list" class="item-list compact-list" aria-label="Domain artefacts"></ul>
         </section>
         <section class="switcher" data-layer="ecu" aria-labelledby="nav-ecu-title">
           <h2 id="nav-ecu-title">ECU</h2>
@@ -87,6 +101,7 @@
               <option value="all" selected>All ECUs</option>
             </select>
           </div>
+          <ul id="ecu-list" class="item-list compact-list" aria-label="ECU artefacts"></ul>
         </section>
         <section class="switcher" data-layer="use-case" aria-labelledby="nav-use-case-title">
           <h2 id="nav-use-case-title">Use Case / Spec</h2>
@@ -96,6 +111,7 @@
               <option value="all" selected>All use cases</option>
             </select>
           </div>
+          <ul id="use-case-list" class="item-list compact-list" aria-label="Use case artefacts"></ul>
         </section>
         <section class="switcher" data-layer="network" aria-labelledby="nav-network-title">
           <h2 id="nav-network-title">Network</h2>
@@ -105,8 +121,35 @@
               <option value="all" selected>All networks</option>
             </select>
           </div>
+          <ul id="network-list" class="item-list compact-list" aria-label="Network artefacts"></ul>
+        </section>
+        <section class="switcher" data-layer="vmodel" aria-labelledby="nav-vmodel-title">
+          <h2 id="nav-vmodel-title">01d Domain / ECU V-Model</h2>
+          <div class="field">
+            <span class="field-label" id="vmodel-tabs-label">01d section</span>
+            <div id="vmodel-tabs" class="tab-list tab-list-compact" role="tablist" aria-labelledby="vmodel-tabs-label">
+              <button type="button" class="tab is-active" data-vmodel-tab="all" role="tab" aria-selected="true">All 01d</button>
+              <button type="button" class="tab" data-vmodel-tab="web-evidence" role="tab" aria-selected="false">Web Evidence</button>
+              <button type="button" class="tab" data-vmodel-tab="domains" role="tab" aria-selected="false">Domains</button>
+              <button type="button" class="tab" data-vmodel-tab="ecus" role="tab" aria-selected="false">ECU Dossiers</button>
+              <button type="button" class="tab" data-vmodel-tab="specs" role="tab" aria-selected="false">Flagship Specs</button>
+              <button type="button" class="tab" data-vmodel-tab="audits" role="tab" aria-selected="false">Peer Audits</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="vmodel-select">Select 01d artefact</label>
+            <select id="vmodel-select" name="vmodel">
+              <option value="all" selected>All 01d artefacts</option>
+            </select>
+          </div>
+          <ul id="vmodel-list" class="item-list compact-list" aria-label="01d V-model artefacts"></ul>
         </section>
       </nav>
+
+      <section class="switcher" id="id-search-section" aria-labelledby="nav-id-search-title" hidden>
+        <h2 id="nav-id-search-title">Canonical ID matches</h2>
+        <ul id="id-search-list" class="item-list compact-list" aria-label="Matching canonical IDs"></ul>
+      </section>
 
       <section class="switcher diagrams-switcher" aria-labelledby="nav-diagrams-title">
         <h2 id="nav-diagrams-title">Diagrams</h2>
@@ -188,11 +231,19 @@
       body[data-catalogue]            : catalogue JSON URL (default ./data/catalogue.json)
       body[data-github-base]          : GitHub blob base URL for Markdown fallback links
       #status                         : catalogue load status
-      #search-input                   : free-text filter input
+      #layer-tabs                     : layer scope tabs (all, variant, domain, ecu,
+                                        use-case, network, vmodel)
+      #search-input                   : free-text filter over IDs, titles and paths
       #trace-filter                   : traceability category filter (shell-side enhancement)
       #category-filter                : diagram category select (populated by app.js)
-      #variant-select / #domain-select / #ecu-select / #use-case-select / #network-select
+      #variant-select / #domain-select / #ecu-select / #use-case-select / #network-select / #vmodel-select
         : layer switchers populated by app.js from catalogue entities
+      #variant-list / #domain-list / #ecu-list / #use-case-list / #network-list / #vmodel-list
+        : compact clickable artefact lists rendered by app.js
+      #vmodel-tabs                    : 01d section tabs (web-evidence, domains, ecus,
+                                        specs, audits)
+      #id-search-section / #id-search-list
+        : canonical ECU, SWC, requirement and research record ID matches
       #diagram-list                   : container for .diagram-item buttons rendered by app.js
       #diagram-title / #diagram-meta  : selected diagram title and metadata
       #diagram-view                   : Mermaid SVG host (also exposes window.mermaid for app.js)

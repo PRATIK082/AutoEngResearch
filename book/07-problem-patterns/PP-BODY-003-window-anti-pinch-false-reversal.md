@@ -70,6 +70,7 @@ Body / Window Control - express-up (auto close), anti-pinch sensing and position
 - **Scenario catalogue:** add cold-seal express-up, battery-disconnect normalization and low-voltage express-up scenarios (next free `SCN-BODY-WIN-NNN` IDs).
 - **Validation:** keep climate-chamber cold-seal tests, battery-disconnect tests and the FMVSS 118 obstacle test in the DVP and regression plan. Any change to anti-pinch calibration triggers a compliance re-test and sign-off.
 - **Supplier data:** obtain seal stiffness versus temperature and motor current/ripple versus temperature and voltage from the seal, motor and regulator suppliers; include seal/regulator service parts in the validation matrix.
+Normalisation validity, voltage/temperature compensation and event qualification address `G5-006`, `G5-005`, `W2-027` and `W3-041` on body safety timing, NVM recovery and boundary conditions.
 
 ## Affected Versions
 

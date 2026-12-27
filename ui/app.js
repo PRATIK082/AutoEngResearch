@@ -2,25 +2,51 @@
 // Reads ./data/catalogue.json and the owning Markdown pages; never writes data.
 
 const CATALOGUE_URL = document.body.dataset.catalogue || './data/catalogue.json';
+const VMODEL_DIR = 'book/01d-domain-ecu-vmodel/';
+const VMODEL_GROUPS = ['overview', 'web-evidence', 'domains', 'ecus', 'specs', 'audits'];
 const LAYERS = [
-  { key: 'variant', label: 'Vehicle Variant', listId: 'variant-list', plural: 'variants' },
-  { key: 'domain', label: 'Domain', listId: 'domain-list', plural: 'domains' },
-  { key: 'ecu', label: 'ECU', listId: 'ecu-list', plural: 'ecus' },
-  { key: 'use-case', label: 'Use Case / Spec', listId: 'use-case-list', plural: 'specs' },
-  { key: 'network', label: 'Network', listId: 'network-list', plural: 'networks' }
+  { key: 'variant', label: 'Vehicle Variant', listId: 'variant-list', selectId: 'variant-select', plural: 'variants' },
+  { key: 'domain', label: 'Domain', listId: 'domain-list', selectId: 'domain-select', plural: 'domains' },
+  { key: 'ecu', label: 'ECU', listId: 'ecu-list', selectId: 'ecu-select', plural: 'ecus' },
+  { key: 'use-case', label: 'Use Case / Spec', listId: 'use-case-list', selectId: 'use-case-select', plural: 'specs' },
+  { key: 'network', label: 'Network', listId: 'network-list', selectId: 'network-select', plural: 'networks' },
+  { key: 'vmodel', label: '01d V-Model', listId: 'vmodel-list', selectId: 'vmodel-select', plural: 'vmodel' }
 ];
-const ID_PREFIXES = ['REQ', 'StR', 'SCN', 'UC', 'SWC', 'CH', 'ECU', 'IF', 'PP', 'VAR', 'NET', 'ADR'];
+const LAYER_PREFIXES = {
+  variant: 'book/01b-vehicle-variants/',
+  domain: 'book/02-domains/',
+  ecu: 'ecus/',
+  'use-case': 'specs/',
+  network: 'book/03b-networks/',
+  vmodel: VMODEL_DIR
+};
+// Longest-boundary prefix matching keeps SYS2 / SWE1 / G5 / W6 / S-01 distinct.
+const ID_PREFIXES = [
+  'StR', 'SYS1', 'SYS2', 'SYS3', 'SYS4', 'SWE1', 'SWE2', 'SWE3', 'SWE4',
+  'REQ', 'SCN', 'UC', 'SWC', 'CH', 'ECU', 'IF', 'PP', 'VAR', 'NET', 'ADR',
+  'ZCU', 'HPC', 'ATP', 'STP', 'ITP', 'UTP', 'HAZ', 'ARCH', 'MOD', 'DOM',
+  'HWE', 'FR', 'NFR', 'SG', 'TSR', 'DTC', 'RES', 'USER', 'WEB',
+  'NG1', 'NG2', 'NG3', 'NG4', 'NG5', 'NG6', 'NG7', 'NG8', 'NG9', 'NG10', 'NG11',
+  'W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9', 'W10', 'W11',
+  'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G10', 'G11',
+  'SYS', 'SWE', 'S', 'G'
+];
 const MAX_IDS_PER_GROUP = 40;
 const MAX_LINKS = 16;
+const MAX_LIST_BUTTONS = 30;
+const MAX_ID_SEARCH = 40;
 
 const els = {};
 const state = {
   catalogue: null,
-  selection: null, // { layer, path, title, owner, key }
+  selection: null, // { layer, path, title, owner, key, group }
   diagramKey: null,
   currentGraph: '',
   query: '',
   trace: 'all',
+  category: 'all',
+  layer: 'all',
+  vmodelGroup: 'all',
   renderToken: 0,
   markdownCache: new Map()
 };
@@ -30,13 +56,22 @@ function getEl(id) {
 }
 
 function cacheElements() {
-  for (const layer of LAYERS) els[layer.key + 'List'] = getEl(layer.listId);
+  for (const layer of LAYERS) {
+    els[layer.key + 'List'] = getEl(layer.listId);
+    els[layer.key + 'Select'] = getEl(layer.selectId);
+  }
   els.searchInput = getEl('search-input');
   els.traceFilter = getEl('trace-filter');
-  els.sidebarStatus = getEl('sidebar-status');
+  els.categoryFilter = getEl('category-filter');
+  els.layerTabs = getEl('layer-tabs');
+  els.vmodelTabs = getEl('vmodel-tabs');
+  els.idSearchSection = getEl('id-search-section');
+  els.idSearchList = getEl('id-search-list');
+  els.diagramList = getEl('diagram-list');
+  els.sidebarStatus = getEl('status') || getEl('sidebar-status');
   els.appStatus = getEl('app-status');
   els.diagramContext = getEl('diagram-context');
-  els.diagramPanelTitle = getEl('diagram-panel-title');
+  els.diagramPanelTitle = getEl('diagram-panel-title') || getEl('diagram-title');
   els.diagramCaption = getEl('diagram-caption');
   els.diagramMeta = getEl('diagram-meta');
   els.diagramEmpty = getEl('diagram-empty');
@@ -183,7 +218,8 @@ function normalizeCatalogue(raw) {
     domain: raw.domains,
     ecu: raw.ecus,
     'use-case': raw.specs || raw.useCases || raw['use-cases'],
-    network: raw.networks
+    network: raw.networks,
+    vmodel: raw.vmodel
   };
   const layers = {};
   for (const layer of LAYERS) {
@@ -194,7 +230,8 @@ function normalizeCatalogue(raw) {
         path: entryPath(entry),
         title: entryTitle(entry),
         owner: entryOwner(entry),
-        type: entryType(entry) || layer.key
+        type: entryType(entry) || layer.key,
+        group: entry && typeof entry === 'object' && entry.group ? String(entry.group) : ''
       };
       item.key = `${layer.key}:${item.path}`;
       return item;
@@ -301,6 +338,18 @@ function scopePrefixFor(item) {
   if (item.layer === 'network' && p.startsWith('book/03b-networks/')) {
     return 'book/03b-networks/';
   }
+  if (item.layer === 'vmodel') {
+    if (item.group === 'ecus') return VMODEL_DIR + 'ecus/';
+    if (item.group === 'domains') return VMODEL_DIR + 'domains/';
+    if (item.group === 'web-evidence') return VMODEL_DIR + 'web-evidence/';
+    if (item.group === 'specs') {
+      return p.startsWith(VMODEL_DIR + 'specs/') && parts.length >= 4
+        ? parts.slice(0, 4).join('/') + '/'
+        : VMODEL_DIR + 'specs/';
+    }
+    if (item.group === 'audits') return VMODEL_DIR + 'audits/';
+    return VMODEL_DIR;
+  }
   return parts.length > 1 ? parts.slice(0, -1).join('/') + '/' : p;
 }
 
@@ -310,14 +359,22 @@ function scopePathsFor(item) {
   for (const path of state.catalogue.allPaths) {
     if (path.startsWith(prefix)) scoped.add(path);
   }
-  // For ADRs and cross-cutting diagrams, add one-hop linked documents.
-  if (!item.path.startsWith('book/') && !item.path.startsWith('ecus/') && !item.path.startsWith('specs/')) {
+  // For ADRs, cross-cutting documents and 01d artefacts, add one-hop linked
+  // documents so parent domain / web-evidence context stays reachable.
+  const allowLinks = item.layer === 'vmodel' ||
+    (!item.path.startsWith('book/') && !item.path.startsWith('ecus/') && !item.path.startsWith('specs/'));
+  if (allowLinks) {
     for (const link of state.catalogue.links) {
-      if (link.from === item.path) scoped.add(link.to);
-      if (link.to === item.path) scoped.add(link.from);
+      if (link.from === item.path && state.catalogue.allPaths.has(link.to)) scoped.add(link.to);
+      else if (link.to === item.path && state.catalogue.allPaths.has(link.from)) scoped.add(link.from);
     }
   }
   return scoped;
+}
+
+function prefixForId(id) {
+  const upper = String(id || '').toUpperCase();
+  return ID_PREFIXES.find((prefix) => upper === prefix || upper.startsWith(prefix + '-') || upper.startsWith(prefix + '.')) || 'OTHER';
 }
 
 function matchesTraceBucket(id, path, bucket) {
@@ -358,12 +415,20 @@ function searchMatches(text) {
   return String(text || '').toLowerCase().includes(state.query);
 }
 
+function inVmodelGroup(path, group) {
+  if (group === 'all') return path.startsWith(VMODEL_DIR);
+  if (group === 'overview') return path.startsWith(VMODEL_DIR) && !path.slice(VMODEL_DIR.length).includes('/');
+  return path.startsWith(VMODEL_DIR + group + '/');
+}
+
 function scopedItemsFor(layerKey) {
+  if (state.layer !== 'all' && state.layer !== layerKey) return [];
   const byPath = idsByPath();
   return state.catalogue.layers[layerKey].filter((item) => {
+    if (layerKey === 'vmodel' && !inVmodelGroup(item.path, state.vmodelGroup)) return false;
     if (state.query) {
       const localIds = (byPath.get(item.path) || []).join(' ');
-      const hay = `${item.title} ${item.path} ${item.owner} ${item.type} ${localIds}`.toLowerCase();
+      const hay = `${item.title} ${item.path} ${item.owner} ${item.type} ${item.group} ${localIds}`.toLowerCase();
       if (!hay.includes(state.query)) return false;
     }
     if (state.trace !== 'all') {
@@ -378,8 +443,12 @@ function scopedItemsFor(layerKey) {
 function filteredDiagrams() {
   const byPath = idsByPath();
   const scope = state.selection ? scopePathsFor(state.selection) : null;
+  const layerPrefix = LAYER_PREFIXES[state.layer] || '';
   return state.catalogue.diagrams.filter((d) => {
+    if (layerPrefix && !d.path.startsWith(layerPrefix)) return false;
+    if (state.layer === 'vmodel' && !inVmodelGroup(d.path, state.vmodelGroup)) return false;
     if (scope && !scope.has(d.path)) return false;
+    if (state.category !== 'all' && d.type !== state.category) return false;
     if (state.trace !== 'all') {
       const ids = byPath.get(d.path) || [];
       const bucketHit = ids.some((id) => matchesTraceBucket(id, d.path, state.trace)) ||
@@ -441,18 +510,118 @@ function loadMermaidBlocks(path) {
 
 // --- Rendering -------------------------------------------------------------
 
-function renderSidebar() {
+function renderTabs() {
+  if (els.layerTabs) {
+    for (const tab of els.layerTabs.querySelectorAll('[data-layer-tab]')) {
+      const active = tab.dataset.layerTab === state.layer;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    }
+  }
+  if (els.vmodelTabs) {
+    for (const tab of els.vmodelTabs.querySelectorAll('[data-vmodel-tab]')) {
+      const active = tab.dataset.vmodelTab === state.vmodelGroup;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    }
+  }
+}
+
+function renderCategoryOptions() {
+  if (!els.categoryFilter || !state.catalogue) return;
+  const counts = new Map();
+  for (const d of state.catalogue.diagrams) counts.set(d.type, (counts.get(d.type) || 0) + 1);
+  const types = [...counts.keys()].sort();
+  clearNode(els.categoryFilter);
+  const all = makeEl('option', '', 'All categories');
+  all.value = 'all';
+  els.categoryFilter.appendChild(all);
+  for (const type of types) {
+    const opt = makeEl('option', '', `${type} (${counts.get(type)})`);
+    opt.value = type;
+    els.categoryFilter.appendChild(opt);
+  }
+  els.categoryFilter.value = types.includes(state.category) ? state.category : 'all';
+  state.category = els.categoryFilter.value;
+}
+
+function renderDiagramList(diagrams) {
+  if (!els.diagramList) return;
+  const byPath = idsByPath();
+  clearNode(els.diagramList);
+  const shown = diagrams.slice(0, MAX_LIST_BUTTONS);
+  for (const d of shown) {
+    const button = makeEl('button', 'diagram-item');
+    button.type = 'button';
+    button.dataset.diagramId = [d.key].concat((byPath.get(d.path) || []).slice(0, 60)).join(' ');
+    button.dataset.path = d.path;
+    button.setAttribute('aria-pressed', String(d.key === state.diagramKey));
+    button.appendChild(makeEl('span', 'diagram-item-title', d.title));
+    button.appendChild(makeEl('span', 'diagram-item-meta', `${d.type} #${d.ordinal + 1} | ${d.path}`));
+    button.addEventListener('click', () => selectDiagram(d));
+    els.diagramList.appendChild(button);
+  }
+  if (diagrams.length > shown.length) {
+    els.diagramList.appendChild(makeEl('p', 'item-empty', `+${diagrams.length - shown.length} more diagrams (refine filters)`));
+  }
+}
+
+function renderIdSearch() {
+  if (!els.idSearchSection || !els.idSearchList) return;
+  if (!state.query) {
+    els.idSearchSection.hidden = true;
+    return;
+  }
+  const byId = new Map();
+  for (const entry of state.catalogue.ids) {
+    if (!entry.id.toLowerCase().includes(state.query)) continue;
+    if (!byId.has(entry.id)) byId.set(entry.id, entry.path);
+  }
+  const matches = [...byId.entries()].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+  clearNode(els.idSearchList);
+  if (!matches.length) {
+    els.idSearchSection.hidden = true;
+    return;
+  }
+  els.idSearchSection.hidden = false;
+  for (const [id, path] of matches.slice(0, MAX_ID_SEARCH)) {
+    const li = makeEl('li');
+    const wrap = makeEl('span', 'id-match');
+    wrap.appendChild(makeLink(id, repoHref(path), 'tag', path));
+    wrap.appendChild(makeEl('span', 'item-id', path));
+    li.appendChild(wrap);
+    els.idSearchList.appendChild(li);
+  }
+  if (matches.length > MAX_ID_SEARCH) {
+    els.idSearchList.appendChild(makeEl('li', 'item-empty', `+${matches.length - MAX_ID_SEARCH} more IDs`));
+  }
+}
+
+function renderSidebar(diagrams) {
+  renderTabs();
   for (const layer of LAYERS) {
     const list = els[layer.key + 'List'];
+    const select = els[layer.key + 'Select'];
+    const items = scopedItemsFor(layer.key);
+    if (select) {
+      clearNode(select);
+      const allOpt = makeEl('option', '', `All ${layer.plural}`);
+      allOpt.value = 'all';
+      select.appendChild(allOpt);
+      for (const item of items) {
+        const opt = makeEl('option', '', `${item.title} (${item.owner || item.path})`);
+        opt.value = item.path;
+        select.appendChild(opt);
+      }
+      select.value = state.selection && state.selection.layer === layer.key ? state.selection.path : 'all';
+    }
     if (!list) continue;
     clearNode(list);
-    const items = scopedItemsFor(layer.key);
     if (!items.length) {
-      const li = makeEl('li', 'item-empty', state.catalogue ? 'No matching artefacts' : 'Catalogue unavailable');
-      list.appendChild(li);
+      list.appendChild(makeEl('li', 'item-empty', state.catalogue ? 'No matching artefacts' : 'Catalogue unavailable'));
       continue;
     }
-    for (const item of items) {
+    for (const item of items.slice(0, MAX_LIST_BUTTONS)) {
       const li = makeEl('li');
       const active = Boolean(state.selection && state.selection.key === item.key);
       const button = makeEl('button', 'item-button');
@@ -468,16 +637,24 @@ function renderSidebar() {
       li.appendChild(button);
       list.appendChild(li);
     }
+    if (items.length > MAX_LIST_BUTTONS) {
+      list.appendChild(makeEl('li', 'item-empty', `+${items.length - MAX_LIST_BUTTONS} more (use select or search)`));
+    }
   }
 
+  renderIdSearch();
+  renderDiagramList(diagrams || filteredDiagrams());
   if (els.sidebarStatus && state.catalogue) {
-    const diagrams = filteredDiagrams();
     const parts = [
       `${diagrams.length} of ${state.catalogue.diagrams.length} diagrams`,
       `${state.catalogue.ids.length} IDs`,
       `${state.catalogue.chains.length} chains`
     ];
+    const vmodelCount = state.catalogue.layers.vmodel ? state.catalogue.layers.vmodel.length : 0;
+    if (vmodelCount) parts.push(`${vmodelCount} 01d artefacts`);
     if (state.selection) parts.unshift(state.selection.title);
+    if (state.layer !== 'all') parts.push(`layer: ${state.layer}`);
+    if (state.vmodelGroup !== 'all' && state.layer === 'vmodel') parts.push(`01d: ${state.vmodelGroup}`);
     if (state.query) parts.push(`search: "${state.query}"`);
     if (state.trace !== 'all') parts.push(`trace: ${state.trace}`);
     els.sidebarStatus.textContent = parts.join(' | ');
@@ -531,6 +708,7 @@ function renderDetail(diagrams, scopePaths) {
   const rows = [
     ['Title', title],
     ['Layer', state.selection ? state.selection.layer : 'all'],
+    ...(state.selection && state.selection.group ? [['01d section', state.selection.group]] : []),
     ['Owner', state.selection && state.selection.owner ? state.selection.owner : '-'],
     ['Diagrams in scope', String(diagrams.length)],
     ['IDs in scope', String(ids.length)],
@@ -580,7 +758,7 @@ function renderTraceability(scopePaths) {
     if (!scopePaths.has(entry.path)) continue;
     if (!searchMatches(`${entry.id} ${entry.path}`)) continue;
     if (!matchesTraceBucket(entry.id, entry.path, state.trace)) continue;
-    const prefix = ID_PREFIXES.find((p) => entry.id.toUpperCase().startsWith(p.toUpperCase())) || entry.kind || 'OTHER';
+    const prefix = prefixForId(entry.id);
     if (!groups.has(prefix)) groups.set(prefix, new Set());
     groups.get(prefix).add(entry.id);
   }
@@ -698,7 +876,7 @@ async function selectDiagram(diagram) {
 function renderSelection() {
   const diagrams = filteredDiagrams();
   const scope = state.selection ? scopePathsFor(state.selection) : state.catalogue.allPaths;
-  renderSidebar();
+  renderSidebar(diagrams);
   renderCaption(diagrams);
   renderDiagramPicker(diagrams);
   renderDetail(diagrams, scope);
@@ -745,20 +923,68 @@ function defaultSelection() {
   return preferred || null;
 }
 
+function resetRender() {
+  state.diagramKey = null;
+  state.currentGraph = '';
+}
+
+function setLayer(layerKey, group) {
+  state.layer = LAYERS.some((l) => l.key === layerKey) ? layerKey : 'all';
+  state.vmodelGroup = state.layer === 'vmodel' && VMODEL_GROUPS.includes(group) ? group : 'all';
+  if (state.selection && state.selection.layer !== state.layer) state.selection = null;
+  if (state.layer === 'vmodel' && state.selection && state.vmodelGroup !== 'all' &&
+      !inVmodelGroup(state.selection.path, state.vmodelGroup)) {
+    state.selection = null;
+  }
+  resetRender();
+  renderSelection();
+}
+
 function bindEvents() {
+  if (els.layerTabs) {
+    els.layerTabs.addEventListener('click', (event) => {
+      const tab = event.target.closest('[data-layer-tab]');
+      if (!tab) return;
+      setLayer(tab.dataset.layerTab, state.layer === 'vmodel' ? state.vmodelGroup : 'all');
+    });
+  }
+  if (els.vmodelTabs) {
+    els.vmodelTabs.addEventListener('click', (event) => {
+      const tab = event.target.closest('[data-vmodel-tab]');
+      if (!tab) return;
+      setLayer('vmodel', tab.dataset.vmodelTab);
+    });
+  }
+  for (const layer of LAYERS) {
+    const select = els[layer.key + 'Select'];
+    if (!select) continue;
+    select.addEventListener('change', () => {
+      const value = select.value;
+      state.selection = value === 'all'
+        ? null
+        : (state.catalogue.layers[layer.key].find((x) => x.path === value) || null);
+      resetRender();
+      renderSelection();
+    });
+  }
   if (els.searchInput) {
     els.searchInput.addEventListener('input', () => {
       state.query = els.searchInput.value.trim().toLowerCase();
-      state.diagramKey = null;
-      state.currentGraph = '';
+      resetRender();
       renderSelection();
     });
   }
   if (els.traceFilter) {
     els.traceFilter.addEventListener('change', () => {
       state.trace = els.traceFilter.value || 'all';
-      state.diagramKey = null;
-      state.currentGraph = '';
+      resetRender();
+      renderSelection();
+    });
+  }
+  if (els.categoryFilter) {
+    els.categoryFilter.addEventListener('change', () => {
+      state.category = els.categoryFilter.value || 'all';
+      resetRender();
       renderSelection();
     });
   }
@@ -795,10 +1021,21 @@ function showError(message) {
   showFallback('Using the authoritative Markdown sources instead of the generated catalogue.');
   for (const layer of LAYERS) {
     const list = els[layer.key + 'List'];
-    if (!list) continue;
-    clearNode(list);
-    list.appendChild(makeEl('li', 'item-empty', 'Catalogue unavailable'));
+    if (list) {
+      clearNode(list);
+      list.appendChild(makeEl('li', 'item-empty', 'Catalogue unavailable'));
+    }
+    const select = els[layer.key + 'Select'];
+    if (select) {
+      clearNode(select);
+      const opt = makeEl('option', '', 'Catalogue unavailable');
+      opt.value = 'all';
+      select.appendChild(opt);
+    }
   }
+  if (els.idSearchSection) els.idSearchSection.hidden = true;
+  if (els.idSearchList) clearNode(els.idSearchList);
+  if (els.diagramList) clearNode(els.diagramList);
   if (els.detailContent) {
     clearNode(els.detailContent);
     els.detailContent.appendChild(makeEl('p', 'empty-state', 'Catalogue unavailable.'));
@@ -815,6 +1052,7 @@ async function loadCatalogue() {
     const raw = await response.json();
     state.catalogue = normalizeCatalogue(raw);
     if (els.appStatus) els.appStatus.hidden = true;
+    renderCategoryOptions();
     state.selection = defaultSelection();
     renderSelection();
   } catch (error) {

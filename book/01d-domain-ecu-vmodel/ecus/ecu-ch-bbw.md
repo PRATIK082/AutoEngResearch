@@ -586,6 +586,7 @@ Total electronic FTTI budget 20 ms *(illustrative)*; actuator mechanical respons
 6. **Open calibration and evidence ledger.** OEM HARA/FTA/FMEDA/DFA; ETBS reserve capacity and energy estimator thresholds; per-E2E PDU Data ID assignments and `MaxDeltaCounter`; SecOC freshness sync and key provisioning; pedal divergence/debounce thresholds; clamp tolerance and asymmetry hysteresis; thermal derate curve; 12 V rail sizing; SOTIF triggering-condition catalogue for low-friction and false-positive AEB [R7].
 
 ---
+`ECU-CH-BBW` redundancy and fallback architecture is anchored in `G2-007`, `G2-014`, `G4-010` and `W7-004` on brake-by-wire fault tolerance, actuator coordination and ASIL-D evidence.
 
 ## References
 
@@ -598,3 +599,4 @@ Total electronic FTTI budget 20 ms *(illustrative)*; actuator mechanical respons
 - [R7] [ISO 21448:2022 (SOTIF)](https://www.iso.org/standard/77490.html?browse=tc), accessed 2026-12-26. Functional insufficiencies without E/E malfunction, triggering conditions and residual-risk argument for ADS/AEB deceleration requests.
 
 *End of dossier. Local tooling references (`spec-kit`, `spec-kit-v-model`, `validate-mermaid.mjs`, `check_repo.mjs`) are plain-code only; all relative links resolve within the published handbook.*
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)

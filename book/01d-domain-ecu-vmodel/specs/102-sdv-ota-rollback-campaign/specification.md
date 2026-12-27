@@ -150,6 +150,21 @@
 | `REQ-OTA-ENV-003` | Updated hosts shall survive ISO 16750-2 supply transients, ISO 16750-4 temperature cycling and UN R10 EMC immunity in both active and inactive A/B states, with power-fail supervision resetting a stalled flash or activation step into the known-good slot. | P2 | Environmental / EMC / ASIL-D *(illustrative)* | `ATP-OTA-ENV-003` |
 
 ---
+`REQ-OTA-ENV-001` gates power-stable programming and interrupted-flash recovery per `W6-008` and `W6-014`.
+
+`REQ-OTA-IF-001` defines the zonal and HPC package interfaces required by `G5-027` and `G5-031` for atomic partial updates.
+
+`REQ-OTA-CFG-001` records RXSWIN, campaign targeting and variant-binding rules addressing `G3-019`, `W6-026` and `W7-024`.
+
+`REQ-OTA-DIAG-001` covers the diagnostic session transition and DoIP routing-activation risks recorded in `W2-026` and `W6-016`.
+
+`REQ-OTA-SEC-001` ties signed boot, monotonic anti-rollback and key lifecycle to `W6-003`, `W6-005`, `W6-019` and `W4-016`.
+
+`REQ-OTA-SAFE-001` implements the safe-state and brick-prevention evidence called for by `G3-018` and `W6-009`.
+
+`REQ-OTA-PERF-001` budgets campaign windows against `W6-022` and `G3-002` on transport throughput and connectivity heterogeneity.
+
+`REQ-OTA-FUN-001` derives from `G3-001`, `W2-010` and `W6-025` on fleet-scale campaign orchestration, safe-state activation and bootloader coordination.
 
 ## 6. Acceptance Criteria (`ATP-OTA-*`)
 
@@ -265,3 +280,4 @@ Full module-level design and diagrams are in [design.md](design.md).
 17. [ISO 14229-1:2026 — Unified diagnostic services, application layer, Edition 4](https://www.iso.org/standard/87962.html), accessed 2026-12-26.
 18. [ISO 26262-9:2018 — ASIL decomposition, coexistence and dependent failure analysis](https://www.iso.org/standard/68391.html), accessed 2026-12-26.
 19. [ITU-T X.1375 — Guidelines for an intrusion detection system for in-vehicle networks](https://www.itu.int/epublications/en/publication/itu-t-x-1375-2020-10-guidelines-for-an-intrusion-detection-system-for-in-vehicle-networks/en), accessed 2026-12-26.
+[Frozen research evidence index](../../../../research/KNOWLEDGE_INDEX.md)

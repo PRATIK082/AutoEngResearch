@@ -26,6 +26,24 @@ if (-not $Quiet) { Write-Host $out }
 Add-Content -Path $log -Value $out
 if ($LASTEXITCODE -ne 0) { Write-Host "FAILED: check_repo.mjs" -ForegroundColor Red; exit $LASTEXITCODE }
 
+Write-Step "== Research-to-engineering evidence bridge =="
+$out = & node scripts/build-evidence-bridge.mjs --check 2>&1 | Out-String
+if (-not $Quiet) { Write-Host $out }
+Add-Content -Path $log -Value $out
+if ($LASTEXITCODE -ne 0) { Write-Host "FAILED: build-evidence-bridge.mjs --check" -ForegroundColor Red; exit $LASTEXITCODE }
+
+Write-Step "== Forbidden proprietary token check =="
+$out = & node scripts/check-forbidden-tokens.mjs 2>&1 | Out-String
+if (-not $Quiet) { Write-Host $out }
+Add-Content -Path $log -Value $out
+if ($LASTEXITCODE -ne 0) { Write-Host "FAILED: check-forbidden-tokens.mjs" -ForegroundColor Red; exit $LASTEXITCODE }
+
+Write-Step "== Level-chain validation =="
+$out = & node scripts/validate-level-chains.mjs 2>&1 | Out-String
+if (-not $Quiet) { Write-Host $out }
+Add-Content -Path $log -Value $out
+if ($LASTEXITCODE -ne 0) { Write-Host "FAILED: validate-level-chains.mjs" -ForegroundColor Red; exit $LASTEXITCODE }
+
 $scriptDir = Join-Path $root ".specify\extensions\v-model\scripts\powershell"
 $validators = @(
     "validate-artifact-status.ps1",

@@ -681,6 +681,7 @@ End-to-end FTTI budget *(illustrative pending OEM HARA)*: E2E reception and veri
 | Catalogue stack tags include proprietary OS names | Catalogue §6 | This dossier uses neutral generic terms (QM rich OS guest, Type-1 hypervisor) to keep vendor neutrality; mapping to a concrete certified VMM and QM OS remains a platform decision | Reconcile generic stack tags with platform selection in variant coding record |
 
 ---
+`ECU-IF-ICU` tell-tale integrity and render-deadline controls address `G5-017`, `G5-018`, `G5-021`, `G5-022`, `W7-005` and `W7-007` on shared-SoC QM–ASIL coexistence.
 
 ## References
 
@@ -698,3 +699,4 @@ End-to-end FTTI budget *(illustrative pending OEM HARA)*: E2E reception and veri
 12. `[R12]` UN Regulation No. 10, 07 series of amendments — Uniform provisions concerning the approval of vehicles with regard to electromagnetic compatibility — https://unece.org/sites/default/files/2025-10/R10r6am4e.pdf — accessed 2026-12-26.
 
 Internal baseline (relative links, resolved): [D5 domain V-Model](../domains/05-infotainment-connectivity-hmi.md) · [D5 web evidence](../web-evidence/05-infotainment-connectivity-hmi.md) · [Master catalogue](../../01c-sdv-zonal-architecture/ecu-master-catalogue.md) · [Placement gates](../../01c-sdv-zonal-architecture/sdv-architecture-overview.md) · [Protocol](../../../docs/SDV_VMODEL_DEEP_RESEARCH_PROTOCOL.md) · [Decomposition standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md).
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)

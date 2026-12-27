@@ -76,6 +76,7 @@ Body / Exterior Lighting - BCM lamp output stage and lamp-out (open-load) diagno
 - **Lamp-variant matrix:** make BCM coding and diagnosis parameters part of the lamp variant release checklist; a new lamp variant is not releasable without the diagnosis calibration data.
 - **Scenario:** add a lamp-out diagnosis scenario to the body scenario catalogue (next free `SCN-BODY-EXT-NNN`): cold and hot diagnosis with valid LED, valid bulb, open load and short.
 - **DVP / regression:** keep the cold/hot diagnosis matrix, ghost-glow test and retrofit evaluation in the BCM HIL regression suite. Collect lamp current data over voltage, temperature and PWM from the lamp supplier before release.
+Per-variant LED open-load thresholds and diagnosis blanking trace to `G2-023`, `W3-044`, `G5-005` and `W3-041` on DTC discipline, diagnostic conformance and interface boundary values.
 
 ## Affected Versions
 

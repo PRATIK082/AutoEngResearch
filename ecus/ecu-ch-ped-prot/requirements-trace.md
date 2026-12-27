@@ -1,0 +1,51 @@
+# ECU-CH-PED-PROT Requirements Trace
+
+> Canonical package generated from 01d dossier. Source of truth: [ecu-ch-ped-prot.md](../../book/01d-domain-ecu-vmodel/ecus/ecu-ch-ped-prot.md).
+
+## 2. Use Cases and Requirements
+
+### 2.1 Use cases
+
+| ID | Use case | Actor / trigger | End-to-end outcome | Trace |
+|---|---|---|---|---|
+| `UC-CH-PEDP-001` | Pedestrian impact detection and hood lift | Bumper/hood sensors + ACU safing | `ZCU-FL` confidence → ACU dual-µC AND gate → external safing FETs open → active-hood pyro fires [R6] | `REQ-PEDP-FUN-001`, `REQ-PEDP-SAF-001` |
+| `UC-CH-PEDP-002` | Non-pedestrian impact rejection | Curb, pothole, animal, post impact | Multi-sensor correlation rejects deployment; triggering-condition logged for SOTIF [R5] | `REQ-PEDP-SAF-003` |
+| `UC-CH-PEDP-003` | Sensor/partition fault lockout | Bumper sensor dropout or MPU violation | Hood firing loop locked, `B0003`/`B0004` *(illustrative)*, AVAS muted if partition affected | `REQ-PEDP-SAF-002`, `REQ-PEDP-DIA-002` |
+| `UC-CH-PEDP-004` | Battery severed during impact | Early LV disconnect | ACU capacitor reserve 100–200 ms keeps AND gate and 18 V hood pyro rail alive [R6] | `REQ-PEDP-ENV-002` |
+| `UC-CH-PEDP-005` | Low-speed AVAS acoustic alert | Electric drive speed below market threshold | Speed-dependent acoustic tone; mute on amplifier fault or safety lockout [R4] | `REQ-PEDP-FUN-004`, `REQ-PEDP-ENV-003` |
+| `UC-CH-PEDP-006` | Authenticated safing diagnostic and service reset | Workshop tester / OTA orchestrator | UDS `0x31` hood-loop self-test interlocked to speed zero and safing verified; pyro lockout cleared only after `0x29` Authentication | `REQ-PEDP-DIA-001`, `REQ-PEDP-SEC-002` |
+
+### 2.2 Mandatory requirement types (all 8, 26 rows)
+
+Reference tags `[R1]`–`[R11]` resolve in `## References`; canonical traces point to D2 domain baseline IDs.
+
+| ID | Type | Requirement statement | ASIL / Priority | Source / Trace | Verification | Linked UCs |
+|---|---|---|---|---|---|---|
+| `REQ-PEDP-FUN-001` | Functional | Acquire bumper/front impact sensors and hood hinge/lift sensors; compute pedestrian impact confidence in `ZCU-FL` ASIL-D partition and publish `CH_PEDP_ImpactConf` over E2E P05 + SecOC | ASIL D *(illustrative)* / P0 | `UC-CH-PEDP-001`; `UC-CH-011` | HIL impact-signal replay + ITP | 001, 002 |
+| `REQ-PEDP-FUN-002` | Functional | Execute hood pyro firing only inside the dual-µC ACU via `SWC-CH-PEDP-PYRO` gate: requires `ZCU-FL` confidence, main-µC verdict, safety-µC safing and dual-inverted FET enable | ASIL D *(illustrative)* / P0 | `UC-CH-PEDP-001`; `REQ-CH-SAF-003`; [R6] | HIL dual-µC disagreement + STP | 001, 003 |
+| `REQ-PEDP-FUN-003` | Functional | Record hood pyro deployment time and pre-impact sensor snapshot in `ECU-SY-EDR` within 0–250 ms, `+/-2 ms` accuracy and 1 ms resolution [R9][R10] | ASIL D *(illustrative)* / P0 | `UC-CH-PEDP-001`; `REQ-CH-DIA-004` | EDR retrieval + ATP | 001, 006 |
+| `REQ-PEDP-FUN-004` | Functional | Generate speed-dependent AVAS acoustic signature in the QM–ASIL A domain with hardware mute path controlled by the safety partition; no acoustic output when pyro lockout is active except regulated minimum where required [R4] | QM–ASIL A *(illustrative)* / P1 | `UC-CH-PEDP-005`; [R4] | Acoustic chamber + ATP | 005 |
+| `REQ-PEDP-PERF-001` | Performance / timing | Impact confidence published to ACU within 10 ms *(illustrative)*; ACU sensing + dual-µC AND gate + inflator command 12–18 ms [R9] | ASIL D *(illustrative)* / P0 | `REQ-CH-PERF-002`; [R9] | HIL timing trace + STP | 001 |
+| `REQ-PEDP-PERF-002` | Performance / timing | Unintended hood pyro deployment FTTI 10 ms *(illustrative)*; ASIL D probabilistic target `10^-8 /h` class for dual-µC ACU [R6] | ASIL D *(illustrative)* / P0 | `SF-CH-003`; [R6] | FTA/FMEDA + probabilistic model checking | 001, 003 |
+| `REQ-PEDP-PERF-003` | Performance / timing | PSI5 or dedicated sensor link frame validation with parity or 3-bit CRC and 1 µs timestamp where PSI5 is used; 125 kbps (189 kbps optional) [R7] | ASIL D *(illustrative)* / P0 | `REQ-CH-IF-002`; [R7] | Sensor bus ITP | 001, 003 |
+| `REQ-PEDP-SAF-001` | Safety (ISO 26262) | Prevent unintended hood pyro firing: dual-µC AND decision inside ACU, independent safing sensor gate, dual-inverted enable flags, external safing FETs and isolated 18 V deployment regulator [R6] | ASIL D *(illustrative)* / P0 | `SF-CH-003`; [R6] | Fault injection + STP | 001 |
+| `REQ-PEDP-SAF-002` | Safety (ISO 26262) | Enforce MPU/WCET/DMA freedom from interference between `ZCU-FL` ASIL-D sensing partition and QM zonal/AVAS software; without FFI evidence partition inherits highest ASIL [R1][R2] | ASIL D *(illustrative)* / P0 | `REQ-CH-SAF-005`; [R1][R2] | Linker/MPU audit + FFI integration test | 003, 005 |
+| `REQ-PEDP-SAF-003` | Safety (ISO 26262 / SOTIF) | Reject non-pedestrian high-g events via multi-sensor correlation and log triggering conditions to address functional insufficiency without E/E fault [R5] | ASIL D *(illustrative)* / P0 | `REQ-CH-SAF-004`; [R5] | Scenario-based SOTIF verification | 002 |
+| `REQ-PEDP-SEC-001` | Security (ISO/SAE 21434) | Authenticate `CH_PEDP_ImpactConf`, hood-loop status and service PDUs with SecOC MAC + freshness value (`16-bit SecOCDataId`, big-endian `DataToAuthenticator`) [R3] | ASIL D / SEC / P0 | `REQ-CH-SEC-005`; [R3] | STP fuzz + replay test | 001, 006 |
+| `REQ-PEDP-SEC-002` | Security (ISO/SAE 21434) | Restrict hood pyro self-test, discriminator calibration, variant and EDR retrieval behind UDS `0x27` SecurityAccess / `0x29` Authentication per ISO 14229-1:2026; sign OTA images under UN R156 01 series [R11] | SEC / P0 | `REQ-CH-SEC-002`, `REQ-CH-DIA-004`; UN R155/R156 | Penetration + secure-boot test | 006 |
+| `REQ-PEDP-SEC-003` | Security (ISO/SAE 21434) | Keep all pyro firing independent of unauthenticated external commands; store keys and verify MAC in HSM; log security events without suppressing valid pedestrian deployment [R3][R6] | ASIL D / SEC / P0 | `REQ-CH-SEC-004`; [R3][R6] | Fault-injection + log audit | 001, 006 |
+| `REQ-PEDP-DIA-001` | Diagnostics (ISO 14229) | Support UDS `0x10`, `0x11`, `0x14`, `0x19`, `0x22`, `0x27`, `0x29`, `0x2E`, `0x31`, `0x3E` over CAN FD and DoIP; `0x31` hood-loop self-test aborts unless speed is zero and safing is verified | P0 | `REQ-CH-DIA-001`, `REQ-CH-DIA-004` | UDS conformance + interlock test | 006 |
+| `REQ-PEDP-DIA-002` | Diagnostics (ISO 14229) | Store DTC `B0001`–`B0050` family *(illustrative canonical ACU hood-loop codes)* and `U0121` (lost communication with restraint/ chassis module) with freeze-frame DID snapshot | ASIL D *(illustrative)* / P0 | `B0001`–`B0050`, `U0121`; `REQ-CH-DIA-002` | Dem fault injection + STP | 003 |
+| `REQ-PEDP-DIA-003` | Diagnostics (ISO 14229) | Latch hood pyro lockout until an authenticated service reset, expose sensor health, FFI partition state, capacitor charge and AVAS amplifier status via DID [R6] | ASIL D *(illustrative)* / P0 | `REQ-CH-DIA-004`; [R6] | DID readback + lockout test | 003, 006 |
+| `REQ-PEDP-CFG-001` | Configuration / variant | Resolve `VAR-CEV-001`, `VAR-PSUV-001`, `VAR-CVAN-001` at `LV_INIT` from signed `NvM` variant block and board straps; CRC mismatch inhibits hood firing (`B0001`) while keeping EDR and AVAS mute path active | ASIL D *(illustrative)* / P0 | `REQ-CH-CFG-001`; `VAR-*` baseline | Variant matrix ITP | 001–006 |
+| `REQ-PEDP-CFG-002` | Configuration / variant | Load variant-specific impact thresholds, hood-lift energy and AVAS sound profile from signed calibration DIDs; no run-time variant switching while vehicle speed `> 0` | ASIL D *(illustrative)* / P1 | `REQ-CH-CFG-002`; *(calibration policy)* | DID write/verify ITP | 001, 005 |
+| `REQ-PEDP-CFG-003` | Configuration / variant | Gate hood pyro by `PedHoodPyroEnable` market bit and authenticated flag; `VAR-CVAN-001` reports `B0010` *(illustrative)* on spurious hood command while retaining AVAS | ASIL D *(illustrative)* / P1 | `REQ-CH-CFG-003`; [R3] | Variant + security ITP | 001, 006 |
+| `REQ-PEDP-IF-001` | Interface | `ZCU-FL` to ACU `CH_PEDP_ImpactConf` and ACU status PDUs use AUTOSAR E2E Profile 5: CRC-16 `0x1021`, 8-bit counter, 16-bit Data ID, 3-byte header, `MaxDeltaCounter` [R2] | ASIL D *(illustrative)* / P0 | `REQ-CH-IF-001`; [R2] | E2E verdict-matrix ITP | 001, 003 |
+| `REQ-PEDP-IF-002` | Interface | Hood pyro command is never issued as a raw bus actuation: `ZCU-FL` publishes confidence/status only, and ACU internally routes the safing-gated firing channel to external safing FETs [R6] | ASIL D *(illustrative)* / P0 | `REQ-CH-SEC-003`; [R6] | Architecture audit + fault injection | 001, 006 |
+| `REQ-PEDP-IF-003` | Interface | Publish `CH_PEDP_ImpactConf`, `CH_PEDP_HoodFire`, `CH_PEDP_AVAS_State`, `CH_PEDP_FFI_OK` to ACU and `VDC`; timeout 2 cycles *(illustrative)* | ASIL D *(illustrative)* / P0 | `REQ-CH-IF-003` | Network trace + ITP | 001, 003, 005 |
+| `REQ-PEDP-ENV-001` | Environmental / EMC / thermal / power | Comply with UN R10 EMC (pedestrian sensor and AVAS immunity), ISO 16750 and LV 124 stress; no unintended hood firing or AVAS spurious tone during conducted transient test [R4] | ASIL D *(illustrative)* / P0 | `REQ-CH-ENV-001`; [R4] | EMC / environmental ATP | 001–005 |
+| `REQ-PEDP-ENV-002` | Environmental / EMC / thermal / power | ACU fire-energy capacitor sized for 100–200 ms autarkic operation at nominal 18 V with two isolated deployment voltage regulators; capacitor charge diagnostics latch `B0002` *(illustrative)* [R6] | ASIL D *(illustrative)* / P0 | `HWE-CH-001`; [R6] | Battery-cut sled ATP + STP | 004 |
+| `REQ-PEDP-ENV-003` | Environmental / EMC / thermal / power | AVAS amplifier thermal/overcurrent protection with safe mute; `ZCU-FL` 12 V supply FMEA separates AVAS power from isolated ASIL-D sensor reference [R3] | QM–ASIL A *(illustrative)* / P1 | `REQ-CH-ENV-002`; [R3] | Supply fault injection + STP | 003, 005 |
+| `REQ-PEDP-ENV-004` | Environmental / EMC / thermal / power | Capacitor ESR and hood-pyro loop resistance derate across -40 to +85 °C ambient *(assumption)*; cold-start charge timeout inhibits firing without hiding EDR logging | ASIL D *(illustrative)* / P1 | `REQ-CH-ENV-003`; *(assumption)* | Thermal chamber + ATP | 004, 006 |
+
+---

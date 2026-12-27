@@ -140,6 +140,7 @@ These `LC-REF-*` IDs are **local to this note** and are not entries in the canon
 - [ ] FFI/DFA references use ISO 26262-6:2018 Annex D/E (informative) and ISO 26262-9:2018; hardware mechanisms trace to ISO 26262-5:2018.
 - [ ] All numeric thresholds (timing, current, force, lux, debounce, sample rate, DTC numbers, pin numbers) are sourced to an identified standard/datasheet or marked `(illustrative)` / `(assumption)`.
 - [ ] Regulatory regimes are kept separate: FMVSS vs UNECE, UN R13 vs R13-H, FMVSS 118 vs UN R21, FMVSS 108 vs R48/R148/R149/R150. No invented "300 ms" or "125 mm in R21" numbers.
+- [ ] Check every numeric value against the canonical [calibration-reconciliation.md](../../book/01d-domain-ecu-vmodel/audits/calibration-reconciliation.md) ledger (CR-001..CR-020). Any item marked Resolved uses the cited 2026 primary source; any item marked Owned-by-OEM or Variant-specific stays *(illustrative)* / *(assumption)* until OEM HARA, TARA, WCET and calibration sign-off.
 
 ### 4.3 Traceability and ID discipline
 - [ ] All nine mandatory requirement-group H2 sections are present and non-empty (or justified `N/A -- reason`), each with the 8 required columns.

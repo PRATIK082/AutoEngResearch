@@ -4,6 +4,8 @@
 **Scope:** how a modern vehicle's electrical/electronic (E/E) system is partitioned, networked, powered, and updated before the reader enters the domain chapters.  
 **Status:** Draft research baseline, 2026-12-25.
 
+- [Complete vehicle system layout and network layout (172-ID SDV/Zonal)](complete-vehicle-system-layout.md)
+
 ## 1. Why This Section Exists
 
 A body-domain requirement such as walk-away locking, an ADAS feature such as automated parking, or a platform concern such as over-the-air (OTA) update safety cannot be engineered in isolation. Each depends on where compute sits in the vehicle, which buses carry the signals, how the network is segmented, and whether the relevant controllers are awake and powered.

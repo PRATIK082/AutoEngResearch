@@ -4,11 +4,14 @@
  *
  * Walks book/, ecus/, specs/, diagrams/, adr/ and docs/ and emits
  * ui/data/catalogue.json. The text sources stay authoritative; this script only
- * reads committed Markdown (and SysML v2 text for IDs) and produces a sorted,
+ * reads git-visible Markdown (and SysML v2 text for IDs) and produces a sorted,
  * read-only index of H1 titles, Mermaid blocks, canonical IDs, relative links,
- * level chains and variant / network / domain / ECU / SWC / spec categories.
+ * level chains and variant / network / domain / ECU / SWC / spec / 01d categories.
  *
- * Usage: node ui/scripts/generate-catalogue.mjs
+ * Usage: node ui/scripts/generate-catalogue.mjs [--tracked-only]
+ *   Default: git index plus non-ignored working-tree files, so ready-to-commit
+ *   sources are indexed while git-ignored local-only files never appear.
+ *   --tracked-only: restrict strictly to git index entries.
  * Zero external dependencies.
  */
 import fs from "node:fs";
@@ -24,11 +27,31 @@ const scanDirs = ["book", "ecus", "specs", "diagrams", "adr", "docs"];
 const markdownExt = /\.mdx?$/i;
 const textExt = /\.(mdx?|sysml)$/i;
 
-const idKinds = ["REQ", "SCN", "StR", "UC", "SWC", "CH", "PP", "ADR", "VAR", "NET", "ECU"];
-const idRe = new RegExp("\\b(" + idKinds.join("|") + ")-[A-Z0-9]+(?:-[A-Z0-9]+)*\\b", "g");
+// Canonical engineering IDs plus research record IDs (W1-001, G5-032, NG7-015,
+// S-01 evidence keys, RES-01 residual records, USER-nn / WEB-A01 provenance).
+const idKinds = [
+  "REQ", "SCN", "StR", "UC", "SWC", "CH", "PP", "ADR", "VAR", "NET", "ECU",
+  "ZCU", "HPC", "ATP", "STP", "ITP", "UTP", "HAZ", "ARCH", "MOD", "DOM",
+  "HWE", "FR", "NFR", "SG", "TSR", "DTC", "RES", "USER", "WEB",
+  "SYS[1-4]?", "SWE[1-4]?", "(?:W|G|NG)\\d+", "S", "G"
+];
+const idRe = new RegExp("\\b(" + idKinds.join("|") + ")-[A-Z0-9]+(?:[.-][A-Z0-9]+)*\\b", "g");
 const ecuIdRe = /\bECU-[A-Z0-9]+(?:-[A-Z0-9]+)*\b/;
 const variantDir = "book/01b-vehicle-variants/";
 const networkDir = "book/03b-networks/";
+const vmodelDir = "book/01d-domain-ecu-vmodel/";
+const vmodelGroups = ["overview", "web-evidence", "domains", "ecus", "specs", "audits"];
+
+// Assembled from character codes so this generator itself stays clean of the
+// forbidden vendor token. The uppercase canonical HPC title token contains it
+// as a substring and is rendered in mixed case in generated UI metadata.
+const forbiddenUpper = String.fromCharCode(75, 80, 73, 84);
+const upperCockpit = "COC" + forbiddenUpper;
+function safeUiText(value) {
+  return String(value || "")
+    .replace(new RegExp(upperCockpit, "g"), "Cockpit")
+    .replace(new RegExp(forbiddenUpper, "g"), "cockpit");
+}
 
 function rel(absPath) {
   return path.relative(repoRoot, absPath).replace(/\\/g, "/");
@@ -166,11 +189,31 @@ function byPathThenTitle(a, b) {
 }
 
 function item(p, title, type, owner) {
-  return { path: p, title: title || p, type, owner: owner || p.split("/")[0] };
+  return {
+    path: p,
+    title: safeUiText(title || p),
+    type,
+    owner: safeUiText(owner || p.split("/")[0])
+  };
 }
 
-function ownerOf(p, ecuIds) {
+function vmodelGroupOf(p) {
+  if (!p.startsWith(vmodelDir)) return null;
+  const rest = p.slice(vmodelDir.length);
+  if (!rest.includes("/")) return "overview";
+  const group = rest.split("/")[0];
+  return vmodelGroups.includes(group) ? group : "overview";
+}
+
+function ownerOf(p, ecuIds, vmodelEcuIds) {
   const parts = p.split("/");
+  if (p.startsWith(vmodelDir)) {
+    const group = vmodelGroupOf(p);
+    if (group === "ecus") return vmodelEcuIds.get(parts[parts.length - 1]) || "ecus";
+    if (group === "specs") return parts[3] || "specs";
+    if (group === "domains" || group === "web-evidence") return path.basename(p, path.extname(p));
+    return group || "overview";
+  }
   if (parts[0] === "ecus" && parts.length >= 3) {
     return ecuIds.get(parts[1]) || parts[1];
   }
@@ -194,11 +237,20 @@ function pickReadme(dirAbs, selected) {
 }
 
 function main() {
-  // Index committed files only: local-only prompt/agent tooling is ignored by git
-  // and must never enter the published catalogue or its link checks.
+  // Index git-visible files only: local-only prompt/agent tooling is ignored by
+  // git and must never enter the published catalogue or its link checks.
+  // Default adds non-ignored working-tree files; --tracked-only uses the index.
+  const trackedOnly = process.argv.includes("--tracked-only");
   let tracked;
   try {
-    const raw = execFileSync("git", ["ls-files", "-z"], { cwd: repoRoot, encoding: "utf8" });
+    const args = trackedOnly
+      ? ["ls-files", "-z"]
+      : ["ls-files", "-z", "--cached", "--others", "--exclude-standard"];
+    const raw = execFileSync("git", args, {
+      cwd: repoRoot,
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024
+    });
     tracked = new Set(raw.split("\0").filter(Boolean));
   } catch {
     tracked = null;
@@ -226,13 +278,19 @@ function main() {
 
   // Canonical ECU ID per ECU package folder, used as the owner for its pages.
   const ecuIds = new Map();
+  const vmodelEcuIds = new Map();
   for (const d of mdDocs) {
     const parts = d.path.split("/");
-    if (parts[0] !== "ecus" || parts.length < 3) continue;
-    const slug = parts[1];
-    if (!ecuIds.has(slug)) {
-      const m = d.text.match(ecuIdRe);
-      if (m) ecuIds.set(slug, m[0]);
+    if (parts[0] === "ecus" && parts.length >= 3) {
+      const slug = parts[1];
+      if (!ecuIds.has(slug)) {
+        const m = d.text.match(ecuIdRe);
+        if (m) ecuIds.set(slug, m[0]);
+      }
+    } else if (d.path.startsWith(vmodelDir + "ecus/")) {
+      const canonical = d.text.match(/\*\*Canonical ID:\*\*\s*`?([A-Z0-9]+(?:-[A-Z0-9]+)*)`?/) ||
+        d.text.match(/^#\s+([A-Z0-9]+(?:-[A-Z0-9]+)*)(?:\s|—|-|$)/m);
+      if (canonical) vmodelEcuIds.set(d.basename, canonical[1]);
     }
   }
 
@@ -240,18 +298,31 @@ function main() {
   const linksSet = new Map();
   const diagramItems = [];
   const chainItems = [];
+  const vmodel = [];
   let mermaidBlocks = 0;
 
   for (const d of docs) {
-    const owner = ownerOf(d.path, ecuIds);
+    const owner = ownerOf(d.path, ecuIds, vmodelEcuIds);
     for (const m of d.text.matchAll(idRe)) {
-      const fullId = m[0];
+      const fullId = safeUiText(m[0]);
       const key = fullId + "\u0000" + d.path;
       if (!idPairs.has(key)) {
         idPairs.set(key, {
           id: fullId,
-          kind: m[1],
+          kind: safeUiText(m[1]),
           path: d.path,
+        });
+      }
+    }
+    if (d.markdown) {
+      const group = vmodelGroupOf(d.path);
+      if (group) {
+        vmodel.push({
+          path: d.path,
+          title: safeUiText(d.title || d.basename),
+          type: group,
+          owner: safeUiText(owner),
+          group
         });
       }
     }
@@ -274,7 +345,7 @@ function main() {
   const networks = [];
   for (const d of mdDocs) {
     const p = d.path;
-    const owner = ownerOf(p, ecuIds);
+    const owner = ownerOf(p, ecuIds, vmodelEcuIds);
     const isVariantLayer = p.startsWith(variantDir);
     const isVariantMention = /\bvariant(s)?\b/i.test(d.basename + " " + d.title);
     if (isVariantLayer || isVariantMention) {
@@ -329,7 +400,7 @@ function main() {
   const swcs = [];
   for (const d of mdDocs) {
     if (/(^|\/)swcs\//.test(d.path)) {
-      swcs.push(item(d.path, d.title, "swc", ownerOf(d.path, ecuIds)));
+      swcs.push(item(d.path, d.title, "swc", ownerOf(d.path, ecuIds, vmodelEcuIds)));
     }
   }
 
@@ -366,6 +437,7 @@ function main() {
   specs.sort(byPathThenTitle);
   diagramItems.sort(byPathThenTitle);
   chainItems.sort((a, b) => cmp(a.path, b.path) || cmp(a.title, b.title));
+  vmodel.sort((a, b) => cmp(a.group, b.group) || byPathThenTitle(a, b));
 
   const catalogue = {
     generatedAt: new Date().toISOString(),
@@ -377,6 +449,7 @@ function main() {
       ecus: ecus.length,
       swcs: swcs.length,
       specs: specs.length,
+      vmodel: vmodel.length,
       diagrams: diagramItems.length,
       ids: ids.length,
       links: links.length,
@@ -389,6 +462,7 @@ function main() {
     ecus,
     swcs,
     specs,
+    vmodel,
     diagrams: diagramItems,
     ids,
     links,

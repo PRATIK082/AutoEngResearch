@@ -246,7 +246,7 @@ pre code {
 }
 
 .field { display: grid; gap: 0.3rem; }
-.field label {
+.field label, .field-label {
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -254,6 +254,34 @@ pre code {
   color: var(--text-muted);
 }
 .field input, .field select { width: 100%; }
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.tab {
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 0.3rem 0.55rem;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.tab:hover { background: var(--surface-hover); border-color: var(--accent); color: var(--text); }
+.tab[aria-selected="true"], .tab.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.tab-list-compact .tab { font-size: 0.72rem; padding: 0.22rem 0.48rem; }
+
+.compact-list { max-height: 190px; overflow-y: auto; margin-top: 0.35rem; }
+.id-match { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem; }
 
 .switchers { display: grid; gap: 0.9rem; }
 

@@ -73,6 +73,7 @@ One or a combination of the following keeps the LIN cluster or a single node out
 - **Review checklist / FMEA:** enumerate all ComM requesters and PNC mappings; verify PNC filter masks against the LIN cluster; check every wake pin for stuck/floating failure modes; check shutdown ordering of NvM, LIN sleep and transceiver sleep; check reverse-feed paths.
 - **Tests:** keep the 72 h vehicle sleep-current test, per-node current measurement, 1000 LIN sleep/wake cycles, PNC regression and wake-pin fault injection in the DVP and HIL regression suite. Document the measurement method (shunt location, sample rate, duration, temperature, battery SoC).
 - **Scenarios and diagnostics:** add a parked-vehicle sleep-current / PNC wake regression scenario to the body scenario catalogue (next free `SCN-BODY-SYS-NNN`); provide service DIDs for last wake source, ComM channel state and sleep counter to speed up field diagnosis.
+LIN schedule stop, PNC mapping correction and wake validation trace to `W2-024`, `G4-019`, `G5-005` and `W3-045` on partial networking, quiescent current and network supervision.
 
 ## Affected Versions
 

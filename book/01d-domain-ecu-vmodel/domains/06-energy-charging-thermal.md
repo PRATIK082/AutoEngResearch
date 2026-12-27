@@ -518,6 +518,7 @@ DTC identifiers are domain-level *(illustrative)* placeholders to be mapped to O
 - **Contradictions and calibration ledger.** (1) `ECU-EN-WPT` is listed ASIL-B/D *(illustrative)* without an allocated MOD/FOD/LOD sensor set — needs calibration against SAE J2954 / ISO 5474-4:2025 field-decay requirements; no fixed 50 ms FOD trip is normative. (2) `ECU-EN-EFUSE` is one canonical ID instantiated in four zones; per-instance DTCs and channel maps are unresolved. (3) `ECU-EN-PWR`, `ECU-EN-TSUP` and `ECU-EN-ISO15118` are vECUs on `HPC-CENTRAL`; their ASIL allocation is *(illustrative)* and must not be used to satisfy G1 FTTI. (4) ISO 26262-3:2018 excludes electric shock, fire and thermal hazards unless caused by malfunctioning E/E behaviour, so ISO 6469-3 / UN R100 and thermal-safety standards complement the ISO 26262 HARA.
 
 ---
+The energy, charging and thermal catalogue (`REQ-EN-FUN-001`, `REQ-EN-SAF-001`, `REQ-EN-SEC-001`) maps to `G4-001`, `G4-002`, `G4-004`, `G4-005`, `G4-006`, `G4-012`, `G4-013`, `G4-018`, `G4-019`, `G4-024`, `G4-030`, `G2-011`, `G2-012` and `G2-013` on estimation drift, runaway detection and containment, Plug & Charge PKI, HV contactor safety and coupled thermal arbitration.
 
 ## References
 
@@ -541,3 +542,4 @@ DTC identifiers are domain-level *(illustrative)* placeholders to be mapped to O
 - ISO 5474-4:2025 (replaces ISO 19363:2020) — Functional and safety requirements for magnetic-field WPT: https://www.iso.org/standard/81300.html (accessed 2026-12-26)
 - CharIN Implementation Guide for TLS with ISO 15118 (2026-04-18) — ISO 15118-2/TLS 1.2 vs ISO 15118-20/TLS 1.3: https://www.charin.global/media/pages/technology/knowledge-base/03858ecdca-1779802496/20260418_charin_implementation_guide_for_tls_with_iso_15118_-_avoidance_and_handling_of_wrong_implementations_-2.pdf (accessed 2026-12-26)
 - Production V2L and V2G deployment evidence — OEM V2L documentation: https://www.volkswagen.co.uk/en/electric-and-hybrid/charging-and-range/charging/bidirectional-charging.html (accessed 2026-12-26); IEA Vehicle-to-grid technology: https://www.iea.org/reports/vehicle-to-grid-technology (accessed 2026-12-26); PNNL-36214: https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-36214.pdf (accessed 2026-12-26)
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)

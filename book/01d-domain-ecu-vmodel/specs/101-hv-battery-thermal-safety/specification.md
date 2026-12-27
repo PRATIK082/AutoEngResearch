@@ -162,6 +162,21 @@ Cell chemistry design, pack mechanical venting design, thermal-propagation physi
 | `REQ-HV-ENV-004` | During contactor opening, `ECU-EN-DCDC` and zonal eFuse channels shall preserve the 12 V critical rail for `ECU-PT-BMS`, `ECU-SY-SAFE`, `ECU-CH-BBW` and warning presentation, shedding non-critical cabin PTC and comfort loads first *(shed order assumption)*. | SYS.2 / HWE · `ECU-EN-DCDC`, `ECU-EN-EFUSE`, `ZCU-*`, `ECU-EN-CTHERM` | ASIL-D critical rail / P0 | `ATP-HV-ENV-004`, load-shed and voltage-dip HIL | D6 web evidence §2.2, §2.4; `UC-HV-11` |
 
 ---
+`REQ-HV-ENV-001` and its verification plan respond to `G4-031` and `W3-033` on energy/thermal HIL fidelity and thermal-fault injection.
+
+`REQ-HV-IF-001` specifies units, E2E protection and charger-interface semantics against `G2-012` and `W7-013`.
+
+`REQ-HV-CFG-001` controls pack/calibration variant binding per `W7-024` to prevent wrong-variant flashing.
+
+`REQ-HV-DIA-001` addresses the HV battery DTC-complexity and diagnostic-conformance gaps in `G4-029` and `W3-044`.
+
+`REQ-HV-SEC-001` mitigates the charging-interface attack surface documented in `G4-025`.
+
+`REQ-HV-SAF-001` closes the safety evidence of `G4-018`, `G4-024`, `G4-030` and `W7-004` for HV isolation, charging/BMS ASIL and ASIL-D assurance.
+
+`REQ-HV-PERF-001` bounds detection and isolation timing against `G4-004` and `G4-005` on latency, false positives and sensor-placement fidelity.
+
+`REQ-HV-FUN-001` derives from `G4-004`, `G4-018` and `G4-030` on thermal-runaway detection latency, isolation/contactor safety and propagation containment.
 
 ## 5. Acceptance Criteria (`ATP-HV-*`)
 

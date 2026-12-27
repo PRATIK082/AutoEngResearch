@@ -5,23 +5,27 @@ the `spec-kit-v-model` extension. Each feature follows the same chain:
 
 `StR / handbook record -> REQ -> ATP/SCN -> SYS/STP/STS -> ARCH/ITP/ITS -> MOD/UTP/UTS -> HAZ`
 
+For the v0.7.2 flagship sets 101..103 the canonical prefix chain is `REQ`/`ATP`/`SYS`/`STP`/`HAZ`/`ARCH`/`ITP`/`MOD`/`UTP`; the `STS`/`ITS`/`UTS` and `SCN` tokens in the line above apply to legacy 001..003 only.
+
 The handbook and ECU layers in `book/` and `ecus/` are Layer 1. A feature in
 this folder translates a handbook requirement or scenario into a
-validator-checked V-Model package. Conventions live in
+validator-checked V-Model package.
+
+The upgraded cross-domain flagship sets 101-hv-battery-thermal-safety, 102-sdv-ota-rollback-campaign and 103-adas-fail-operational-mrm are published under [book/01d-domain-ecu-vmodel/specs](../book/01d-domain-ecu-vmodel/specs/README.md) with six artefact types (`specification.md`, `plan.md`, `tasks.md`, `design.md`, `traceability-matrix.md`, `level-chain.md`) anchored to the [153-entry canonical catalogue](../book/01c-sdv-zonal-architecture/ecu-master-catalogue.md). The legacy 001..003 sets below remain approved body-domain V-cycles; 101..103 are complementary, not replacements (see [coverage audit](../book/01d-domain-ecu-vmodel/audits/legacy-vs-vmodel-coverage-audit.md) section 3.4). Conventions live in
 the playbook (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), and the ISO 26262 domain
 profile is enabled in `.specify/extensions/v-model/v-model-config.yml`.
 
 ## Feature index
 
-| Feature | Handbook source records | Feature brief | V-Model package | Status |
-|---|---|---|---|---|
-| [001-walk-away-locking](001-walk-away-locking/spec.md) | `REQ-BODY-DOOR-014`, `SCN-BODY-DOOR-021`, `SCN-BODY-DOOR-022` | [spec.md](001-walk-away-locking/spec.md), [plan.md](001-walk-away-locking/plan.md), [tasks.md](001-walk-away-locking/tasks.md) | [v-model/](001-walk-away-locking/v-model/requirements.md) | Validated, Approved |
-| [002-auto-light-control](002-auto-light-control/spec.md) | `REQ-BODY-EXT-011`, `SCN-BODY-EXT-012` | [spec.md](002-auto-light-control/spec.md), [plan.md](002-auto-light-control/plan.md), [tasks.md](002-auto-light-control/tasks.md) | [v-model/](002-auto-light-control/v-model/requirements.md) | Validated, Approved |
-| [003-anti-pinch-window](003-anti-pinch-window/spec.md) | `REQ-BODY-WIN-001`..`REQ-BODY-WIN-010` | [spec.md](003-anti-pinch-window/spec.md), [plan.md](003-anti-pinch-window/plan.md), [tasks.md](003-anti-pinch-window/tasks.md) | [v-model/](003-anti-pinch-window/v-model/requirements.md) | Validated, Approved |
+| Feature | Handbook source records | Feature brief | V-Model package | Canonical ECU anchor(s) | Status |
+|---|---|---|---|---|---|
+| [001-walk-away-locking](001-walk-away-locking/spec.md) | `REQ-BODY-DOOR-014`, `SCN-BODY-DOOR-021`, `SCN-BODY-DOOR-022` | [spec.md](001-walk-away-locking/spec.md), [plan.md](001-walk-away-locking/plan.md), [tasks.md](001-walk-away-locking/tasks.md) | [v-model/](001-walk-away-locking/v-model/requirements.md) | Validated, Approved | | `ECU-BD-BCM`, `ECU-BD-DOOR`, `ECU-BD-DCM-FL/FR/RL/RR` |
+| [002-auto-light-control](002-auto-light-control/spec.md) | `REQ-BODY-EXT-011`, `SCN-BODY-EXT-012` | [spec.md](002-auto-light-control/spec.md), [plan.md](002-auto-light-control/plan.md), [tasks.md](002-auto-light-control/tasks.md) | [v-model/](002-auto-light-control/v-model/requirements.md) | Validated, Approved | | `ECU-BD-BCM`, `ECU-BD-LCM`, `ECU-BD-HLD-L/R`, `ECU-BD-RLS` |
+| [003-anti-pinch-window](003-anti-pinch-window/spec.md) | `REQ-BODY-WIN-001`..`REQ-BODY-WIN-010` | [spec.md](003-anti-pinch-window/spec.md), [plan.md](003-anti-pinch-window/plan.md), [tasks.md](003-anti-pinch-window/tasks.md) | [v-model/](003-anti-pinch-window/v-model/requirements.md) | Validated, Approved | | `ECU-BD-DOOR`, `ECU-BD-DCM-FL/FR/RL/RR` |
 
 ## Package layout
 
-Every feature folder contains the Spec Kit feature artifacts and ten canonical
+Every legacy feature folder (001..003) contains the Spec Kit feature artifacts and ten canonical
 V-Model artifacts:
 
 | Artifact | Purpose | Paired level |
@@ -58,7 +62,7 @@ temporary file (the committed matrices are not overwritten). On Linux CI,
 PowerShell 7 (`pwsh`) and uploads the generated matrices as workflow artifacts.
 
 Individual validator commands and expected table layouts are documented in
-Playbook section 8 (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
+Playbook section 8 (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 ## Adding a feature
 
@@ -73,3 +77,7 @@ Playbook section 8 (`../docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
    record open questions in the artifact's open-questions section.
 4. Run `scripts/verify-all.ps1`, then complete the PR checklist in
    [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+Canonical anchors are mapping targets from [section 3.1 of the coverage audit](../book/01d-domain-ecu-vmodel/audits/legacy-vs-vmodel-coverage-audit.md), not redefinitions of legacy spec anchors.
+
+See also: [01d flagship specs](../book/01d-domain-ecu-vmodel/specs/README.md) - [coverage manifest](../book/01d-domain-ecu-vmodel/ecus/COVERAGE_MANIFEST.md) - [legacy-vs-V-Model coverage audit](../book/01d-domain-ecu-vmodel/audits/legacy-vs-vmodel-coverage-audit.md).

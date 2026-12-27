@@ -96,6 +96,7 @@ In practice: start with the vehicle feature in `book/`, allocate it to ECUs and 
 - [Repository root README](../../README.md) - project purpose, repository map and contribution workflow.
 - [SDV Zonal ECU Research Scope](../../docs/SDV_ZONAL_ECU_RESEARCH_SCOPE.md) - orchestration, ID contract, placement gates G1–G5, and cross-verification protocol for the `book/01c-sdv-zonal-architecture/` derivation.
 - [SDV V-Model Deep Research Protocol](../../docs/SDV_VMODEL_DEEP_RESEARCH_PROTOCOL.md) - web-evidence method, Spec Kit + v-model v0.7.2 conformance, deliverable contract, and verification gates for the `book/01d-domain-ecu-vmodel/` derivation.
+- [Research-to-Engineering Evidence Bridge](research-evidence-bridge.md) - two-book contract, citation rules, and generated forward/reverse mapping between frozen `research/` IDs and living handbook pages.
 - [Research corpus](../../research/README.md) - legacy research corpus, frozen: do not rewrite it. Background reading only.
 - [Contributing to the book](contributing-to-the-book.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) - how to add domains, functions, ECUs, requirements and scenarios.
 - [Notation and conventions](notation-and-conventions.md) - IDs, record formats, ASIL/QM, evidence labels, diagram rules.

@@ -570,6 +570,7 @@ All DTC numbers, DID/RID values, thresholds and FTTI allocations below are *(ill
 6. **EMC and environmental qualification.** [UN R10](https://unece.org/sites/default/files/2025-01/R10r6am3e.pdf) (accessed 2026-12-26) 06 series Supplement 3 specifies charging-harness layout for EMC testing, and [UN R10 07 series Amend 4](https://unece.org/sites/default/files/2025-10/R10r6am4e.pdf) (accessed 2026-12-26) incorporates the 07 series into the consolidated text; [ISO 16750-2:2023](https://www.iso.org/standard/76119.html) and [ISO 16750-4:2023](https://www.iso.org/standard/77580.html) (accessed 2026-12-26) define electrical loads and climatic codes respectively. PTC PWM switching is a credible conducted-emission source, so UN R10 qualification must include heater-active modes, not only standby.
 
 ---
+`ECU-EN-CTHERM` thermal arbitration and preconditioning logic respond to `G4-005`, `G4-006`, `G4-022`, `G2-013` and `G4-027` on model fidelity, derating and coupled thermal control.
 
 ## References
 
@@ -588,3 +589,4 @@ All DTC numbers, DID/RID values, thresholds and FTTI allocations below are *(ill
 - UN Regulation No. 10 — 07 series Amendment 4 consolidated text: https://unece.org/sites/default/files/2025-10/R10r6am4e.pdf (accessed 2026-12-26)
 - ISO 14229-1:2026 — Road vehicles — Unified diagnostic services (UDS) — Part 1: Application layer: https://www.iso.org/standard/87962.html (accessed 2026-12-26)
 - ISO/SAE 21434:2021 — Road vehicles — Cybersecurity engineering: https://www.iso.org/standard/70918.html (accessed 2026-12-26)
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)

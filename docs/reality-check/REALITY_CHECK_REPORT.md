@@ -116,3 +116,17 @@ The automated gates check duplicate IDs, link integrity and per-spec coverage. T
 **PASS with documented open items.** The repository's domain, ECU, SWC, scenario and V-Model content is consistent with the fetched public evidence at the level of architecture, functional boundaries, standards scopes and diagnostics concepts. Normative values that are not fixed by public sources are marked illustrative or tracked as open questions.
 
 No claim in this report should be read as an ISO 26262 safety assessment, a UNECE/FMVSS homologation approval, a cybersecurity certification, or a statement that vendor pre-certification covers the reader's ECU. Those require project-specific HARA, TARA, validation and approval activities.
+
+---
+
+## 8. Calibration reconciliation ledger addendum (2026-12-26)
+
+The cross-document consistency backlog in section 4.3 is retained above as the original finding record. The canonical, line-cited resolution ledger is [calibration-reconciliation.md](../../book/01d-domain-ecu-vmodel/audits/calibration-reconciliation.md), which expands the backlog into **20 numbered conflicts (CR-001..CR-020)** with Source A / Source B file:line values, 2026 normative primary sources (accessed 2026-12-26), authoritative resolutions or OEM-decision owners, status and affected files.
+
+| Status | Count | Conflict IDs | Representative resolution |
+|---|---:|---|---|
+| Resolved | 6 | CR-001, CR-006, CR-008, CR-009, CR-012, CR-016 | UN R48 Annex 13 <= 2 s ON below 1,000 lx and > 5 s / <= 300 s OFF above 7,000 lx supersede the 300 ms illustrative target; 100 N / 4–200 mm aligned across UN R21, GB 11552, FMVSS 118 and QC/T 1210-2024; tailgate 50/150 N split and FMVSS 118 exclusion; `ECU-IF-CDC` canonical with `ECU-IVI-CDC` / `ECU-INF-CDC` legacy aliases; hazard-derived FTTI replaces blanket chassis values including the 113 ms RWS design example; `B1G01` retired and `U0140` receiver-side semantics fixed. |
+| Variant-specific | 2 | CR-003, CR-007 | Door-control CAN FD 20/200 ms vs LIN 100/300 ms and UN R21/GB 11552 50 mm vs FMVSS 118 125 mm reopening are selected by vehicle variant / market coding, never mixed inside one variant. |
+| Owned-by-OEM | 12 | CR-002, CR-004, CR-005, CR-010, CR-011, CR-013, CR-014, CR-015, CR-017, CR-018, CR-019, CR-020 | RLS profile, anti-pinch cadence/reversal, `ECU-BD-HLD-L` SWC inventory, parked current (LV 124 E-19 <= 0.1 mA vs mA budgets), gPTP 50 ms vs 180 ms field recovery, ASIL/FTTI/WCET/RAM/bus-load and 2 s walk-away require OEM HARA, TARA, WCET, LDF and calibration sign-off. |
+
+**Binding rule (CR-RULE-1):** every unresolved item in the ledger remains *(illustrative)* / *(assumption)* in all affected documents and requires OEM HARA, TARA, WCET and calibration evidence before design freeze or homologation; the ledger records who decides, not a promoted normative requirement.

@@ -656,6 +656,7 @@ stateDiagram-v2
 7. **Contradictions and gaps versus the 153-ID catalogue.** The catalogue lists `ECU-PT-BMS` as `EDGE-LOCAL` / `AURIX / S32K3` / `ASIL-D` / `EDGE`, consistent with `G1`. However, the catalogue does not allocate: (a) a dedicated insulation-resistance measurement front end or UN R100 Annex 6 confirmation procedure; (b) an explicit pyrofuse interface to `ECU-PT-HV-JB`; (c) the separate QM EVCC that must terminate ISO 15118-20 TLS; (d) pack-chemistry-specific SOC/SOH calibration ownership. Open calibration ledger: `IMD_Threshold_kOhm`, `CellV_Min/Max_mV`, `Derate_Start_degC`, `Thermal_Trip_degC`, `Precharge_Timeout_ms`, `Weld_Debounce_ms`, `SOC_OcvBlend_Gain` and `Auth_Fail_Threshold` remain OEM- and cell-supplier-specific *(illustrative)* and require signed dataset sign-off before `**Status**: Approved` production release.
 
 ---
+`ECU-PT-BMS` design and DTC coverage respond to `G4-001`, `G4-002`, `G4-003`, `G4-004`, `G4-021`, `G4-029` and `G2-011` on SoC/SoH drift, cell balancing, voltage accuracy and runaway detection.
 
 ## 9. References
 

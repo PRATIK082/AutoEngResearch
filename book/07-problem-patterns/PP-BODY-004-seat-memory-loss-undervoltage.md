@@ -65,6 +65,7 @@ Body / Seat and Comfort - seat memory, non-volatile storage and power-loss behav
 - **Architecture:** define where shared mirror/seat memory lives and ensure both update consistently; include NVM write in the ECU shutdown sequence and power budget.
 - **Scenario:** add a battery-disconnect and undervoltage scenario to the body scenario catalogue (next free `SCN-BODY-SEAT-NNN`): save memory, disconnect supply at the worst-case moment, reconnect, verify recalled position.
 - **Validation:** add the power-cut matrix, ISO 16750-2 supply profiles and startup recovery tests to the seat-module DVP and HIL regression suite; include power loss during NVM write in the FMEA.
+Save-on-change plus `NvM_WriteAll` fallback and brownout early warning respond to `W2-027`, `G4-019` and `W6-008` on persistency recovery and low-voltage transients.
 
 ## Affected Versions
 

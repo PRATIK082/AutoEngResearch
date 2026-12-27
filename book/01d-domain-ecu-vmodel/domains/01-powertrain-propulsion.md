@@ -577,6 +577,7 @@ Host naming, SoC class, stack and ASIL align with [ecu-master-catalogue.md](../.
 10. SecOC/MACsec key rotation, ISO 15118-20 certificate revocation handling and A/B OTA activation windows consistent with UN R156 availability rules.
 
 ---
+`REQ-PT-FUN-001`, `REQ-PT-SAF-001` and `REQ-PT-CFG-004` address the frozen evidence on torque-path coordination, ASIL-C/D torque monitoring versus OBD, emission-calibration protection, EV inverter control, traction power-semiconductor dead-time in software and mixed-criticality variant binding recorded in `G5-009`, `G5-010`, `G5-011`, `G2-004`, `G2-005`, `G2-010`, `G1-040`, `W7-004` and `W7-024`.
 
 ## References
 
@@ -592,3 +593,4 @@ Host naming, SoC class, stack and ASIL align with [ecu-master-catalogue.md](../.
 10. UNECE R155 (cybersecurity and CSMS) and R156 (software updates and SUMS), [R156e PDF](https://unece.org/sites/default/files/2024-03/R156e%20(2).pdf) — accessed 2026-12-26.
 11. ISO 15118-20 TLS 1.3 mutual X.509 authentication and certificate handling, [CharIN TLS implementation guide](https://charin.global/media/pages/technology/knowledge-base/03858ecdca-1779802496/20260418_charin_implementation_guide_for_tls_with_iso_15118_-_avoidance_and_handling_of_wrong_implementations_-2.pdf) — accessed 2026-12-26.
 12. ISO/SAE 21434:2021 Road vehicles — Cybersecurity engineering, [iso.org](https://www.iso.org/standard/70918.html) — accessed 2026-12-26.
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)

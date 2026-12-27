@@ -571,6 +571,7 @@ Catalogue alignment: [ecu-master-catalogue.md](../../01c-sdv-zonal-architecture/
 - **Open calibration ledger.** OEM HARA to confirm ASIL A vs B for anti-pinch, ADB and horn; test-rod pinch calibration against UN R21, GB 11552, FMVSS 118 and QC/T 1210-2024; per-ECU µA parked-current allocation, UWB ranging duty cycle and sleep delay measured with LV 124 E-19 after 2 h soak; LIN schedules, NAD assignments and hierarchical UDSonLIN timing; eFuse trip curves and motor-start stagger; UWB/BLE zone geometry, STS/CIR integrity, rolling-code lifecycle and SecOC key provisioning; production DIDs/RIDs/DTC numbers; market-specific UN R48 / FMVSS 101 telltale priority.
 
 ---
+`REQ-BD-FN-001`, `REQ-BD-SF-001`, `REQ-BD-CF-001` and the `PP-BODY-001`/`PP-BODY-003` patterns trace to `G5-005`, `G5-006`, `G5-007`, `G5-008`, `G2-003`, `G2-026`, `G2-039`, `W2-024` and `W2-027` on BCM load control, access-versus-safety timing, personalization variants, digital-key ranging, partial networking and NVM persistence.
 
 ## References
 
@@ -593,3 +594,4 @@ Catalogue alignment: [ecu-master-catalogue.md](../../01c-sdv-zonal-architecture/
 17. TI low quiescent-current automotive design note SSZT115 (<100 µA per 12 V ECU target) — https://www.ti.com/lit/ta/sszt115/sszt115.pdf (accessed 2026-12-26).
 
 **Repository baseline (relative links, accessed 2026-12-26):** [SDV V-Model Deep Research Protocol](../../../docs/SDV_VMODEL_DEEP_RESEARCH_PROTOCOL.md) · [Requirement Decomposition Standard](../../../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) · [Canonical ECU master catalogue](../../01c-sdv-zonal-architecture/ecu-master-catalogue.md) · [D4 architecture derivation](../../01c-sdv-zonal-architecture/domains/04-body-comfort-lighting.md) · [D4 web-evidence reality cross-check](../web-evidence/04-body-comfort-lighting.md) · [walk-away locking v-model requirements](../../../specs/001-walk-away-locking/v-model/requirements.md).
+[Frozen research evidence index](../../../research/KNOWLEDGE_INDEX.md)
