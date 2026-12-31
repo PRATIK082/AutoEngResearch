@@ -10,6 +10,11 @@ AutoEngResearch is a domain-first automotive software engineering handbook (`boo
 - Every factual claim about a standard, regulation, vendor product, or numeric limit must be cited or explicitly labelled; see [Citation and evidence discipline](#citation-and-evidence-discipline).
 - Never commit secrets, tokens, credentials, personal data, or `scripts/node_modules/` / other installed dependencies.
 
+
+## Public contribution and licensing boundary
+
+The repository currently carries an **All Rights Reserved** notice in [COPYRIGHT.md](COPYRIGHT.md), and does not publish a general open-source license for the repository contents. Public visibility is not a grant to reuse, redistribute, or create derivative works. An issue or pull request is a proposal for maintainer review; it does not itself grant reuse rights or change the copyright notice. Before enabling unrestricted community contributions, the maintainer must choose a repository license and contribution terms (such as a Developer Certificate of Origin or Contributor License Agreement) and publish them clearly. Third-party projects referenced by this handbook retain their own independent licenses and terms.
+
 ## Contribution workflow
 
 ```mermaid

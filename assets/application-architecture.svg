@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">AutoEngResearch Workbench — Application Architecture</title>
+<desc id="desc">A proposed local-first engineering workbench with user-facing explorers and editors, API and domain services, ingestion and deterministic validation, repository and graph storage, evidence retrieval and bounded AI assistants, with human review and approval.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071426"/><stop offset="1" stop-color="#172544"/></linearGradient>
+ <linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#27d6c2"/><stop offset="1" stop-color="#718bff"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<g opacity=".08" stroke="#aac2e7"><path d="M0 100H1600M0 200H1600M0 300H1600M0 400H1600M0 500H1600M0 600H1600M0 700H1600M0 800H1600"/><path d="M100 0V900M200 0V900M300 0V900M400 0V900M500 0V900M600 0V900M700 0V900M800 0V900M900 0V900M1000 0V900M1100 0V900M1200 0V900M1300 0V900M1400 0V900M1500 0V900"/></g>
+<text x="70" y="76" fill="#71e4d3" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3">FUTURE PRODUCT ARCHITECTURE • PROPOSAL</text>
+<text x="70" y="142" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="48" font-weight="800">AutoEngResearch Workbench</text>
+<text x="72" y="185" fill="#aebfda" font-family="Inter,Arial,sans-serif" font-size="20">Browse, query, validate and author one connected vehicle engineering knowledge model.</text>
+<!-- front-end -->
+<rect x="70" y="225" width="1460" height="145" rx="22" fill="#142743" stroke="#27d6c2" stroke-width="2"/>
+<text x="100" y="267" fill="#71e4d3" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">FRONTEND • RESPONSIVE WEB WORKSPACES</text>
+<g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+ <rect x="100" y="292" width="205" height="55" rx="12" fill="#203958"/><text x="202" y="326" fill="#ffffff" font-size="17">Architecture explorer</text>
+ <rect x="325" y="292" width="205" height="55" rx="12" fill="#203958"/><text x="427" y="326" fill="#ffffff" font-size="17">ECU / SWC workbench</text>
+ <rect x="550" y="292" width="205" height="55" rx="12" fill="#203958"/><text x="652" y="326" fill="#ffffff" font-size="17">Requirements editor</text>
+ <rect x="775" y="292" width="205" height="55" rx="12" fill="#203958"/><text x="877" y="326" fill="#ffffff" font-size="17">Trace graph</text>
+ <rect x="1000" y="292" width="205" height="55" rx="12" fill="#203958"/><text x="1102" y="326" fill="#ffffff" font-size="17">V-Model workspace</text>
+ <rect x="1225" y="292" width="275" height="55" rx="12" fill="#203958"/><text x="1362" y="326" fill="#ffffff" font-size="17">Evidence + AI assistant</text>
+</g>
+<!-- API layer -->
+<path d="M800 370V405" stroke="url(#a)" stroke-width="5"/><path d="M790 392L800 405L810 392" stroke="#718bff" stroke-width="4" fill="none"/>
+<rect x="70" y="405" width="1460" height="90" rx="20" fill="#142743" stroke="#718bff" stroke-width="2"/>
+<text x="100" y="445" fill="#8ba1ff" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">API / APPLICATION SERVICES</text>
+<text x="100" y="475" fill="#d8e2f3" font-family="Inter,Arial,sans-serif" font-size="18">Identity + access • Query/API gateway • Catalogue • Requirements • Traceability • Evidence • Change proposals • Audit log</text>
+<!-- domain services -->
+<path d="M800 495V530" stroke="url(#a)" stroke-width="5"/><path d="M790 517L800 530L810 517" stroke="#718bff" stroke-width="4" fill="none"/>
+<rect x="70" y="530" width="710" height="145" rx="20" fill="#142743" stroke="#27d6c2" stroke-width="2"/>
+<text x="100" y="570" fill="#71e4d3" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">ENGINEERING DOMAIN SERVICES</text>
+<text x="100" y="610" fill="#d8e2f3" font-family="Inter,Arial,sans-serif" font-size="18">Vehicle / variant • Domain / function • ECU / hardware</text>
+<text x="100" y="640" fill="#d8e2f3" font-family="Inter,Arial,sans-serif" font-size="18">SWC / interfaces • Requirement allocation • Impact analysis</text>
+<rect x="820" y="530" width="710" height="145" rx="20" fill="#142743" stroke="#a58cff" stroke-width="2"/>
+<text x="850" y="570" fill="#b6a2ff" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">INGESTION + INTELLIGENCE</text>
+<text x="850" y="610" fill="#d8e2f3" font-family="Inter,Arial,sans-serif" font-size="18">Format adapters • Parsers • Schema normalization</text>
+<text x="850" y="640" fill="#d8e2f3" font-family="Inter,Arial,sans-serif" font-size="18">RAG / search • Specialist AI agents • Deterministic validators</text>
+<!-- storage -->
+<path d="M425 675V710M1175 675V710" stroke="url(#a)" stroke-width="5"/>
+<rect x="70" y="710" width="460" height="100" rx="18" fill="#0d1d35" stroke="#27d6c2" stroke-width="2"/>
+<text x="100" y="750" fill="#71e4d3" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700">CANONICAL SOURCE</text>
+<text x="100" y="782" fill="#d8e2f3" font-family="Inter,Arial,sans-serif" font-size="17">Git • Markdown / YAML / JSON • versioned records</text>
+<rect x="570" y="710" width="460" height="100" rx="18" fill="#0d1d35" stroke="#718bff" stroke-width="2"/>
+<text x="600" y="750" fill="#8ba1ff" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700">INDEX + GRAPH DATA</text>
+<text x="600" y="782" fill="#d8e2f3" font-family="Inter,Arial,sans-serif" font-size="17">Local DB • typed edges • search index • content hashes</text>
+<rect x="1070" y="710" width="460" height="100" rx="18" fill="#0d1d35" stroke="#a58cff" stroke-width="2"/>
+<text x="1100" y="750" fill="#b6a2ff" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700">EVIDENCE STORE</text>
+<text x="1100" y="782" fill="#d8e2f3" font-family="Inter,Arial,sans-serif" font-size="17">Sources • artefacts • tests • reports • release baselines</text>
+<text x="70" y="858" fill="#93a9c9" font-family="Inter,Arial,sans-serif" font-size="17">Human review gates every approved change • AI is advisory • source files remain authoritative • local-first by default</text>
+</svg>

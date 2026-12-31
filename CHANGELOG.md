@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-31
+- Defined the boundaries between AutoEngResearch, OpenSDV and AIDV to avoid duplicated catalogues and unclear ownership.
+
+- Redesigned the project overview graphic and added vehicle-to-software, ECU stack, V-Model traceability, platform landscape, AI workflow and proposed workbench architecture visuals.
+- Added engineering atlas, ECU/SWC model, lifecycle/traceability, technology landscape, AI engineering and application architecture guides.
+- Added documentation and ECU catalogue navigation indexes.
+- Clarified current ECU/SWC inventory (8 packages, 33 SWC records on `main`) versus the planned 12/43 expansion target.
+- Clarified the repository's current All Rights Reserved status and the licensing decision required for unrestricted community contributions.
+ 
 All notable changes to AutoEngResearch are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses semantic versioning ([Semantic Versioning 2.0.0](https://semver.org/)) for documentation releases once versions are tagged. Dates use ISO 8601 (`YYYY-MM-DD`). Entries reference requirement, scenario, architecture decision, and specification IDs where applicable.
@@ -46,3 +55,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Security
 
 - Established a placeholder private-reporting process in `CONTRIBUTING.md`; use GitHub private vulnerability reporting for sensitive reports and do not disclose exploit details in public issues.
+
+- Added vehicle-variant and network-architecture index contracts; clarified that full variant matrices and network topology catalogues remain planned.
+- Added a proposed frontend/backend workbench architecture and a Python-based SVG XML validation gate in CI.

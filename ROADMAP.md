@@ -24,6 +24,7 @@ The phase sequence, target dates and role assignments are an engineering plan (*
 - [11. Risks and mitigations](#11-risks-and-mitigations)
 - [12. Progress tracking and review cadence](#12-progress-tracking-and-review-cadence)
 - [13. Sources and references](#13-sources-and-references)
+- [14. Engineering atlas and interactive workbench direction](#14-engineering-atlas-and-interactive-workbench-direction)
 
 ## 1. Purpose and how to read this roadmap
 
@@ -316,3 +317,29 @@ All web sources were accessed 2026-12-25. Standards are paywalled; links point t
 | [McKinsey - Getting ready for next-generation E/E architecture with zonal compute](https://www.mckinsey.com/industries/semiconductors/our-insights/getting-ready-for-next-generation-ee-architecture-with-zonal-compute) | Analyst view on zonal suitability of body, chassis and powertrain versus compute-heavy ADAS and infotainment (analyst estimate). |
 | [STMicroelectronics - Body Control Module (BCM)](https://www.st.com/en/applications/body-and-convenience/body-control-module-bcm.html) | Vendor overview of typical BCM functions used to justify the body-first deep dive. |
 | [GitHub Spec Kit](https://github.com/github/spec-kit), [spec-kit-v-model](https://github.com/leocamello/spec-kit-v-model) | Tooling pinned in Phase 0 through [ADR-004](adr/ADR-004-adopt-spec-kit-and-v-model-extension.md). |
+
+## 14. Engineering atlas and interactive workbench direction
+
+**Status:** Architecture direction documented; interactive application remains proposed, not implemented.
+
+The repository now provides a connected engineering-atlas information model in [docs/ENGINEERING-ATLAS.md](docs/ENGINEERING-ATLAS.md), an ECU/SWC record contract in [docs/ECU-SOFTWARE-COMPONENT-MODEL.md](docs/ECU-SOFTWARE-COMPONENT-MODEL.md), lifecycle and traceability guidance in [docs/END-TO-END-LIFECYCLE-AND-TRACEABILITY.md](docs/END-TO-END-LIFECYCLE-AND-TRACEABILITY.md), a source-backed technology baseline in [docs/AUTOMOTIVE-PLATFORM-AND-TECHNOLOGY-LANDSCAPE.md](docs/AUTOMOTIVE-PLATFORM-AND-TECHNOLOGY-LANDSCAPE.md), and bounded AI engineering guidance in [docs/AI-ASSISTED-ENGINEERING-INTELLIGENCE.md](docs/AI-ASSISTED-ENGINEERING-INTELLIGENCE.md).
+
+The longer-term application direction is defined in [docs/AUTOENG-PLATFORM-ARCHITECTURE.md](docs/AUTOENG-PLATFORM-ARCHITECTURE.md). It proposes a local-first workbench for vehicle architecture exploration, ECU/SWC inspection, requirements authoring, traceability graph traversal, V-Model evidence and source-grounded AI assistance. The repository remains the canonical source until a reviewed synchronization architecture is adopted.
+
+### Proposed product increments
+
+| Increment | Outcome | Exit evidence |
+|---|---|---|
+| P0 | Stabilize IDs, schemas, templates and content status | Deterministic link, ID, schema and diagram validation |
+| P1 | Read-only static architecture explorer | Source-linked vehicle/domain/ECU/SWC navigation and accessibility review |
+| P2 | Generated catalogue and index | Reproducible parsing, provenance and validation report |
+| P3 | Typed traceability graph | Ancestor/descendant and change-impact queries with test coverage |
+| P4 | ARXML and network-description ingestion | Parser fixtures, schema handling and preservation of source element paths |
+| P5 | Reviewable authoring | Draft patch, validation, Git diff and human PR approval |
+| P6 | Evidence-grounded AI assistance | Evaluation set, citation/provenance metrics, privacy controls and human review |
+
+These are proposed increments, not completed deliverables. Build a small vertical slice and record ADRs before committing to frontend, backend, database, graph or model technology choices.
+
+### Baseline accuracy note
+
+The current `main` tree has eight ECU package directories and 33 SWC records. Four additional ECU packages and ten SWC records are an expansion target, not current inventory. The vehicle-variant and network architecture directories currently contain their new index/authoring-contract pages; the full matrices and topology catalogues remain planned. See [the live ECU catalogue index](ecus/README.md) and [the two-layer improvement plan](docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md).

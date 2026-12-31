@@ -34,6 +34,9 @@ jobs:
       - name: Check repository links and handbook IDs
         run: node scripts/check_repo.mjs
 
+      - name: Validate SVG assets
+        run: python scripts/validate-svg.py
+
       - name: Validate Mermaid diagrams
         run: node scripts/validate-mermaid.mjs
 

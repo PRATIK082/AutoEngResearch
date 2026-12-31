@@ -13,6 +13,12 @@ Copyright (c) 2026 Pratik Patil. All rights reserved.
 
 - [Mission](#mission)
 - [Project purpose](#project-purpose)
+- [Related project ecosystem](#related-project-ecosystem)
+- [Engineering atlas at a glance](#engineering-atlas-at-a-glance)
+- [ECU and software-component model](#ecu-and-software-component-model)
+- [Platform landscape and AI-assisted engineering](#platform-landscape-and-ai-assisted-engineering)
+- [Application architecture direction](#application-architecture-direction)
+- [Licensing and contribution status](#licensing-and-contribution-status)
 - [Foundational pillars](#foundational-pillars)
 - [Repository structure](#repository-structure)
 - [Repository map](#repository-map)
@@ -51,7 +57,57 @@ What the project is for:
 
 It is a research and engineering handbook. It does not replace a published standard, a supplier specification, an item-level HARA/TARA, or a project safety case; the ISO 26262 overlay in the tooling is an engineering aid, not a certified safety case ([ADR-004](adr/ADR-004-adopt-spec-kit-and-v-model-extension.md)).
 
-**Project documents:** [CONTRIBUTING.md](CONTRIBUTING.md) · [ROADMAP.md](ROADMAP.md) · [Two-Book Strategy and Improvement Plan](docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md) · Spec Kit + V-Model Playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) · [Requirement Decomposition Standard](docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) · Constitution (`.specify/memory/constitution.md`, local-only) · [ADR index](adr/README.md) · [CHANGELOG.md](CHANGELOG.md)
+**Project documents:** [CONTRIBUTING.md](CONTRIBUTING.md) · [ROADMAP.md](ROADMAP.md) · [Engineering Atlas](docs/ENGINEERING-ATLAS.md) · [ECU/SWC model](docs/ECU-SOFTWARE-COMPONENT-MODEL.md) · [Lifecycle and traceability](docs/END-TO-END-LIFECYCLE-AND-TRACEABILITY.md) · [Platform landscape](docs/AUTOMOTIVE-PLATFORM-AND-TECHNOLOGY-LANDSCAPE.md) · [AI engineering](docs/AI-ASSISTED-ENGINEERING-INTELLIGENCE.md) · [Workbench architecture](docs/AUTOENG-PLATFORM-ARCHITECTURE.md) · [Documentation index](docs/README.md) · [Two-Book Strategy and Improvement Plan](docs/BOOK_STRATEGY_AND_IMPROVEMENT_PLAN.md) · Spec Kit + V-Model Playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only) · [Requirement Decomposition Standard](docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) · Constitution (`.specify/memory/constitution.md`, local-only) · [ADR index](adr/README.md) · [CHANGELOG.md](CHANGELOG.md)
+
+## Related project ecosystem
+
+AutoEngResearch is the engineering knowledge and traceability layer. It complements [OpenSDV](https://github.com/PRATIK082/OpenSDV), which maps software platform foundations, and [AIDV](https://github.com/PRATIK082/AIDV_AI-Defined-Vehicle), which explores AI-defined vehicle capabilities and trusted AI-to-vehicle behaviour. Keep the repositories independent and link versioned decisions rather than duplicating catalogues.
+
+See [project ecosystem boundaries](docs/PROJECT-ECOSYSTEM-BOUNDARIES.md) for ownership and cross-repository traceability rules.
+
+## Engineering atlas at a glance
+
+AutoEngResearch connects vehicle-level intent to the physical and software elements that implement it. The model is deliberately many-to-many: a feature can span ECUs, an ECU can host multiple software elements, and every requirement can link to several design and verification artefacts.
+
+![Vehicle-to-software decomposition](assets/vehicle-to-software-decomposition.svg)
+
+**Follow the engineering chain:** vehicle/variant → E/E architecture → domain/function → ECU/SoC → hardware and platform → software component → interface and requirement → design and implementation → test and evidence.
+
+Start with the [Engineering Atlas](docs/ENGINEERING-ATLAS.md), then use the [ECU/SWC model](docs/ECU-SOFTWARE-COMPONENT-MODEL.md) for the expected content of each controller and software-component record.
+
+## ECU and software-component model
+
+An ECU is not a single software block. Each ECU package should connect its hardware, MCU/SoC, boot/runtime, OS/RTOS, BSW or platform services, application SWCs/services, interfaces, diagnostics, resource budgets, requirements, design, tests and release configuration.
+
+![ECU software architecture stack](assets/ecu-software-stack.svg)
+
+The number of software components is **not fixed**. It depends on allocated functions, platform architecture, timing/resource constraints and safety/security partitioning. The [ECU catalogue index](ecus/README.md) records the packages and SWC records actually present on `main`, separately from planned expansion.
+
+## Platform landscape and AI-assisted engineering
+
+The repository compares technology families rather than prescribing one universal stack. Platform choices may include AUTOSAR Classic/Adaptive, embedded Linux, commercial and open RTOSs, hypervisors, middleware, diagnostics, vehicle data models and cloud/edge frameworks. Every candidate must be assessed for target support, version, license, safety/security evidence, maintenance and integration fit.
+
+![Automotive platform landscape](assets/vehicle-platform-landscape.svg)
+
+AI is intended to help parse engineering artefacts, discover relationships, draft requirement/design material, find traceability gaps and support impact analysis. Deterministic parsers and validators plus human review remain the approval authority.
+
+![AI-assisted engineering workflow](assets/ai-engineering-workflow.svg)
+
+Read the [current platform and technology baseline](docs/AUTOMOTIVE-PLATFORM-AND-TECHNOLOGY-LANDSCAPE.md) and [AI-assisted engineering model](docs/AI-ASSISTED-ENGINEERING-INTELLIGENCE.md).
+
+## Application architecture direction
+
+The current repository is the canonical research and engineering content base; it is not yet a complete interactive application. A future local-first Engineering Intelligence Workbench is described in the [product architecture](docs/AUTOENG-PLATFORM-ARCHITECTURE.md). It proposes architecture, ECU/SWC, requirements, traceability, V-Model, evidence and AI workspaces over the same versioned source records.
+
+![Proposed application architecture](assets/application-architecture.svg)
+
+The planned application should read and validate the canonical repository first, then add graph exploration and reviewable authoring. It should not create a competing source of truth.
+
+## Licensing and contribution status
+
+The repository currently carries an **All Rights Reserved** notice in [COPYRIGHT.md](COPYRIGHT.md); it does not currently grant a general open-source license to reuse or redistribute this repository's contents. Referencing an external open-source project does not transfer that project's license to this repository or vice versa.
+
+Issues and proposed changes can help shape the roadmap, but broad community reuse and contribution rights require an explicit licensing decision by the maintainer. Before inviting unrestricted external contributions, choose and publish an appropriate repository license and contribution terms (for example, a DCO or CLA workflow) after reviewing the implications. No license has been changed as part of this update.
 
 ## Foundational pillars
 
@@ -73,7 +129,7 @@ Legacy and supporting folders (preserved):
 Domain-first handbook and specification structure (new):
 
 - `book/` — domain-first handbook with sections `00-front-matter/`, `01-vehicle-ee-architecture/`, `02-domains/` (`adas/`, `body/`, `chassis/`, `powertrain/`, `infotainment/`, `connectivity/`), `03-platform/` (`middleware/`, `os-and-hypervisor/`, `hpc/`, `diagnostics/`, `ota/`), `04-requirements/`, `05-scenarios/`, `06-design/`, `07-problem-patterns/`, `08-standards/`
-- `ecus/` — ECU and software-component catalogue, 12 folders (`bcm/`, `door-module/`, `seat-module/`, `lighting-driver/`, `zone-controller/`, `adas-domain-controller/`, `vehicle-control-unit/`, `cockpit-domain-controller/`, `headlamp-driver/`, `hvac-panel/`, `rain-light-sensor/`, `latch-window-driver/`)
+- `ecus/` — current main branch contains 8 ECU packages and 33 SWC records (`bcm/`, `door-module/`, `seat-module/`, `lighting-driver/`, `zone-controller/`, `adas-domain-controller/`, `vehicle-control-unit/`, `cockpit-domain-controller/`); 4 more packages are identified as roadmap candidates in [the ECU index](ecus/README.md)
 - `specs/` — Spec Kit features (`specs/NNN-feature/` with `spec.md`, `plan.md`, `tasks.md`, and paired `v-model/` artifacts)
 - `templates/` — reusable authoring templates
 - `diagrams/` — cross-cutting Mermaid and SysML v2 sources (`diagrams/sysml/`)
@@ -89,20 +145,20 @@ Domain-first handbook and specification structure (new):
 | `book/` | Domain-first handbook: narrative, functions, requirements, scenarios, design method, problem patterns, standards | [Front matter](book/00-front-matter/README.md) |
 | `book/00-front-matter/` | Reading guide, notation and conventions, glossary, contributing guide for the book | [README](book/00-front-matter/README.md) |
 | `book/01-vehicle-ee-architecture/` | Domain-based versus zonal versus central-HPC architecture, central HPC, gateways and networks, power modes | [README](book/01-vehicle-ee-architecture/README.md) |
-| `book/01b-vehicle-variants/` | Vehicle families, variant matrix, variant-to-use-case and variant-to-ECU allocation, variant requirements and level chain | `README`, `level chain` |
+| `book/01b-vehicle-variants/` | Variant architecture index and authoring contract; detailed variant matrices, records and level chains remain planned | [README](book/01b-vehicle-variants/README.md) |
 | `book/02-domains/` | Domain chapters; body is the first deep dive | [Body](book/02-domains/body/README.md), [ADAS](book/02-domains/adas/README.md), [chassis](book/02-domains/chassis/README.md), [powertrain](book/02-domains/powertrain/README.md), [infotainment](book/02-domains/infotainment/README.md), [connectivity](book/02-domains/connectivity/README.md) |
 | `book/03-platform/` | Middleware (Classic and Adaptive AUTOSAR, SOME/IP, DDS), OS and hypervisor, HPC, diagnostics, OTA | [Middleware](book/03-platform/middleware/README.md), [OS and hypervisor](book/03-platform/os-and-hypervisor/README.md), [HPC](book/03-platform/hpc/README.md), [diagnostics](book/03-platform/diagnostics/README.md), [OTA](book/03-platform/ota/README.md) |
-| `book/03b-networks/` | Network topology catalogue, per-variant topologies, gateway routing/signal-to-service, timing/load budgets, security zones, diagnostics over network, level chain | `README`, `level chain` |
+| `book/03b-networks/` | Network architecture index and authoring contract; topology catalogue, per-variant mappings, load budgets and level chains remain planned | [README](book/03b-networks/README.md) |
 | `book/04-requirements/` | Requirement conventions and end-to-end traceability matrix | [README](book/04-requirements/README.md), [traceability matrix](book/04-requirements/traceability-matrix.md) |
 | `book/05-scenarios/` | Scenario library and scenario conventions | [README](book/05-scenarios/README.md), [scenario conventions](book/05-scenarios/scenario-conventions.md) |
 | `book/06-design/` | Design methodology: V-model, SWC design, working concept | [README](book/06-design/README.md) |
 | `book/07-problem-patterns/` | Structured problem-pattern library (one file per known problem) | [README](book/07-problem-patterns/README.md) |
 | `book/08-standards/` | Standards map and compliance notes | [README](book/08-standards/README.md) |
-| `ecus/` | ECU to SWC to use-case to design catalogue: ECU overview, architecture, `swcs/`, `requirements-trace.md`, `level-chain.md` | `ecus/` (12 ECU packages: BCM, door module, seat module, lighting driver, zone controller, ADAS domain controller, vehicle control unit, cockpit domain controller, headlamp driver, HVAC panel, rain/light sensor, latch/window driver) |
+| `ecus/` | ECU to SWC to use-case to design catalogue: ECU overview, architecture, `swcs/`, `requirements-trace.md`, `level-chain.md` | [ECU catalogue index](ecus/README.md) (8 packages / 33 SWC records currently present; four expansion candidates are planned) |
 | `specs/` | Feature-level Spec Kit and V-Model artifacts: `spec.md`, `plan.md`, `tasks.md`, `v-model/` | [001-walk-away-locking](specs/001-walk-away-locking/spec.md), [002-auto-light-control](specs/002-auto-light-control/spec.md), [003-anti-pinch-window](specs/003-anti-pinch-window/spec.md) |
 | `templates/` | Authoring templates for domains, functions, requirements, scenarios, problem patterns, ECUs, SWCs, use cases, level chains, and ADRs | [domain template](templates/domain-template.md), [function template](templates/function-template.md), [requirement template](templates/requirement-template.md), [scenario template](templates/scenario-template.md), [problem-pattern template](templates/problem-pattern-template.md), [ECU template](templates/ecu-template.md), [SWC template](templates/swc-template.md), [use-case template](templates/use-case-template.md), [level-chain template](templates/level-chain-template.md), [ADR template](templates/adr-template.md) |
 | `diagrams/` | Cross-cutting diagram sources; formal SysML v2 models live under `diagrams/sysml/` | [diagrams/](diagrams/), `variant-to-network overview`, `UI architecture` |
-| `ui/` | Static visual explorer for GitHub Pages: variant/domain/ECU/use-case/network switchers, Mermaid rendering, traceability filter, generated catalogue | `index.html`, `README`, `validation` |
+| Future workbench UI | A local-first interactive explorer is a proposed product increment, not yet a committed `ui/` application on `main` | [Workbench architecture](docs/AUTOENG-PLATFORM-ARCHITECTURE.md) |
 | `adr/` | Architecture Decision Records explaining structural, ID, tooling, and diagram decisions | [ADR index](adr/README.md) |
 | `.specify/` | Spec Kit templates, repository constitution, V-Model extension templates, and PowerShell validators | Constitution (`.specify/memory/constitution.md`, local-only), V-Model templates (`.specify/extensions/v-model/templates/`, local-only) |
 | `.github/` | Pull request template, issue templates, and documentation quality workflow | [docs-quality.yml](.github/workflows/docs-quality.yml) |
