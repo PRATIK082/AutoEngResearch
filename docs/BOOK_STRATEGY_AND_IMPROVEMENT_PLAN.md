@@ -3,7 +3,7 @@
 **Status:** Recommendation (Accepted direction for the current local branch)  
 **Date:** 2026-12-26  
 **Applies to:** Handbook work on `research/domain-ecu-taxonomy` and the sequential `pr/01-...`–`pr/06-...` PR branches (merged manually one by one)  
-**Related decisions:** [ADR-006](../adr/ADR-006-vehicle-variant-network-and-visual-explorer-layers.md), `ADR-001`, `ADR-004`
+**Related decisions:** [ADR-006](../adr/ADR-006-vehicle-variant-network-and-visual-explorer-layers.md), [ADR-001](../adr/ADR-001-domain-based-repository-taxonomy.md), [ADR-004](../adr/ADR-004-adopt-spec-kit-and-v-model-extension.md)
 
 ---
 
@@ -23,14 +23,14 @@ They serve different purposes and must remain independent so that evidence stays
 | Area | Location | Current state |
 |---|---|---|
 | Frozen research evidence | [research/README.md](../research/README.md), [research/KNOWLEDGE_INDEX.md](../research/KNOWLEDGE_INDEX.md), [research/book/INDEX.md](../research/book/INDEX.md) | 45 chapters, 289 problem records, [ISSUE_TRACKER.md](../research/ISSUE_TRACKER.md), [CROSS_QUESTIONS.md](../research/CROSS_QUESTIONS.md), 13 matrices under `research/artefacts/`, [QUALITY_REVIEW.md](../research/QUALITY_REVIEW.md) |
-| Living engineering handbook | `book/00-front-matter/README.md` | Domain-first chapters, 9 body function pages, 3 deep dives, platform/middleware/standards, 6 problem patterns, 6 ADRs |
+| Living engineering handbook | [book/00-front-matter/README.md](../book/00-front-matter/README.md) | Domain-first chapters, 9 body function pages, 3 deep dives, platform/middleware/standards, 6 problem patterns, 6 ADRs |
 | Vehicle & variant layer | `book/01b-vehicle-variants/README.md` | 3 vehicle variants (`VAR-CEV-001`, `VAR-PSUV-001`, `VAR-CVAN-001`), variant matrix, use-case and ECU allocation, variant requirements/level chain |
 | Network layer | `book/03b-networks/README.md` | `NET-TOPO-001..016`, per-variant topologies, gateway routing/S2S, signal/service catalogue, timing/load budgets, security zones, diagnostics over network, network level chain |
 | ECU / SWC layer | `ecus/README.md` | 12 ECU packages, 43 SWCs, architecture, working concept, requirements trace, level chains, use cases, interfaces, state machines |
-| V-Model feature specs | `specs/README.md` | 3 validator-checked specs (`001-walk-away-locking`, `002-auto-light-control`, `003-anti-pinch-window`), 100% coverage |
-| Requirement decomposition | `REQUIREMENT_DECOMPOSITION_STANDARD.md`, `level-chain-index.md`, `level-chain-traceability.md` | DOM / SYS.1 / SYS.2 / HWE / SWE.1–SWE.4, 9 requirement groups, 4 chains, 7 views; 37 level chains, 1,421 requirement rows, 1,498 chain rows |
+| V-Model feature specs | [specs/README.md](../specs/README.md) | 3 validator-checked specs (`001-walk-away-locking`, `002-auto-light-control`, `003-anti-pinch-window`), 100% coverage |
+| Requirement decomposition | [REQUIREMENT_DECOMPOSITION_STANDARD.md](./REQUIREMENT_DECOMPOSITION_STANDARD.md), [level-chain-index.md](../book/06-design/level-chain-index.md), [level-chain-traceability.md](../book/04-requirements/level-chain-traceability.md) | DOM / SYS.1 / SYS.2 / HWE / SWE.1–SWE.4, 9 requirement groups, 4 chains, 7 views; 37 level chains, 1,421 requirement rows, 1,498 chain rows |
 | Visual explorer | `ui/README.md` | Static GitHub Pages-ready Mermaid explorer with variant/domain/ECU/use-case/network filters and traceability panel |
-| Quality gates | [check_repo.mjs](../scripts/check_repo.mjs), [validate-mermaid.mjs](../scripts/validate-mermaid.mjs), [validate-level-chains.mjs](../scripts/validate-level-chains.mjs), `validate-ui.mjs`, [docs-quality.yml](../.github/workflows/docs-quality.yml) | 310 MD files, 6,449 relative links, 615 Mermaid blocks, 0 errors; reality-check evidence in `REALITY_CHECK_REPORT.md` |
+| Quality gates | [check_repo.mjs](../scripts/check_repo.mjs), [validate-mermaid.mjs](../scripts/validate-mermaid.mjs), [validate-level-chains.mjs](../scripts/validate-level-chains.mjs), `validate-ui.mjs`, [docs-quality.yml](../.github/workflows/docs-quality.yml) | 310 MD files, 6,449 relative links, 615 Mermaid blocks, 0 errors; reality-check evidence in [REALITY_CHECK_REPORT.md](./reality-check/REALITY_CHECK_REPORT.md) |
 
 ---
 
@@ -58,7 +58,7 @@ Create (in a later PR) a single bridge hub plus a generated index:
 
 1. `book/00-front-matter/research-evidence-bridge.md` — human-readable guide explaining the two-book contract, ID namespaces, citation rules, and five mapping tables:
    - **Domain / function -> research records:** e.g. `book/02-domains/body/03-functions/exterior-lighting.md` and `REQ-BODY-EXT-011` -> `W6-*` / `G6-*` bootloader/lighting entries in [KNOWLEDGE_INDEX.md](../research/KNOWLEDGE_INDEX.md).
-   - **Problem patterns -> research problem catalogue:** `PP-BODY-001..006` (`problem patterns`) -> `W2-*` / `W3-*` / `G5-*` records and [ISSUE_TRACKER.md](../research/ISSUE_TRACKER.md).
+   - **Problem patterns -> research problem catalogue:** `PP-BODY-001..006` ([problem patterns](../book/07-problem-patterns/README.md)) -> `W2-*` / `W3-*` / `G5-*` records and [ISSUE_TRACKER.md](../research/ISSUE_TRACKER.md).
    - **ECU / SWC -> research artefacts:** `ecus/*` -> `research/artefacts/problem_to_root_cause_matrix.md`, `solution_vs_gap_matrix.md`, `bottleneck_catalogue.md`, `lifecycle_map.md`, `toolchain_map.md`, `glossary.md`.
    - **V-Model specs -> research questions/issues:** `specs/001..003` -> [CROSS_QUESTIONS.md](../research/CROSS_QUESTIONS.md) and research issue rows.
    - **Research book chapters -> living chapters:** [research/book/INDEX.md](../research/book/INDEX.md) parts/chapters -> `book/` sections, showing which evidence informed which design.
@@ -81,7 +81,7 @@ This gives a verifiable chain: **research problem record -> stakeholder/domain n
 
 ### P1 — Bridge and calibration (highest engineering value)
 - [ ] Add `book/00-front-matter/research-evidence-bridge.md` and `scripts/build-evidence-bridge.mjs` (Section 4).
-- [ ] Close documented cross-document calibration backlog from `REALITY_CHECK_REPORT.md`:
+- [ ] Close documented cross-document calibration backlog from [REALITY_CHECK_REPORT.md](./reality-check/REALITY_CHECK_REPORT.md):
   - Auto-light activation timing (300 ms illustrative vs UN R48 2 s below 1000 lux; RLS 60/100 ms vs 1 s timeout).
   - Door-control CAN FD 20/200 ms vs LIN 100/300 ms and 10 ms vs 20 ms anti-pinch supervision.
   - `ECU-IVI-CDC` vs `ECU-INF-CDC` naming.
@@ -141,7 +141,7 @@ That is 6 core PRs + 1 optional calibration/bridge PR (within the requested 5–
 | Local-only tooling removed from git breaks contributor setup | Document local setup in [CONTRIBUTING.md](../CONTRIBUTING.md); CI skips V-Model validators gracefully when `.specify/` is absent; `scripts/verify-all.ps1` remains for local runs. |
 | Public Markdown links to local-only files break on GitHub | All such links converted to plain-code references in this change; `check_repo.mjs` verifies remaining links. |
 | Two books drift apart | Evidence bridge with deterministic script + CI check on cited research IDs; frozen research baseline never edited for convenience. |
-| Illustrative numbers mistaken for certified values | Every numeric threshold marked *(illustrative)* or *(assumption)*; calibration backlog tracked in `REALITY_CHECK_REPORT.md` and P1 above. |
+| Illustrative numbers mistaken for certified values | Every numeric threshold marked *(illustrative)* or *(assumption)*; calibration backlog tracked in [REALITY_CHECK_REPORT.md](./reality-check/REALITY_CHECK_REPORT.md) and P1 above. |
 | Merge conflicts across sequential PRs | Create PRs in the documented order, rebase onto updated `main` before opening the next PR, and report any conflict for agent-assisted resolution. |
 | Forbidden proprietary names reintroduced | Add exact-token scan to CI; keep all citations to neutral standards, AUTOSAR, public regulations, and open-source documentation. |
 

@@ -1,10 +1,10 @@
 # Contributing to AutoEngResearch
 
-AutoEngResearch is a domain-first automotive software engineering handbook (`book/`), an ECU and software-component catalogue (`ecus/`), and a Spec Kit + V-Model feature layer (`specs/`). The legacy `research/` corpus is frozen and is not rewritten. This guide covers how to propose, author, validate, review, and merge changes. The operational detail for authoring and validation lives in the Spec Kit + V-Model playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only); the principles every page must satisfy live in the constitution (`.specify/memory/constitution.md`, local-only). Step-by-step how-tos for adding a domain, function, ECU, or SWC are in `Contributing to the Book`.
+AutoEngResearch is a domain-first automotive software engineering handbook (`book/`), an ECU and software-component catalogue (`ecus/`), and a Spec Kit + V-Model feature layer (`specs/`). The legacy `research/` corpus is frozen and is not rewritten. This guide covers how to propose, author, validate, review, and merge changes. The operational detail for authoring and validation lives in the Spec Kit + V-Model playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only); the principles every page must satisfy live in the constitution (`.specify/memory/constitution.md`, local-only). Step-by-step how-tos for adding a domain, function, ECU, or SWC are in [Contributing to the Book](book/00-front-matter/contributing-to-the-book.md).
 
 ## Before you start
 
-- Read the playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), the constitution (`.specify/memory/constitution.md`, local-only), and `Notation and conventions` before writing content that defines IDs or records.
+- Read the playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only), the constitution (`.specify/memory/constitution.md`, local-only), and [Notation and conventions](book/00-front-matter/notation-and-conventions.md) before writing content that defines IDs or records.
 - Work in your assigned scope only. Do not edit another contributor's files, `Task.md`, `research/`, `.specify/` extension code, or `scripts/` unless your task explicitly assigns them.
 - Existing content is preserved: extend and correct it, do not delete or rewrite unrelated material. See [COPYRIGHT.md](COPYRIGHT.md).
 - Every factual claim about a standard, regulation, vendor product, or numeric limit must be cited or explicitly labelled; see [Citation and evidence discipline](#citation-and-evidence-discipline).
@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 1. **Branch** from an up-to-date `main` using the naming rules below. Keep one logical change per branch.
-2. **Author** new or updated content from the matching template under `templates/` or the V-Model templates (`.specify/extensions/v-model/templates/`, local-only), and keep cross-links to the pages you touched accurate.
+2. **Author** new or updated content from the matching template under [templates/](templates/) or the V-Model templates (`.specify/extensions/v-model/templates/`, local-only), and keep cross-links to the pages you touched accurate.
 3. **Validate** locally with the Node checks and, when you touch `specs/`, the PowerShell V-Model validators and traceability-matrix build.
 4. **Open a pull request** using `.github/PULL_REQUEST_TEMPLATE.md` and complete the author checklist.
 5. **Review** against the review checklist below. Resolve all blocking comments and re-run validation after changes.
@@ -164,7 +164,7 @@ Approve only when every blocking comment is resolved and the documentation check
 
 ## Requirement ID rules
 
-IDs are ASCII, hyphen-separated, and immutable. The full conventions are in `Notation and conventions` and the playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
+IDs are ASCII, hyphen-separated, and immutable. The full conventions are in [Notation and conventions](book/00-front-matter/notation-and-conventions.md) and the playbook (`docs/SPEC_KIT_V_MODEL_PLAYBOOK.md`, local-only).
 
 ### Global functional ID families (handbook layer)
 
@@ -225,7 +225,7 @@ Every requirement record has all nine fields, as a Markdown table or definition 
 | `Linked Scenarios` | Linked scenario IDs (`SCN-...`). The template label may also be `Scenarios`; `Task.md` calls the field "Linked Scenarios". |
 | `Status` | `Draft`, `In review`, `Approved`, or `Deprecated`. |
 
-Across a domain, cover the relevant requirement types: functional, performance, safety (ASIL), security, diagnostics (DTC/UDS), configuration, interface, and environmental/EMC. Use the `requirement template` for the record shape. V-Model requirement tables in `specs/NNN-feature/v-model/requirements.md` use the template columns `ID | Description | Priority | Rationale | Verification Method`, with `MUST`/`SHALL`/`SHOULD` wording, priority `P1`/`P2`/`P3`, and verification method `Test`/`Inspection`/`Analysis`/`Demonstration` (see the V-Model requirements template (`.specify/extensions/v-model/templates/requirements-template.md`, local-only)).
+Across a domain, cover the relevant requirement types: functional, performance, safety (ASIL), security, diagnostics (DTC/UDS), configuration, interface, and environmental/EMC. Use the [requirement template](templates/requirement-template.md) for the record shape. V-Model requirement tables in `specs/NNN-feature/v-model/requirements.md` use the template columns `ID | Description | Priority | Rationale | Verification Method`, with `MUST`/`SHALL`/`SHOULD` wording, priority `P1`/`P2`/`P3`, and verification method `Test`/`Inspection`/`Analysis`/`Demonstration` (see the V-Model requirements template (`.specify/extensions/v-model/templates/requirements-template.md`, local-only)).
 
 Example record (from `Task.md`):
 
@@ -256,7 +256,7 @@ Every scenario record has all eight fields:
 | `Recovery` | Recovery or degradation behaviour and any DTC/limp-home state; use `None` only when no recovery applies. |
 | `Linked Requirements` | Requirement IDs the scenario verifies (`REQ-...`). |
 
-Write each scenario in Given/When/Then form as well as the record fields; see the `scenario template` and `Scenario conventions`. Each function page needs at least three Given/When/Then scenarios, and across the page they must cover normal operation, boundary conditions, sensor failure, actuator failure, network loss, low voltage, sleep/wake, and diagnostics.
+Write each scenario in Given/When/Then form as well as the record fields; see the [scenario template](templates/scenario-template.md) and [Scenario conventions](book/05-scenarios/scenario-conventions.md). Each function page needs at least three Given/When/Then scenarios, and across the page they must cover normal operation, boundary conditions, sensor failure, actuator failure, network loss, low voltage, sleep/wake, and diagnostics.
 
 Example scenario (from the playbook):
 
@@ -277,13 +277,13 @@ V-Model scenarios live under their acceptance test case with the `SCN-...` ID an
 
 - Every requirement traces forward to at least one scenario and verification method, and backward to a source (stakeholder need, hazard, standard, or assumption).
 - Every requirement, test case, and scenario pairing must follow the ID rules above; there are no orphan test cases, scenarios, or design elements.
-- Update `the handbook traceability matrix` and any per-domain traceability page when you add, change, or deprecate requirements or scenarios.
+- Update [the handbook traceability matrix](book/04-requirements/traceability-matrix.md) and any per-domain traceability page when you add, change, or deprecate requirements or scenarios.
 - V-Model traceability matrices (`specs/NNN-feature/v-model/traceability-matrix.md`) are generated by `build-matrix.ps1`; regenerate them instead of editing by hand.
 - ECU and SWC traceability tables must reference at least one `REQ-BODY-*` requirement and one `SCN-BODY-*` scenario for functions in the body domain.
 
 ## Diagram rules
 
-Diagrams are text-first: Mermaid for flows, state machines, sequences, architecture comparisons, and context views; SysML v2 textual models for formal structure, interface, or use-case views. Binary or GUI-only diagram formats are not accepted as the source of truth. See `ADR-005` and the playbook section 6.
+Diagrams are text-first: Mermaid for flows, state machines, sequences, architecture comparisons, and context views; SysML v2 textual models for formal structure, interface, or use-case views. Binary or GUI-only diagram formats are not accepted as the source of truth. See [ADR-005](adr/ADR-005-mermaid-and-sysml-v2-diagram-standard.md) and the playbook section 6.
 
 - **Mermaid**: use GitHub-renderable types (`flowchart LR|TD`, `stateDiagram-v2`, `sequenceDiagram`, `erDiagram` rarely, `C4Context` only where appropriate). Avoid extensions GitHub does not render.
 - **Labels**: quote labels that contain spaces or punctuation, for example `A["BCM (Body Controller)"]`. `<br/>` is allowed inside quoted labels for line breaks. Inside `stateDiagram-v2`, avoid parentheses and colons in transition labels.
@@ -296,7 +296,7 @@ Diagrams are text-first: Mermaid for flows, state machines, sequences, architect
 
 ## Citation and evidence discipline
 
-Every factual claim about a standard, regulation, vendor product, or numeric limit must be traceable to a source or labelled as an assumption. Follow the constitution (`.specify/memory/constitution.md`, local-only) and `Notation and conventions`.
+Every factual claim about a standard, regulation, vendor product, or numeric limit must be traceable to a source or labelled as an assumption. Follow the constitution (`.specify/memory/constitution.md`, local-only) and [Notation and conventions](book/00-front-matter/notation-and-conventions.md).
 
 | Label | Use for | How to write it |
 |---|---|---|

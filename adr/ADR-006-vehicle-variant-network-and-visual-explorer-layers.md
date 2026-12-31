@@ -5,7 +5,7 @@
 - **Deciders:** Repository maintainer (AutoEngResearch)
 - **Consulted:** Domain authors, ECU authors, V-Model feature authors, diagram reviewers
 - **Supersedes:** none
-- **Related:** `ADR-001`, `ADR-002`, `ADR-003`, `ADR-005`
+- **Related:** [ADR-001](ADR-001-domain-based-repository-taxonomy.md), [ADR-002](ADR-002-separate-requirements-scenarios-and-design-artifacts.md), [ADR-003](ADR-003-body-domain-as-first-deep-dive.md), [ADR-005](ADR-005-mermaid-and-sysml-v2-diagram-standard.md)
 
 ## Context
 
@@ -29,7 +29,7 @@ Extend the existing top-level handbook with four additive layers while keeping `
 3. **Additional small-ECU packages under `ecus/`** — `headlamp-driver`, `hvac-panel`, `rain-light-sensor`, `latch-window-driver`, each with `README.md`, `architecture.md`, `working-concept.md`, `requirements-trace.md`, `level-chain.md`, and SWC design pages following the established ECU/SWC conventions.
 4. **`ui/`** — a static, GitHub Pages-ready visual explorer driven by a generated `ui/data/catalogue.json`, with Mermaid rendering, variant/domain/ECU/use-case/network switchers, search, and traceability filters. Text sources stay authoritative; the UI is a read-only view generated from committed Markdown and JSON.
 
-All four layers follow `ADR-001` (domain-first taxonomy), `ADR-002` (separate requirement, scenario, and design artifacts), `ADR-005` (Mermaid inline, SysML v2 in `diagrams/sysml/`), and `the Requirement Decomposition Standard` (DOM, SYS.1, SYS.2, HWE, SWE.1–SWE.4; nine requirement groups; four chains; seven views).
+All four layers follow [ADR-001](ADR-001-domain-based-repository-taxonomy.md) (domain-first taxonomy), [ADR-002](ADR-002-separate-requirements-scenarios-and-design-artifacts.md) (separate requirement, scenario, and design artifacts), [ADR-005](ADR-005-mermaid-and-sysml-v2-diagram-standard.md) (Mermaid inline, SysML v2 in `diagrams/sysml/`), and [the Requirement Decomposition Standard](../docs/REQUIREMENT_DECOMPOSITION_STANDARD.md) (DOM, SYS.1, SYS.2, HWE, SWE.1–SWE.4; nine requirement groups; four chains; seven views).
 
 ### Non-goals
 
