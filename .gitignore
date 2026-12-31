@@ -21,6 +21,17 @@ generic-edit.arxml
 # Logs
 *.log
 
+# Node dependencies for scripts/ checks
+node_modules/
+scripts/node_modules/
+# Local-only AI-agent / prompt tooling (never push to git)
+.opencode/
+.specify/
+Task.md
+docs/SPEC_KIT_V_MODEL_PLAYBOOK.md
+# Removed legacy Rust ARXML tooling (deleted from repository)
+engineering/
+
 # Editor / OS
 .DS_Store
 Thumbs.db

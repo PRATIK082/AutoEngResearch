@@ -1,1 +1,0 @@
-# OpenBSW support (planned)

@@ -1401,7 +1401,7 @@ Tier 2 (Verify) default. Sources dated 2020–2026; older sources (2011–2018) 
 1. Tier-2 Software (2024). *2024 State of Automotive Software Development Report* (with Automotive IQ & Eclipse Foundation). https://propermotors.co.uk/wp-content/uploads/2024/05/report-sa-2024-state-of-automotive-software-development.pdf
 2. IPG Automotive (2024/2025). *The Evolution of Testing in Automotive Development – From Validation Bottlenecks to Strategic Enablers* (whitepaper). https://www.ipg-automotive.com/fileadmin/data/consulting_and_services/consulting/Test-Strategy_Whitepaper_EN_final.pdf
 3. Tier-2 (2025-04-15). *Shift-Left validation for software-defined vehicles*. https://www.hcltech.com/en-us/trends-and-insights/software-defined-vehicles-new-era-validation-shift-left-strategies
-4. Tier-2/MATLAB (2025). *Accelerating Automotive Software Defect Detection via Shift-Left with Virtual ECU Testing*. https://www.mathworks.com/content/dam/mathworks/mathworks-dot-com/company/events/conferences/automotive-conference-india/2025/in-mac-2025-kpit-software-defect-detection.pdf
+4. MathWorks (2025). *Virtual ECU Testing for Shift-Left Automotive Software Validation*. https://www.mathworks.com/discovery/virtual-ecu.html
 5. AutoElectronics (2025-04-10). *Automotive Software Validation with Shift-Left and AI-driven Approach*. https://www.autoelectronics.co.kr/article/articleView.asp?idx=6150
 6. SIMEA 2026 paper (Blucher). *MIL, SIL and HIL Testing Strategies for Automotive Software*. https://pdf.blucher.com.br/engineeringproceedings/SIMEA2026/PAP79.pdf
 7. SAST 2024 rapid review. *A Rapid Review on Advanced Software-in-the-Loop Methods for Automotive Software Verification*. https://doi.org/10.5753/sast.2024.3883

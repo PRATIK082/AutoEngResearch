@@ -1,0 +1,11 @@
+# Issue template chooser configuration for AutoEngResearch.
+# Blank issues stay enabled so contributors can use another structure when
+# the templates above do not fit.
+blank_issues_enabled: true
+
+# Contact links point only to stable repository locations. A GitHub Discussions
+# link can be added here once Discussions are enabled for the repository.
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/PRATIK082/AutoEngResearch/blob/main/CONTRIBUTING.md
+    about: Read the branch, commit, validation, PR, and review rules before opening an issue.

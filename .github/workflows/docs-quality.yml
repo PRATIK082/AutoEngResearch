@@ -1,0 +1,107 @@
+name: Docs quality
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  docs-quality:
+    name: Docs, level-chain, UI and optional V-Model validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Node dependencies
+        working-directory: scripts
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Check repository links and handbook IDs
+        run: node scripts/check_repo.mjs
+
+      - name: Validate Mermaid diagrams
+        run: node scripts/validate-mermaid.mjs
+
+      - name: Validate level-chain documents
+        run: node scripts/validate-level-chains.mjs
+
+      - name: Validate visual UI catalogue
+        if: hashFiles('ui/index.html') != ''
+        run: node ui/tests/validate-ui.mjs
+
+      # NOTE: .opencode/ and .specify/ (Spec Kit + v-model tooling and prompts)
+      # are intentionally local-only and not pushed to git. When those files are
+      # absent in CI, V-Model PowerShell validation is skipped automatically;
+      # run scripts/verify-all.ps1 locally with the tooling installed.
+      - name: Verify PowerShell is available
+        if: hashFiles('.specify/extensions/v-model/scripts/powershell/validate-artifact-status.ps1') != ''
+        run: pwsh --version
+
+      - name: Run V-Model validators and build traceability matrices
+        if: hashFiles('.specify/extensions/v-model/scripts/powershell/validate-artifact-status.ps1') != ''
+        shell: bash
+        run: |
+          set -uo pipefail
+
+          shopt -s nullglob
+          vmodel_dirs=(specs/*/v-model)
+          if [ "${#vmodel_dirs[@]}" -eq 0 ]; then
+            echo "No specs/*/v-model directories found; skipping V-Model validation."
+            exit 0
+          fi
+
+          scripts_dir=".specify/extensions/v-model/scripts/powershell"
+          validators=(
+            validate-artifact-status.ps1
+            validate-requirement-coverage.ps1
+            validate-system-coverage.ps1
+            validate-architecture-coverage.ps1
+            validate-module-coverage.ps1
+            validate-hazard-coverage.ps1
+          )
+
+          failed=0
+          for vmodel in "${vmodel_dirs[@]}"; do
+            echo "== V-Model validation: ${vmodel}"
+            for validator in "${validators[@]}"; do
+              echo "-- ${validator}"
+              if ! pwsh -NoProfile -File "${scripts_dir}/${validator}" "${vmodel}"; then
+                echo "::error title=V-Model validator failed::${validator} failed for ${vmodel}"
+                failed=1
+              fi
+            done
+          done
+
+          for vmodel in "${vmodel_dirs[@]}"; do
+            echo "== Build traceability matrix: ${vmodel}"
+            if ! pwsh -NoProfile -File "${scripts_dir}/build-matrix.ps1" "${vmodel}" -Output "${vmodel}/traceability-matrix.md"; then
+              echo "::error title=Traceability matrix failed::build-matrix.ps1 failed for ${vmodel}"
+              failed=1
+            fi
+          done
+
+          exit "${failed}"
+
+      - name: Upload traceability matrices
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: traceability-matrices
+          path: specs/*/v-model/traceability-matrix.md
+          if-no-files-found: warn
+          retention-days: 14

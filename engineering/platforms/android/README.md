@@ -1,1 +1,0 @@
-# Android Automotive (AAOS) support (planned)
